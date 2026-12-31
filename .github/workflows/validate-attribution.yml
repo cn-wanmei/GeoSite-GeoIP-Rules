@@ -1,0 +1,40 @@
+name: Validate attribution outputs
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "schemas/**"
+      - "tools/**"
+      - "tests/**"
+      - "requirements-dev.txt"
+      - ".github/workflows/validate-attribution.yml"
+  pull_request:
+    paths:
+      - "schemas/**"
+      - "tools/**"
+      - "tests/**"
+      - "requirements-dev.txt"
+      - ".github/workflows/validate-attribution.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: python -m pip install -r requirements-dev.txt
+      - name: Generate attribution sidecars from synthetic fixture
+        run: python tools/generate_attribution.py tests/fixtures/attribution_manifest_dbip.json --output-dir build/attribution
+      - name: Verify generated sidecars exist
+        run: test -s build/attribution/ATTRIBUTION.md && test -s build/attribution/attribution.json
+      - name: Run unit tests
+        run: python -m unittest discover -s tests -v
