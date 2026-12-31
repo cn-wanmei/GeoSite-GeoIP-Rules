@@ -1,0 +1,54 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/main/schemas/attribution-manifest.schema.json",
+  "title": "GeoSite-GeoIP Rules Attribution Manifest",
+  "description": "Verified attribution evidence for each source obligation and target artifact in a Rules build.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "generated_at", "target_artifacts", "sources"],
+  "properties": {
+    "schema_version": {"const": "1.0.0"},
+    "generated_at": {"type": "string", "format": "date-time"},
+    "target_artifacts": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["source_id", "snapshot_id", "license_status", "license", "attribution_text", "license_url", "public_distribution_allowed", "obligations"],
+        "properties": {
+          "source_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]+$"},
+          "snapshot_id": {"type": "string", "minLength": 1},
+          "license_status": {"const": "approved-with-obligations"},
+          "license": {"type": "string", "minLength": 1},
+          "attribution_text": {"type": "string", "minLength": 1},
+          "license_url": {"type": "string", "format": "uri"},
+          "public_distribution_allowed": {"const": true},
+          "obligations": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["obligation_id", "description", "required_for", "target_artifacts", "verification_status", "evidence_ref"],
+              "properties": {
+                "obligation_id": {"type": "string", "minLength": 1},
+                "description": {"type": "string", "minLength": 1},
+                "required_for": {
+                  "type": "array",
+                  "minItems": 1,
+                  "uniqueItems": true,
+                  "items": {"enum": ["retention", "derivation", "redistribution", "client-output", "web-display", "notice"]}
+                },
+                "target_artifacts": {"type": "array", "minItems": 1, "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+                "verification_status": {"enum": ["pending", "verified", "blocked"]},
+                "evidence_ref": {"type": ["string", "null"]}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
