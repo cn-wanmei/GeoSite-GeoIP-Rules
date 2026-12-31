@@ -3,7 +3,8 @@
   "generated_at": "2026-12-31T12:30:00Z",
   "target_artifacts": [
     "geoip/mihomo/country.txt",
-    "geoip/egern/country.json"
+    "geoip/egern/country.json",
+    "web/geoip-lookup-page"
   ],
   "sources": [
     {
@@ -18,16 +19,27 @@
         {
           "obligation_id": "dbip-attribution",
           "description": "在数据分发及客户端输出中明确署名 DB-IP.com，并保留许可证与来源链接。",
-          "required_for": ["redistribution", "client-output", "notice"],
-          "target_artifacts": ["geoip/mihomo/country.txt", "geoip/egern/country.json"],
+          "required_for": [
+            "redistribution",
+            "client-output",
+            "notice"
+          ],
+          "target_artifacts": [
+            "geoip/mihomo/country.txt",
+            "geoip/egern/country.json"
+          ],
           "verification_status": "verified",
           "evidence_ref": "tests/fixtures/evidence/dbip-client-attribution.txt"
         },
         {
           "obligation_id": "dbip-web-link",
           "description": "Web 应用展示或使用数据库结果的页面提供指向 DB-IP 的链接。",
-          "required_for": ["web-display"],
-          "target_artifacts": ["web/geoip-lookup-page"],
+          "required_for": [
+            "web-display"
+          ],
+          "target_artifacts": [
+            "web/geoip-lookup-page"
+          ],
           "verification_status": "verified",
           "evidence_ref": "tests/fixtures/evidence/dbip-web-link.txt"
         }
