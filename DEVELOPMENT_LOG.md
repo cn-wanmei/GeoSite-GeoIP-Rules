@@ -11,22 +11,17 @@
 - GeoIP 来源具有 CC-BY-SA、CC-BY、MaxMind GeoLite EULA 等不同条件。
 
 ## 2026-12-31：Manifest 许可发布门禁
-### 本次目标
-将 Source manifest 许可状态与 Rules 发布条件衔接，阻止未审核数据进入公开 Raw 订阅。
-
-### 实际变更
-新增 `docs/MANIFEST_PUBLICATION_GATE.md`：
-- 每个规则条目必须追溯至 file-level manifest。
-- 只允许 approved 或履行全部义务的 approved-with-obligations 输入。
-- review/restricted/blocked 输入阻止整个派生产物进入默认公开目录。
+- 新增 `docs/MANIFEST_PUBLICATION_GATE.md`：每条规则必须追溯至 file-level manifest。
+- 只允许 approved 或已履行全部义务的 approved-with-obligations 输入；review/restricted/blocked 阻止整个派生产物进入默认公开目录。
 - 多来源合并按最严格输入状态确定最终状态。
 - GeoLite2、Tor、Cloudflare、Google、AWS、Fastly、Telegram 当前不得默认公开。
+- 该文件是发布门禁规范，不代表 CI 已部署。
 
-### 验证结果
-新增文档已写入并通过 GitHub Tree 回读验证。该门禁目前是规范文档，不代表自动化 CI 已部署。
-
-### 未完成
-客户端适配器、Egern 格式验证、格式兼容性测试、发布 workflow、Raw 产物和订阅链接均未实现。
+## 2026-12-31：Source Manifest 校验器状态同步
+- Source 已建立 manifest schema、source-level catalog、validator 和 GitHub Actions。
+- Source Actions Run 52930377467 已成功，catalog/schema 检查通过，6 项单元测试全部通过。
+- Rules 仍未实现 Database 数据消费、客户端适配器、Egern 格式验证、发布 workflow 或 Raw 产物。
+- Rules 的公开分发门禁目前仍为规范层，尚未接入真实产物构建。
 
 ### 下一步
-等待 Database 输出包含许可状态的固定版本数据，再按客户端逐项实现适配器与发布门禁测试。
+待 Database 生成带有完整来源许可状态的固定数据版本后，Rules 才开始实现客户端适配器、格式兼容测试和自动发布门禁。
