@@ -23,3 +23,8 @@
 ## 可用性说明
 
 GitHub Raw 作为直接文件分发入口，不依赖 GitHub Pages 或第三方 CDN。GitHub 服务、速率限制、网络环境和仓库策略仍可能影响可用性，因此不得承诺无限带宽或绝对 SLA。
+
+
+## Attribution sidecars
+
+每个正式 Raw 发布版本必须同时包含 `ATTRIBUTION.md` 与 `attribution.json`，并与规则文件在同一 commit 中固定版本。Sidecar 是整体 provenance 的一部分，但不自动替代客户端文件内署名或 Web 页面署名义务；各格式应按 `docs/ATTRIBUTION_CONTRACT.md` 单独验证。未验证的目标格式禁止发布。
