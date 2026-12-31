@@ -19,7 +19,7 @@ Rules 只能消费 Database 输出中明确标记可公开分发的固定版本�
 GeoLite2 当前为 restricted；Tor、Cloudflare、Google、AWS、Fastly、Telegram 等官方 IP Feed 当前为 review。除非 Source 更新许可证据并明确放行，否则不得出现在默认公开 Raw 订阅文件中。
 
 ## 当前状态
-这是发布门禁规范，不代表 CI 已部署。Rules 尚未实现 Database 数据消费、客户端适配器、Egern 格式验证、发布 workflow 或 Raw 产物。
+Rules 已部署 attribution sidecar 的合成 CI 校验（Run 52959052498 初次运行中，最终结论待回读）。当前尚未实现 Database 数据消费、客户端适配器、Egern 格式验证、完整公开发布 workflow 或 Raw 产物。
 
 
 ## 带义务许可源的强制署名检查
