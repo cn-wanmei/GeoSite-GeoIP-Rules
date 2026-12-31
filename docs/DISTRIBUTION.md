@@ -1,0 +1,25 @@
+# GitHub Raw 分发规范
+
+## 地址策略
+
+正式产物使用仓库内固定路径。动态地址指向 main 分支；可复现地址指向固定 commit SHA。
+
+示意：
+
+- 动态：`https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/main/<path>`
+- 固定：`https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/<commit-sha>/<path>`
+
+以上为地址模板，不代表对应文件已经存在或已发布。
+
+## 发布门禁
+
+1. 校验 Database manifest 和授权状态。
+2. 在临时目录生成全部目标文件。
+3. 执行客户端语法和语义测试。
+4. 生成 SHA256、文件清单和构建报告。
+5. 全部强制检查通过后，才更新 main 正式产物。
+6. 失败时保留最后有效产物，并记录失败原因。
+
+## 可用性说明
+
+GitHub Raw 作为直接文件分发入口，不依赖 GitHub Pages 或第三方 CDN。GitHub 服务、速率限制、网络环境和仓库策略仍可能影响可用性，因此不得承诺无限带宽或绝对 SLA。
