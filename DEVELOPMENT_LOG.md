@@ -43,3 +43,23 @@ Egern 格式不得凭经验猜测；任何客户端无法表达的规则语义�
 
 ### 下一步
 待 P0 审查和 Database 的可分发数据契约完成后，再按客户端逐项实现适配与一致性测试。
+
+## 2026-12-31：GeoIP 发布门禁补充
+
+### 本次目标
+同步 GeoLite2 与第三方官方 IP Feed 的许可限制，防止不合规内容进入公开 Raw 订阅。
+
+### 执行结果
+- DB-IP Lite 仅在保留 CC BY 4.0 署名及其他要求后可进入相应分发流程。
+- MaxMind GeoLite2 标记为 restricted；旧版本 30 天内销毁、下游 EULA 义务和署名要求未解决前不得生成公开 Raw 文件。
+- Tor、Cloudflare、Google、AWS、Fastly、Telegram 等官方 Feed 目前仍为 review，不得默认公开。
+- 任何混合产物只要包含 review/restricted 输入，整体不得发布到默认公开订阅路径。
+
+### 成功项
+将许可状态作为 Rules 发布的硬门禁，而不是只检查格式转换是否成功。
+
+### 未完成项
+尚未实现客户端适配器、Egern 格式验证、自动化发布门禁或 Raw 产物。
+
+### 下一步
+等待 Source/Database 提供带有来源许可状态的固定数据版本，再开发 Rules 适配器与发布工作流。
