@@ -1,0 +1,42 @@
+# GeoSite-GeoIP-Rules
+
+> 面向多客户端的 GeoSite / GeoIP 规则适配、测试与 GitHub Raw 分发项目。
+
+## 项目职责
+
+Rules 将 Database 的标准化数据转换为不同客户端实际支持的规则格式，执行独立语义校验和产物测试，并通过 GitHub Raw 提供稳定、可直接访问的文件路径。
+
+## 客户端范围
+
+规划范围为 all，分阶段适配：
+- Mihomo / Clash Meta 系列
+- sing-box
+- V2Ray
+- Xray
+- Surge
+- Shadowrocket
+- Quantumult X
+- Loon
+- Egern
+- 通用 TXT / JSON / CSV
+
+Egern 为正式支持目标。其规则语法、字段、文件格式和版本兼容性必须以官方文档及真实测试为准，不预设扩展名或语义。
+
+## 分发约束
+
+- 使用 GitHub Raw，不使用 GitHub Release 或 GitHub Pages。
+- 提供 main 动态地址和固定 commit SHA 地址。
+- 不依赖第三方 CDN。
+- 不承诺 Raw 无限带宽或绝对可用性。
+- 构建成功并通过测试后才更新正式文件；失败保留最后有效产物。
+
+## 当前进度（2026-12-31）
+
+- [x] 仓库已创建并核验可写。
+- [x] 初始化项目说明、开发规划、客户端矩阵和分发规范。
+- [ ] P0：核实上游数据授权和输入契约。
+- [ ] P1：核实各客户端官方格式与版本要求。
+- [ ] P2：开发独立适配器和测试。
+- [ ] P3：接入自动构建及 Raw 目录分发。
+
+当前尚未生成客户端规则文件，尚未发布订阅地址。
