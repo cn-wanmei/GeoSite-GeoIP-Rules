@@ -36,7 +36,7 @@ Egern 为正式支持目标。其规则语法、字段、文件格式和版本�
 - [x] 初始化项目说明、开发规划、客户端矩阵和分发规范。
 - [ ] P0：核实上游数据授权和输入契约。
 - [ ] P1：核实各客户端官方格式与版本要求。
-- [x] 建立 Attribution manifest Schema、sidecar generator 和合成 CI 测试（首次 CI 结果待回读）。
+- [x] 建立 Attribution manifest Schema、sidecar generator 和合成 CI 测试（Run 52959293437 success，7/7 tests）。
 - [ ] P2：开发独立适配器和客户端文件署名注入测试。
 - [ ] P3：接入 Database 真实输入、自动构建及 Raw 目录分发。
 
