@@ -120,3 +120,12 @@
 - 首次失败 Run 52959052498 与修复后成功 Run 52959293437 均保留；首次失败根因及修复细节见上文。
 - 本次 CI 仅验证合成输入、sidecar 生成和单元测试，不验证真实 Database snapshot、生产客户端规则文件或真实 Web 页面。
 - 当前 DB-IP 公开分发仍未开放；客户端内署名注入、Egern 语法验证、其他客户端适配器和 Raw 发布流程仍未实现。
+
+
+## 2026-12-31：三仓库 CI 历史审计复核
+- 本轮读取本仓库全部 2 次 Actions runs：首次 Run 52959052498 failure；修复后 Run 52959293437 / Job 163967912994 completed / success。
+- 首次失败根因：synthetic attribution fixture 的 dbip-web-link obligation 声明了 web/geoip-lookup-page，但顶层 target_artifacts 未登记该目标。生成器正确拒绝生成，失败关闭行为符合设计；修复只补齐 fixture 的 target_artifacts，没有放宽 validator。
+- 修复后日志确认：sidecar 生成 1 source / 3 target artifacts；ATTRIBUTION.md 与 attribution.json 非空；7/7 tests passed。
+- Source 全量 218 次 Actions runs 的 87 次历史失败已按 workflow 归类，见 Source 仓库根目录 CI_FAILURE_AUDIT.md。历史失败保持原始 GitHub conclusion，不删除、不改写。
+- 当前 Rules main HEAD：8c5d9a7a0c039bd20f8f6c95590711217b115da5；最新 workflow success。
+- 当前通过仅覆盖合成输入与 sidecar generator；客户端文件署名注入、真实 Database manifest ingestion、Egern 格式语法验证、Raw 发布 workflow 和正式产物仍未实现。DB-IP 公开分发继续关闭。
