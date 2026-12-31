@@ -34,3 +34,52 @@
 - 本轮仅为设计文档，没有创建客户端规则文件、生成器、CI workflow 或发布产物；不能声称 DB-IP 已获准公开分发。
 - 本轮无执行错误。
 - 后续：实现 obligation schema、attribution generator、逐客户端输出注入与验证；Egern 等格式必须单独测试。
+
+
+## 2026-12-31：Rules Attribution Sidecar Generator（第一阶段）
+
+### 1. 新增文件
+- schemas/attribution-manifest.schema.json：JSON Schema Draft 2020-12，版本 1.0.0。
+- tools/generate_attribution.py：读取逐来源/逐义务证据清单，确定性生成 ATTRIBUTION.md 与 attribution.json。
+- tests/fixtures/attribution_manifest_dbip.json：DB-IP CC BY 4.0 合成输入。
+- tests/fixtures/evidence/dbip-client-attribution.txt、dbip-web-link.txt：明确标记为 synthetic test evidence only 的合成证据文件。
+- tests/test_generate_attribution.py：覆盖生成、pending/blocked、缺失证据、目标产物不匹配和未放行许可状态。
+- requirements-dev.txt：固定 jsonschema==4.25.1。
+- .github/workflows/validate-attribution.yml：运行生成器、检查 sidecar 文件非空并运行单元测试。
+- docs/ATTRIBUTION_GENERATOR.md：输入字段、命令、失败关闭行为和实现边界。
+
+### 2. 实现约束
+- Schema 只接受 approved-with-obligations 且 public_distribution_allowed=true 的输入。
+- 每项 obligation 必须明确 required_for、target_artifacts、verification_status 和 evidence_ref。
+- 生成器只接受 verified；pending / blocked 失败。
+- evidence_ref 缺失或 obligation 引用未登记 target_artifact 失败。
+- 输出按 source_id / obligation_id 排序，便于确定性比较。
+- 当前只生成 sidecar，不会自动把署名注入 Mihomo、Egern 或其他客户端规则文件。
+
+### 3. GitHub 提交
+- Attribution Schema：52a4b7a8a8f1311fe3686bdc7465eb4905c383a0
+- Generator：9a9ca8db568430374ada6c9808aa942477a6a694
+- DB-IP fixture：7c42b37a1f4d192b1c2efdf6329dcb1712cb30b5
+- 合成客户端证据：7ac303c25ae84da65e3d252fb519ec00d6311130
+- 合成 Web 证据：72c42a4de2e9f570ac0757e1b4d1e2dfa520fa5c
+- 单元测试：c2ef23b1a4c9a0e6644c3d7ae6be5c4683be2a51
+- requirements：33d0b06dc5c4157c6a05b79aa9b70c0cc7c93d4b
+- CI workflow：8edbc5797d02eff0593d4c28cc2e55a7509850e7
+
+### 4. CI 状态（文档更新时）
+- Run 52959052498，workflow Validate attribution outputs，head SHA 8edbc5797d02eff0593d4c28cc2e55a7509850e7。
+- 首次查询时状态 queued，随后查询为 in_progress；Job 163967107929 已排队。
+- 尚未取得最终 conclusion 和完整日志，不得将测试标记为通过。
+- 本轮 Rules 代码写入没有发生 API 写入错误。
+
+### 5. 当前边界
+- fixture 和 evidence refs 全部是合成测试数据，不证明生产客户端输出或 Web 页面已经完成 DB-IP attribution。
+- 尚未接入 Database manifest 的真实来源快照与 obligation coverage。
+- 尚未创建客户端适配器、Egern 输出语法测试、发布目录或正式 Raw 产物。
+- DB-IP 真实公开分发继续关闭；所有 review / restricted / blocked 来源继续禁止进入默认公开产物。
+
+### 6. 后续安排
+1. 回读 Run 52959052498 的 jobs 与 logs；若失败，按真实错误修复并重新触发。
+2. 增加从 Database input manifest 到 Rules attribution manifest 的受控映射器，保留来源、snapshot 与义务 ID。
+3. 分别实现客户端文件内署名注入与格式解析测试；Egern 必须单独核实。
+4. 只有每个目标产物都有真实证据且全部许可门禁通过后，才考虑公开 Raw 分发。
