@@ -14,14 +14,12 @@
 - 新增 `docs/MANIFEST_PUBLICATION_GATE.md`：每条规则必须追溯至 file-level manifest。
 - 只允许 approved 或已履行全部义务的 approved-with-obligations 输入；review/restricted/blocked 阻止整个派生产物进入默认公开目录。
 - 多来源合并按最严格输入状态确定最终状态。
-- GeoLite2、Tor、Cloudflare、Google、AWS、Fastly、Telegram 当前不得默认公开。
-- 该文件是发布门禁规范，不代表 CI 已部署。
 
-## 2026-12-31：Source Manifest 校验器状态同步
-- Source 已建立 manifest schema、source-level catalog、validator 和 GitHub Actions。
-- Source Actions Run 52930377467 已成功，catalog/schema 检查通过，6 项单元测试全部通过。
+## 2026-12-31：非 Git Feed 快照规则同步
+- Source Manifest 支持 live-feed/url 来源，commit SHA 和 tree/blob SHA 可为空，但必须记录 captured_at；实际内容需有 SHA256。
+- ETag/Last-Modified 仅作为辅助证据，不替代内容哈希。
+- Source Actions Run 52930595879 成功：16 项 catalog 校验通过，8 项测试通过。
 - Rules 仍未实现 Database 数据消费、客户端适配器、Egern 格式验证、发布 workflow 或 Raw 产物。
-- Rules 的公开分发门禁目前仍为规范层，尚未接入真实产物构建。
 
 ### 下一步
 待 Database 生成带有完整来源许可状态的固定数据版本后，Rules 才开始实现客户端适配器、格式兼容测试和自动发布门禁。
