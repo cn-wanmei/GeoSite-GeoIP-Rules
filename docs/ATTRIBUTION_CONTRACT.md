@@ -43,7 +43,7 @@ Source 当前对 DB-IP Country Lite 的状态为 `approved-with-obligations`，�
 
 ## 5. 状态边界
 
-- 本契约是设计要求，不代表 Rules 已实现 attribution injection、机器校验或 CI gate。
+- 本契约的第一阶段已落地：attribution manifest Schema、sidecar generator、合成 fixture、单元测试和 CI workflow。当前只生成 ATTRIBUTION.md / attribution.json，不代表已实现客户端文件内注入。
 - Rules 当前没有 Database ingestion、客户端适配器、Egern 语法测试或 Raw 发布 workflow。
 - DB-IP 公开分发在所有目标格式完成并验证署名前继续关闭。
 - 任何 review / restricted / blocked 输入仍不得进入默认公开产物。
