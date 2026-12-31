@@ -39,4 +39,8 @@
 ## DB-IP Lite attribution 传递
 - [x] 建立 `docs/ATTRIBUTION_CONTRACT.md`，定义 CC BY 4.0 DB-IP Lite 署名、许可链接、各客户端文件与 Raw sidecar 的履行要求。
 - [x] 更新 Manifest publication gate 和 GitHub Raw 分发规范，要求逐目标 obligation coverage 验证。
-- [ ] 尚未实现 attribution 注入器、机器可读 attribution.json 生成器、客户端语法测试或 CI 发布门禁；公开分发继续关闭。
+- [x] 建立 schemas/attribution-manifest.schema.json（1.0.0），约束来源、目标产物和逐项 obligation evidence。
+- [x] 建立 tools/generate_attribution.py，确定性生成 ATTRIBUTION.md 与 attribution.json；pending/blocked、缺失 evidence_ref、未登记目标均失败关闭。
+- [x] 增加 DB-IP 合成 fixture、合成 evidence refs、7 项单元测试和 .github/workflows/validate-attribution.yml。
+- [ ] CI Run 52959052498 已创建，当前待回读最终结论与日志。
+- [ ] 尚未实现客户端文件署名注入、Database 真实 manifest ingestion、各客户端语法测试和 Raw 发布；公开分发继续关闭。
