@@ -34,3 +34,9 @@
 ## 验收原则
 
 每个客户端适配器必须有规范依据、测试样例和已知限制说明。不能仅更换文件扩展名就宣称兼容。
+
+
+## DB-IP Lite attribution 传递
+- [x] 建立 `docs/ATTRIBUTION_CONTRACT.md`，定义 CC BY 4.0 DB-IP Lite 署名、许可链接、各客户端文件与 Raw sidecar 的履行要求。
+- [x] 更新 Manifest publication gate 和 GitHub Raw 分发规范，要求逐目标 obligation coverage 验证。
+- [ ] 尚未实现 attribution 注入器、机器可读 attribution.json 生成器、客户端语法测试或 CI 发布门禁；公开分发继续关闭。
