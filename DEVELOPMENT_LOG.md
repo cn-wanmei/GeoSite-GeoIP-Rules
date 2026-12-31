@@ -1,65 +1,32 @@
 # 开发日志
 
 ## 2026-12-31：仓库初始化
-
-### 本次目标
-建立 Rules 仓库根文档，固定客户端范围、适配要求和分发策略。
-
-### 执行结果
-- 已确认 `cn-wanmei/GeoSite-GeoIP-Rules` 存在。
-- 默认分支：`main`；可见性：Public。
-- 当前连接具有 admin / push 权限。
-- 仓库根目录此前为空。
-- 已初始化项目说明、开发规划、开发日志、客户端支持矩阵和分发规范。
-
-### 成功项
-基础文档初始化成功。
-
-### 未完成项
-尚未核实所有客户端规范；尚未开发适配器、测试和 Raw 产物；尚未发布订阅链接。
-
-### 风险与处理
-Egern 格式不得凭经验猜测；任何客户端无法表达的规则语义必须明确报告，不能静默丢弃。
-
-### 下一步
-逐一核验客户端官方格式，并等待 Database schema 与首个固定版本输入。
+- 创建并核验 `cn-wanmei/GeoSite-GeoIP-Rules`，Public，默认分支 main。
+- 初始化 README、开发规划、开发日志、客户端支持矩阵和分发规范。
+- 尚未开发适配器、测试或 GitHub Raw 产物。
 
 ## 2026-12-31：上游审查依赖同步
+- sing-geosite 的实际 SRS 数据位于 rule-set 分支，不能只读取默认 main。
+- MetaCubeX 配置和 release 生成物存在外部输入，Database 必须保留多来源 provenance。
+- GeoIP 来源具有 CC-BY-SA、CC-BY、MaxMind GeoLite EULA 等不同条件。
 
+## 2026-12-31：Manifest 许可发布门禁
 ### 本次目标
-将 Source 首轮上游和许可证审查结果同步到分发项目，防止未审核数据提前发布。
+将 Source manifest 许可状态与 Rules 发布条件衔接，阻止未审核数据进入公开 Raw 订阅。
 
-### 执行结果
-- Source 首轮核验发现 sing-geosite 实际 SRS 数据位于 `rule-set` 分支，而非默认 `main`；v2fly GeoSite 与 sing 标签集合存在基础标签和属性变体差异。
-- MetaCubeX 配置与 release 生成产物包含外部来源，必须在 Database 阶段保留来源链。
-- GeoIP 来源存在 CC-BY-SA、CC-BY、MaxMind GeoLite EULA 等不同条件，不能统一按单一仓库许可证处理。
-- 当前候选来源均未整体获批，Rules 暂不生成任何公开分发文件。
+### 实际变更
+新增 `docs/MANIFEST_PUBLICATION_GATE.md`：
+- 每个规则条目必须追溯至 file-level manifest。
+- 只允许 approved 或履行全部义务的 approved-with-obligations 输入。
+- review/restricted/blocked 输入阻止整个派生产物进入默认公开目录。
+- 多来源合并按最严格输入状态确定最终状态。
+- GeoLite2、Tor、Cloudflare、Google、AWS、Fastly、Telegram 当前不得默认公开。
 
-### 成功项
-明确 Rules 的发布门禁：只接受 Database 标记为可公开分发且保留来源/许可信息的固定数据版本。
+### 验证结果
+新增文档已写入并通过 GitHub Tree 回读验证。该门禁目前是规范文档，不代表自动化 CI 已部署。
 
-### 未完成项
-尚未实现任何客户端适配器、Egern 格式验证、测试、GitHub Raw 文件或订阅地址。
+### 未完成
+客户端适配器、Egern 格式验证、格式兼容性测试、发布 workflow、Raw 产物和订阅链接均未实现。
 
 ### 下一步
-待 P0 审查和 Database 的可分发数据契约完成后，再按客户端逐项实现适配与一致性测试。
-
-## 2026-12-31：GeoIP 发布门禁补充
-
-### 本次目标
-同步 GeoLite2 与第三方官方 IP Feed 的许可限制，防止不合规内容进入公开 Raw 订阅。
-
-### 执行结果
-- DB-IP Lite 仅在保留 CC BY 4.0 署名及其他要求后可进入相应分发流程。
-- MaxMind GeoLite2 标记为 restricted；旧版本 30 天内销毁、下游 EULA 义务和署名要求未解决前不得生成公开 Raw 文件。
-- Tor、Cloudflare、Google、AWS、Fastly、Telegram 等官方 Feed 目前仍为 review，不得默认公开。
-- 任何混合产物只要包含 review/restricted 输入，整体不得发布到默认公开订阅路径。
-
-### 成功项
-将许可状态作为 Rules 发布的硬门禁，而不是只检查格式转换是否成功。
-
-### 未完成项
-尚未实现客户端适配器、Egern 格式验证、自动化发布门禁或 Raw 产物。
-
-### 下一步
-等待 Source/Database 提供带有来源许可状态的固定数据版本，再开发 Rules 适配器与发布工作流。
+等待 Database 输出包含许可状态的固定版本数据，再按客户端逐项实现适配器与发布门禁测试。
