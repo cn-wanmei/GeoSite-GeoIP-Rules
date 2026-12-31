@@ -45,3 +45,15 @@
 - [x] 首次 CI Run 52959052498 已读取并登记失败根因（合成 manifest 漏登记 Web target）；已修复 fixture（commit f8aed694fb00d5b58c6d75e78df13de536625b13）。
 - [x] 修复后 Run 52959293437 / Job 163967912994 success；sidecar 生成成功，7/7 tests passed。
 - [ ] 尚未实现客户端文件署名注入、Database 真实 manifest ingestion、各客户端语法测试和 Raw 发布；公开分发继续关闭。
+
+
+## CI 历史审计与后续适配器边界（2026-12-31）
+- [x] 审计本仓库全部 2 次 Actions runs：1 次历史失败已由修复后成功运行闭环。
+- [x] 确认失败 fixture 的 web target 登记缺失，修复后 7/7 tests passed。
+- [x] 复核 Source 全量 CI 失败审计报告，详见 Source 根目录 CI_FAILURE_AUDIT.md。
+- [ ] 接入 Database 真实 input manifest，并传递 source snapshot / obligation IDs。
+- [ ] 实现客户端规则文件内 attribution 注入和逐目标证据核验。
+- [ ] 单独实现 Egern 适配器和官方语法/语义测试。
+- [ ] 实现其余客户端适配器与 GitHub Raw 发布门禁；不使用 GitHub Release 或 Pages。
+
+当前 CI 不代表真实 DB-IP attribution 已完成，也不代表任何客户端产物已可公开分发。
