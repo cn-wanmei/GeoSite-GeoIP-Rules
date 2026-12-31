@@ -105,3 +105,18 @@
 #### 当前边界
 - 首次 CI 的失败已定位并修复，但不能在重跑完成前宣称 Rules attribution CI 通过。
 - 所有 fixture / evidence refs 仍为合成数据，不代表生产 DB-IP 输出已履行许可义务。
+
+
+### 2026-12-31 补充：Rules Attribution 修复后 CI 最终结果
+
+- 修复提交：f8aed694fb00d5b58c6d75e78df13de536625b13。
+- 修复后 Run：52959293437，workflow Validate attribution outputs，event=push，head SHA 与修复提交一致，结论 completed / success。
+- Job：163967912994，validate，completed / success。
+- 生成步骤成功：OK: generated attribution sidecars for 1 sources and 3 target artifacts。
+- 文件检查成功：build/attribution/ATTRIBUTION.md 与 build/attribution/attribution.json 均存在且非空。
+- 单元测试：Ran 7 tests，OK，7/7 passed。
+- 失败关闭测试覆盖 pending、blocked、缺少 evidence_ref、未登记目标、review 状态以及 Web target 缺失。
+- Run 日志未发现测试失败；Node.js 20 deprecation warning 非阻断。
+- 首次失败 Run 52959052498 与修复后成功 Run 52959293437 均保留；首次失败根因及修复细节见上文。
+- 本次 CI 仅验证合成输入、sidecar 生成和单元测试，不验证真实 Database snapshot、生产客户端规则文件或真实 Web 页面。
+- 当前 DB-IP 公开分发仍未开放；客户端内署名注入、Egern 语法验证、其他客户端适配器和 Raw 发布流程仍未实现。
