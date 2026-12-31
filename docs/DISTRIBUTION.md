@@ -28,3 +28,10 @@ GitHub Raw 作为直接文件分发入口，不依赖 GitHub Pages 或第三方 
 ## Attribution sidecars
 
 每个正式 Raw 发布版本必须同时包含 `ATTRIBUTION.md` 与 `attribution.json`，并与规则文件在同一 commit 中固定版本。Sidecar 是整体 provenance 的一部分，但不自动替代客户端文件内署名或 Web 页面署名义务；各格式应按 `docs/ATTRIBUTION_CONTRACT.md` 单独验证。未验证的目标格式禁止发布。
+
+
+## Attribution 生成器实现状态
+
+已新增 schemas/attribution-manifest.schema.json 与 tools/generate_attribution.py。生成器从逐义务证据输入生成 ATTRIBUTION.md 和 attribution.json；遇到 pending/blocked、缺失 evidence_ref 或目标产物不匹配时失败关闭。
+
+当前生成器的 CI 输入是合成 fixture，不是正式 Database snapshot。生成 sidecar 不等于已在各客户端文件或 Web 页面完成署名。Egern 与其他客户端必须在适配器阶段分别注入并验证。
