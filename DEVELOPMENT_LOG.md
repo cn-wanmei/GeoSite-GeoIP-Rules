@@ -126,6 +126,6 @@
 - 本轮读取本仓库全部 2 次 Actions runs：首次 Run 52959052498 failure；修复后 Run 52959293437 / Job 163967912994 completed / success。
 - 首次失败根因：synthetic attribution fixture 的 dbip-web-link obligation 声明了 web/geoip-lookup-page，但顶层 target_artifacts 未登记该目标。生成器正确拒绝生成，失败关闭行为符合设计；修复只补齐 fixture 的 target_artifacts，没有放宽 validator。
 - 修复后日志确认：sidecar 生成 1 source / 3 target artifacts；ATTRIBUTION.md 与 attribution.json 非空；7/7 tests passed。
-- Source 全量 218 次 Actions runs 的 87 次历史失败已按 workflow 归类，见 Source 仓库根目录 CI_FAILURE_AUDIT.md。历史失败保持原始 GitHub conclusion，不删除、不改写。
+- Source 全量审计已更新至 224 次 Actions runs，其中 134 success、90 historical failure；新增外部 GeoSite 快照核验 workflow 的 3 次失败也已由 Run 52971563866 成功闭环。详情见 Source 仓库根目录 CI_FAILURE_AUDIT.md。历史失败保持原始 GitHub conclusion，不删除、不改写。
 - 当前 Rules main HEAD：8c5d9a7a0c039bd20f8f6c95590711217b115da5；最新 workflow success。
 - 当前通过仅覆盖合成输入与 sidecar generator；客户端文件署名注入、真实 Database manifest ingestion、Egern 格式语法验证、Raw 发布 workflow 和正式产物仍未实现。DB-IP 公开分发继续关闭。
