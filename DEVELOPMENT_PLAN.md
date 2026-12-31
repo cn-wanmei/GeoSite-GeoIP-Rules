@@ -42,5 +42,6 @@
 - [x] 建立 schemas/attribution-manifest.schema.json（1.0.0），约束来源、目标产物和逐项 obligation evidence。
 - [x] 建立 tools/generate_attribution.py，确定性生成 ATTRIBUTION.md 与 attribution.json；pending/blocked、缺失 evidence_ref、未登记目标均失败关闭。
 - [x] 增加 DB-IP 合成 fixture、合成 evidence refs、7 项单元测试和 .github/workflows/validate-attribution.yml。
-- [x] 首次 CI Run 52959052498 已读取并登记失败根因（合成 manifest 漏登记 Web target）；已修复 fixture 并触发 Run 52959293437，当前等待最终结果。
+- [x] 首次 CI Run 52959052498 已读取并登记失败根因（合成 manifest 漏登记 Web target）；已修复 fixture（commit f8aed694fb00d5b58c6d75e78df13de536625b13）。
+- [x] 修复后 Run 52959293437 / Job 163967912994 success；sidecar 生成成功，7/7 tests passed。
 - [ ] 尚未实现客户端文件署名注入、Database 真实 manifest ingestion、各客户端语法测试和 Raw 发布；公开分发继续关闭。
