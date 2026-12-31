@@ -20,3 +20,8 @@ GeoLite2 当前为 restricted；Tor、Cloudflare、Google、AWS、Fastly、Teleg
 
 ## 当前状态
 这是发布门禁规范，不代表 CI 已部署。Rules 尚未实现 Database 数据消费、客户端适配器、Egern 格式验证、发布 workflow 或 Raw 产物。
+
+
+## 带义务许可源的强制署名检查
+
+对每个 `approved-with-obligations` 输入，必须执行 `docs/ATTRIBUTION_CONTRACT.md` 中的产物级义务覆盖检查。不能只确认 Database manifest 中存在 attribution 字段；必须证明每个目标客户端文件和 Raw 分发版本均有适当署名/许可证链接，Web 展示场景还必须验证对应页面上的链接。存在 pending/blocked obligation 时整个目标构建失败。
