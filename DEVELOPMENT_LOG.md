@@ -83,3 +83,25 @@
 2. 增加从 Database input manifest 到 Rules attribution manifest 的受控映射器，保留来源、snapshot 与义务 ID。
 3. 分别实现客户端文件内署名注入与格式解析测试；Egern 必须单独核实。
 4. 只有每个目标产物都有真实证据且全部许可门禁通过后，才考虑公开 Raw 分发。
+
+
+### 2026-12-31 补充：Rules Attribution 首次 CI 失败与修复
+
+#### 首次 CI 失败
+- Run：52959052498，workflow Validate attribution outputs，head SHA 8edbc5797d02eff0593d4c28cc2e55a7509850e7。
+- Job：163967107929，validate，conclusion=failure。
+- 失败步骤：Generate attribution sidecars from synthetic fixture。
+- 日志原文错误：unknown target artifacts for geoip.dbip.lite / dbip-web-link: web/geoip-lookup-page。
+- 根因：fixture 中 obligation dbip-web-link 声明其目标为 web/geoip-lookup-page，但顶层 target_artifacts 漏登记该页面，违反“义务目标必须属于本次构建目标集合”的正确门禁。
+- 这是测试 fixture 内容不一致，不是生成器代码故障。生成器按预期失败关闭；未生成不完整的 sidecar。
+- 失败后未绕过校验，也未降低目标匹配规则。
+
+#### 修复
+- 更新 tests/fixtures/attribution_manifest_dbip.json，在顶层 target_artifacts 增加 web/geoip-lookup-page。
+- 修复 commit：f8aed694fb00d5b58c6d75e78df13de536625b13。
+- 保留首次失败 run，不覆盖、不删除历史记录。
+- 自动触发重跑 Run 52959293437，head SHA=f8aed694fb00d5b58c6d75e78df13de536625b13；截至本次日志追加时状态 queued，Job 163967912994 queued，最终结果待核验。
+
+#### 当前边界
+- 首次 CI 的失败已定位并修复，但不能在重跑完成前宣称 Rules attribution CI 通过。
+- 所有 fixture / evidence refs 仍为合成数据，不代表生产 DB-IP 输出已履行许可义务。
