@@ -23,3 +23,14 @@
 
 ### 下一步
 待 Database 生成带有完整来源许可状态的固定数据版本后，Rules 才开始实现客户端适配器、格式兼容测试和自动发布门禁。
+
+
+## 2026-12-31：Rules DB-IP Lite Attribution 契约设计
+
+- 新增 `docs/ATTRIBUTION_CONTRACT.md`：明确 DB-IP Lite CC BY 4.0 attribution 文本、许可证链接、Web 页面回链义务、客户端格式差异、Raw sidecar 和 obligation coverage gate。
+- 更新 `docs/MANIFEST_PUBLICATION_GATE.md`：要求逐个 `approved-with-obligations` 输入验证每个目标产物和 Web 页面上的实际履行证据；pending/blocked 时失败关闭。
+- 更新 `docs/DISTRIBUTION.md`：要求每个 Raw 版本携带 `ATTRIBUTION.md` 与 `attribution.json`，并说明 sidecar 不能自动替代客户端或 Web 页面署名。
+- 更新 `DEVELOPMENT_PLAN.md` 和本日志。
+- 本轮仅为设计文档，没有创建客户端规则文件、生成器、CI workflow 或发布产物；不能声称 DB-IP 已获准公开分发。
+- 本轮无执行错误。
+- 后续：实现 obligation schema、attribution generator、逐客户端输出注入与验证；Egern 等格式必须单独测试。
