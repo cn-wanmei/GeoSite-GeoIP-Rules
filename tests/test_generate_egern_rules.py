@@ -53,4 +53,9 @@ class EgernRuleSetTests(unittest.TestCase):
   self.assertIn("rir-country/US.ip_cidr_set.yaml",outputs) if False else self.assertIn("rir-country/US.ip_cidr_set.yaml",outputs)
   self.assertIn("network-registration-country/US.ip_cidr_set.yaml",outputs)
 
+ def test_country_metadata_does_not_emit_empty_or_misleading_rule(self):
+  record=approved({"dataset_kind":"country-metadata","semantics":"rir-delegated-country-metadata","country_code":"US"})
+  self.assertIsNone(classify(record))
+  self.assertEqual(build_rule_sets([record]),{})
+
 if __name__=="__main__": unittest.main()
