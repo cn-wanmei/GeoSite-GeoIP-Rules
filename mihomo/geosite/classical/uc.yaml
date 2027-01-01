@@ -1,0 +1,14 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270101-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - DOMAIN-SUFFIX,ads.uc.cn
+  - DOMAIN-SUFFIX,adslot.uc.cn
+  - DOMAIN-SUFFIX,open-uc.cn
+  - DOMAIN-SUFFIX,uc-engine.cn
+  - DOMAIN-SUFFIX,uc.cn
+  - DOMAIN-SUFFIX,uc123.com
+  - DOMAIN-SUFFIX,ucfly.com
+  - DOMAIN-SUFFIX,ucweb.com
+  - DOMAIN-SUFFIX,uczzd.cn

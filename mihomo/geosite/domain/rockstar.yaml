@@ -1,0 +1,12 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270101-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "gamedownloads-rockstargames-com.akamaized.net"
+  - "media-rockstargames-com.akamaized.net"
+  - "videos-rockstargames-com.akamaized.net"
+  - "+.rockstargames.com"
+  - "+.rockstarnorth.com"
+  - "+.rsg.ms"
+  - "+.rsg.sc"

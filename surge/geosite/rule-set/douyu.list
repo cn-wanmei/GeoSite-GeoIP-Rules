@@ -1,0 +1,11 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270101-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+DOMAIN-SUFFIX,douyu.com
+DOMAIN-SUFFIX,douyu.tv
+DOMAIN-SUFFIX,douyucdn.cn
+DOMAIN-SUFFIX,douyucdn2.cn
+DOMAIN-SUFFIX,douyuscdn.com
+DOMAIN-SUFFIX,douyutv.com
+DOMAIN-SUFFIX,edgesrv.com

@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "wish.com"
+      ]
+    }
+  ],
+  "version": 1
+}

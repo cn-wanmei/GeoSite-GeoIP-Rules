@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "svp-team.com"
+      ]
+    }
+  ],
+  "version": 1
+}

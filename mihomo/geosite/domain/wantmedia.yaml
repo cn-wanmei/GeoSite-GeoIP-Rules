@@ -1,0 +1,19 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270101-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.benliton.com"
+  - "+.chinatimes.com"
+  - "+.chinatimes.com.tw"
+  - "+.ctee.com.tw"
+  - "+.ctitv.com.tw"
+  - "+.ctv.com.tw"
+  - "+.ctwant.com"
+  - "+.infotimes.com.tw"
+  - "+.lecoin.cc"
+  - "+.loveparents.org"
+  - "+.superstation.com.tw"
+  - "+.want-media.com"
+  - "+.wantblogger.com"
+  - "+.zwtvusa.com"

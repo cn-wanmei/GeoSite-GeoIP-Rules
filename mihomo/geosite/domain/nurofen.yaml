@@ -1,0 +1,33 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270101-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "nurofensk-prod-env.eu-west-1.elasticbeanstalk.com"
+  - "+.nurofen.at"
+  - "+.nurofen.bg"
+  - "+.nurofen.cn"
+  - "+.nurofen.co.il"
+  - "+.nurofen.co.nz"
+  - "+.nurofen.co.uk"
+  - "+.nurofen.co.za"
+  - "+.nurofen.com"
+  - "+.nurofen.com.au"
+  - "+.nurofen.com.cn"
+  - "+.nurofen.com.sg"
+  - "+.nurofen.cz"
+  - "+.nurofen.de"
+  - "+.nurofen.es"
+  - "+.nurofen.fr"
+  - "+.nurofen.hr"
+  - "+.nurofen.hu"
+  - "+.nurofen.ie"
+  - "+.nurofen.it"
+  - "+.nurofen.net"
+  - "+.nurofen.no"
+  - "+.nurofen.pl"
+  - "+.nurofen.pt"
+  - "+.nurofen.ro"
+  - "+.nurofen.ru"
+  - "+.nurofen.sk"
+  - "+.nurofengel.com"

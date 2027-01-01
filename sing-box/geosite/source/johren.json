@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "johren.games",
+        "johren.net"
+      ]
+    }
+  ],
+  "version": 1
+}

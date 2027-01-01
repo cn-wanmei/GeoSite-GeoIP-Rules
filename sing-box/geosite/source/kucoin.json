@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "kucoin.com",
+        "kucoin.plus"
+      ]
+    }
+  ],
+  "version": 1
+}

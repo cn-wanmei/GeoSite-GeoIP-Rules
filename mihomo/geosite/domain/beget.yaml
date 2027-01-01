@@ -1,0 +1,19 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270101-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.beget.app"
+  - "+.beget.cloud"
+  - "+.beget.com"
+  - "+.beget.de"
+  - "+.beget.email"
+  - "+.beget.hosting"
+  - "+.beget.pro"
+  - "+.beget.ru"
+  - "+.beget.tech"
+  - "+.begetcdn.cloud"
+  - "+.beserver.ru"
+  - "+.bget.ru"
+  - "+.sprut.io"
+  - "+.xn--90aefb9d.xn--p1ai"

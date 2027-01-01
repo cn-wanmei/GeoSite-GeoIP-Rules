@@ -1,0 +1,24 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270101-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.calgon.at"
+  - "+.calgon.be"
+  - "+.calgon.ch"
+  - "+.calgon.cn"
+  - "+.calgon.co.uk"
+  - "+.calgon.com"
+  - "+.calgon.com.tr"
+  - "+.calgon.de"
+  - "+.calgon.es"
+  - "+.calgon.fr"
+  - "+.calgon.ie"
+  - "+.calgon.it"
+  - "+.calgon.nl"
+  - "+.calgon.pt"
+  - "+.calgon.ru"
+  - "+.calgon.tv"
+  - "+.calgoncarbon-china.com"
+  - "+.calgoncarbon.com"
+  - "+.calgonit.com"

@@ -1,0 +1,13 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270101-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.cuhk.edu.hk"
+  - "+.cuhk.hk"
+  - "+.xn--fiq80y.hk"
+  - "+.xn--fiq80y.xn--j6w193g"
+  - "+.xn--fiq80y3xbiwr.hk"
+  - "+.xn--fiq80y3xbiwr.xn--j6w193g"
+  - "+.xn--fiq80y3xbiwrs0kiu9d.hk"
+  - "+.xn--fiq80y3xbiwrs0kiu9d.xn--j6w193g"

@@ -1,0 +1,12 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270101-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - DOMAIN-SUFFIX,dreamteamfc.com
+  - DOMAIN-SUFFIX,page3.com
+  - DOMAIN-SUFFIX,sunbingo.co.uk
+  - DOMAIN-SUFFIX,talksport.com
+  - DOMAIN-SUFFIX,thescottishsun.co.uk
+  - DOMAIN-SUFFIX,thesun.co.uk
+  - DOMAIN-SUFFIX,thesun.ie

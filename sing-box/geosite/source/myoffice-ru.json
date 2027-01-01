@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "myoffice.ru",
+        "myoffice.team"
+      ]
+    }
+  ],
+  "version": 1
+}

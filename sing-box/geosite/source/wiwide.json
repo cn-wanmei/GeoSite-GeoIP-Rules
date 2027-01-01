@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "wamawama.com",
+        "wiwide.com"
+      ]
+    }
+  ],
+  "version": 1
+}

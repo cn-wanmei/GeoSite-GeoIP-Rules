@@ -1,0 +1,17 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270101-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.zcmbc.com.cn"
+  - "+.zdns.cn"
+  - "+.zdns.net.cn"
+  - "+.zdns.org.cn"
+  - "+.zdnscloud.biz"
+  - "+.zdnscloud.cn"
+  - "+.zdnscloud.com"
+  - "+.zdnscloud.com.cn"
+  - "+.zdnscloud.info"
+  - "+.zdnscloud.net"
+  - "+.zdnscloud.net.cn"
+  - "+.zdnscloud.org.cn"

@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "coding.me",
+        "coding.net"
+      ]
+    }
+  ],
+  "version": 1
+}

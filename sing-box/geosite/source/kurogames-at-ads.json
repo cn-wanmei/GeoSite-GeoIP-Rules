@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "kurogames-ads.com"
+      ]
+    }
+  ],
+  "version": 1
+}

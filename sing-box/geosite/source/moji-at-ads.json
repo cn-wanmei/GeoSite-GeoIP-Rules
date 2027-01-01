@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "ad.api.moji.com"
+      ]
+    }
+  ],
+  "version": 1
+}

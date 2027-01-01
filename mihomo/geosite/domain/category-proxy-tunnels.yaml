@@ -1,0 +1,21 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270101-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.equinox.io"
+  - "+.ngrok-agent.com"
+  - "+.ngrok-free.app"
+  - "+.ngrok-free.dev"
+  - "+.ngrok-free.pizza"
+  - "+.ngrok.app"
+  - "+.ngrok.com"
+  - "+.ngrok.dev"
+  - "+.ngrok.io"
+  - "+.ngrok.pizza"
+  - "+.ngrok.pro"
+  - "+.pinggy.io"
+  - "+.pinggy.link"
+  - "+.tailscale.com"
+  - "+.tailscale.io"
+  - "+.ts.net"

@@ -1,0 +1,12 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "dengguobi.com",
+        "houyicaiji.com",
+        "jinglingbiaozhu.com"
+      ]
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "yandex-ad.cn"
+      ]
+    }
+  ],
+  "version": 1
+}

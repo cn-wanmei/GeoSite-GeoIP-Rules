@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "miaomiaoz.com",
+        "miaomiaozhe.com"
+      ]
+    }
+  ],
+  "version": 1
+}

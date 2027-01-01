@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "pagecdn.com",
+        "pagecdn.io"
+      ]
+    }
+  ],
+  "version": 1
+}

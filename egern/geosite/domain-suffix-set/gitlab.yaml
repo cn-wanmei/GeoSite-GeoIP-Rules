@@ -1,0 +1,5 @@
+domain_suffix_set:
+  - "gitlab-static.net"
+  - "gitlab.com"
+  - "gitlab.io"
+  - "gitlab.net"

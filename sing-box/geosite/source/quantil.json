@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "quantil.com"
+      ]
+    }
+  ],
+  "version": 1
+}

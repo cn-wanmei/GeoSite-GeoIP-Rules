@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "mongodb.com",
+        "mongodb.org"
+      ]
+    }
+  ],
+  "version": 1
+}

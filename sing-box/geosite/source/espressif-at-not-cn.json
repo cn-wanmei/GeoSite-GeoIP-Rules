@@ -1,0 +1,12 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "esp32.com",
+        "esp8266.com",
+        "espressif.com"
+      ]
+    }
+  ],
+  "version": 1
+}

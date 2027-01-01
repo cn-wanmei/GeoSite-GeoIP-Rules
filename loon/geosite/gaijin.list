@@ -1,0 +1,17 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270101-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+DOMAIN-SUFFIX,acesofthunder.net
+DOMAIN-SUFFIX,activematter.game
+DOMAIN-SUFFIX,artstorm.com
+DOMAIN-SUFFIX,crossout.net
+DOMAIN-SUFFIX,crsed.net
+DOMAIN-SUFFIX,cubicodyssey.game
+DOMAIN-SUFFIX,enlisted.net
+DOMAIN-SUFFIX,gaijin.net
+DOMAIN-SUFFIX,gaijinent.com
+DOMAIN-SUFFIX,modernwarships.com
+DOMAIN-SUFFIX,star-conflict.com
+DOMAIN-SUFFIX,warthunder.com
+DOMAIN-SUFFIX,wtmobile.com

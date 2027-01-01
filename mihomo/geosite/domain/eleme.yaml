@@ -1,0 +1,17 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270101-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.adashx.ut.ele.me"
+  - "+.doservice.com"
+  - "+.ele.me"
+  - "+.ele.to"
+  - "+.eleme.cn"
+  - "+.eleme.io"
+  - "+.elemecdn.cn"
+  - "+.elemecdn.com"
+  - "+.elenet.me"
+  - "+.fengniaojipei.net"
+  - "+.h-adashx.ut.ele.me"
+  - "+.v6-adashx.ut.ele.me"

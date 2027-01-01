@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "betboom.ru",
+        "mobile-bb.com"
+      ]
+    }
+  ],
+  "version": 1
+}

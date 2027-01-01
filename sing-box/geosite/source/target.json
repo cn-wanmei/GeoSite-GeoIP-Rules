@@ -1,0 +1,12 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "target",
+        "target.com",
+        "targetimg1.com"
+      ]
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "vanish.cn"
+      ]
+    }
+  ],
+  "version": 1
+}

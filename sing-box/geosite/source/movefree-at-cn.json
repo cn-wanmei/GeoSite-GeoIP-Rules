@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "movefree.cn"
+      ]
+    }
+  ],
+  "version": 1
+}

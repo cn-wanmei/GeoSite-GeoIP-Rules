@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "giffgaff.com",
+        "giffgaff.design"
+      ]
+    }
+  ],
+  "version": 1
+}

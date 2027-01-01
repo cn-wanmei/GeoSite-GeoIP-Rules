@@ -1,0 +1,31 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270101-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.a2z.org.cn"
+  - "+.amazonaws.cn"
+  - "+.amazonaws.com.cn"
+  - "+.amazonwebservices.cn"
+  - "+.amazonwebservices.com.cn"
+  - "+.amazonworkdocs.cn"
+  - "+.amazonworkdocs.com.cn"
+  - "+.amzndns-cn.biz"
+  - "+.amzndns-cn.cn"
+  - "+.amzndns-cn.com"
+  - "+.amzndns-cn.net"
+  - "+.asfiovnxocqpcry.com.cn"
+  - "+.aws-border.cn"
+  - "+.aws-icp-domain-manager.cn"
+  - "+.awsapps.cn"
+  - "+.awsapps.com.cn"
+  - "+.awsstatic.cn"
+  - "+.cloudfront-cn.net"
+  - "+.cloudfront-test.cn"
+  - "+.cloudfront.cn"
+  - "+.nwcdcloud.cn"
+  - "+.nwcdcloud.com.cn"
+  - "+.nwcddns.cn"
+  - "+.nwcdinfosec.cn"
+  - "+.route53.cn"
+  - "+.sagemaker.com.cn"

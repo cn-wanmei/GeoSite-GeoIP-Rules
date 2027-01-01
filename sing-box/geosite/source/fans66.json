@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "fans66.tw",
+        "fansking.tw"
+      ]
+    }
+  ],
+  "version": 1
+}

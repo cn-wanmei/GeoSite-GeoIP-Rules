@@ -1,0 +1,21 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270101-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.businessinsider.co.za"
+  - "+.businessinsider.com"
+  - "+.businessinsider.com.au"
+  - "+.businessinsider.com.pl"
+  - "+.businessinsider.de"
+  - "+.businessinsider.es"
+  - "+.businessinsider.fr"
+  - "+.businessinsider.in"
+  - "+.businessinsider.jp"
+  - "+.businessinsider.mx"
+  - "+.businessinsider.my"
+  - "+.businessinsider.nl"
+  - "+.businessinsider.sg"
+  - "+.insider-intelligence.com"
+  - "+.insider.com"
+  - "+.insiderintelligence.com"

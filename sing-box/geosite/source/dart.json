@@ -1,0 +1,12 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "dart.dev",
+        "dartlang.org",
+        "dartpad.dev"
+      ]
+    }
+  ],
+  "version": 1
+}

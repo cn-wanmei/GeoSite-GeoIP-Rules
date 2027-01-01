@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "sslcom.cn"
+      ]
+    }
+  ],
+  "version": 1
+}

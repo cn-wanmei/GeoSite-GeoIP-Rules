@@ -1,0 +1,12 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "termux.com",
+        "termux.dev",
+        "termux.org"
+      ]
+    }
+  ],
+  "version": 1
+}

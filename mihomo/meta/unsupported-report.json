@@ -1,0 +1,4320 @@
+{
+  "build_id": "20270101-a44bb2a0cd79d8a3",
+  "client": "mihomo",
+  "public_export": true,
+  "note": "Matchers/values not representable in this client's distributed formats; scoped to distributed namespaces (geosite, rir-country, asn). domain_regex entries are per distributed category file (base and attribute-variant files counted separately), so rendered + unsupported = canonical category count for every category. Entries with derived_scope describe a derived format only; the main product still carries those values losslessly.",
+  "entries": [
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/alphabet",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 2
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/alphabet-at-cn",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 2
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/amazon",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 3
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/amazon-at-cn",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 2
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/aws",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 3
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/aws-cn",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 2
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/aws-cn-at-cn",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 2
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/aws-at-cn",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 2
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/bilibili2",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 1
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/category-ads",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 1
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/category-ads-all",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 1
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/category-ads-all-at-ads",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 1
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/category-ads-and-telemetry",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 1
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/category-ads-and-telemetry-at-ads",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 1
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/category-ads-at-ads",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 1
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/category-ai-not-cn",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 1
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/category-ai-chat-not-cn",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 1
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/category-companies",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 7
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/category-companies-at-cn",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 4
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/category-container",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 1
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/category-dev",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 2
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/category-entertainment",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 10
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/category-entertainment-cn",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 1
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/category-entertainment-cn-at-cn",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 1
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/category-entertainment-at-cn",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 2
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/category-games",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 4
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/category-games-not-cn",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 3
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/category-games-not-cn-at-cn",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 2
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/category-games-cn",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 1
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/category-games-cn-at-cn",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 1
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/category-games-at-cn",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 3
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/category-number-verification-cn",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 1
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/category-porn",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 140
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/category-speedtest",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 1
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/category-speedtest-at-ads",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 1
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/cavporn",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 1
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/cn",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 3
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/cn-at-cn",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 3
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/disney",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 1
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/epicgames",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 3
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/epicgames-at-cn",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 2
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/geolocation-not-cn",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 158
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/geolocation-not-cn-at-cn",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 6
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/geolocation-cn",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 3
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/geolocation-cn-at-cn",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 3
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/github",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 1
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/google",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 2
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/google-play",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 2
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/google-play-at-cn",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 2
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/google-at-cn",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 2
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/hotstar",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 1
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/javdb",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 1
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/kinopub",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 1
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/microsoft",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 1
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/mihoyo",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 1
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/mihoyo-cn",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 1
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/mihoyo-cn-at-cn",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 1
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/mihoyo-at-cn",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 1
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/netflix",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 4
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/ookla-speedtest",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 1
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/ookla-speedtest-at-ads",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 1
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/openai",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 1
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/pccw",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 1
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/private",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 1
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/speedtest",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 1
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/speedtest-at-ads",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 1
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/vimeo",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 1
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "domain_regex",
+      "namespace": "geosite/viu",
+      "reason": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+      "record_count": 1
+    },
+    {
+      "capability_status": "unsupported-report",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "asn",
+      "namespace": "asn-registration",
+      "reason": "client has no ASN matcher field in the rule-set format",
+      "record_count": 126896
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/AD",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 28
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/AD",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 2
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/AE",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 1235
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/AE",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 600
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/AF",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 128
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/AF",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 34
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/AG",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 47
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/AG",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 9
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/AI",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 9
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/AI",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 3
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/AL",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 237
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/AL",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 103
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/AM",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 203
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/AM",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 55
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/AO",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 152
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/AO",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 44
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/AQ",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 3
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/AQ",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 1
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/AR",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 1605
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/AR",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 1165
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/AS",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 2
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/AS",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 2
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/AT",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 1920
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/AT",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 601
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/AU",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 5675
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/AU",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 1668
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/AW",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 12
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/AW",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 3
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/AX",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 3
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/AX",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 2
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/AZ",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 189
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/AZ",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 75
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/BA",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 160
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/BA",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 40
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/BB",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 30
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/BB",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 4
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/BD",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 2192
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/BD",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 1690
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/BE",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 931
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/BE",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 328
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/BF",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 51
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/BF",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 28
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/BG",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 1350
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/BG",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 265
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/BH",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 56
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/BH",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 15
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/BI",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 13
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/BI",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 6
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/BJ",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 39
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/BJ",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 15
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/BL",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 3
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/BL",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 3
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/BM",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 47
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/BM",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 11
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/BN",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 36
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/BN",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 10
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/BO",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 102
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/BO",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 59
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/BQ",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 13
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/BQ",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 6
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/BR",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 5231
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/BR",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 8984
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/BS",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 27
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/BS",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 6
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/BT",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 49
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/BT",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 27
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/BW",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 58
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/BW",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 23
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/BY",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 107
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/BY",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 32
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/BZ",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 61
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/BZ",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 27
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/CA",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 6455
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/CA",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 1158
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/CD",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 82
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/CD",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 24
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/CF",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 6
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/CG",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 22
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/CG",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 10
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/CH",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 2697
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/CH",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 875
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/CI",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 237
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/CI",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 20
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/CK",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 2
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/CK",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 2
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/CL",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 635
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/CL",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 339
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/CM",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 59
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/CM",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 22
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/CN",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 5515
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/CN",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 2034
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/CO",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 525
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/CO",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 767
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/CR",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 173
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/CR",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 106
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/CU",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 17
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/CU",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 6
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/CV",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 23
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/CV",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 6
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/CW",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 44
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/CW",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 21
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/CY",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 516
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/CY",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 386
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/CZ",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 1589
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/CZ",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 676
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/DE",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 8771
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/DE",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 3123
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/DJ",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 8
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/DJ",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 3
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/DK",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 1296
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/DK",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 412
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/DM",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 13
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/DM",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 6
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/DO",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 148
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/DO",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 224
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/DZ",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 36
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/DZ",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 9
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/EC",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 317
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/EC",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 285
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/EE",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 480
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/EE",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 169
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/EG",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 180
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/EG",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 21
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/ER",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 1
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/ES",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 3440
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/ES",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 882
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/ET",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 18
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/ET",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 6
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/FI",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 989
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/FI",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 310
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/FJ",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 39
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/FJ",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 18
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/FK",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 7
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/FM",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 5
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/FM",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 2
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/FO",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 14
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/FO",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 4
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/FR",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 4194
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/FR",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 1402
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/GA",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 25
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/GA",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 8
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/GB",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 8284
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/GB",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 2014
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/GD",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 15
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/GD",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 10
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/GE",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 315
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/GE",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 80
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/GF",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 6
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/GF",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 6
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/GG",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 60
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/GG",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 9
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/GH",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 154
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/GH",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 56
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/GI",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 74
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/GI",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 13
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/GL",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 25
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/GL",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 3
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/GM",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 24
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/GM",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 10
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/GN",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 24
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/GN",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 12
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/GP",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 16
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/GP",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 5
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/GQ",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 11
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/GQ",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 3
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/GR",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 446
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/GR",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 107
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/GT",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 141
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/GT",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 83
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/GU",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 27
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/GU",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 11
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/GW",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 6
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/GW",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 3
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/GY",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 13
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/GY",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 8
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/HK",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 3081
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/HK",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 930
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/HN",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 188
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/HN",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 116
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/HR",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 271
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/HR",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 75
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/HT",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 21
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/HT",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 10
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/HU",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 657
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/HU",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 172
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/ID",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 4899
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/ID",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 2897
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/IE",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 723
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/IE",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 215
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/IL",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 784
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/IL",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 161
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/IM",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 75
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/IM",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 17
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/IN",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 7265
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/IN",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 2906
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/IO",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 2
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/IO",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 1
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/IQ",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 289
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/IQ",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 120
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/IR",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 1751
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/IR",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 578
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/IS",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 172
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/IS",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 72
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/IT",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 3397
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/IT",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 1060
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/JE",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 48
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/JE",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 11
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/JM",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 54
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/JM",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 10
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/JO",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 128
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/JO",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 40
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/JP",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 3204
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/JP",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 668
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/KE",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 386
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/KE",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 188
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/KG",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 119
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/KG",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 32
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/KH",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 271
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/KH",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 91
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/KI",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 6
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/KI",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 4
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/KM",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 6
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/KM",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 2
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/KN",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 23
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/KN",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 5
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/KP",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 1
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/KR",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 1003
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/KR",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 143
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/KW",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 132
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/KW",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 36
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/KY",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 38
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/KY",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 5
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/KZ",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 623
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/KZ",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 97
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/LA",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 62
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/LA",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 28
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/LB",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 230
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/LB",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 110
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/LC",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 21
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/LC",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 4
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/LI",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 60
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/LI",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 28
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/LK",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 69
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/LK",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 25
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/LR",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 20
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/LR",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 7
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/LS",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 20
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/LS",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 8
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/LT",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 974
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/LT",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 356
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/LU",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 541
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/LU",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 108
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/LV",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 435
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/LV",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 92
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/LY",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 75
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/LY",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 19
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/MA",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 78
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/MA",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 28
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/MC",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 28
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/MC",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 6
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/MD",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 347
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/MD",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 197
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/ME",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 40
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/ME",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 16
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/MF",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 7
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/MF",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 4
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/MG",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 27
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/MG",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 8
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/MH",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 8
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/MH",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 4
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/MK",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 109
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/MK",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 42
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/ML",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 28
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/ML",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 9
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/MM",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 239
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/MM",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 133
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/MN",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 135
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/MN",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 55
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/MO",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 31
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/MO",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 11
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/MP",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 7
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/MP",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 1
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/MQ",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 21
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/MQ",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 6
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/MR",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 19
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/MR",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 6
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/MS",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 2
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/MT",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 121
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/MT",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 26
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/MU",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 118
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/MU",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 35
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/MV",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 44
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/MV",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 14
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/MW",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 51
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/MW",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 32
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/MX",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 812
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/MX",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 217
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/MY",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 792
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/MY",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 338
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/MZ",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 60
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/MZ",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 18
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/NA",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 38
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/NA",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 9
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/NC",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 42
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/NC",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 13
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/NE",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 15
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/NE",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 8
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/NF",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 2
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/NF",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 1
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/NG",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 403
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/NG",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 135
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/NI",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 49
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/NI",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 24
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/NL",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 5795
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/NL",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 1946
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/NO",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 1271
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/NO",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 457
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/NP",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 277
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/NP",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 172
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/NR",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 7
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/NR",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 2
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/NU",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 2
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/NU",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 2
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/NZ",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 1268
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/NZ",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 421
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/OM",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 78
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/OM",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 23
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/PA",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 160
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/PA",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 83
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/PE",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 233
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/PE",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 234
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/PF",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 19
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/PF",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 7
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/PG",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 64
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/PG",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 26
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/PH",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 848
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/PH",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 386
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/PK",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 784
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/PK",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 360
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/PL",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 3967
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/PL",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 983
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/PM",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 2
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/PM",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 1
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/PR",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 288
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/PR",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 74
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/PS",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 243
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/PS",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 46
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/PT",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 406
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/PT",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 114
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/PW",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 4
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/PW",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 3
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/PY",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 142
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/PY",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 109
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/QA",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 50
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/QA",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 23
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/RE",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 24
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/RE",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 6
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/RO",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 2464
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/RO",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 270
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/RS",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 387
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/RS",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 92
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/RU",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 8708
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/RU",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 2158
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/RW",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 32
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/RW",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 21
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/SA",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 592
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/SA",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 127
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/SB",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 12
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/SB",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 8
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/SC",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 817
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/SC",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 727
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/SD",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 34
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/SD",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 10
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/SE",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 2063
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/SE",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 863
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/SG",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 1766
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/SG",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 486
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/SI",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 540
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/SI",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 149
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/SK",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 412
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/SK",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 145
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/SL",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 30
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/SL",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 9
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/SM",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 26
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/SM",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 14
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/SN",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 35
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/SN",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 12
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/SO",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 30
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/SO",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 14
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/SR",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 12
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/SR",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 5
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/SS",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 29
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/SS",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 8
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/ST",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 5
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/ST",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 1
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/SV",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 76
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/SV",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 47
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/SX",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 10
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/SX",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 7
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/SY",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 191
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/SY",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 37
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/SZ",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 27
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/SZ",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 9
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/TC",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 7
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/TC",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 1
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/TD",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 19
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/TD",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 5
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/TG",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 17
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/TG",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 8
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/TH",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 676
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/TH",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 231
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/TJ",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 62
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/TJ",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 25
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/TK",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 3
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/TK",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 5
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/TL",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 38
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/TL",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 15
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/TM",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 11
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/TM",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 3
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/TN",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 44
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/TN",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 12
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/TO",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 11
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/TO",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 5
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/TR",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 1643
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/TR",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 670
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/TT",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 53
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/TT",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 16
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/TV",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 1
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/TV",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 2
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/TW",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 739
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/TW",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 321
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/TZ",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 198
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/TZ",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 81
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/UA",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 2666
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/UA",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 623
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/UG",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 111
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/UG",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 39
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/US",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 30329
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/US",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 10857
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/UY",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 59
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/UY",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 41
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/UZ",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 184
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/UZ",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 50
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/VA",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 4
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/VA",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 3
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/VC",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 12
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/VC",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 3
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/VE",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 222
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/VE",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 248
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/VG",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 202
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/VG",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 48
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/VI",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 24
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/VI",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 6
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/VN",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 1274
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/VN",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 961
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/VU",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 22
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/VU",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 12
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/WF",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 3
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/WF",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 1
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/WS",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 16
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/WS",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 8
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/YE",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 29
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/YE",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 7
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/YT",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 1
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/ZA",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 1598
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/ZA",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 544
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/ZM",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 41
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/ZM",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 14
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr4",
+      "namespace": "rir-country/ZW",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 42
+    },
+    {
+      "capability_status": "derived-lossy",
+      "derived_scope": "mihomo-derived-mrs",
+      "matcher": "ip_cidr6",
+      "namespace": "rir-country/ZW",
+      "reason": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+      "record_count": 20
+    }
+  ]
+}

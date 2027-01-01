@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "starbucks.com.cn"
+      ]
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,14 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "diiing.cn",
+        "dingdachuxing.com",
+        "dingdatech.com",
+        "jintdev.com",
+        "xiangbababus.com"
+      ]
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,25 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270101-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.kindle"
+  - "+.kindle.cn"
+  - "+.kindle.co.jp"
+  - "+.kindle.co.uk"
+  - "+.kindle.com"
+  - "+.kindle.de"
+  - "+.kindle.es"
+  - "+.kindle.fr"
+  - "+.kindle.in"
+  - "+.kindle.it"
+  - "+.kindle.jp"
+  - "+.kindleoasis.cn"
+  - "+.kindleoasis.com"
+  - "+.kindleoasis.com.cn"
+  - "+.kindleoasis.info"
+  - "+.kindleoasis.jp"
+  - "+.kindleoasis.org"
+  - "+.kindleoasis.us"
+  - "+.kindleoasisnews.com"
+  - "+.kindleproject.com"

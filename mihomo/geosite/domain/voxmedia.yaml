@@ -1,0 +1,21 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270101-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.cstatic.net"
+  - "+.curbed.com"
+  - "+.eater.com"
+  - "+.funnyordie.com"
+  - "+.meridian.net"
+  - "+.polygon.com"
+  - "+.racked.com"
+  - "+.recode.net"
+  - "+.sbnation.com"
+  - "+.theverge.com"
+  - "+.vox-cdn.com"
+  - "+.vox.com"
+  - "+.voxcreative.com"
+  - "+.voxfieldguide.com"
+  - "+.voxmedia.com"
+  - "+.voxops.net"

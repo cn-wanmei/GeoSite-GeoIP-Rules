@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "chess.com",
+        "chesscomfiles.com"
+      ]
+    }
+  ],
+  "version": 1
+}

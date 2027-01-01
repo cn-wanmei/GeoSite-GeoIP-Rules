@@ -1,0 +1,29 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270101-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.fast.com"
+  - "+.netflix.ca"
+  - "+.netflix.com"
+  - "+.netflix.com.edgesuite.net"
+  - "+.netflix.net"
+  - "+.netflixdnstest0.com"
+  - "+.netflixdnstest1.com"
+  - "+.netflixdnstest10.com"
+  - "+.netflixdnstest2.com"
+  - "+.netflixdnstest3.com"
+  - "+.netflixdnstest4.com"
+  - "+.netflixdnstest5.com"
+  - "+.netflixdnstest6.com"
+  - "+.netflixdnstest7.com"
+  - "+.netflixdnstest8.com"
+  - "+.netflixdnstest9.com"
+  - "+.netflixinvestor.com"
+  - "+.netflixtechblog.com"
+  - "+.nflxext.com"
+  - "+.nflximg.com"
+  - "+.nflximg.net"
+  - "+.nflxsearch.net"
+  - "+.nflxso.net"
+  - "+.nflxvideo.net"

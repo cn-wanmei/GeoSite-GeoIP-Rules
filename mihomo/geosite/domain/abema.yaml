@@ -1,0 +1,26 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270101-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "abematv.akamaized.net"
+  - "ds-linear-abematv.akamaized.net"
+  - "ds-vod-abematv.akamaized.net"
+  - "linear-abematv.akamaized.net"
+  - "vod-abematv.akamaized.net"
+  - "+.abema-tv.com"
+  - "+.abema.io"
+  - "+.abema.tv"
+  - "+.abematv.co.jp"
+  - "+.adx.promo"
+  - "+.ameba.jp"
+  - "+.amebame.com"
+  - "+.amebaownd.com"
+  - "+.amebaowndme.com"
+  - "+.ameblo.jp"
+  - "+.bucketeer.jp"
+  - "+.dokusho-ojikan.jp"
+  - "+.hayabusa.dev"
+  - "+.hayabusa.io"
+  - "+.hayabusa.media"
+  - "+.winticket.jp"

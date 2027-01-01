@@ -1,0 +1,16 @@
+{
+  "rules": [
+    {
+      "domain": [
+        "adeventtracker.spotify.com",
+        "adstudio-assets.scdn.co",
+        "bloodhound.spotify.com"
+      ],
+      "domain_suffix": [
+        "ads-pixiv.net",
+        "ads.youtube.com"
+      ]
+    }
+  ],
+  "version": 1
+}

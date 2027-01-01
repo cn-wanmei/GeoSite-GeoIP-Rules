@@ -1,0 +1,11 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270101-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - DOMAIN-SUFFIX,gzlzfm.com
+  - DOMAIN-SUFFIX,lizhi.fm
+  - DOMAIN-SUFFIX,lizhifm.com
+  - DOMAIN-SUFFIX,lizhiinc.com
+  - DOMAIN-SUFFIX,lz310.com
+  - DOMAIN-SUFFIX,lzpipi.com

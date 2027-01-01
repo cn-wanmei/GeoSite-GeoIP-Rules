@@ -1,0 +1,19 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270101-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.fsmone.com"
+  - "+.fsmone.com.hk"
+  - "+.fsmone.com.my"
+  - "+.fundsupermart.com"
+  - "+.ifastcapital.com.my"
+  - "+.ifastcorp.com"
+  - "+.ifastfinancial.co.in"
+  - "+.ifastfinancial.com.hk"
+  - "+.ifastgb.com"
+  - "+.ifastgp.com"
+  - "+.ifastgp.com.hk"
+  - "+.ifastnetwork.com"
+  - "+.ifastps.com.cn"
+  - "+.ifasttv.com"

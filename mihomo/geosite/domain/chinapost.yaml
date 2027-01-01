@@ -1,0 +1,25 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270101-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.11183.com.cn"
+  - "+.11185.cn"
+  - "+.chinapost-life.com"
+  - "+.chinapost.cn"
+  - "+.chinapost.com.cn"
+  - "+.chinapostdaily.com.cn"
+  - "+.chinapostnews.cn"
+  - "+.chinapostnews.com.cn"
+  - "+.chnppmuseum.com"
+  - "+.cnpsec.com"
+  - "+.cptu.cn"
+  - "+.cptu.org.cn"
+  - "+.ctvpost.com"
+  - "+.ems.com.cn"
+  - "+.postmail.cn"
+  - "+.postoa.com.cn"
+  - "+.psbc.com"
+  - "+.ule.com"
+  - "+.ulecdn.com"
+  - "+.youcash.com"

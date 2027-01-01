@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "buymeacoff.ee",
+        "buymeacoffee.com"
+      ]
+    }
+  ],
+  "version": 1
+}

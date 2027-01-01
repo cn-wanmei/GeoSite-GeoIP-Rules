@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "isafepal.com",
+        "safepal.com"
+      ]
+    }
+  ],
+  "version": 1
+}

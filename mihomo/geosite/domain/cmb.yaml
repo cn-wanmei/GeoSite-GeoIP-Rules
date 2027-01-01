@@ -1,0 +1,27 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270101-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.8008205555.cn"
+  - "+.8008205555.com"
+  - "+.cignacmb-ipmi.com"
+  - "+.cignacmb.com"
+  - "+.cignacmbamc.com"
+  - "+.cmb-leasing.com"
+  - "+.cmbchina.biz"
+  - "+.cmbchina.cn"
+  - "+.cmbchina.com"
+  - "+.cmbi.com.hk"
+  - "+.cmbimg.cn"
+  - "+.cmbimg.com"
+  - "+.cmbt.cn"
+  - "+.cmbuat.com"
+  - "+.cmburl.cn"
+  - "+.cmbwinglungbank.com"
+  - "+.cmf.biz"
+  - "+.cmf.ltd"
+  - "+.cmfchina.com"
+  - "+.cmfunds.cn"
+  - "+.joying.com"
+  - "+.test-cignacmb.com"

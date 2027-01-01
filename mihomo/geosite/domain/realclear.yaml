@@ -1,0 +1,22 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270101-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.realclear.com"
+  - "+.realclearbooks.com"
+  - "+.realcleardefense.com"
+  - "+.realcleareducation.com"
+  - "+.realclearenergy.org"
+  - "+.realclearfoundation.org"
+  - "+.realclearhealth.com"
+  - "+.realclearhistory.com"
+  - "+.realclearinvestigations.com"
+  - "+.realclearlife.com"
+  - "+.realclearmarkets.com"
+  - "+.realclearpolicy.com"
+  - "+.realclearpolitics.com"
+  - "+.realclearpublicaffairs.com"
+  - "+.realclearreligion.org"
+  - "+.realclearscience.com"
+  - "+.realclearworld.com"

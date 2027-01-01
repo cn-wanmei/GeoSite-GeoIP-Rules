@@ -1,0 +1,27 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270101-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "bybit-exchange.github.io"
+  - "bybit.ada.support"
+  - "+.byabcde.com"
+  - "+.byapis.com"
+  - "+.byapps.net"
+  - "+.bybdc6.com"
+  - "+.bybit-global.com"
+  - "+.bybit.biz"
+  - "+.bybit.cloud"
+  - "+.bybit.com"
+  - "+.bybit.eu"
+  - "+.bybit.kz"
+  - "+.bybit.org"
+  - "+.bybitglobal.com"
+  - "+.bycbe.com"
+  - "+.bycsi.com"
+  - "+.byd3c3.com"
+  - "+.bymj.io"
+  - "+.bytick.com"
+  - "+.ffbbbdc6d3c353211fe2ba39c9f744cd.com"
+  - "+.ffe390afd658c19dcbf707e0597b846d.de"
+  - "+.wsot2022.com"

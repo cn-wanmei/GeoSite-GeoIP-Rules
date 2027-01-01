@@ -1,0 +1,19 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270101-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "cdn-cn.apple-mapkit.com"
+  - "cdn-cn1.apple-mapkit.com"
+  - "cdn-cn2.apple-mapkit.com"
+  - "cdn-cn3.apple-mapkit.com"
+  - "cdn-cn4.apple-mapkit.com"
+  - "cdn.apple-mapkit.com"
+  - "cdn1.apple-mapkit.com"
+  - "cdn2.apple-mapkit.com"
+  - "cdn3.apple-mapkit.com"
+  - "cdn4.apple-mapkit.com"
+  - "+.researchkit.cn"
+  - "+.researchkit.com.cn"
+  - "+.swiftui.cn"
+  - "+.swiftui.com.cn"

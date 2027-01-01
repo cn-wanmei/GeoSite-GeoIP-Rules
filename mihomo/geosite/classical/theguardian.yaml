@@ -1,0 +1,14 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270101-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - DOMAIN-SUFFIX,dev-guardianapis.com
+  - DOMAIN-SUFFIX,dev-theguardian.com
+  - DOMAIN-SUFFIX,gu-web.net
+  - DOMAIN-SUFFIX,guardianapis.com
+  - DOMAIN-SUFFIX,guardianapps.co.uk
+  - DOMAIN-SUFFIX,guim.co.uk
+  - DOMAIN-SUFFIX,guimcode.co.uk
+  - DOMAIN-SUFFIX,theguardian.com
+  - DOMAIN-SUFFIX,theguardiandns.com

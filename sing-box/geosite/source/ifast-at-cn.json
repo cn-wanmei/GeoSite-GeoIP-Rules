@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "ifastps.com.cn"
+      ]
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "pluto.tv",
+        "plutotv.net"
+      ]
+    }
+  ],
+  "version": 1
+}

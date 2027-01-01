@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "fontawesome.com",
+        "fortawesome.com"
+      ]
+    }
+  ],
+  "version": 1
+}

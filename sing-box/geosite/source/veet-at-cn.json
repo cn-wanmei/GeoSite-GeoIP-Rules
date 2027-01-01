@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "veet.cn",
+        "veet.com.cn"
+      ]
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,21 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270101-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.webex.ca"
+  - "+.webex.co.in"
+  - "+.webex.co.it"
+  - "+.webex.co.jp"
+  - "+.webex.co.kr"
+  - "+.webex.co.nz"
+  - "+.webex.co.uk"
+  - "+.webex.com"
+  - "+.webex.com.au"
+  - "+.webex.com.br"
+  - "+.webex.com.cn"
+  - "+.webex.com.hk"
+  - "+.webex.com.mx"
+  - "+.webex.de"
+  - "+.webex.es"
+  - "+.webex.fr"

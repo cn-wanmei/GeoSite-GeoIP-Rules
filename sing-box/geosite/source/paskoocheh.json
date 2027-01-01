@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "paskoocheh.com"
+      ]
+    }
+  ],
+  "version": 1
+}

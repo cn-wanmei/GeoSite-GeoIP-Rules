@@ -1,0 +1,13 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "apibay.org",
+        "pirates-forum.org",
+        "thepiratebay.org",
+        "torrindex.net"
+      ]
+    }
+  ],
+  "version": 1
+}

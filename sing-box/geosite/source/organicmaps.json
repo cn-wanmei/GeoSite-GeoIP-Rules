@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "omaps.app",
+        "organicmaps.app"
+      ]
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,29 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270101-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.chipcore.com"
+  - "+.chipcore.ru"
+  - "+.haicomdc.com"
+  - "+.haicomdc.ru"
+  - "+.haicomgroup.ru"
+  - "+.itirex.ru"
+  - "+.selcdn.net"
+  - "+.selectel.academy"
+  - "+.selectel.blog"
+  - "+.selectel.com"
+  - "+.selectel.dev"
+  - "+.selectel.info"
+  - "+.selectel.io"
+  - "+.selectel.live"
+  - "+.selectel.ru"
+  - "+.selectelix.ru"
+  - "+.selectelpro.ru"
+  - "+.servercore.com"
+  - "+.servercore.live"
+  - "+.slc.tl"
+  - "+.tehnodom.com"
+  - "+.vscale.blog"
+  - "+.vscale.io"
+  - "+.vscale.ru"

@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "snapads.com"
+      ]
+    }
+  ],
+  "version": 1
+}
