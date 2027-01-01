@@ -353,7 +353,102 @@ CAPABILITY_MATRIX: dict[str, dict[str, str]] = {
         "label_attribute/logical/invert": "unsupported-reject",
         "registered-country-as-geoip": "unsupported-reject",
     },
+    # Stage 4 (official-docs review 2027-01-01; see
+    # docs/STAGE4_INTERNAL_ADAPTERS.md). iOS clients have no desktop
+    # kernel available here, so every rendered matcher stays
+    # research-native until real-device verification; none of
+    # Surge/Shadowrocket/Quantumult X/Loon documents a domain-regex
+    # rule type, so domain_regex is unsupported-report (counted,
+    # never silently dropped). Shadowrocket has no official public
+    # rule-syntax documentation (App Store listing only), so its
+    # IP-ASN form is not rendered either.
+    "surge": {
+        "domain": "research-native", "domain_suffix": "research-native",
+        "domain_keyword": "research-native",
+        "domain_regex": "unsupported-report",
+        "ip_cidr4": "research-native", "ip_cidr6": "research-native",
+        "asn": "research-native",
+        "asn-origin-prefix": "unsupported-report",
+        "country-metadata": "unsupported-report",
+        "label_attribute/logical/invert": "unsupported-reject",
+        "registered-country-as-geoip": "unsupported-reject",
+    },
+    "shadowrocket": {
+        "domain": "research-native", "domain_suffix": "research-native",
+        "domain_keyword": "research-native",
+        "domain_regex": "unsupported-report",
+        "ip_cidr4": "research-native", "ip_cidr6": "research-native",
+        "asn": "unsupported-report",
+        "asn-origin-prefix": "unsupported-report",
+        "country-metadata": "unsupported-report",
+        "label_attribute/logical/invert": "unsupported-reject",
+        "registered-country-as-geoip": "unsupported-reject",
+    },
+    "quantumult-x": {
+        "domain": "research-native", "domain_suffix": "research-native",
+        "domain_keyword": "research-native",
+        "domain_regex": "unsupported-report",
+        "ip_cidr4": "research-native", "ip_cidr6": "research-native",
+        "asn": "research-native",
+        "asn-origin-prefix": "unsupported-report",
+        "country-metadata": "unsupported-report",
+        "label_attribute/logical/invert": "unsupported-reject",
+        "registered-country-as-geoip": "unsupported-reject",
+    },
+    "loon": {
+        "domain": "research-native", "domain_suffix": "research-native",
+        "domain_keyword": "research-native",
+        "domain_regex": "unsupported-report",
+        "ip_cidr4": "research-native", "ip_cidr6": "research-native",
+        "asn": "research-native",
+        "asn-origin-prefix": "unsupported-report",
+        "country-metadata": "unsupported-report",
+        "label_attribute/logical/invert": "unsupported-reject",
+        "registered-country-as-geoip": "unsupported-reject",
+    },
+    # V2Ray/Xray routing JSON + geosite.dat; real-parse verified
+    # against pinned cores (docs/STAGE4_INTERNAL_ADAPTERS.md).
+    # Neither core has an ASN routing matcher.
+    "v2ray": {
+        "domain": "native", "domain_suffix": "native",
+        "domain_keyword": "native", "domain_regex": "native",
+        "ip_cidr4": "native", "ip_cidr6": "native",
+        "asn": "unsupported-report",
+        "asn-origin-prefix": "unsupported-report",
+        "country-metadata": "unsupported-report",
+        "label_attribute/logical/invert": "unsupported-reject",
+        "registered-country-as-geoip": "unsupported-reject",
+    },
+    "xray": {
+        "domain": "native", "domain_suffix": "native",
+        "domain_keyword": "native", "domain_regex": "native",
+        "ip_cidr4": "native", "ip_cidr6": "native",
+        "asn": "unsupported-report",
+        "asn-origin-prefix": "unsupported-report",
+        "country-metadata": "unsupported-report",
+        "label_attribute/logical/invert": "unsupported-reject",
+        "registered-country-as-geoip": "unsupported-reject",
+    },
 }
+
+# Per-client unsupported reasons overriding UNSUPPORTED_REASONS.
+UNSUPPORTED_REASONS_BY_CLIENT = {
+    client: {
+        "domain_regex": "client documents no domain-regex rule type "
+                        "(official-docs review 2027-01-01); counted in "
+                        "unsupported-report, never silently dropped",
+    }
+    for client in ("surge", "shadowrocket", "quantumult-x", "loon")
+}
+UNSUPPORTED_REASONS_BY_CLIENT["shadowrocket"]["asn"] = (
+    "no official public Shadowrocket rule-syntax documentation "
+    "confirms an IP-ASN form (App Store listing only, 2027-01-01); "
+    "not rendered until real-device verification")
+for _client in ("v2ray", "xray"):
+    UNSUPPORTED_REASONS_BY_CLIENT[_client] = {
+        "asn": "core routing has no ASN matcher field "
+               "(official routing docs, 2027-01-01)",
+    }
 
 UNSUPPORTED_REASONS = {
     "asn": "client has no ASN matcher field in the rule-set format",
@@ -501,7 +596,9 @@ def unsupported_entries(client_matrix: str, ir: dict[str, Any],
                 "namespace": namespace, "matcher": matcher,
                 "record_count": int(count),
                 "capability_status": status,
-                "reason": UNSUPPORTED_REASONS.get(matcher, "unsupported"),
+                "reason": UNSUPPORTED_REASONS_BY_CLIENT.get(
+                    client_matrix, {}).get(
+                    matcher, UNSUPPORTED_REASONS.get(matcher, "unsupported")),
             })
         else:
             rendered_records += count

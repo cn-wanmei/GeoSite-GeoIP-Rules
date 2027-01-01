@@ -1,0 +1,152 @@
+import json
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+sys.path.insert(0, str(ROOT / "tests"))
+from build_internal_clients import build_clients  # noqa: E402
+from geosite_dat import decode_geosite_dat  # noqa: E402
+from internal_snapshot import CAPABILITY_MATRIX  # noqa: E402
+from reconcile_internal_products import reconcile  # noqa: E402
+from test_build_egern_from_snapshot import (  # noqa: E402
+    build_snapshot, default_files, geosite_record)
+from test_stage3_internal_clients import stage3_files  # noqa: E402
+
+STAGE4_CLIENTS = ["surge", "shadowrocket", "quantumult-x", "loon",
+                  "v2ray", "xray"]
+
+
+class Stage4ClientsTest(unittest.TestCase):
+    def setUp(self):
+        self.tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.tmp.cleanup)
+        self.root = Path(self.tmp.name)
+        self.manifest = build_snapshot(self.root / "snapshot", stage3_files())
+        self.out = self.root / "out"
+        build_clients(self.manifest, self.out, STAGE4_CLIENTS)
+        self.internal = self.out / "internal"
+
+    def unsupported(self, client):
+        return json.loads(
+            (self.internal / client / "unsupported-report.json").read_text())
+
+    def assert_accounting(self, client):
+        acc = self.unsupported(client)["accounting"]
+        self.assertEqual(
+            acc["input_records"],
+            acc["rendered_records"] + acc["unsupported_records"]
+            + acc["excluded_records"], client)
+        return acc
+
+    def test_list_clients_research_and_regex_unsupported(self):
+        for client in ("surge", "loon"):
+            text = (self.internal / client
+                    / "geosite/google.list").read_text()
+            self.assertIn("# INTERNAL ONLY", text)
+            self.assertIn("DOMAIN,www.google.com", text)
+            self.assertIn("DOMAIN-SUFFIX,google.com", text)
+            self.assertIn("DOMAIN-KEYWORD,tube", text)
+            self.assertNotIn("DOMAIN-REGEX", text)
+            country = (self.internal / client
+                       / "rir-country/US.list").read_text()
+            self.assertIn("IP-CIDR,192.0.2.0/24,no-resolve", country)
+            asn = (self.internal / client
+                   / "asn-registration.list").read_text()
+            self.assertIn("IP-ASN,13335", asn)
+            self.assertEqual(CAPABILITY_MATRIX[client]["domain"],
+                             "research-native")
+            self.assertEqual(CAPABILITY_MATRIX[client]["domain_regex"],
+                             "unsupported-report")
+            report = self.unsupported(client)
+            regex = [e for e in report["entries"]
+                     if e["matcher"] == "domain_regex"]
+            self.assertEqual(sum(e["record_count"] for e in regex), 1)
+            self.assertIn("no domain-regex", regex[0]["reason"])
+            self.assert_accounting(client)
+
+    def test_shadowrocket_asn_not_rendered(self):
+        self.assertFalse((self.internal / "shadowrocket"
+                          / "asn-registration.list").exists())
+        self.assertFalse((self.internal / "shadowrocket"
+                          / "asn-origin-metadata.list").exists())
+        report = self.unsupported("shadowrocket")
+        asn = [e for e in report["entries"] if e["matcher"] == "asn"]
+        self.assertEqual(sum(e["record_count"] for e in asn), 2)
+        self.assertIn("no official", asn[0]["reason"])
+        text = (self.internal / "shadowrocket"
+                / "network-registration-country/US.list").read_text()
+        self.assertIn("IP-CIDR6,2001:db8::/32,no-resolve", text)
+        self.assert_accounting("shadowrocket")
+
+    def test_quantumult_x_official_sample_forms(self):
+        text = (self.internal / "quantumult-x"
+                / "geosite/google.list").read_text()
+        self.assertIn("host,www.google.com,proxy", text)
+        self.assertIn("host-suffix,google.com,proxy", text)
+        self.assertIn("host-keyword,tube,proxy", text)
+        self.assertNotIn("regex", text.lower())
+        country = (self.internal / "quantumult-x"
+                   / "network-registration-country/US.list").read_text()
+        self.assertIn("ip6-cidr,2001:db8::/32,proxy", country)
+        self.assertNotIn("no-resolve", country)
+        asn = (self.internal / "quantumult-x"
+               / "asn-registration.list").read_text()
+        self.assertIn("ip-asn,13335,proxy", asn)
+        self.assert_accounting("quantumult-x")
+
+    def test_v2ray_xray_fragments_and_dat(self):
+        for client in ("v2ray", "xray"):
+            fragment = json.loads((self.internal / client
+                                   / "geosite/google.json").read_text())
+            self.assertEqual(set(fragment), {"domain"})
+            self.assertIn("full:www.google.com", fragment["domain"])
+            self.assertIn("domain:google.com", fragment["domain"])
+            self.assertIn("keyword:tube", fragment["domain"])
+            self.assertIn(r"regexp:^a{1,3}\.google\.com$",
+                          fragment["domain"])
+            country = json.loads((self.internal / client
+                                  / "rir-country/US.json").read_text())
+            self.assertEqual(country, {"ip": ["192.0.2.0/24"]})
+            self.assertFalse((self.internal / client
+                              / "asn-registration.json").exists())
+            entries = decode_geosite_dat(
+                (self.internal / client / "geosite.dat").read_bytes())
+            self.assertIn(("domain_suffix", "google.com", ()),
+                          entries["google"])
+            self.assertIn(("domain_suffix", "github.cn", ("cn",)),
+                          entries["github"])
+            for path in (self.internal / client).rglob("*"):
+                self.assertNotIn("geoip", path.name.lower())
+            report = self.unsupported(client)
+            asn = [e for e in report["entries"] if e["matcher"] == "asn"]
+            self.assertEqual(sum(e["record_count"] for e in asn), 2)
+            self.assert_accounting(client)
+        # Deterministic dat is byte-identical across both cores.
+        self.assertEqual(
+            (self.internal / "v2ray/geosite.dat").read_bytes(),
+            (self.internal / "xray/geosite.dat").read_bytes())
+
+    def test_reconcile_all_stage4_clients(self):
+        result = reconcile(self.manifest, self.internal,
+                           snapshot_root=self.root / "snapshot")
+        for client in STAGE4_CLIENTS:
+            self.assertIn(client, result)
+            self.assertGreater(result[client]["values_checked"], 0)
+
+    def test_no_geoip_naming_anywhere(self):
+        for client in STAGE4_CLIENTS:
+            product = json.loads((self.internal / client
+                                  / "product-manifest.json").read_text())
+            self.assertFalse(product["public_export"])
+            for entry in product["files"]:
+                self.assertNotIn("geoip", entry["path"].lower())
+            attribution = (self.internal / client
+                           / "attribution.json").read_text()
+            self.assertNotIn("sing", attribution.lower())
+
+
+if __name__ == "__main__":
+    unittest.main()

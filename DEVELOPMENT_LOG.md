@@ -366,3 +366,37 @@
 - 实现 `tools/geosite_dat.py` 确定性 protobuf 编码器（GeoSiteList schema，与 v2fly 官方生成器钉 commit `a54b3198…` 样本解码语义一致）；Mihomo 产物新增 `geosite.dat`（1,572 类别/122,085 条，2,594,018 字节，sha256 `f6e72015f52c248ebf1dde2880009abe647279c01cf5ffb46361e6878d23cb79`）+ `geosite.dat.sha256sum` + `mirror/geosite-plain.txt`（透明镜像，122,085 行）。Mihomo 全量更新为 7,684 文件/3,713,975 值，双跑 7,695 文件（含 sidecar）逐文件 sha256 一致。
 - 独立解码对账：dat 解码 1,572 类别/122,085 条与 canonical 独立复算逐项精确相等。
 - 真实解析：mihomo v1.19.36 `-t` 经 `geox-url.geosite` 本地 HTTP 文件加载全量 dat 成功（file:// 协议不支持，实测拒绝；本地 HTTP 下载后 GeoSite.dat sha 与产物一致），GEOSITE,google records=1,159、GEOSITE,cn records=8,887、GEOSITE,geolocation-!cn records=26,187、nameserver-policy geosite:cn records=8,887。本地测试更新为 49 tests OK。
+
+## 2027-01-01：阶段 4 剩余客户端内部适配（Surge/Shadowrocket/Quantumult X/Loon/V2Ray/Xray）+ asn/geoip 决策分析
+
+### 推进详情
+- 前置：远端 main `47db341`（阶段 3 PR #6 合并）为基线工作副本；底线不变：公开导出关闭、sing review 隔离（只消费 approved 基础 snapshot，合并 snapshot 负例拒绝）、明细不入公开树、每客户端先详细检阅最新官方文档（版本/链接/日期记录于 docs/STAGE4_INTERNAL_ADAPTERS.md）、能力矩阵、unsupported 勾稽不静默删除。
+- 官方文档检阅（2027-01-01）：Surge iOS 6.1.1/Mac 6.13.1（manual.nssurge.com ruleset/domain/ip/overview + 官方 release notes）：外部 RULE-SET .list 无 policy、`#` 注释、逐行 no-resolve、DOMAIN/DOMAIN-SUFFIX/DOMAIN-KEYWORD/IP-CIDR/IP-CIDR6/IP-ASN，**无 DOMAIN-REGEX**，GEOIP/IP-ASN 依赖 MaxMind/内置 ASN 库。Shadowrocket 2.2.94 只有 App Store 官方渠道（domain/suffix/keyword/CIDR/GeoIP/完整 IPv6），**无官方公开规则语法文档**，第三方站点不作依据，格式按社区 .list 假设标 research，IP-ASN 不渲染登记 unsupported。Quantumult X 1.9.1 官方样本（crossutility filter.snippet/sample.conf）：host/host-suffix/host-keyword/host-wildcard/ip-cidr/ip6-cidr/geoip/ip-asn 行带 policy，filter_remote force-policy 覆盖文件 policy，**无 regex、无 no-resolve 形态**。Loon 3.5.5 官方文档（nsloon.app Rule/sub_rule/General）：优先级与规则类型/IP-ASN/geoip-url/ipasn-url 有载，**订阅文件行形态未完整记载**，按社区 .list 假设标 research。V2Ray v5.57.2（v2fly.org routing）/Xray v26.12.31（xtls.github.io routing）：domain 值 full:/domain:/keyword:/regexp:/geosite:/ext:、ip 值 CIDR/geoip:/ext:、多字段 AND、domainStrategy 三档，**无 ASN matcher**；Xray 另有 geosite @attribute 官方明文。
+- 实现：共享层能力矩阵新增六客户端（iOS 四客户端 research-native、regex unsupported-report、Shadowrocket ASN unsupported-report；V2Ray/Xray native、ASN unsupported-report）与逐客户端 unsupported 理由；`tools/build_internal_clients.py` 新增 .list renderer（Surge/Shadowrocket/Loon 无 policy + IP 行 no-resolve；Quantumult X host-*/ip6-cidr/ip-asn + 占位 policy proxy 须 force-policy 覆盖）与 V2Ray/Xray routing JSON 片段（domain/ip 分 rule、注册国家显式 CIDR 不生成 geoip 命名）+ geosite.dat（与 Mihomo 同一确定性字节）；CLI 默认九客户端。独立对账 `tools/reconcile_internal_products.py` 扩展六客户端逐 namespace×matcher 值集合精确比较（regex/ASN 缺席亦校验、QX 占位 policy 校验、dat sha256sum 校验），只核对 internal 下存在的客户端树保持向后兼容。
+- asn-origin-prefix 与 geoip.dat 只出决策分析（docs/ASN_GEOIP_DECISION.md），未开启：asn-origin-prefix 528,156 条/87,683 ASN（中位 2 条/ASN）推荐维持 excluded（IP-ASN 已覆盖 ASN 策略），逐 ASN 文件与 union 单文件不建议，按需生成/Top-N 须用户定参；geoip.dat 推荐不生成（注册国家编译 geoip:<CC> 违反底线），ext 改名标签变体仅保留讨论须先探针，真地理定位须新数据源立项。
+
+### 当前进度（全量内部产物，build_id 20270101-4e4359531611fc91，不公开）
+- 输入 1,823,899 记录；excluded asn-origin-prefix 528,156、country-metadata 491。
+- Surge/Quantumult X/Loon：各 2,567 文件/1,306,234 值，渲染 1,294,874、unsupported domain_regex 378，勾稽精确成立，独立复算各核 1,306,234 值精确相等，research。
+- Shadowrocket：2,565 文件/1,081,573 值，渲染 1,070,213、unsupported 225,039（regex 378 + ASN 224,661），独立复算核 1,081,573 值，research。
+- V2Ray/Xray：各 2,567 文件/1,204,083 值（JSON 片段 2,565 + geosite.dat 122,085 条 + sha256sum），渲染 1,070,591、unsupported ASN 224,661，独立复算片段各核 1,081,998 值，dat 两客户端逐字节一致且与 Mihomo 混合方案 dat 同字节。
+- 九客户端确定性双跑 31,747 文件逐文件一致（diff -qr 零差异）；阶段 3 三客户端产物与阶段 3 全量逐字节一致（回归）。
+
+### 真实解析测试（本地执行，CI 不覆盖二进制/真机）
+- 工具获取：官方 GitHub release 下载固定版本。Xray v26.12.31 `Xray-linux-64.zip` sha256 `0bbcb82064445b3bac014f36769a5edb0450572648663980b37348c4ecd2b6dd`，二进制 sha256 `ef3092f3fd22a027102a4bada7119a5e4741f8eccc3f182be44d30490cb8d956`；V2Ray v5.57.2 `v2ray-linux-64.zip` sha256 `b53cf6eb5d8f8876a66e5ffd3d42f156ff75ccd896dcf9d8040194e425dccbe6`，二进制 sha256 `cd9e6e76c5fe5a1c82eda253b8d5130151614ae6c498ac9713dc80f005aeddeb`。
+- 两核心最小配置引用全量 geosite.dat 的 `ext:geosite.dat:google`、`ext:geosite.dat:google@cn` 与 `full:`/`domain:`/`keyword:`/`regexp:`（含逗号量词）/IPv4/IPv6 CIDR 规则，`v2ray test` 与 `xray run -test` 均通过（exit 0）；负例未知类别 `ext:geosite.dat:no-such-label-xyz` 两核心均拒绝（exit 非 0），证明类别/@attribute 真实加载。
+- Surge/Shadowrocket/Quantumult X/Loon 无桌面内核，未真机导入，状态 research 不标 tested；真机清单见 docs/STAGE4_INTERNAL_ADAPTERS.md。
+
+### 是否成功、失败与修复
+- 本次推进成功（见全量对账）；无静默删除：regex 378 条与各客户端 ASN unsupported 均逐项登记勾稽。
+- 遗留阻塞（如实）：iOS 四客户端与 Egern/Mihomo GUI/sing-box App 真机抽查未做（用户配合）；Snapshot CI Workflows 403 未解决（snapshot 构建与二进制真实解析仅本地验证，CI 不覆盖，不得宣称通过）；asn/geoip 决策、Raw 承载与公开导出待用户批准。
+
+### 测试结果
+- 本地：`python -m unittest discover -s tests` 55 tests OK（原 49 + 阶段 4 新增 6：.list/research/regex unsupported、Shadowrocket ASN 不渲染、QX 官方样本形态、V2Ray/Xray 片段+dat、对账、geoip 命名门禁），Python 3.12.3。
+- 全量生成/独立复算/确定性双跑/真实解析：见上，零 unexplained 偏差。
+- CI：本 PR 含 tools/tests/docs 变更，以 PR checks 为准；提交 SHA 以 PR head 为准，合并后下一次记录回填核对。未完成 CI 前不宣称 CI 通过。
+
+### 后续安排
+1. 用户决策：asn-origin-prefix 维持 excluded 或定参、geoip.dat 维持不生成或授权 ext 标签探针、Raw 承载方式、真机清单与时间。
+2. 真机抽查完成前 iOS 四客户端 research、不标 tested；公开导出须单独批准。
+3. Snapshot CI 403 处置（补 workflows 权限或用户豁免记录）。
