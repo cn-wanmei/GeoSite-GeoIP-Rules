@@ -521,3 +521,23 @@
 ### 后续安排
 1. 如需 .mrs/.srs 派生或固定版本二进制真实解析（Mihomo -t、sing-box check/compile、V2Ray/Xray 配置测试），另行安排并记录证据；在此之前不标 tested。
 2. geoip.dat 维持不生成，ext 改名探针仍待单独授权；公开导出与 Raw 分发仍关闭。
+
+## 2027-01-02：Workflow failure 治理（Rules）
+
+### 推进详情
+- 背景：Source 合并 push 出现 collect-sing（Run 53190638918）、verify-ipverse（Run 53190638944）等 failure；Database 合并 push 6 个一次性历史审计 workflow failure。日志定性为：钉版合并同时改动全部 workflow 文件，paths 触发全部一次性/回推 workflow 并发回推 main，引发 non-fast-forward 拒绝、rebase 时 DEVELOPMENT_LOG.md/DEVELOPMENT_PLAN.md 追加冲突、ref lock 竞态，以及一次性证据不可变守卫（拒绝覆盖既有证据）被重跑触发。Rules 本仓无回推 workflow，历史运行以 success 为主（最新 main Run 53190655401 success），无同类 failure。
+- 本仓治理：为唯一 workflow `validate-attribution.yml` 增加 concurrency 组 `validate-attribution-${{ github.ref }}`（cancel-in-progress: false，queue: max），同 ref 串行排队、pending 不互相取消；同时实测 `queue: max` 语法在 GitHub Actions 的接受情况，为 Source/Database 回推串行化提供依据。
+- 底线不变：public_export=false，sing review 隔离，公开树只摘要；未改数据、批准状态与公开门禁。
+
+### 当前进度
+- 治理随本 PR 提交，PR 号、CI run 与合并 SHA 于合并后核对回填（或于三仓治理汇总中记录），不预先宣称 CI 通过。
+
+### 是否成功、失败与修复
+- 本地 diff 核对：仅新增 concurrency 块与本记录。CI 以本 PR checks 为准；若 `queue: max` 不被接受导致 workflow 无效，将移除该行并改用默认 queue 语义后重新验证。
+
+### 测试结果
+- 以本 PR 的 Validate attribution outputs check 为准。
+
+### 后续安排
+1. Source/Database 按同一治理原则处理：一次性 workflow 归档为仅 workflow_dispatch、回推 workflow 共享串行 concurrency 组并加 rebase/push 重试、文档追加冲突用 union merge。
+2. 公开导出仍须单独批准，未开启。
