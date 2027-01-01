@@ -629,3 +629,9 @@
 - 独立对账 `reconcile_internal_products.py` 全过（exit 0）；双跑确定性 diff 为空；merged/review snapshot 负例拒绝验证通过（exit 2，snapshot_kind 不在 allowlist）。
 - 跨仓勾稽审计 43/43 pass（Database reports/cross-repo-reconciliation/），公开候选反向扫描 merged/mihomo/sing-box 均 reject（未授权公开导出）。
 - README/CLIENT_COMPATIBILITY/DISTRIBUTION 上游计数与 docs governance 测试同步更新。真机抽查仍未做，iOS/Egern 保持 research，不标 tested/native；public_export 关闭不变。
+
+### 回填（2027-01-02，修复合并与重分发完成）
+- PR #22 已合并，合并提交 `899b6430b5bd62b7cc3ae756ecb8a6a672352ec6`；PR CI Validate attribution outputs Run 53208196639 success，合并 push Run 53208247284 success。
+- 首次 dispatch Run 53208254205 failure：PAT helper dispatch 未传 workflow inputs，默认 tag rules-20270102 已存在被门禁拒绝（dist 未动，保护生效）；已给 helper 增加 `--input k=v` 支持后重新 dispatch。
+- 重分发 Run 53208355679 success：tag `rules-20270102-r2`（annotated tag object `02a766c52a5e1a1072a7076ae7d9d584b4b79e09`），dist 分支 `8333f01bcd99587f08183e54d1ebdca580c344ac`，Release 已同步。旧 tag rules-20270102 不变。
+- Raw 回验（dist 分支）：surge/loon unsupported-report 各 68 条 regex 条目/425 条（含 geosite/cn 3、geolocation-cn 3），mihomo 539 条目中 regex 68/425；egern RULESETS cn=8,887、geolocation-cn=8,856、rir cn=7,550（catalog 同源聚合）；egern cn suffix-set 8,815 条、rir ip-cidr-set 5,516 条、surge cn.list 8,884 条与对账一致；surge README regex 条数已同步 425。
