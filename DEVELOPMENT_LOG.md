@@ -471,3 +471,24 @@
 ### 后续安排
 1. pending 45 决策、Snapshot CI Workflows 403、真机抽查、存储决策等遗留不变，待用户决策/配合。
 2. 公开导出仍须单独批准；真值变更时同步 README 当前状态段与守卫测试。
+
+## 2027-01-02：GitHub Actions workflow 钉版（Rules）
+
+### 推进详情
+- 基线：远端 main `2d344f7b0a29be85a777bb1998e625e8516a881a`（复核一致），分支 `muse/workflow-pin-sha-20270102`。逐文件检阅 `.github/workflows`（共 1 个文件 `validate-attribution.yml`），只改 `uses:` 行，共钉版 2 处：
+  - `actions/checkout@v4` → `actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1`
+  - `actions/setup-python@v5` → `actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0`
+- 其余映射（setup-go v7.1.0 `d8cbb8045d7f43706b9177cceb36c1f91a6644d5`、upload-artifact v7.0.2 `cf430e030ddbb5b0abf93d22962f4752f3646cd9`、download-artifact v8.0.2 `9000827ccba6bdab643e8b6fd33ac0654aef8333`）在本仓库 workflow 中无使用处，未引入。
+- 目的：将浮动版本标签固定为完整 commit SHA，降低上游标签被移动/供应链风险；未改触发条件、权限、步骤逻辑与产物。
+
+### 当前进度 / 是否成功
+- 钉版与本记录随同一 PR 提交（PR 号、CI run、合并 SHA 待合并后回填核对，不预先宣称 CI 通过）。
+- 公开导出保持关闭，sing review 隔离不变；未改数据、批准状态与公开门禁。
+
+### 测试结果
+- 本地核对：替换恰 2 处，diff 仅 `uses:` 行。
+- CI：以本 PR checks 为准（workflow 路径触发 validate）。
+
+### 后续安排
+1. PR CI success 后合并，并回填 PR 号 / CI run / 合并 SHA。
+2. 后续 Actions 升级时同步更新 SHA 与版本注释，并走 PR CI。
