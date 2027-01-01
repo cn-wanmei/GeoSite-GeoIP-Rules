@@ -135,10 +135,13 @@ jobs:
           path: database
           fetch-depth: 1
 
-      # Sparse checkout: only the ipverse archive, the v2fly data
-      # tree and the felixonmars dnsmasq-china-list tree. No other
-      # Source dataset (sing included) is fetched.
-      - name: Checkout pinned Source archive (sparse, v2fly + ipverse + felixonmars)
+      # Sparse checkout: only the ipverse summary manifests, the
+      # v2fly data tree and the felixonmars dnsmasq-china-list
+      # tree. ipverse data files come from immutable Release
+      # assets (storage policy, mirroring Database
+      # build-internal-snapshot.yml); no other Source dataset
+      # (sing included) is fetched.
+      - name: Checkout pinned Source archive (sparse, v2fly + felixonmars + ipverse manifests)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: cn-wanmei/GeoSite-GeoIP-Source
@@ -147,10 +150,22 @@ jobs:
           fetch-depth: 1
           sparse-checkout: |
             manifests/generated/geoip/ipverse
-            sources/geoip/ipverse
             sources/geosite/v2fly/domain-list-community
             sources/geosite/felixonmars/dnsmasq-china-list
           sparse-checkout-cone-mode: true
+
+      # ipverse pinned data (incl. manifest .jsonl) lives in
+      # immutable Source Release assets r2, not in Git; extract
+      # over the sparse tree exactly as Database CI does.
+      - name: Download pinned ipverse Release assets (r2)
+        run: |
+          set -euo pipefail
+          for spec in "as-ip-blocks 40ffa5748c259b53601693136b2c0c2edeab875e" "as-metadata 9559136c58f952ffdb49409b60df0b61d646746a" "country-ip-blocks fb7e0ec0b31775074eb1c5c6e663561a657ce99c" "geo-ip-blocks 30183ebfa7696511c2cb0f0516def6d171176695"; do
+            set -- $spec
+            curl -fsSL --retry 3 -o "/tmp/$1-$2.tar.gz" "https://github.com/cn-wanmei/GeoSite-GeoIP-Source/releases/download/geoip-ipverse-$1-$2-r2/$1-$2.tar.gz"
+            tar -xzf "/tmp/$1-$2.tar.gz" -C source
+          done
+          df -h .
 
       - name: Verify pinned commits
         run: |

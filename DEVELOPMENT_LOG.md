@@ -673,3 +673,8 @@
 ### 后续安排
 1. 合并后 dispatch `rules-20270102-r3`，Raw 回验全量 china-list 与 geosite.dat。
 2. 回填 dist-manifest.json（scope/pins/计数/tag）、README 分发状态与本日志发布结果。
+
+### 回填（2027-01-02，首次 dispatch 失败与修复）
+- PR #26 已合并（合并提交 `ac15f8649a9c41ed08ce509004d20a1d18e7889c`；PR CI Run 53215048877 success，main push Run 53215100874 success）。
+- 首次 dispatch publish-dist `rules-20270102-r3` Run 53215185929 **failure**：snapshot 构建 china-list canonical 107,645 已验证通过，但 parse-ipverse 缺 `manifests/generated/geoip/ipverse/as-ip-blocks/40ffa574…jsonl`。根因：ipverse 数据已按存储策略迁至 Source 不可变 Release r2 资产，Git 树只留 summary JSON；Database `build-internal-snapshot.yml` 有「Download pinned ipverse Release assets (r2)」步骤，Rules publish-dist 双 pin 升级时未同步该步骤。失败发生在推送前，dist 分支（`8333f01`）/tag/Release 未动，r3 tag 仍空闲。
+- 修复：publish-dist sparse-checkout 去掉 `sources/geoip/ipverse`（与 Database 一致，只取 ipverse manifests + v2fly + felixonmars），新增同款 r2 Release 资产下载解压步骤（四产品 pin 与 Database 构建器一致，资产 URL 已逐一 HEAD 验证 200）。修复合并后重新 dispatch r3。
