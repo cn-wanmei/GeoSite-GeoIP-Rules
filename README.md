@@ -53,3 +53,12 @@ Egern 为正式支持目标。其规则语法、字段、文件格式和版本�
 - [ ] 正式 Raw 分发与公开导出未开启，须用户批准；当前无公开订阅地址。
 
 本地测试 40 tests OK（阶段 1 PR-6 合并时 39，收口修复 auxiliary manifest 兼容 +1，见 DEVELOPMENT_LOG）。Rules PR #3（internal 模式+适配层）合并 `c4d7db6`，CI Run 53127518153 success。
+
+## 阶段 3 内部适配（2027-01-01）
+
+- [x] 3.0 共享门禁层抽取（`tools/internal_snapshot.py`：snapshot_kind 白名单、能力矩阵、unsupported-report 勾稽、attribution sidecar），Egern 行为不变回归（3,433 YAML 与阶段 1 逐字节一致）。
+- [x] 3.1 Mihomo（钉版 v1.19.36）：classical YAML 主产物 + domain/ipcidr YAML/.mrs 派生，全量 7,684 文件/3,713,975 值，`mihomo -t` 真实解析。
+- [x] 3.2 sing-box（钉版 v1.14.13）：JSON version=1 + .srs，全量 5,130 文件/2,163,996 值，`sing-box check` + decompile 往返；ASN 224,661 unsupported-report；domain_suffix 不加前导点。
+- [x] 3.3 Egern 对齐共享层；官方未记载 *_set 集文件格式，保持 research 不标 native。
+- [x] Raw staging 设计演练（发布脚本默认拒绝）；全量独立复算对账、确定性双跑。详见 docs/STAGE3_INTERNAL_ADAPTERS.md。
+- [ ] 真机抽查、公开 Raw 分发与公开导出未开启，须用户批准；当前无公开订阅地址。

@@ -314,3 +314,55 @@
 ### 后续安排
 1. Egern App 真机导入抽查需用户配合，完成前状态保持 research。
 2. 阶段 3 Mihomo/sing-box 适配与公开 Raw 分发（须用户批准公开导出后）；全程 sing 数据保持 review 隔离。
+
+## 2027-01-01：阶段 3 内部适配（3.0 共享层 / 3.1 Mihomo / 3.2 sing-box / 3.3 Egern / Raw 设计）
+
+### 推进详情
+- 前置：本地克隆滞后已核对——远端 main `7461a37`（PR #5 LICENSE 合并），以与远端一致的工作副本为基线；Database 远端 main `30fa46e`。底线不变：公开导出关闭、sing review 隔离（renderer 只消费 approved 基础 snapshot，合并 snapshot 负例拒绝）、明细不入公开树、Raw 只设计不公开。
+- 官方文档检阅（硬性依据，检阅日期 2027-01-01，详见 docs/STAGE3_INTERNAL_ADAPTERS.md）：Mihomo 钉版 v1.19.36（2026-12-24），官方 https://wiki.metacubex.one/en/config/rule-providers/ 、/content/ 、/rules/ 、/handbook/syntax/ 、/general/ 、/dns/ 与 https://github.com/MetaCubeX/mihomo/releases ；sing-box 钉版 v1.14.13（2026-12-31，beta 1.15 不作基线），官方 https://sing-box.sagernet.org/configuration/rule-set/ 、/headless-rule/ 、/changelog/ 、/migration/ 、/deprecated/ 与 https://github.com/SagerNet/sing-box/tags ；Egern App 2.22.0（2026-12-11），官方 https://www.egernapp.com/docs/configuration/rules/ 、/example/ 、/dns/ 。关键结论：sing-box domain_suffix 不加前导点、headless 无 ASN 字段、download_detour 1.14 弃用改 http_client；Mihomo mrs 仅 domain/ipcidr、IP-ASN 依赖 ASN mmdb、path 限 HomeDir；Egern 官方未记载 *_set 集文件格式，保持 research 不标 native。
+- 3.0 共享门禁层抽取 `tools/internal_snapshot.py`：manifest 校验（snapshot_kind 白名单仅 internal-production，合并 geosite-merged-internal 显式拒绝）、来源白名单（v2fly MIT + ipverse CC0-1.0 approved，sing 不在白名单）、data_file sha256/size/record_count 对账、source_file_id 引用完整性、中立 IR、能力矩阵（native/derived-lossy/unsupported-report/unsupported-reject，Egern research-native）、unsupported-report 勾稽（输入=渲染+excluded+unsupported，不平失败）、attribution sidecar（出现 sing 即失败）、原子写 internal/<client>/。Egern renderer 改消费共享层，行为不变回归：全量 3,433 YAML 与阶段 1 逐文件 sha256 一致。
+- 3.1 Mihomo `tools/build_internal_clients.py`：classical YAML 主产物（DOMAIN/DOMAIN-SUFFIX/DOMAIN-KEYWORD/DOMAIN-REGEX 引号转义/IP-CIDR/IP-CIDR6 逐行 no-resolve/IP-ASN，attribution 头注释）+ domain/ipcidr YAML 与 .mrs 派生（lossy 登记，keyword/regex 不入 mrs、ipcidr no-resolve 等价未证实登记语义差）。工具钉版校验，版本不符拒绝。
+- 3.2 sing-box：JSON version=1（domain_suffix 无前导点，域名/IP 分 rule 对象）+ .srs 编译；ASN 224,661 条 unsupported-report 不出文件；attribution sidecar。
+- 3.3 Egern 对齐共享层与能力矩阵，YAML 字节不变，attribution/unsupported 走 sidecar，research 不标 native。
+- Raw staging 设计演练 `tools/stage_raw.py`：internal/raw-staging 稳定路径/manifest/checksums/versions 保留 3 版/CURRENT 回滚指针；publish 在 INTERNAL_ONLY/public_export=false 时默认拒绝（全量演练 16,250 文件，publish 拒绝、rollback 成功）。只设计不公开，引用模板 example.invalid 占位。
+- 独立对账 `tools/reconcile_internal_products.py`：不复用 renderer 分组代码，从 snapshot 原始记录独立复算逐 namespace×matcher 值集合与三客户端产物精确比较 + unsupported 勾稽复核。
+
+### 当前进度（全量内部产物，build_id 20270101-4e4359531611fc91，不公开）
+- 输入 1,823,899 记录；excluded asn-origin-prefix 528,156、country-metadata 491。
+- Mihomo：7,684 文件/3,713,975 值（classical 2,567、domain YAML/.mrs 各 2,066、ipcidr YAML/.mrs 各 491），渲染记录 1,295,252、unsupported 0、derived-lossy 登记 1,020 项；独立复算核 1,306,659 值精确相等。
+- sing-box：5,130 文件/2,163,996 值（JSON/.srs 各 2,565），渲染 1,070,591、unsupported ASN 224,661，勾稽 1,070,591+224,661+528,647=1,823,899；独立复算核 1,081,998 值精确相等。
+- Egern：3,433 YAML/1,306,659 值，与阶段 1 逐字节一致，research。
+- 确定性双跑：三客户端 16,278 文件（geosite.dat 纳入后 Mihomo 双跑 7,695 文件）逐文件 sha256 一致（含 .mrs/.srs）。
+- 合并 snapshot 负例：builder 以 snapshot_kind 白名单拒绝（exit 2），无产物写出；attribution 无 sing。
+
+### 真实解析测试（本地执行，CI 不覆盖二进制）
+- 工具获取：官方 GitHub release 下载固定版本。Mihomo v1.19.36 `mihomo-linux-amd64-v1.19.36.gz` sha256 `05b3d60ccfd828ce62f5b70e1e24f15b8e4cda312e4795d82775ed3ce0c0ffcf`，二进制 sha256 `63e07c9ba9de49c6f5433bfeb4690a4b79e7542f1c8f50f14d708b3399fbeff9`；sing-box v1.14.13 `sing-box-1.14.13-linux-amd64.tar.gz` sha256 `330664c1c5e10594ca2800a92365459afff3edaf1fae23d8231704f9c136bdb6`，二进制 sha256 `c6b9612fd7c51d0933604ed0d02c063bba9fa98e6cac665a82f64d5424b26751`。
+- Mihomo `mihomo -t` 引用 classical/domain-.mrs/ipcidr-.mrs/IP-ASN/变体样本通过；API 条目数 google classical 1,159、domain.mrs 1,157、CN classical/ipcidr.mrs 各 7,550、变体 1；IP-ASN 无 ASN.mmdb 时 ruleCount=0 并尝试下载（语义落差已登记，引用须声明依赖客户端 ASN 库）；全部 163 唯一 domain_regex（含逗号量词）classical -t 通过；RULE-SET no-resolve 引用行被接受（官方未明示，仍登记语义差）。
+- sing-box `sing-box check` 引用 local JSON/.srs 通过；全部 2,565 .srs decompile 往返：2,554 值集合精确相等，11 文件共 163 个 domain 值被编译器消除，逐项验证均被同文件 domain_suffix 父域覆盖，语义等价、无 unexplained 差异；163 唯一 regex compile 全过；version=1 在 v1.14.13 可读，旧版可读性未测不宣称。
+
+### Mihomo 混合方案评估（用户提出，待用户决策，不改公开范围）
+- 事实：原生 `GEOSITE,google,PROXY` 依赖编译 geosite.dat 经 geox-url.geosite 加载；`geosite:xxx` 是 DNS nameserver-policy 语法；原始文本列表不能被 mihomo 直接消费。官方依据（2027-01-01 查阅，v1.19.36）：https://wiki.metacubex.one/en/config/general/ 、/rules/ 、/dns/ 。
+- 混合方案：编译 geosite.dat（全部批准类别）+ 每服务 MRS/YAML rule-provider（Database canonical 生成，现有产物）+ 原始文本只作透明镜像不作分发；不得绕过 Database 合并与许可证门禁，sing review 不入 dat/产物/镜像。
+- 可行性探针（内部样本）：v2fly/domain-list-community 官方生成器钉上游 commit `a54b319844636541ebe75d7b0d35cf390cd631a6`（源码包 sha256 `c0709257f623d5ff04ad9ceb7de8b978ec82fc14f45f08da9064c8c61f0da500`），`go run ./ --datapath=<custom>` 编译样本 geosite.dat 成功（111 字节，sha256 `c90624338051c3041cbd614178ec1c651a3240062993a5fb159fc401f370b55f`）；mihomo -t 加载 GEOSITE,google records=4、google@cn records=1、nameserver-policy geosite:cn records=1。负例：纯文本命名 geosite.dat 被拒（proto 解析失败）且内核删除后尝试从默认 geox-url 下载第三方 dat——采用时必须钉 geox-url 自有地址并明确 geo-auto-update 策略，防静默换数据面。
+- 推荐分两步：先 internal 编译 dat + 真实解析/对账（datdump 反编译复算、双跑确定性、样本命中、与 rule-provider 一致性），公开时与 rule-provider 同批批准。待决策：是否纳入 dat（geoip.dat 默认不做，注册国家不得冒充 GEOIP）、类别范围与命名、分发承载与 geox-url、更新策略、文本镜像公开范围。详见 docs/STAGE3_INTERNAL_ADAPTERS.md 混合方案评估节。
+
+### 是否成功、失败与修复
+- 本次推进成功：3.0–3.3 + Raw 设计演练 + 全量对账/双跑/真实解析均完成（见上）。
+- 失败与修复：① regex 全量探针首跑 163 条全失败，根因探针配置 flow-style rules 写法错误而非 regex 本身，改 block-style 后全过——记录以免误判正则方言。② 合并 snapshot 首测拒绝理由为缺字段而非 snapshot_kind，将白名单检查前置使拒绝显式可审计。③ Mihomo unsupported 汇总初版把派生层 ASN 条目计入主产物 unsupported（224,661），加 derived_scope 标记后主口径为 0、派生登记保留。
+- 遗留阻塞（如实）：Database 子集 19 项+LICENSE PR 审批超时未 push（远端 main 仍 30fa46e，内部批准与 snapshot 已生效）；Snapshot CI Workflows 403 未解决（snapshot 构建与二进制真实解析仅本地验证，CI 不覆盖，不得宣称 CI 通过）；真机抽查未做（Egern 2.22.0/Mihomo GUI/sing-box App，用户配合），未做不标 tested。
+
+### 测试结果
+- 本地：`python -m unittest discover -s tests` 48 tests OK（原 40 + 阶段 3 新增 8：映射/勾稽/合并负例/review 来源拒绝/Raw 拒绝/工具版本门禁等），Python 3.12.3。
+- 全量生成/独立复算/确定性双跑/真实解析：见上，零 unexplained 偏差。
+- CI：本 PR 含 tools/tests/docs 变更，以 PR checks 为准；提交 SHA 以 PR head 为准，合并后下一次记录回填核对。未完成 CI 前不宣称 CI 通过。
+
+### 后续安排
+1. 用户决策：geosite.dat 混合方案是否纳入、asn-origin-prefix 继续 excluded 是否维持、Raw 承载方式、真机清单与时间。
+2. 真机抽查（Egern/Mihomo GUI/sing-box App）完成前 Egern research、三客户端不标 tested；公开导出须单独批准。
+3. Snapshot CI 403 处置（补 workflows 权限或用户豁免记录）；Database PR 审批后重试 push。
+
+### 补充：Mihomo 混合方案决策与 geosite.dat 内部实现（2027-01-01）
+- 用户决策采用混合方案：编译 geosite.dat（全部批准类别，geox-url 加载）+ 每服务 MRS/YAML rule-provider（Database canonical 生成，Rules Raw 准备）；原始文本只作透明镜像不作分发。公开导出仍关闭，sing review 不入产物。
+- 实现 `tools/geosite_dat.py` 确定性 protobuf 编码器（GeoSiteList schema，与 v2fly 官方生成器钉 commit `a54b3198…` 样本解码语义一致）；Mihomo 产物新增 `geosite.dat`（1,572 类别/122,085 条，2,594,018 字节，sha256 `f6e72015f52c248ebf1dde2880009abe647279c01cf5ffb46361e6878d23cb79`）+ `geosite.dat.sha256sum` + `mirror/geosite-plain.txt`（透明镜像，122,085 行）。Mihomo 全量更新为 7,684 文件/3,713,975 值，双跑 7,695 文件（含 sidecar）逐文件 sha256 一致。
+- 独立解码对账：dat 解码 1,572 类别/122,085 条与 canonical 独立复算逐项精确相等。
+- 真实解析：mihomo v1.19.36 `-t` 经 `geox-url.geosite` 本地 HTTP 文件加载全量 dat 成功（file:// 协议不支持，实测拒绝；本地 HTTP 下载后 GeoSite.dat sha 与产物一致），GEOSITE,google records=1,159、GEOSITE,cn records=8,887、GEOSITE,geolocation-!cn records=26,187、nameserver-policy geosite:cn records=8,887。本地测试更新为 49 tests OK。

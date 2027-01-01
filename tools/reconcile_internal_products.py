@@ -1,0 +1,212 @@
+#!/usr/bin/env python3
+"""Independent reconciliation of internal client products (stage 3.5).
+
+Recomputes expected per-namespace matcher value sets directly from the
+snapshot record files (not reusing renderer grouping code) and compares
+them exactly against the Mihomo classical YAML, sing-box JSON and
+Egern YAML products, plus unsupported-report accounting. Binary
+products (.mrs/.srs) are verified by the pinned client tools
+separately (mihomo -t / sing-box decompile); this script checks their
+manifest registration and counts.
+"""
+from __future__ import annotations
+import argparse
+import json
+import sys
+from collections import Counter, defaultdict
+from pathlib import Path
+from typing import Any
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from internal_snapshot import load_internal_manifest  # noqa: E402
+
+
+def expected_sets(manifest: dict[str, Any], root: Path):
+    grouped: dict[tuple[str, str], set[str]] = defaultdict(set)
+    excluded: Counter = Counter()
+    total = 0
+    for entry in manifest["data_files"]:
+        if entry["role"] not in ("geosite-canonical",) and \
+                not entry["path"].endswith(".records.jsonl"):
+            continue
+        with (root / entry["path"]).open(encoding="utf-8") as fh:
+            for line in fh:
+                if not line.strip():
+                    continue
+                record = json.loads(line)
+                total += 1
+                semantics = record.get("semantics")
+                if semantics == "asn-origin-prefix":
+                    excluded["asn-origin-prefix"] += 1
+                    continue
+                if record.get("dataset_kind") == "country-metadata":
+                    excluded["country-metadata"] += 1
+                    continue
+                if record["dataset_kind"] == "geosite":
+                    namespace = f"geosite/{record['target_label']}"
+                    attrs = sorted(set(record.get("rule_attributes") or []))
+                    placements = [namespace]
+                    if attrs:
+                        placements.append(namespace + "@" + "+".join(attrs))
+                    for ns in placements:
+                        grouped[(ns, record["matcher_type"])].add(
+                            record["matcher_value"])
+                elif record["dataset_kind"] == "ip-prefix":
+                    base = ("rir-country" if semantics == "rir-delegated-country"
+                            else "network-registration-country")
+                    grouped[(f"{base}/{record['country_code']}",
+                             f"ip_cidr{record['address_family']}")].add(
+                                 record["prefix"])
+                elif record["dataset_kind"] == "asn-metadata":
+                    ns = ("asn-registration"
+                          if semantics == "asn-registration-metadata"
+                          else "asn-origin-metadata")
+                    grouped[(ns, "asn")].add(str(record["asn"]))
+                else:
+                    raise ValueError(f"unexpected record {record['dataset_kind']}")
+    return grouped, excluded, total
+
+
+def _yaml_payload(path: Path) -> list[str]:
+    values = []
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line.startswith("  - "):
+            raw = line[4:]
+            values.append(json.loads(raw) if raw.startswith('"') else raw)
+    return values
+
+
+_MIHOMO_REVERSE = {"DOMAIN": "domain", "DOMAIN-SUFFIX": "domain_suffix",
+                   "DOMAIN-KEYWORD": "domain_keyword",
+                   "DOMAIN-REGEX": "domain_regex", "IP-CIDR": "ip_cidr4",
+                   "IP-CIDR6": "ip_cidr6", "IP-ASN": "asn"}
+
+
+def check_mihomo(client_dir: Path, expected) -> int:
+    checked = 0
+    namespaces = sorted({ns for ns, _ in expected})
+    for namespace in namespaces:
+        path = client_dir / f"{namespace}.yaml"
+        if not path.is_file():
+            raise ValueError(f"mihomo classical missing: {namespace}")
+        actual: dict[str, set[str]] = defaultdict(set)
+        for line in _yaml_payload(path):
+            rule, _, rest = line.partition(",")
+            matcher = _MIHOMO_REVERSE[rule]
+            value = rest
+            if matcher in ("ip_cidr4", "ip_cidr6"):
+                if not value.endswith(",no-resolve"):
+                    raise ValueError(f"mihomo CIDR without no-resolve: {line}")
+                value = value[: -len(",no-resolve")]
+            actual[matcher].add(value)
+        for matcher in _MIHOMO_REVERSE.values():
+            if actual.get(matcher, set()) != expected.get((namespace, matcher), set()):
+                raise ValueError(
+                    f"mihomo mismatch {namespace} {matcher}: "
+                    f"product {len(actual.get(matcher, set()))} vs "
+                    f"expected {len(expected.get((namespace, matcher), set()))}")
+            checked += len(actual.get(matcher, set()))
+    return checked
+
+
+def check_sing_box(client_dir: Path, expected) -> int:
+    checked = 0
+    for namespace in sorted({ns for ns, _ in expected}):
+        if expected.get((namespace, "asn")):
+            if (client_dir / f"{namespace}.json").exists():
+                raise ValueError(f"sing-box ASN file must not exist: {namespace}")
+            continue
+        doc = json.loads((client_dir / f"{namespace}.json")
+                         .read_text(encoding="utf-8"))
+        if doc.get("version") != 1:
+            raise ValueError(f"sing-box version != 1: {namespace}")
+        actual: dict[str, set[str]] = defaultdict(set)
+        for rule in doc["rules"]:
+            for matcher, values in rule.items():
+                if matcher == "ip_cidr":
+                    for value in values:
+                        actual["ip_cidr6" if ":" in value else "ip_cidr4"].add(value)
+                else:
+                    if matcher == "domain_suffix" and any(
+                            v.startswith(".") for v in values):
+                        raise ValueError(
+                            f"sing-box domain_suffix leading dot: {namespace}")
+                    actual[matcher].update(values)
+        for matcher in ("domain", "domain_suffix", "domain_keyword",
+                        "domain_regex", "ip_cidr4", "ip_cidr6"):
+            if actual.get(matcher, set()) != expected.get((namespace, matcher), set()):
+                raise ValueError(f"sing-box mismatch {namespace} {matcher}")
+            checked += len(actual.get(matcher, set()))
+    return checked
+
+
+_EGERN_REVERSE = {"domain_set": "domain", "domain_suffix_set": "domain_suffix",
+                  "domain_keyword_set": "domain_keyword",
+                  "domain_regex_set": "domain_regex",
+                  "ip_cidr_set": "ip_cidr4", "ip_cidr6_set": "ip_cidr6",
+                  "asn_set": "asn"}
+
+
+def check_egern(client_dir: Path, expected) -> int:
+    checked = 0
+    for (namespace, matcher), values in sorted(expected.items()):
+        field = {v: k for k, v in _EGERN_REVERSE.items()}[matcher]
+        path = client_dir / f"{namespace}.{field}.yaml"
+        if not path.is_file():
+            raise ValueError(f"egern missing: {path}")
+        actual = set(_yaml_payload(path))
+        wanted = {f"AS{v}" if matcher == "asn" else v for v in values}
+        if actual != wanted:
+            raise ValueError(f"egern mismatch {namespace} {matcher}")
+        checked += len(actual)
+    return checked
+
+
+def reconcile(manifest_path: Path, internal_root: Path,
+              snapshot_root: Path | None = None) -> dict[str, Any]:
+    manifest, _sources, _raw = load_internal_manifest(manifest_path)
+    root = snapshot_root if snapshot_root is not None else manifest_path.parent
+    expected, excluded, total = expected_sets(manifest, root)
+    result: dict[str, Any] = {"input_records": total,
+                              "excluded": dict(excluded)}
+    for client, checker in (("mihomo", check_mihomo),
+                            ("sing-box", check_sing_box),
+                            ("egern", check_egern)):
+        client_dir = internal_root / client
+        result[client] = {"values_checked": checker(client_dir, expected)}
+        report = json.loads((client_dir / "unsupported-report.json")
+                            .read_text(encoding="utf-8"))
+        acc = report["accounting"]
+        if acc["input_records"] != total or \
+                acc["rendered_records"] + acc["unsupported_records"] \
+                + acc["excluded_records"] != total:
+            raise ValueError(f"{client} accounting does not reconcile: {acc}")
+        result[client]["accounting"] = acc
+        product = json.loads((client_dir / "product-manifest.json")
+                             .read_text(encoding="utf-8"))
+        if product.get("public_export") is not False:
+            raise ValueError(f"{client} product is not internal-only")
+        result[client]["file_count"] = product["file_count"]
+        result[client]["total_values"] = product["total_values"]
+    return result
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--snapshot-manifest", type=Path, required=True)
+    parser.add_argument("--snapshot-root", type=Path, default=None)
+    parser.add_argument("--internal-root", type=Path, required=True,
+                        help="<output>/internal with client product trees")
+    args = parser.parse_args(argv)
+    print(json.dumps(reconcile(args.snapshot_manifest, args.internal_root,
+                               snapshot_root=args.snapshot_root),
+                     ensure_ascii=False, indent=2, sort_keys=True))
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main())
+    except Exception as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        raise SystemExit(2)
