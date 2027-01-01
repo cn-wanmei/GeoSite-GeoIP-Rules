@@ -208,3 +208,31 @@
 2. 修正 README 测试数为实测 16；补 .gitignore；Actions pin SHA；根目录 LICENSE 待用户决策。
 3. 后续依次适配 Mihomo、sing-box 等客户端；Egern 等 iOS 客户端需用户配合真机导入验证后才能标记 tested。
 4. 正式 Raw 分发与公开导出须经用户批准后开启。
+
+## 2027-01-01：阶段 1 PR-5 Egern renderer 语义修复
+
+### 推进详情
+- 阶段 1 客户端选型：优先复用已有 Egern renderer（官方格式已核验、注册国家与真实 GeoIP 语义隔离已实现），Mihomo 留待阶段 3，避免重复投入。
+- 修复 renderer 拍平缺陷：geosite 命名空间由恒定 `geosite` 改为 `geosite/<target_label>`，1,572 个 label 不再合并；`rule_attributes` 非空记录另生成 `geosite/<label>@<attrs>` 变体文件且同时进入 base label 文件（变体为子集，与 v2fly `geosite:<label>@<attr>` 选择语义对应）。
+- `label_attribute/logical_context/invert` 非空时失败关闭（v2fly-only 输入恒为空，sing 引入时再设计），不静默丢弃语义。
+- asn-metadata 按 semantics 分流：`asn-registration` 与 `asn-origin-metadata` 分开成文件，不再混杂。
+- 补校验：CIDR 必须为规范网络地址（strict）且与 address_family 一致；注册国家 country_code 必须为 ISO alpha-2；label/attribute 字符集校验（含 `!cn` 类 label 原样保留）。
+- 输入改流式逐行读取；输出逐文件临时文件 + 原子替换，避免半成品。
+- 公开门禁不变：`require_publishable` 仍要求 public_export_allowed=true 且 license_status=approved；内部模式在后续 PR 单独实现，不削弱公开路径。
+
+### 当前进度
+- 阶段 0 基线与三仓库接管日志 PR #1 已合并；Database 阶段 1 PR-1（canonicalize v2fly-only）已提交。
+- 本 PR 为 Rules 阶段 1 PR-5；尚未接入真实 Database snapshot，未生成公开产物，未做 Egern App 真机实测。
+
+### 是否成功、失败与修复
+- 本次推进成功：本地全套测试通过（见下）。
+- 失败记录：无新增失败。设计审查发现的既有缺陷（label 拍平、attribute 忽略、asn 语义混杂、CIDR/country 校验不足、非原子写）已在本 PR 修复并有回归测试。
+
+### 测试结果
+- 本地：`python -m unittest discover -s tests`，21 tests OK（原 16 + 新增 5），Python 3.12.3。
+- CI：以本 PR checks 为准；合并后在下一次记录回填核对。提交 SHA 以 PR head 为准。
+
+### 后续安排
+1. PR-6：internal 模式门禁 + snapshot 适配层（manifest 校验、来源白名单、INTERNAL_ONLY 隔离），接入 Database 内部 snapshot 全量生成并对账。
+2. asn-origin-prefix 逐 ASN 文件约 19 万个，阶段 1 不生成，完整保留在 snapshot 并登记 excluded，阶段 3 决策呈现方式。
+3. Egern App 真机导入抽查需用户配合；正式 Raw 分发与公开导出须用户批准。
