@@ -35,3 +35,6 @@ GitHub Raw 作为直接文件分发入口，不依赖 GitHub Pages 或第三方 
 已新增 schemas/attribution-manifest.schema.json 与 tools/generate_attribution.py。生成器从逐义务证据输入生成 ATTRIBUTION.md 和 attribution.json；遇到 pending/blocked、缺失 evidence_ref 或目标产物不匹配时失败关闭。
 
 当前生成器的 CI 输入是合成 fixture，不是正式 Database snapshot。生成 sidecar 不等于已在各客户端文件或 Web 页面完成署名。Egern 与其他客户端必须在适配器阶段分别注入并验证。
+## 当前状态（2027-01-02）
+
+公开导出与 Raw 分发保持关闭，尚无任何正式产物或订阅地址，上文地址仅为模板。开启分发须用户单独批准，并先完成真机抽查、attribution 逐格式验证与许可证门禁；上游内部合并 snapshot（190,553 条，public_export=false）不构成发布许可。

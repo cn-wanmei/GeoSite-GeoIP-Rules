@@ -43,3 +43,7 @@
 ## iOS 深化补充（2027-01-02）
 
 - Surge/Loon 按最新官方文档复核先行（Surge iOS 6.1.1/Mac 6.13.1、Loon 3.5.5，链接与检阅日期见 docs/IOS_ADAPTER_DEEPENING.md）：Surge DOMAIN-SET 派生产物 2,066 文件/133,067 值（裸行=精确、前导点=后缀，路径与 RULE-SET 分离，keyword/regex/IP/ASN derived-lossy 登记不静默删除，extended-matching 永不生成）；四 .list 客户端行形态 fail-closed 校验；Loon 模板修正为官方示例形态。Shadowrocket（2.2.94，无官方公开语法文档）/Quantumult X（1.9.1，官方样本）维持 research，边界见深化文档。主产物勾稽与阶段 4 逐数一致，独立复算含派生集精确相等；公开导出未开启，真机未做不标 tested。
+
+## 当前状态补充（2027-01-02）
+
+上游 Database mapping active 1,987、pending 45，内部合并 snapshot 190,553 条（public_export=false、sing license_status=review）；本仓库九客户端内部产物仍只消费 approved 基础 snapshot，合并 snapshot 未放行。阶段 3/4 适配与 iOS 深化均已完成内部全量对账（见 README 当前状态）；未真机抽查的客户端保持 research。根目录 MIT LICENSE 仅覆盖自有代码/文档。公开导出与 Raw 分发关闭，无订阅地址。
