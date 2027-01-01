@@ -176,3 +176,35 @@
 - 新增 8 项 Egern 回归测试，覆盖 exact/suffix 不混淆、注册国家与 GeoIP 分离、true geolocation、ASN、审批门禁、稳定输出、不同语义命名空间。
 - Run 53119989265 completed/success，Rules 总测试 15/15（7 attribution + 8 Egern）。
 - 当前只完成 renderer 和合成 fixture；未接入真实 Database canonical snapshot，未做 Egern App 版本实测，未生成正式 Raw 产物。
+
+## 2027-01-01：妙思正式接管与阶段 0 基线记录（Rules）
+
+### 授权与分工
+- 用户已确认妙思拥有三仓库完整权限并完全接手 GeoSite-GeoIP-Source、GeoSite-GeoIP-Database、GeoSite-GeoIP-Rules，负责日常维护、修复错误与保证项目运行稳定。
+- 妙思负责工程执行与总协调；ChatGPT 在阶段门禁、许可证等关键节点独立审查；用户保留许可证风险、批量审批策略、存储迁移、客户端优先级与正式公开发布决策。
+- 底线不变：review/restricted 数据不得进入公开分发；技术规则相同不代表许可证允许合并；RIR 注册国家不得冒充真实 IP 地理位置；未经用户批准不得开启公开导出；不得自动批量批准 pending mapping；构建失败保留上一版有效产物。
+- 所有修改走独立分支与 PR，不直接推送 main。
+
+### 开发文档规范
+- 每次推进必须在本文件用中文详细记录：推进详情、当前进度、是否成功、失败原因与修复方法、后续安排，并附测试结果、提交 SHA 与 CI 记录。
+- 状态结论以最新实测为准；旧结论被推翻时必须明确标注作废，不得让新旧数字并存而不说明。
+
+### 当前进度（阶段 0 实测）
+- 基线 HEAD：`3f7cb15f2b490b088b5a5a201973b96ce4f47dcf`（main，工作区干净，跟踪文件 19，workflows 1）。
+- 已有资产：attribution 生成器与 Egern 原生 YAML renderer（含注册国家与真实 GeoIP 语义隔离、fail-closed 审批门禁）。
+- 实测 16 tests 全部通过；README 声称 15/15，文档滞后 1 个用例，列入修复清单。
+- 未完成：真实 Database snapshot 接入、客户端实测、正式 Raw 分发；当前无公开产物，阶段 1 产物先不公开。
+
+### 本次推进详情
+- 完成接管计划、阶段 0 本地实测与关键计数核对；本 PR 追加本接管记录，作为写入权限验证的第一步。
+
+- 本次推进是否成功：接管记录与阶段 0 基线核验成功；本 PR 仅追加开发文档，不修改代码与数据，不开启公开导出。
+- 失败与修复：本次无新增失败。已知问题与修复安排见下文“后续安排”；后续每次失败必须在此记录根因、修复提交与复验结果，未复验不得宣称成功。
+- 测试结果：阶段 0 本地实测三仓库合计 270 tests 全部通过（Source 136、Database 118、Rules 16；Python 3.12.3，`python -m unittest discover -s tests`，venv 位于仓库外）。测试以 fixture 为主，全量数据路径仍需阶段 1 对账复现。
+- 提交与 CI：基线 HEAD 见下文；本 PR 的提交 SHA 与 CI 结果以 PR 页面为准，合并后在下一次推进记录中回填核对。
+
+### 后续安排
+1. 阶段 1：接入 Database 内部 snapshot（仅 v2fly + ipverse，public_export=false），优先复用已有 Egern renderer 打通一种客户端格式；内部模式不得削弱公开门禁，设计理由与语义测试一并记录。
+2. 修正 README 测试数为实测 16；补 .gitignore；Actions pin SHA；根目录 LICENSE 待用户决策。
+3. 后续依次适配 Mihomo、sing-box 等客户端；Egern 等 iOS 客户端需用户配合真机导入验证后才能标记 tested。
+4. 正式 Raw 分发与公开导出须经用户批准后开启。
