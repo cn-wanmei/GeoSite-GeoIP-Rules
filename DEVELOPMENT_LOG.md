@@ -576,3 +576,26 @@
 - 规模与计数：19,140 文件 / 98,216,235 字节；各客户端规则文件与值与本地门禁构建完全一致（mihomo 6,922/1,400,846，sing-box 4,624/768,486，egern 2,936/511,125，surge 2,313/510,700，loon 2,313/510,700，v2ray/xray 各 1/122,085），总体积差 +117 字节为 manifest tag/branch 字段与根 README tag 行。manifest.json SHA-256 `527cc395558c95c86ccf0f475f18904bef633c1d541fd51ff45c8e88ff0b31a0`，与 sha256sums.txt 登记一致；main `dist-manifest.json` 已回填实际值。
 - 发布后回验：verify_raw.py --ref rules-20270102 抽样 60 文件（seed 20270102，含 catalog/manifest/geosite.dat 与各客户端样本）60 ok / 0 failed；dist 分支 Raw 示例 google.yaml 哈希与 sha256sums 一致。回验中 --from-sha256sums 直拉 2MB sums 文件曾超时，改用同内容本地 sums 文件（manifest 哈希已核对）完成抽样，结论不变。
 - 后续：周更 schedule 自动发布（pin 不变时新日期 tag 重发同一数据）；pin/钉版升级走 PR；Shadowrocket/QX、Surge DOMAIN-SET、真机抽查维持既定后续。
+
+## 2027-01-02：Egern 分发文件核查（geolocation-cn / geolocation-not-cn domain-regex-set）
+
+### 推进详情
+- 用户指出 dist 分支 `egern/geosite/domain-regex-set/geolocation-cn.yaml`（3 条正则、疑似条目间有空行）可能有错，并补充 `geolocation-not-cn.yaml` 中 awsdns-cn 两条与 cn 重复的问题。逐项核查结论：规则文件本身无错，不改 renderer、不重新分发；核查中发现并修复两处附带问题（见下）。
+- 空行：不存在。远端 dist 文件 148 字节、4 行，SHA-256 `455120f8…` 与本地构建及已发布 sha256sums 登记一致，逐字节无空行（空行系网页抓取渲染假象）。全量校验 egern 2,936 个 YAML / 511,125 值（domain-set 421/11,929、domain-suffix-set 1,976/121,138、domain-regex-set 68/425、ip-cidr-set 238/180,602、ip-cidr6-set 232/70,149、asn-set 1/126,882）：全部 YAML 可解析、键名与目录对应（domain_regex_set 等）、值均为字符串、无重复、无空行、文件尾单换行；425 条正则全部可编译（Python re；Egern 引擎官方仅 DNS 页记载 PCRE2，路由/集内未明示，仍 research）。本地构建 egern 规则文件与已发布 sha256sums 逐文件一致（仅 README/RULESETS/unsupported-report 三个元数据文件因构建时间不同）。
+- 转义：文件双引号内 `\\.` 经 YAML 解析后为 `\.`，与 canonical matcher_value 及上游 v2fly 原始 `regexp:` 行逐字相等；全量 163 个唯一正则值与 canonical 唯一集精确相等，无双反斜杠残留。
+- 计数勾稽：canonical（build_id 20270101-4e4359531611fc91）geolocation-cn = domain 69 + domain_suffix 8,784 + domain_regex 3 = 8,856，与 egern 三个对应 set 文件逐值相等（无 keyword matcher，canonical 全量仅 domain/domain_suffix/domain_regex 三类）；geolocation-!cn = 1,445（记录 1,448，去重 3）+ 24,581 + 158 = 26,184，逐值相等。not-cn 文件 159 行为 158 条正则 + 1 行表头。
+- awsdns-cn 重复系上游数据语义，非展开错误：v2fly 固定 commit a54b3198 原始文件核对，`geolocation-cn:137 include:aws-cn`；`geolocation-!cn:275 include:category-companies`（无属性过滤）-> amazon（include:aws）-> aws（首行 include:aws-cn）-> aws-cn 两条 `regexp:…awsdns-cn… @cn`。include 无 `@!cn` 过滤时 @cn 规则照常进入 !cn 集，与上游 geosite.dat 语义一致。cn 与 !cn 交集：domain 23、domain_suffix 62、domain_regex 2（即 awsdns-cn 两条）；!cn 内带 @cn 属性记录 1,130 条。如需改变须改上游或另行决策做属性过滤（会偏离 v2fly 语义），本次不改。
+- 附带修复 1（计数）：`tools/build_dist.py` 对每客户端每 label 计数取单文件 max，egern 按 matcher 拆文件被低估（catalog/README/RULESETS 中 geolocation-cn 记 8,784 而非 8,856，rir cn 记 5,516 而非 7,550），且 README 常用表链接指向排序首个文件（3 条的 domain-regex-set）与计数不对应。改为 egern 求和（拆分文件互斥）、其余客户端维持 max（多格式重复），README 常用表 egern 行列出全部拆分文件链接；新增 4 项回归测试（AggregateClientValuesTest）。规则文件内容不变，下次分发（周更 schedule）生效，不为此单独重发/tag，避免全量哈希 churn。
+- 附带修复 2（文档证据等级）：`docs/EGERN_FORMAT_SPEC.md` 标题与 §2 称「官方文档核验/官方规则集类型」，与 2027-01-01 官方检阅及 2027-01-02 复查结论矛盾（官方只记载主配置 domain_regex 与 rule_set 引用，未记载 *_set 文件格式）。已改标 research/社区样本格式并写明证据等级，同步修正 §7 过期状态（公开分发已开启首批）。
+
+### 当前进度 / 是否成功
+- 核查完成，结论为分发规则文件无错；计数与文档修复随本 PR 提交，PR 号、CI run、合并 SHA 待合并后回填，不预先宣称 CI 通过。
+- 本地未运行仓库测试（执行环境限制），回归以 PR CI 为准；新增测试逻辑已用真实计数（69/8,784/3、5,516/2,034）核对预期值。
+
+### 失败与修复
+- 无失败。空行与重复正则均证伪为数据/渲染问题，证据如上。
+
+### 后续安排
+1. 周更 publish-dist 自动带上计数/README 修复；如用户希望立即生效，可单独 dispatch 新 tag 重发（规则文件哈希不变，仅 catalog/README/RULESETS/manifest 变化）。
+2. Egern 真机系统矩阵（*_set 各字段、asn_set AS 前缀、ip-cidr 无 no_resolve 的默认行为、regex 引擎）仍待做，完成前保持 research。
+3. cn/!cn 属性过滤与否如需偏离上游语义，另行决策。

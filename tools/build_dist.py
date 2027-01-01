@@ -267,6 +267,29 @@ def category(base: str) -> str:
     return "services"
 
 
+def aggregate_client_values(records) -> dict:
+    """Per (type, label, client) rule count for catalog/README.
+
+    Most clients ship the same values in several formats (e.g. mihomo
+    classical + domain + mrs, sing-box json + srs), so the count is
+    the largest single file. Egern instead partitions one label by
+    matcher across disjoint *_set files (domain / domain_suffix /
+    domain_regex, ip_cidr / ip_cidr6), so its count is the sum;
+    taking the max understated e.g. geolocation-cn as 8,784 instead
+    of 8,856 and linked the 3-rule domain-regex-set file.
+    """
+    vals = {}
+    for record in records:
+        if record["label"] is None:
+            continue
+        key = (record["type"], record["label"], record["client"])
+        if record["client"] == "egern":
+            vals[key] = vals.get(key, 0) + record["values"]
+        else:
+            vals[key] = max(vals.get(key, 0), record["values"])
+    return vals
+
+
 def load_product_manifests(internal_dir: pathlib.Path, build_id: str):
     manifests = {}
     for client in CLIENTS:
@@ -388,14 +411,12 @@ def build(internal_dir: pathlib.Path, snapshot_manifest: pathlib.Path,
 
     # Catalog (index only, explicitly not a subscription).
     by_key = collections.defaultdict(lambda: collections.defaultdict(list))
-    vals = {}
     for record in records:
         if record["label"] is None:
             continue
         by_key[(record["type"], record["label"])][record["client"]].append(
             record["path"])
-        key = (record["type"], record["label"], record["client"])
-        vals[key] = max(vals.get(key, 0), record["values"])
+    vals = aggregate_client_values(records)
     for clients in by_key.values():
         for client in clients:
             clients[client] = sorted(clients[client])
@@ -668,17 +689,27 @@ in the catalog.
                 entry = geo_by_label.get(label)
                 if not entry or client not in entry["clients"]:
                     continue
+                # Egern partitions a label across *_set files; link
+                # every part so the row count matches the links.
+                paths = (entry["clients"][client] if client == "egern"
+                         else entry["clients"][client][:1])
+                urls = "<br>".join(f"`{RAW}/{p}`" for p in paths)
                 rows.append(
                     f"| geosite/{label} | "
                     f"{entry['client_rule_counts'].get(client, entry['rule_count'])} "
-                    f"| `{RAW}/{entry['clients'][client][0]}` |")
+                    f"| {urls} |")
             for cc in common_rir:
                 entry = rir_by_label.get(cc)
                 if not entry or client not in entry["clients"]:
                     continue
+                paths = (entry["clients"][client] if client == "egern"
+                         else entry["clients"][client][:1])
+                urls = "<br>".join(f"`{RAW}/{p}`" for p in paths)
+                count = (entry["client_rule_counts"].get(
+                    client, entry["rule_count"])
+                    if client == "egern" else entry["rule_count"])
                 rows.append(
-                    f"| rir-country/{cc} | {entry['rule_count']} | "
-                    f"`{RAW}/{entry['clients'][client][0]}` |")
+                    f"| rir-country/{cc} | {count} | {urls} |")
             if client in asn_clients:
                 rows.append(
                     f"| asn/asn-registration | "
