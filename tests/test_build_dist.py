@@ -159,6 +159,48 @@ class HeaderTest(unittest.TestCase):
                       out)
 
 
+class AggregateClientValuesTest(unittest.TestCase):
+    def record(self, client, values, label="geolocation-cn",
+               typ="geosite"):
+        return {"client": client, "type": typ, "label": label,
+                "values": values}
+
+    def test_egern_split_sets_are_summed(self):
+        # domain 69 + domain_suffix 8784 + domain_regex 3 = 8856,
+        # not the largest single *_set file (8784).
+        vals = build_dist.aggregate_client_values([
+            self.record("egern", 69),
+            self.record("egern", 8784),
+            self.record("egern", 3),
+        ])
+        self.assertEqual(
+            vals[("geosite", "geolocation-cn", "egern")], 8856)
+
+    def test_egern_rir_v4_v6_are_summed(self):
+        vals = build_dist.aggregate_client_values([
+            self.record("egern", 5516, label="cn", typ="rir-country"),
+            self.record("egern", 2034, label="cn", typ="rir-country"),
+        ])
+        self.assertEqual(vals[("rir-country", "cn", "egern")], 7550)
+
+    def test_duplicate_formats_take_max(self):
+        vals = build_dist.aggregate_client_values([
+            self.record("mihomo", 8856),
+            self.record("mihomo", 8784),
+            self.record("sing-box", 8856),
+            self.record("sing-box", 8856),
+        ])
+        self.assertEqual(
+            vals[("geosite", "geolocation-cn", "mihomo")], 8856)
+        self.assertEqual(
+            vals[("geosite", "geolocation-cn", "sing-box")], 8856)
+
+    def test_unlabelled_records_ignored(self):
+        vals = build_dist.aggregate_client_values([
+            self.record("egern", 122085, label=None)])
+        self.assertEqual(vals, {})
+
+
 class CategoryTest(unittest.TestCase):
     def test_categories(self):
         self.assertEqual(build_dist.category("category-ads-all"),
