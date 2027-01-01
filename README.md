@@ -69,7 +69,7 @@ Egern 为正式支持目标。其规则语法、字段、文件格式和版本�
 - [x] iOS 深化（2027-01-02 官方文档复核）：Surge DOMAIN-SET 派生产物（2,066 文件/133,067 值，lossy 登记）+ .list 行形态 fail-closed 校验 + Loon 模板按官方示例修正；Shadowrocket/Quantumult X 维持 research。详见 docs/IOS_ADAPTER_DEEPENING.md。
 - [x] V2Ray/Xray routing JSON 片段 + geosite.dat 内部适配（钉版 v5.57.2/v26.12.31 配置测试真实解析；ASN unsupported-report；不生成 geoip 命名）。
 - [x] 全量内部产物独立复算对账与确定性双跑（九客户端）；详见 docs/STAGE4_INTERNAL_ADAPTERS.md。
-- [ ] asn-origin-prefix / geoip.dat 决策待用户（分析见 docs/ASN_GEOIP_DECISION.md，未开启）；真机抽查、公开 Raw 分发与公开导出未开启，须用户批准；当前无公开订阅地址。
+- [x] asn-origin-prefix 按需生成内部工具已实施（显式 ASN 清单+硬上限 ASN≤256/前缀≤100,000、snapshot public_export=false 绑定、四客户端 asn-origin/as<ASN> 契约、sidecar 溯源与 unsupported 勾稽；见 docs/ASN_ORIGIN_ON_DEMAND.md）。geoip.dat 仍不生成；真机抽查、公开 Raw 分发与公开导出未开启，须用户批准；当前无公开订阅地址。
 
 ## 当前状态（2027-01-02，单一事实源）
 
