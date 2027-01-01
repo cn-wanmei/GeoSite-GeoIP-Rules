@@ -157,10 +157,18 @@ RULE-SET,https://example.invalid/shadowrocket/geosite/google.list,PROXY
 # Quantumult X（占位，force-policy 必填）
 [filter_remote]
 https://example.invalid/quantumult-x/geosite/google.list, tag=geosite-google, force-policy=proxy, update-interval=86400, enabled=true
-# Loon（占位，research）
+# Loon（占位，research；官方示例形态 <url>,<policy>。
+# policy=/tag=/enabled= 形态官方订阅页未证实，2027-01-02
+# 已移除，见 docs/IOS_ADAPTER_DEEPENING.md）
 [Remote Rule]
-https://example.invalid/loon/geosite/google.list, policy=PROXY, tag=geosite-google, enabled=true
+https://example.invalid/loon/geosite/google.list,PROXY
 ```
+
+> 2027-01-02 iOS 深化：Surge 新增 DOMAIN-SET 派生产物
+> （`surge-domain-set/geosite/<label>[@attrs].txt`，与 RULE-SET
+> 路径分离）、四 .list 客户端行形态 fail-closed 校验、Loon
+> 模板按官方示例修正；Shadowrocket/Quantumult X 维持 research。
+> 详见 docs/IOS_ADAPTER_DEEPENING.md。
 
 ```json
 // V2Ray/Xray（占位）：geosite.dat 置于资源目录后

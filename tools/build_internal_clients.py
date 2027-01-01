@@ -5,7 +5,12 @@ Stage 3: Mihomo / sing-box / Egern. Stage 4: Surge / Shadowrocket /
 Quantumult X / Loon (research, no desktop kernel; domain_regex
 unsupported-report) and V2Ray / Xray (routing JSON fragments +
 geosite.dat, real-parse verified against pinned cores; ASN
-unsupported-report). See docs/STAGE4_INTERNAL_ADAPTERS.md.
+unsupported-report). See docs/STAGE4_INTERNAL_ADAPTERS.md. iOS
+deepening (2027-01-02, docs/IOS_ADAPTER_DEEPENING.md): Surge
+DOMAIN-SET derived product (lossy-registered, separate paths) and
+fail-closed .list line-shape validation; Loon reference template
+corrected to the officially documented form; Shadowrocket /
+Quantumult X stay research.
 
 Input is exclusively the approved internal-production snapshot
 (v2fly MIT + ipverse CC0-1.0) through the shared gate layer in
@@ -24,7 +29,9 @@ Pinned tools (official-docs review 2027-01-01): Mihomo v1.19.36
 from __future__ import annotations
 import argparse
 import hashlib
+import ipaddress
 import json
+import re
 import subprocess
 import sys
 import tempfile
@@ -35,6 +42,7 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from geosite_dat import compile_geosite_dat, geosite_entries, plain_mirror  # noqa: E402
 from internal_snapshot import (  # noqa: E402
+    CAPABILITY_MATRIX,
     attribution_header,
     load_snapshot_ir,
     resolve_client_output_dir,
@@ -418,6 +426,117 @@ STAGE4_PINS = {
 }
 
 
+# Fail-closed line-shape validation (official-docs review 2027-01-02;
+# docs/IOS_ADAPTER_DEEPENING.md). Surge documents that invalid lines in
+# a RULE-SET / DOMAIN-SET file are skipped with a warning; that must
+# never become a silent data-loss channel, so every rendered value is
+# shape-checked here and an invalid value fails the build instead of
+# relying on the client to skip it. The same checks guard the other
+# list clients, whose comment/line tolerance is not fully documented.
+_DOMAIN_VALUE_RE = re.compile(r"^[A-Za-z0-9_-]+(\.[A-Za-z0-9_-]+)*$")
+_ASN_VALUE_RE = re.compile(r"^(0|[1-9][0-9]*)$")
+
+
+def validate_list_value(matcher: str, value: str) -> None:
+    """Raise ValueError unless value can be rendered losslessly."""
+    if not isinstance(value, str) or not value:
+        raise ValueError(f"{matcher} value must be a non-empty string")
+    if any(c.isspace() or ord(c) < 0x20 or ord(c) == 0x7f
+           for c in value) or "," in value:
+        raise ValueError(
+            f"{matcher} value contains whitespace/comma/control "
+            f"characters and cannot be rendered in a .list line: "
+            f"{value!r}")
+    if matcher in ("domain", "domain_suffix"):
+        # Canonical values carry no leading dot; the DOMAIN-SET
+        # renderer adds it for suffix semantics itself.
+        if not _DOMAIN_VALUE_RE.match(value):
+            raise ValueError(
+                f"{matcher} value is not a canonical hostname "
+                f"(no leading/trailing dot, dot-separated labels): "
+                f"{value!r}")
+    elif matcher in ("ip_cidr4", "ip_cidr6"):
+        try:
+            network = ipaddress.ip_network(value, strict=True)
+        except ValueError as exc:
+            raise ValueError(
+                f"{matcher} value is not a canonical CIDR: {value!r}"
+            ) from exc
+        if network.version != (4 if matcher == "ip_cidr4" else 6):
+            raise ValueError(
+                f"{matcher} value has the wrong address family: "
+                f"{value!r}")
+    elif matcher == "asn":
+        if not _ASN_VALUE_RE.match(value) or int(value) > 4294967295:
+            raise ValueError(
+                f"asn value is not a bare decimal ASN: {value!r}")
+    elif matcher != "domain_keyword":
+        raise ValueError(f"unknown list matcher: {matcher}")
+
+
+def _validate_rendered_line(line: str) -> None:
+    # FINAL / pre-matching must not enter a Surge rule set (official
+    # manual), and extended-matching is never generated: one marked
+    # domain line would widen matching (TLS SNI / HTTP Host) for the
+    # whole set, so it stays an explicit user decision, documented in
+    # the reference template only.
+    fields = line.split(",")
+    if fields[0] == "FINAL" or "pre-matching" in fields \
+            or "extended-matching" in fields:
+        raise ValueError(f"forbidden token in rendered .list line: {line!r}")
+
+
+def render_surge_domain_set(ir: dict[str, Any],
+                            ) -> tuple[dict[str, bytes], dict]:
+    """Surge DOMAIN-SET derived product (research, lossy-registered).
+
+    Official manual (2027-01-02): a DOMAIN-SET file is a plain
+    hostname list; a bare line matches exactly (DOMAIN), a
+    leading-dot line matches the domain itself plus all subdomains
+    (DOMAIN-SUFFIX); # and // lines are comments. The same URL/file
+    must not serve as both RULE-SET and DOMAIN-SET in one profile,
+    so derived files live under surge-domain-set/, strictly separate
+    from the RULE-SET .list paths. keyword/regex/IP/ASN cannot be
+    expressed: they stay in the RULE-SET main product and are
+    counted per namespace (matcher_composition /
+    lossy_missing_values) plus derived-lossy unsupported entries;
+    derived values never enter main-product record accounting.
+    """
+    header = attribution_header(ir["manifest"])
+    files: dict[str, bytes] = {}
+    meta: dict[str, dict[str, Any]] = {}
+    for namespace in _namespaces(ir):
+        if not namespace.startswith("geosite/"):
+            continue
+        composition = {matcher: len(_values(ir, namespace, matcher))
+                       for matcher in ("domain", "domain_suffix",
+                                       "domain_keyword", "domain_regex",
+                                       "ip_cidr4", "ip_cidr6", "asn")}
+        lines: list[str] = []
+        for value in _values(ir, namespace, "domain"):
+            validate_list_value("domain", value)
+            lines.append(value)
+        for value in _values(ir, namespace, "domain_suffix"):
+            validate_list_value("domain_suffix", value)
+            lines.append("." + value)
+        if not lines:
+            continue  # nothing expressible; lossy entries still count it
+        missing = sum(composition[m] for m in
+                      ("domain_keyword", "domain_regex",
+                       "ip_cidr4", "ip_cidr6", "asn"))
+        name = f"surge-domain-set/{namespace}.txt"
+        files[name] = (header + "\n".join(lines) + "\n").encode()
+        meta[name] = {"namespace": namespace,
+                      "format": "surge-domain-set-research",
+                      "value_count": len(lines),
+                      "matcher_composition": composition,
+                      "lossy_derived": bool(missing),
+                      "lossy_missing_values": missing,
+                      "derived_scope": "surge-domain-set",
+                      "attribution": "header+sidecar"}
+    return files, meta
+
+
 def render_list_client(ir: dict[str, Any], client: str,
                        ) -> tuple[dict[str, bytes], dict]:
     """Surge/Shadowrocket/Loon .list or Quantumult X filter list."""
@@ -436,6 +555,7 @@ def render_list_client(ir: dict[str, Any], client: str,
             composition[matcher] = len(values)
             ordered = sorted(values, key=int) if matcher == "asn" else values
             for value in ordered:
+                validate_list_value(matcher, value)
                 if client == "quantumult-x":
                     # Official sample has no no-resolve form; IP rules
                     # may trigger resolution (documented semantic
@@ -446,6 +566,7 @@ def render_list_client(ir: dict[str, Any], client: str,
                     lines.append(f"{rules[matcher]},{value},no-resolve")
                 else:
                     lines.append(f"{rules[matcher]},{value}")
+                _validate_rendered_line(lines[-1])
         composition["domain_regex"] = len(
             _values(ir, namespace, "domain_regex"))
         name = f"{namespace}.list"
@@ -464,15 +585,40 @@ def build_list_client(ir, output_dir: Path, client: str) -> dict[str, Any]:
     entries, unsupported_records, rendered = unsupported_entries(client, ir)
     verify_accounting(ir, unsupported_records, rendered)
     files, meta = render_list_client(ir, client)
+    derived_files = 0
+    derived_values = 0
+    derived_matrices = None
+    if client == "surge":
+        # DOMAIN-SET derived product: derived-lossy entries are
+        # registered with derived_scope (like mihomo-derived-mrs) and
+        # never change main-product accounting above.
+        derived, derived_meta = render_surge_domain_set(ir)
+        files.update(derived)
+        meta.update(derived_meta)
+        derived_files = len(derived)
+        derived_values = sum(m["value_count"]
+                             for m in derived_meta.values())
+        derived_entries, _u, _r = unsupported_entries(
+            "surge-domain-set", ir)
+        entries = entries + [
+            {**e, "derived_scope": "surge-domain-set"}
+            for e in derived_entries
+            if e["capability_status"] == "derived-lossy"]
+        entries.sort(key=lambda e: (e["namespace"] or "", e["matcher"]))
+        derived_matrices = {
+            "surge-domain-set": CAPABILITY_MATRIX["surge-domain-set"]}
     target = write_client_outputs(
         output_dir, client, files, meta, ir["manifest"], ir["manifest_raw"],
         entries, _accounting(ir, unsupported_records, rendered),
         tool_info={"binary": None, "pinned_version": STAGE4_PINS[client],
                    "binary_products": "none (no desktop kernel; research)"},
-        license_files=_license_files(ir))
+        license_files=_license_files(ir),
+        derived_capability_matrices=derived_matrices)
     return {"client": client, "output_dir": str(target),
             "file_count": len(files),
-            "total_values": sum(m["value_count"] for m in meta.values())}
+            "total_values": sum(m["value_count"] for m in meta.values()),
+            "derived_file_count": derived_files,
+            "derived_values": derived_values}
 
 
 # ---------------------------------------------------------------------------

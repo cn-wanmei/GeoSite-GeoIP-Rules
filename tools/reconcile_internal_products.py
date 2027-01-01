@@ -220,6 +220,42 @@ def check_list_client(client: str, client_dir: Path, expected) -> int:
     return checked
 
 
+def check_surge_domain_set(client_dir: Path, expected) -> int:
+    """Surge DOMAIN-SET derived files (2027-01-02): bare line = exact
+    domain, leading-dot line = domain_suffix; keyword/regex/IP/ASN
+    must be absent (derived-lossy, carried by the RULE-SET main
+    product). Paths must stay under surge-domain-set/, separate from
+    the RULE-SET .list paths (same file must not serve as both)."""
+    checked = 0
+    for namespace in sorted({ns for ns, _ in expected}):
+        if not namespace.startswith("geosite/"):
+            continue
+        wanted = set(expected.get((namespace, "domain"), set()))
+        wanted |= {"." + v for v in
+                   expected.get((namespace, "domain_suffix"), set())}
+        path = client_dir / "surge-domain-set" / f"{namespace}.txt"
+        if not wanted:
+            if path.exists():
+                raise ValueError(
+                    f"surge domain-set file must not exist: {namespace}")
+            continue
+        if not path.is_file():
+            raise ValueError(f"surge domain-set missing: {namespace}")
+        actual = set()
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if not line or line.startswith("#"):
+                continue
+            if "," in line or any(c.isspace() for c in line):
+                raise ValueError(f"surge domain-set bad line: {line}")
+            actual.add(line)
+        if actual != wanted:
+            raise ValueError(
+                f"surge domain-set mismatch {namespace}: product "
+                f"{len(actual)} vs expected {len(wanted)}")
+        checked += len(actual)
+    return checked
+
+
 _V2RAY_PREFIX_REVERSE = {"full:": "domain", "domain:": "domain_suffix",
                          "keyword:": "domain_keyword",
                          "regexp:": "domain_regex"}
@@ -297,6 +333,11 @@ def reconcile(manifest_path: Path, internal_root: Path,
             raise ValueError(f"{client} product is not internal-only")
         result[client]["file_count"] = product["file_count"]
         result[client]["total_values"] = product["total_values"]
+        if client == "surge" and any(
+                f["path"].startswith("surge-domain-set/")
+                for f in product.get("files", [])):
+            result[client]["derived_values_checked"] = \
+                check_surge_domain_set(client_dir, expected)
     return result
 
 
