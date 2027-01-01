@@ -1,16 +1,20 @@
 #!/usr/bin/env python3
-"""Independent reconciliation of internal client products (stage 3.5).
+"""Independent reconciliation of internal client products.
 
 Recomputes expected per-namespace matcher value sets directly from the
 snapshot record files (not reusing renderer grouping code) and compares
-them exactly against the Mihomo classical YAML, sing-box JSON and
-Egern YAML products, plus unsupported-report accounting. Binary
-products (.mrs/.srs) are verified by the pinned client tools
-separately (mihomo -t / sing-box decompile); this script checks their
-manifest registration and counts.
+them exactly against every client product tree present under
+<output>/internal (stage 3 Mihomo/sing-box/Egern; stage 4 Surge/
+Shadowrocket/Quantumult X/Loon lists and V2Ray/Xray routing
+fragments), plus unsupported-report accounting. Binary products
+(.mrs/.srs) are verified by the pinned client tools separately
+(mihomo -t / sing-box decompile); geosite.dat is checked against its
+sha256sum sidecar and category count here and decoded against the
+canonical records in the stage 3/4 full-run records.
 """
 from __future__ import annotations
 import argparse
+import hashlib
 import json
 import sys
 from collections import Counter, defaultdict
@@ -162,6 +166,101 @@ def check_egern(client_dir: Path, expected) -> int:
     return checked
 
 
+_LIST_REVERSE = {"DOMAIN": "domain", "DOMAIN-SUFFIX": "domain_suffix",
+                 "DOMAIN-KEYWORD": "domain_keyword", "IP-CIDR": "ip_cidr4",
+                 "IP-CIDR6": "ip_cidr6", "IP-ASN": "asn"}
+_QX_REVERSE = {"host": "domain", "host-suffix": "domain_suffix",
+               "host-keyword": "domain_keyword", "ip-cidr": "ip_cidr4",
+               "ip6-cidr": "ip_cidr6", "ip-asn": "asn"}
+
+
+def check_list_client(client: str, client_dir: Path, expected) -> int:
+    """Stage 4 .list products; domain_regex is unsupported-report for
+    all four clients and ASN is unsupported for Shadowrocket, so
+    those expected sets must be absent from the files."""
+    reverse = _QX_REVERSE if client == "quantumult-x" else _LIST_REVERSE
+    checked = 0
+    for namespace in sorted({ns for ns, _ in expected}):
+        if client == "shadowrocket" and expected.get((namespace, "asn")):
+            if (client_dir / f"{namespace}.list").exists():
+                raise ValueError(
+                    f"shadowrocket ASN file must not exist: {namespace}")
+            continue
+        path = client_dir / f"{namespace}.list"
+        if not path.is_file():
+            raise ValueError(f"{client} list missing: {namespace}")
+        actual: dict[str, set[str]] = defaultdict(set)
+        for line in path.read_text(encoding="utf-8").splitlines():
+            if not line or line.startswith("#"):
+                continue
+            parts = line.split(",")
+            rule = parts[0]
+            if rule not in reverse:
+                raise ValueError(f"{client} unknown rule type: {line}")
+            matcher = reverse[rule]
+            value = parts[1]
+            if client == "quantumult-x":
+                if len(parts) != 3 or parts[2] != "proxy":
+                    raise ValueError(
+                        f"quantumult-x placeholder policy missing: {line}")
+            elif matcher in ("ip_cidr4", "ip_cidr6"):
+                if parts[2:] != ["no-resolve"]:
+                    raise ValueError(f"{client} CIDR without no-resolve: {line}")
+            elif len(parts) != 2:
+                raise ValueError(f"{client} unexpected fields: {line}")
+            actual[matcher].add(value)
+        for matcher in reverse.values():
+            if actual.get(matcher, set()) != expected.get(
+                    (namespace, matcher), set()):
+                raise ValueError(
+                    f"{client} mismatch {namespace} {matcher}: "
+                    f"product {len(actual.get(matcher, set()))} vs "
+                    f"expected {len(expected.get((namespace, matcher), set()))}")
+            checked += len(actual.get(matcher, set()))
+    return checked
+
+
+_V2RAY_PREFIX_REVERSE = {"full:": "domain", "domain:": "domain_suffix",
+                         "keyword:": "domain_keyword",
+                         "regexp:": "domain_regex"}
+
+
+def check_v2ray_xray(client: str, client_dir: Path, expected) -> int:
+    checked = 0
+    for namespace in sorted({ns for ns, _ in expected}):
+        if expected.get((namespace, "asn")):
+            if (client_dir / f"{namespace}.json").exists():
+                raise ValueError(f"{client} ASN file must not exist: {namespace}")
+            continue
+        fragment = json.loads((client_dir / f"{namespace}.json")
+                              .read_text(encoding="utf-8"))
+        if set(fragment) not in ({"domain"}, {"ip"}):
+            raise ValueError(f"{client} fragment keys: {namespace} {fragment.keys()}")
+        actual: dict[str, set[str]] = defaultdict(set)
+        for value in fragment.get("domain", []):
+            for prefix, matcher in _V2RAY_PREFIX_REVERSE.items():
+                if value.startswith(prefix):
+                    actual[matcher].add(value[len(prefix):])
+                    break
+            else:
+                raise ValueError(f"{client} unprefixed domain value: {value}")
+        for value in fragment.get("ip", []):
+            if value.lower().startswith(("geoip:", "ext:")):
+                raise ValueError(f"{client} geoip naming forbidden: {value}")
+            actual["ip_cidr6" if ":" in value else "ip_cidr4"].add(value)
+        for matcher in ("domain", "domain_suffix", "domain_keyword",
+                        "domain_regex", "ip_cidr4", "ip_cidr6"):
+            if actual.get(matcher, set()) != expected.get(
+                    (namespace, matcher), set()):
+                raise ValueError(f"{client} mismatch {namespace} {matcher}")
+            checked += len(actual.get(matcher, set()))
+    dat = (client_dir / "geosite.dat").read_bytes()
+    checksum = (client_dir / "geosite.dat.sha256sum").read_text().split()[0]
+    if hashlib.sha256(dat).hexdigest() != checksum:
+        raise ValueError(f"{client} geosite.dat sha256sum mismatch")
+    return checked
+
+
 def reconcile(manifest_path: Path, internal_root: Path,
               snapshot_root: Path | None = None) -> dict[str, Any]:
     manifest, _sources, _raw = load_internal_manifest(manifest_path)
@@ -169,10 +268,20 @@ def reconcile(manifest_path: Path, internal_root: Path,
     expected, excluded, total = expected_sets(manifest, root)
     result: dict[str, Any] = {"input_records": total,
                               "excluded": dict(excluded)}
-    for client, checker in (("mihomo", check_mihomo),
-                            ("sing-box", check_sing_box),
-                            ("egern", check_egern)):
+    checkers = (("mihomo", check_mihomo), ("sing-box", check_sing_box),
+                ("egern", check_egern),
+                ("surge", lambda d, e: check_list_client("surge", d, e)),
+                ("shadowrocket",
+                 lambda d, e: check_list_client("shadowrocket", d, e)),
+                ("quantumult-x",
+                 lambda d, e: check_list_client("quantumult-x", d, e)),
+                ("loon", lambda d, e: check_list_client("loon", d, e)),
+                ("v2ray", lambda d, e: check_v2ray_xray("v2ray", d, e)),
+                ("xray", lambda d, e: check_v2ray_xray("xray", d, e)))
+    for client, checker in checkers:
         client_dir = internal_root / client
+        if not client_dir.is_dir():
+            continue
         result[client] = {"values_checked": checker(client_dir, expected)}
         report = json.loads((client_dir / "unsupported-report.json")
                             .read_text(encoding="utf-8"))

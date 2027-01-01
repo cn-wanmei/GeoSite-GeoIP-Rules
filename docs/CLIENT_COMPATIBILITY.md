@@ -6,12 +6,12 @@
 |---|---:|---:|---|---|
 | Mihomo / Clash Meta | classical YAML 主产物 + domain/.mrs 派生已实现并全量对账（internal，钉版 v1.19.36 真实解析） | 注册国家 ipcidr/.mrs + IP-ASN（依赖 ASN mmdb）已实现（internal） | implemented（internal，未真机） | GUI 客户端真机抽查；公开分发未开启 |
 | sing-box | JSON version=1 + .srs 已实现并全量对账（internal，钉版 v1.14.13 check/decompile 往返） | 注册国家 ip_cidr 已实现；ASN 无字段 unsupported-report | implemented（internal，未真机） | App 真机抽查；旧版 version=1 可读性；公开分发未开启 |
-| V2Ray | 待核验 | 待核验 | planned | domain 与 IP 规则结构 |
-| Xray | 待核验 | 待核验 | planned | routing rule 与 domain strategy |
-| Surge | 待核验 | 待核验 | planned | DOMAIN、IP-CIDR 等语法 |
-| Shadowrocket | 待核验 | 待核验 | planned | 官方规则集语法和限制 |
-| Quantumult X | 待核验 | 待核验 | planned | filter 与资源格式 |
-| Loon | 待核验 | 待核验 | planned | RULE / 插件规则语法 |
+| V2Ray | routing JSON 片段 + geosite.dat 已实现并全量对账（internal，钉版 v5.57.2 配置测试真实解析） | 注册国家显式 CIDR `ip` 片段已实现；ASN 无 matcher unsupported-report；不生成 geoip 命名 | implemented（internal，未真机） | GUI 客户端真机抽查；公开分发未开启 |
+| Xray | routing JSON 片段 + geosite.dat（含 @attribute）已实现并全量对账（internal，钉版 v26.12.31 配置测试真实解析） | 注册国家显式 CIDR `ip` 片段已实现；ASN 无 matcher unsupported-report；不生成 geoip 命名 | implemented（internal，未真机） | GUI 客户端真机抽查；公开分发未开启 |
+| Surge | RULE-SET .list 已实现并全量对账（internal，官方手册检阅 2027-01-01）；domain_regex 无此规则类型 unsupported-report | 注册国家 IP-CIDR/6 no-resolve + IP-ASN 已实现（internal） | research | App 真机抽查（iOS 6.1.1/Mac 6.13.1）；公开分发未开启 |
+| Shadowrocket | .list 已实现并全量对账（internal）；官方无公开规则语法文档，格式为社区假设；regex/ASN unsupported-report | 注册国家 IP-CIDR/6 no-resolve 已实现（internal） | research | App 真机抽查（2.2.94，含 IP-ASN 证伪/证实）；公开分发未开启 |
+| Quantumult X | filter .list（host-*/ip6-cidr/ip-asn，占位 policy+force-policy）已实现并全量对账（internal，官方样本检阅）；regex unsupported-report | 注册国家 ip-cidr/ip6-cidr（无 no-resolve 形态）+ ip-asn 已实现（internal） | research | App 真机抽查（1.9.1）；公开分发未开启 |
+| Loon | 规则订阅 .list 已实现并全量对账（internal，官方文档检阅，订阅行形态官方未完整记载）；regex unsupported-report | 注册国家 IP-CIDR/6 no-resolve + IP-ASN 已实现（internal） | research | App 真机抽查（3.5.5）；公开分发未开启 |
 | Egern | label/attribute 变体映射已实现并全量对账（internal） | CIDR / ASN 语义映射已实现并全量对账（internal） | research | App 真机实测未做；公开分发未开启 |
 | 通用 TXT / JSON / CSV | 待定义 | 待定义 | planned | 字段、编码、分隔符与 schema |
 
@@ -34,3 +34,8 @@
 - 共享门禁层 `tools/internal_snapshot.py`（snapshot_kind 白名单仅 internal-production，合并/review snapshot 拒绝；sing 隔离）+ `tools/build_internal_clients.py` 三客户端 renderer + 能力矩阵/unsupported-report 勾稽 + attribution sidecar；详见 docs/STAGE3_INTERNAL_ADAPTERS.md（含官方文档版本/链接/检阅日期 2027-01-01）。
 - 全量 internal 产物（build_id `20270101-4e4359531611fc91`，不公开）：Mihomo 7,684 文件/3,713,975 值（classical 2,567 + domain/ipcidr 派生 YAML/.mrs），sing-box 5,130 文件/2,163,996 值（JSON v1/.srs 各 2,565，ASN 224,661 unsupported-report），Egern 3,433 YAML/1,306,659 值（与阶段 1 逐字节一致，research）。独立复算对账与确定性双跑通过；真实解析：Mihomo v1.19.36 `-t`+API 条目数、sing-box v1.14.13 `check`+全量 decompile 往返（11 文件 163 个冗余 domain 被 suffix 覆盖消除，语义等价）。
 - Raw 只设计不公开：`tools/stage_raw.py` staging/回滚本地演练，发布脚本在 INTERNAL_ONLY/public_export=false 时默认拒绝。公开导出未开启，无订阅地址；真机抽查未做，不得标记 tested。
+
+## 阶段 4 内部适配补充（2027-01-01）
+
+- Surge/Shadowrocket/Quantumult X/Loon/V2Ray/Xray 按官方文档检阅顺序内部适配，详见 docs/STAGE4_INTERNAL_ADAPTERS.md（含版本/链接/检阅日期 2027-01-01、能力矩阵、unsupported 勾稽）。iOS 四客户端无桌面内核，状态 research 不标 tested；domain_regex 四客户端均无此规则类型，378 条 unsupported-report 不静默删除；Shadowrocket 官方无公开规则语法文档，IP-ASN 不渲染登记 unsupported。V2Ray v5.57.2/Xray v26.12.31 以固定版本核心配置测试真实解析（ext:geosite.dat 类别/@attribute、full/domain/keyword/regexp、CIDR，未知类别负例拒绝）。
+- asn-origin-prefix（528,156）与 geoip.dat 只做决策分析未开启，见 docs/ASN_GEOIP_DECISION.md；注册国家不得冒充 geoip，门禁不变。公开导出未开启，无订阅地址。

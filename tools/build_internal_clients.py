@@ -1,5 +1,11 @@
 #!/usr/bin/env python3
-"""Build internal-only Mihomo / sing-box / Egern products (stage 3).
+"""Build internal-only client products (stages 3-4).
+
+Stage 3: Mihomo / sing-box / Egern. Stage 4: Surge / Shadowrocket /
+Quantumult X / Loon (research, no desktop kernel; domain_regex
+unsupported-report) and V2Ray / Xray (routing JSON fragments +
+geosite.dat, real-parse verified against pinned cores; ASN
+unsupported-report). See docs/STAGE4_INTERNAL_ADAPTERS.md.
 
 Input is exclusively the approved internal-production snapshot
 (v2fly MIT + ipverse CC0-1.0) through the shared gate layer in
@@ -375,6 +381,181 @@ def build_egern(ir, output_dir: Path) -> dict[str, Any]:
             "total_values": legacy["total_values"]}
 
 
+# ---------------------------------------------------------------------------
+# Stage 4 list clients: Surge / Shadowrocket / Loon (.list, no policy
+# field; policy comes from the RULE-SET / remote-rule reference) and
+# Quantumult X (host-*/ip6-cidr/ip-asn with a placeholder policy field
+# that filter_remote force-policy must override). Official-docs review
+# 2027-01-01 (docs/STAGE4_INTERNAL_ADAPTERS.md): none of the four
+# documents a domain-regex rule type, so domain_regex records are
+# unsupported-report and never rendered or silently dropped. No
+# desktop kernel exists for these iOS clients here, so all rendered
+# matchers stay research-native until real-device verification.
+# ---------------------------------------------------------------------------
+
+_LIST_RULES = {
+    "domain": "DOMAIN", "domain_suffix": "DOMAIN-SUFFIX",
+    "domain_keyword": "DOMAIN-KEYWORD",
+    "ip_cidr4": "IP-CIDR", "ip_cidr6": "IP-CIDR6", "asn": "IP-ASN",
+}
+_QX_RULES = {
+    "domain": "host", "domain_suffix": "host-suffix",
+    "domain_keyword": "host-keyword",
+    "ip_cidr4": "ip-cidr", "ip_cidr6": "ip6-cidr", "asn": "ip-asn",
+}
+# Placeholder only: Quantumult X filter lines carry a policy field;
+# the reference must set force-policy to the user's real policy,
+# which per the official sample overrides the file policy.
+QX_PLACEHOLDER_POLICY = "proxy"
+
+STAGE4_PINS = {
+    "surge": "iOS 6.1.1 / Mac 6.13.1 (research, no desktop kernel)",
+    "shadowrocket": "2.2.94 (research, no official syntax docs)",
+    "quantumult-x": "1.9.1 (research, no desktop kernel)",
+    "loon": "3.5.5 (research, no desktop kernel)",
+    "v2ray": "v5.57.2 (real-parse verified, config test)",
+    "xray": "v26.12.31 (real-parse verified, config test)",
+}
+
+
+def render_list_client(ir: dict[str, Any], client: str,
+                       ) -> tuple[dict[str, bytes], dict]:
+    """Surge/Shadowrocket/Loon .list or Quantumult X filter list."""
+    header = attribution_header(ir["manifest"])
+    rules = _QX_RULES if client == "quantumult-x" else _LIST_RULES
+    files: dict[str, bytes] = {}
+    meta: dict[str, dict[str, Any]] = {}
+    for namespace in _namespaces(ir):
+        if client == "shadowrocket" and _values(ir, namespace, "asn"):
+            continue  # IP-ASN unconfirmed officially: unsupported-report
+        lines: list[str] = []
+        composition: dict[str, int] = {}
+        for matcher in ("domain", "domain_suffix", "domain_keyword",
+                        "ip_cidr4", "ip_cidr6", "asn"):
+            values = _values(ir, namespace, matcher)
+            composition[matcher] = len(values)
+            ordered = sorted(values, key=int) if matcher == "asn" else values
+            for value in ordered:
+                if client == "quantumult-x":
+                    # Official sample has no no-resolve form; IP rules
+                    # may trigger resolution (documented semantic
+                    # difference, real-device check pending).
+                    lines.append(f"{rules[matcher]},{value},"
+                                 f"{QX_PLACEHOLDER_POLICY}")
+                elif matcher in ("ip_cidr4", "ip_cidr6"):
+                    lines.append(f"{rules[matcher]},{value},no-resolve")
+                else:
+                    lines.append(f"{rules[matcher]},{value}")
+        composition["domain_regex"] = len(
+            _values(ir, namespace, "domain_regex"))
+        name = f"{namespace}.list"
+        files[name] = (header + "\n".join(lines)
+                       + ("\n" if lines else "")).encode()
+        meta[name] = {"namespace": namespace,
+                      "format": f"{client}-list-research",
+                      "value_count": len(lines),
+                      "matcher_composition": composition,
+                      "lossy_derived": False,
+                      "attribution": "header+sidecar"}
+    return files, meta
+
+
+def build_list_client(ir, output_dir: Path, client: str) -> dict[str, Any]:
+    entries, unsupported_records, rendered = unsupported_entries(client, ir)
+    verify_accounting(ir, unsupported_records, rendered)
+    files, meta = render_list_client(ir, client)
+    target = write_client_outputs(
+        output_dir, client, files, meta, ir["manifest"], ir["manifest_raw"],
+        entries, _accounting(ir, unsupported_records, rendered),
+        tool_info={"binary": None, "pinned_version": STAGE4_PINS[client],
+                   "binary_products": "none (no desktop kernel; research)"},
+        license_files=_license_files(ir))
+    return {"client": client, "output_dir": str(target),
+            "file_count": len(files),
+            "total_values": sum(m["value_count"] for m in meta.values())}
+
+
+# ---------------------------------------------------------------------------
+# Stage 4 V2Ray / Xray: per-namespace routing rule fragments (JSON,
+# insert into routing.rules and add outboundTag; domain and ip never
+# share one rule object because fields are ANDed) + compiled
+# geosite.dat (same deterministic bytes as the Mihomo hybrid scheme,
+# referenced as geosite:<label>[@attrs] or ext:geosite.dat:<label>).
+# Registration-country CIDRs stay explicit ip fragments; no
+# geoip:<CC> naming is generated (see docs/ASN_GEOIP_DECISION.md).
+# ASN metadata has no routing matcher: unsupported-report.
+# ---------------------------------------------------------------------------
+
+_V2RAY_DOMAIN_PREFIX = {
+    "domain": "full:", "domain_suffix": "domain:",
+    "domain_keyword": "keyword:", "domain_regex": "regexp:",
+}
+
+
+def render_v2ray_xray(ir: dict[str, Any]) -> tuple[dict[str, bytes], dict]:
+    files: dict[str, bytes] = {}
+    meta: dict[str, dict[str, Any]] = {}
+    for namespace in _namespaces(ir):
+        if _values(ir, namespace, "asn"):
+            continue  # no ASN matcher: unsupported-report, no file
+        domain_values: list[str] = []
+        composition: dict[str, int] = {}
+        for matcher in DOMAIN_MATCHERS:
+            values = _values(ir, namespace, matcher)
+            composition[matcher] = len(values)
+            domain_values.extend(
+                f"{_V2RAY_DOMAIN_PREFIX[matcher]}{v}" for v in values)
+        cidrs = _values(ir, namespace, "ip_cidr4") \
+            + _values(ir, namespace, "ip_cidr6")
+        composition["ip_cidr4"] = len(_values(ir, namespace, "ip_cidr4"))
+        composition["ip_cidr6"] = len(_values(ir, namespace, "ip_cidr6"))
+        if domain_values and cidrs:
+            raise ValueError(
+                f"namespace {namespace} mixes domain and ip values; "
+                "one routing rule would AND them")
+        if not domain_values and not cidrs:
+            continue
+        fragment = ({"domain": domain_values} if domain_values
+                    else {"ip": cidrs})
+        name = f"{namespace}.json"
+        files[name] = (json.dumps(fragment, ensure_ascii=False, indent=2,
+                                  sort_keys=True) + "\n").encode()
+        meta[name] = {"namespace": namespace,
+                      "format": "routing-rule-fragment-json",
+                      "value_count": len(domain_values) + len(cidrs),
+                      "matcher_composition": composition,
+                      "lossy_derived": False, "attribution": "sidecar"}
+    dat = compile_geosite_dat(ir)
+    dat_values = sum(len(v) for v in geosite_entries(ir).values())
+    files["geosite.dat"] = dat
+    meta["geosite.dat"] = {
+        "namespace": "geosite", "format": "geosite-dat",
+        "value_count": dat_values,
+        "category_count": len(geosite_entries(ir)),
+        "lossy_derived": False, "attribution": "sidecar"}
+    files["geosite.dat.sha256sum"] = (
+        f"{hashlib.sha256(dat).hexdigest()}  geosite.dat\n").encode()
+    meta["geosite.dat.sha256sum"] = {
+        "namespace": "geosite", "format": "sha256sum", "value_count": 0,
+        "lossy_derived": False, "attribution": "sidecar"}
+    return files, meta
+
+
+def build_v2ray_xray(ir, output_dir: Path, client: str) -> dict[str, Any]:
+    entries, unsupported_records, rendered = unsupported_entries(client, ir)
+    verify_accounting(ir, unsupported_records, rendered)
+    files, meta = render_v2ray_xray(ir)
+    target = write_client_outputs(
+        output_dir, client, files, meta, ir["manifest"], ir["manifest_raw"],
+        entries, _accounting(ir, unsupported_records, rendered),
+        tool_info={"binary": None, "pinned_version": STAGE4_PINS[client],
+                   "binary_products": "geosite.dat (deterministic encoder)"},
+        license_files=_license_files(ir))
+    return {"client": client, "output_dir": str(target),
+            "file_count": len(files),
+            "total_values": sum(m["value_count"] for m in meta.values())}
+
+
 def build_clients(manifest_path: Path, output_dir: Path,
                   clients: list[str], mihomo_bin: Path | None = None,
                   sing_box_bin: Path | None = None,
@@ -390,6 +571,10 @@ def build_clients(manifest_path: Path, output_dir: Path,
             results.append(build_sing_box(ir, output_dir, sing_box_bin))
         elif client == "egern":
             results.append(build_egern(ir, output_dir))
+        elif client in ("surge", "shadowrocket", "quantumult-x", "loon"):
+            results.append(build_list_client(ir, output_dir, client))
+        elif client in ("v2ray", "xray"):
+            results.append(build_v2ray_xray(ir, output_dir, client))
         else:
             raise ValueError(f"unknown client: {client}")
     return results
@@ -401,14 +586,18 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--snapshot-root", type=Path, default=None)
     parser.add_argument("--output-dir", type=Path, required=True)
     parser.add_argument("--client", action="append",
-                        choices=["mihomo", "sing-box", "egern"],
-                        help="repeatable; default all three")
+                        choices=["mihomo", "sing-box", "egern", "surge",
+                                 "shadowrocket", "quantumult-x", "loon",
+                                 "v2ray", "xray"],
+                        help="repeatable; default all nine")
     parser.add_argument("--mihomo-bin", type=Path, default=None)
     parser.add_argument("--sing-box-bin", type=Path, default=None)
     parser.add_argument("--no-binary", action="store_true",
                         help="explicitly skip .mrs/.srs (recorded in manifest)")
     args = parser.parse_args(argv)
-    clients = args.client or ["mihomo", "sing-box", "egern"]
+    clients = args.client or ["mihomo", "sing-box", "egern", "surge",
+                              "shadowrocket", "quantumult-x", "loon",
+                              "v2ray", "xray"]
     if not args.no_binary:
         if "mihomo" in clients and args.mihomo_bin is None:
             parser.error("--mihomo-bin is required (pinned "
