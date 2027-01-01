@@ -492,3 +492,9 @@
 ### 后续安排
 1. PR CI success 后合并，并回填 PR 号 / CI run / 合并 SHA。
 2. 后续 Actions 升级时同步更新 SHA 与版本注释，并走 PR CI。
+
+### 回填（2027-01-02，workflow 钉版合并核对）
+- PR #13（https://github.com/cn-wanmei/GeoSite-GeoIP-Rules/pull/13）已合并，合并提交 `53d49ad28576a6372f8612430f326a5ae62713e4`，main 已核对为该 SHA；钉版共 2 处（checkout v7.0.1、setup-python v7.1.0，完整 SHA 见上节）。
+- PR CI：Validate attribution outputs Run 53190401099（https://github.com/cn-wanmei/GeoSite-GeoIP-Rules/actions/runs/53190401099），head `d0a7c8f5d60072c199cdaeaf4ae7c3c187e88561`，completed / success。
+- 本回填为合并后文档小 PR（分支 `muse/workflow-pin-log-20270102`，仅 DEVELOPMENT_LOG.md）：该路径不在 workflow 触发 paths 内，预计无 CI check，如实记录、不宣称 CI 通过；其合并 SHA 以 PR 页面为准。
+- 公开导出保持关闭，sing review 隔离不变。
