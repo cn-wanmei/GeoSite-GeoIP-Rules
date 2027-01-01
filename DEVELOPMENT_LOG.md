@@ -498,3 +498,26 @@
 - PR CI：Validate attribution outputs Run 53190401099（https://github.com/cn-wanmei/GeoSite-GeoIP-Rules/actions/runs/53190401099），head `d0a7c8f5d60072c199cdaeaf4ae7c3c187e88561`，completed / success。
 - 本回填为合并后文档小 PR（分支 `muse/workflow-pin-log-20270102`，仅 DEVELOPMENT_LOG.md）：该路径不在 workflow 触发 paths 内，预计无 CI check，如实记录、不宣称 CI 通过；其合并 SHA 以 PR 页面为准。
 - 公开导出保持关闭，sing review 隔离不变。
+
+## 2027-01-02：asn-origin 按需生成工具内部实施
+
+### 推进详情
+- 按 docs/ASN_ORIGIN_ON_DEMAND_AND_GEOIP_FEASIBILITY.md §2 设计实施内部工具 tools/generate_asn_origin_on_demand.py，新增 docs/ASN_ORIGIN_ON_DEMAND.md 并同步设计文档状态与 README。底线不变：public_export=false、sing review 隔离、注册国家不冒充地理位置、内部 only；不改 excluded_from_client 登记与能力矩阵、不生成 geoip.dat、不进 Raw 分发。
+- 输入契约：ASN 清单显式给出（--asn 可重复和/或 --asn-file 每行一个十进制 ASN），去重排序；空清单、非数字、AS 前缀、负数、前导零、超 4294967295 一律 fail-closed。私有/保留/文档段 ASN 不静默过滤，sidecar 以 classification 显式标注。客户端显式枚举 mihomo/sing-box/v2ray/xray，无默认全客户端，未知/重复拒绝。
+- 硬上限采纳设计建议初值：单次 ASN ≤ 256、前缀 ≤ 100,000；--max-asns/--max-prefixes 只能调低不能调高，超限拒绝并提示分批，防误用为全量导出。
+- snapshot 绑定校验：只接受 internal-production 且 public_export=false、publication_target=internal 的 manifest（merged/review 快照拒绝），来源 allowlist 与许可证门禁复用 internal_snapshot 共享层；全部 data_files SHA256/大小/记录数校验、source_file_id 引用完整性、逐记录内部门禁、asn-origin-prefix 只接受 geoip.ipverse.as-ip-blocks、excluded 声明计数核对；校验失败不回退其他 snapshot。
+- 四客户端输出契约：统一 asn-origin/as<ASN> 自明命名（禁 geoip 字样与国家代码命名），Mihomo ipcidr payload YAML（文件头 internal-only 与语义声明）、sing-box source rule-set v1 ip_cidr、V2Ray/Xray {"ip":[...]} 路由片段；IPv4/IPv6 按地址族分组排序，不做 CIDR 聚合。可选 .mrs/.srs 二进制派生本版不生成，sidecar 如实记录；文本/JSON 形态与阶段 3/4 已真实解析验证的同形态一致，本版未新增固定版本二进制实测，不冒充已实测。
+- --merge 合并单文件须文件名列明全部 ASN（过长用清单 SHA256 标识），跨 ASN 重叠去重并在 sidecar 计数；snapshot 中不存在的 ASN 默认拒绝，--allow-empty 才生成空集；同 ASN 重复前缀记录拒绝而非静默去重，保证逐 ASN 生成数与 snapshot 记录数精确相等。
+- sidecar 溯源（asn-origin-manifest.json）：build_id、snapshot 生成时间、manifest SHA256、ASN 清单与清单 SHA256、逐 ASN 分类/计数、逐文件前缀计数与 SHA256、引用提示、生效上限与硬上限、工具版本、来源与许可证（ipverse as-ip-blocks CC0-1.0）、语义声明「ASN-origin 前缀集，非地理位置、非注册国家」。不含墙钟时间以保证确定性双跑逐字节一致。
+- unsupported 勾稽：input = rendered + unselected asn-origin-prefix + non-asn-origin 精确成立才生成；unsupported-report.json 逐语义登记未选中与范围外记录，sing-box/V2Ray/Xray 无 ASN matcher 以 derived_scope 信息条目登记不双计。输出位于 internal/asn-origin-on-demand/<client>/，与 Raw staging 消费的 internal/<client>/ 分离；拒绝 dist/public/raw/raw-staging/staging 路径、git 工作树、snapshot 树与符号链接；失败不覆盖既有产物（内存完成校验渲染后原子 rename）。
+
+### 当前进度 / 是否成功
+- 工具、测试与文档完成；公开导出关闭、sing review 隔离、excluded 登记与能力矩阵不变。无静默删除、无聚合压缩、无 geoip 命名产物。
+
+### 测试结果
+- 新增 tests/test_generate_asn_origin_on_demand.py 13 项：四客户端输出契约、sidecar 溯源与勾稽、merge 命名与重叠计数、确定性双跑、私有 ASN 标注、CLI 冒烟；负例含空清单/非法 ASN、超 ASN 与前缀硬上限及试图调高上限、未授权 snapshot（public_export=true、publication_target=public、merged/review 快照、sing review 来源、data_file 哈希篡改）、未知 ASN 拒绝与 --allow-empty、客户端未选/未知/重复、公开与 Raw 与 git 工作树输出路径拒绝、失败保留既有产物、重复前缀记录拒绝。
+- 本地全量：python3 -m unittest discover -s tests 共 84 tests OK（Python 3.12.3）。CI 以本 PR checks 为准，未完成前不宣称通过；PR 号、合并 SHA 待合并后回填核对。
+
+### 后续安排
+1. 如需 .mrs/.srs 派生或固定版本二进制真实解析（Mihomo -t、sing-box check/compile、V2Ray/Xray 配置测试），另行安排并记录证据；在此之前不标 tested。
+2. geoip.dat 维持不生成，ext 改名探针仍待单独授权；公开导出与 Raw 分发仍关闭。
