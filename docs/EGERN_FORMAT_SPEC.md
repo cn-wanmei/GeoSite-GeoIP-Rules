@@ -67,3 +67,10 @@ Egern 规则集还列出 url_regex_set、user_agent_set、dest_port_set、protoc
 7. 指定 Egern App 版本的导入或运行实测；仅 YAML 可解析不等于 App 兼容。
 
 当前状态：official format research complete for initial GeoSite/GeoIP target types; adapter implementation and App-version tests remain pending.
+
+## 7. Renderer 实现状态
+
+- 工具：`tools/generate_egern_rules.py`。
+- 输入记录必须明确包含 `public_export_allowed=true` 和 `license_status=approved`；否则拒绝生成。
+- 目前仅为初版 canonical fixture renderer，尚未连接 Database 生产 snapshot。
+- Run 53119989265 success，8 项 Egern 测试通过；尚未在 Egern App 真实版本中导入/运行，因此状态仍为 research，不是 tested。
