@@ -635,3 +635,24 @@
 - 首次 dispatch Run 53208254205 failure：PAT helper dispatch 未传 workflow inputs，默认 tag rules-20270102 已存在被门禁拒绝（dist 未动，保护生效）；已给 helper 增加 `--input k=v` 支持后重新 dispatch。
 - 重分发 Run 53208355679 success：tag `rules-20270102-r2`（annotated tag object `02a766c52a5e1a1072a7076ae7d9d584b4b79e09`），dist 分支 `8333f01bcd99587f08183e54d1ebdca580c344ac`，Release 已同步。旧 tag rules-20270102 不变。
 - Raw 回验（dist 分支）：surge/loon unsupported-report 各 68 条 regex 条目/425 条（含 geosite/cn 3、geolocation-cn 3），mihomo 539 条目中 regex 68/425；egern RULESETS cn=8,887、geolocation-cn=8,856、rir cn=7,550（catalog 同源聚合）；egern cn suffix-set 8,815 条、rir ip-cidr-set 5,516 条、surge cn.list 8,884 条与对账一致；surge README regex 条数已同步 425。
+
+## 2027-01-02：阶段 C china-list 类别接入（felixonmars WTFPL，Rules 侧）
+
+### 推进详情
+- 用户批准新增独立 `china-list` 类别：来源 `geosite.felixonmars.dnsmasq-china-list`（WTFPL approved，上游 commit `cec9ce1eb38bc8feced1282cf494a82e4e8b1e5f`，accelerated-domains/google/apple 三 conf），不并入 `cn`/`geolocation-cn`（后两者维持 v2fly-only 语义）；sing/review 数据隔离不变。
+- `tools/internal_snapshot.py`：allowlist 增加该来源（唯一接受 WTFPL + approved）；fail-closed 双向限定——felixonmars 记录只能是 `target_label=china-list`、plain `domain_suffix`（dnsmasq `server=/domain/` 语义）、无 rule_attributes、source_family/溯源必须 felixonmars；`china-list` 标签保留给该来源，v2fly 记录不得填充。geosite-canonical data_file 接受 v2fly/felixonmars 两来源，其余拒绝。
+- `tools/build_dist.py`：公开 allowlist 增加 WTFPL 且为非必需来源（旧 pin snapshot 无此来源仍可构建，周更不中断）；`PUBLIC_EXPORT_SCOPE=MIT/CC0/WTFPL: … + felixonmars dnsmasq-china-list (china-list)`；china-list 文件头单独署名 felixonmars/WTFPL（不冒 v2fly/MIT）；catalog 条目 source/license/category=felixonmars/WTFPL/regions 且含 updated 日期，ATTRIBUTION/manifest upstream/根 README/各客户端 README/RULESETS 均含 china-list 来源、许可证、upstream commit 与日期；WTFPL 许可证文本随分发（snapshot `licenses/felixonmars-LICENSE` 等命名变体，缺失 fail-closed，输出 `licenses/felixonmars-WTFPL-LICENSE`）；常用规则集表新增 china-list 行（无此类别时自动不出现）。
+- 逐条对账门禁 china-list 专项（`china_list_gate_checks`，gate 内执行）：有 WTFPL 来源时 mihomo classical/domain(+.mrs)、sing-box source(+.srs)、egern domain-suffix-set、surge/loon list 必须齐全且五客户端条数完全一致、catalog rule_count 与 sing-box 一致、文件头/ATTRIBUTION/manifest 署名正确；无来源时任何 china-list 产物（记录/文件/catalog 条目）一律 FAIL，防孤儿 WTFPL 数据。`tools/reconcile_internal_products.py` 独立复算同步双向校验并输出 `china_list` 条数。
+- `.github/workflows/publish-dist.yml`：sparse-checkout 增加 `sources/geosite/felixonmars/dnsmasq-china-list` 树（sing 树仍不抓取），内联 allowlist 增加 WTFPL；Source/Database pin 暂不更新（待两仓 china-list 合并后一并升级），本次不 dispatch 发布，当前 dist 不含 china-list。
+- 合成 fixture 测试 `tests/test_china_list.py`（7 项）：内部七客户端渲染 + 独立对账、dist 构建 + china 门禁全过、无来源旧 snapshot 仍构建且孤儿产物被拒、负例（错 label/matcher/属性/family、v2fly 填 china-list、sing 溯源、review 状态、错许可证）全部拒绝。
+
+### 当前进度 / 是否成功
+- Rules 侧代码、门禁、workflow 与测试完成；本地全量 114 tests OK。预期条数：上游三 conf 共 107,899 行，唯一域名约 107,611，china-list canonical 去重条数以 Database snapshot 为准（预计约 107,611 条 domain_suffix，五分发客户端条数须一致）。
+- PR 号、CI run、合并 SHA 待合并后回填，不预先宣称 CI 通过；未 dispatch publish-dist，未发布含 china-list 的 dist。
+
+### 失败与修复
+- 合成 fixture 初版暴露两处：`src_line` 强依赖 attribution_text（改为回退 source_id）；二进制 .mrs/.srs 期望路径在无钉版工具的合成构建中误报（改为仅当记录中存在二进制产物时要求 china-list 二进制文件，CI 发布路径仍强制）。均已修复并由测试覆盖。
+
+### 后续安排
+1. Source/Database china-list 合并后：升级 publish-dist 双 pin（同一 PR 评审），确认 Database snapshot 含 WTFPL 来源与 `licenses/felixonmars-LICENSE`，再 dispatch 发布并 Raw 回验 china-list 五客户端条数/catalog/ATTRIBUTION。
+2. 发布后更新 dist-manifest.json 的 scope/pins/计数（当前文件描述的是已发布 dist，不提前改写）。
