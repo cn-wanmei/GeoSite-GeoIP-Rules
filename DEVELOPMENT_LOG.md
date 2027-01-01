@@ -546,3 +546,25 @@
 - 治理 PR #16 已合并，合并提交 `dbebdc6a235715e5f3e3de274c9e820c7396610c`，head `3f129f9f0b87100fb65aa08191a29bda1e173af3`。
 - PR CI：Validate attribution outputs Run 53194323871 success（实证 `queue: max` concurrency 语法被 GitHub Actions 接受，Source/Database 已据此采用）；合并 push main Run 53194368316 success。
 - Source/Database 治理亦已合并验证（Source PR #13、Database PR #24，详见各仓 DEVELOPMENT_LOG）。public_export=false、sing review 隔离不变。
+
+## 2027-01-02：全量分发发布通道实施（dist 分支 + tag + Release）
+
+### 推进详情
+- 用户批准 layout v2 + 5 修正并授权首次发布：dist 独立分支 orphan 单提交 force-push、tag `rules-YYYYMMDD` 保留不覆盖；attribute 文件名 `-at-`（`google@cn` -> `google-at-cn`）、`geolocation-!cn` 别名 `geolocation-not-cn`；catalog 拆分 geosite/rir-country/asn 并注明非订阅；每客户端 README 快速使用/常用表/汇总 + RULESETS.md 全量表。首批范围 MIT/CC0（v2fly + ipverse）；sing review、pending 明细不进分发树；Shadowrocket/Quantumult X 不分发；network-registration-country 与 asn-origin 不分发；Surge 本次无 DOMAIN-SET（surge/README.md 注明，渲染器新产出的 surge-domain-set 派生文件在 build_dist 明确排除并计入 excluded 勾稽）。
+- 通道选择：本地 dist 构建与门禁已完成（19,140 文件 / 98,216,118 字节，77 项门禁全过）；Git Data API 需 4,378 次二进制 blob 上传、撞次级限流（约 500/小时）不可行，改走 GitHub Actions 在 CI 内构建并 git push dist 分支。
+- 新增 `tools/build_dist.py`：本地 build_dist.py + gate_dist.py 参数化移植（--internal-dir/--snapshot-manifest/--output-dir/--rules-commit/--updated/--tag，--gate-only 可单独验树）。保持本地映射/命名/catalog/manifest/README/门禁口径；未知格式/命名空间 fail-closed（渲染器漂移不静默增减分发文件）；public_export 门禁只允许 MIT/CC0 白名单来源（snapshot 仍 public_export=false/internal，分发范围在此逐来源断言，review/pending 来源构建前拒绝）。本地以 stage4 internal 产物复跑：计数与本地构建完全一致（mihomo 6,922 / sing-box 4,624 / egern 2,936 / surge 2,313 / loon 2,313 / v2ray 1 / xray 1 规则文件；catalog geosite 2,074、rir-country 238、asn 1），且 dist 树与本地门禁通过的 dist 逐字节一致；门禁 72 项全过（本地 77 项中的 reconcile-full 外部勾稽合并为 product-manifest 内部勾稽）。
+- 新增 `.github/workflows/publish-dist.yml`：workflow_dispatch（可选 tag 输入，缺省当日 UTC）+ 周更 schedule（每周一 03:17 UTC；pin 不变时以新日期 tag 重发同一数据）。流程：tag/Release 已存在则构建前失败不覆盖 -> checkout Rules / Database（pin `552bcd232eebe83fabbbe717eb282534c052b1d6`）/ Source（pin `c58065a1aad66ff31fd257b0b6cc54b42589c9d3`，sparse 仅 v2fly+ipverse，sing 数据不进 job）-> 构建 snapshot（stage-1 计数断言）+ 校验 + MIT/CC0 白名单断言 -> 下载钉版 Mihomo v1.19.36 / sing-box v1.14.13 官方 release 资产（archive 与 binary SHA-256 双钉版校验，渲染器版本不符拒绝）-> 渲染 7 客户端 -> build_dist 组装+门禁（失败不发布，dist 保持上一版）-> orphan 单提交 force-push dist 分支 -> tag（不 force）-> Release 上传 geosite.dat×3（mihomo/v2ray/xray 前缀区分）+ manifest.json + sha256sums.txt（GITHUB_TOKEN，contents:write）。actions uses 沿用仓库钉版 SHA（checkout v7.0.1、setup-python v7.1.0）；concurrency 串行不取消。
+- main 同步：`dist-manifest.json` 分发摘要（首次发布前为 pending-first-publish + 本地门禁计数预期，发布后回填 dist commit/文件数/manifest 哈希）、README 分发约束与入口（Raw 示例、catalog 非订阅、排除范围）、本记录。新增 `tests/test_build_dist.py` 16 项（白名单负例、排除命名空间/Surge DOMAIN-SET、attribute stem、header 清洗）。
+
+### 当前进度 / 是否成功
+- 通道代码、测试与文档随本 PR 提交；PR 号、CI run、合并 SHA 待合并后回填，不预先宣称 CI 通过。
+- 合并后 dispatch `publish-dist.yml`（tag `rules-20270102`）执行首次发布，监控至完成；发布后抽样回验 Raw 哈希（>=50，tag ref）并核对 dist 分支文件数/tag/Release 资产，结果回填本日志与 dist-manifest.json。
+
+### 失败与修复
+- 本地移植首跑与本地 dist 差 2 字节（v2ray/xray README 类别数千分位、manifest upstream 键序），修正后逐字节一致。
+- 渲染器自本地 stage4 产物后新增 Surge DOMAIN-SET 派生（format `surge-domain-set-research`）：若不排除将与 RULE-SET 路径冲突且违反本次无 DOMAIN-SET 的批准范围，已在 build_dist 显式排除并加单元测试。
+
+### 后续安排
+1. PR CI success 后合并，dispatch 首次发布并回验；失败则定位修复（新 PR）重跑，门禁失败不发布并汇报。
+2. 周更自动运行；Source/Database pin 与客户端钉版升级走 PR 并记录计数变化预期。
+3. Shadowrocket/Quantumult X 官方文档+真机证实后按 loon 同构加入；Surge DOMAIN-SET 分发与否另行决策；iOS/Egern 真机抽查仍待做，不标 tested。
