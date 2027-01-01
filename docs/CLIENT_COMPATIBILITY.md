@@ -18,3 +18,11 @@
 ## 重要约束
 
 本表是待核验矩阵，不是兼容性声明。未完成官方规范核对和真实测试前，不得将状态改为 implemented 或 tested。
+
+## Egern 官方规范核验补充（2027-01-01）
+
+- 官方 Rules 文档：https://egernapp.com/zh-CN/docs/configuration/rules/
+- 官方 Configuration Example：https://egernapp.com/docs/configuration/example/
+- 已核实规则集字段：domain_set、domain_suffix_set、domain_keyword_set、domain_regex_set、domain_wildcard_set、geoip_set、ip_cidr_set、ip_cidr6_set、asn_set；远程 rule_set 支持 update_interval。
+- 详细映射和语义门禁见 docs/EGERN_FORMAT_SPEC.md。
+- 当前仍为 research；没有 adapter、fixture 或 Egern App 实测，不得标记 implemented/tested。
