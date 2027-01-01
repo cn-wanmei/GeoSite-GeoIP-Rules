@@ -264,3 +264,31 @@
 1. Database snapshot 就绪后，用适配层做全量内部生成并按设计 §4.2 对账（geosite label/变体文件数、rir/network 命名空间、无 geoip_set、excluded 528,156/491、两次生成 sha 一致）。
 2. PR-7 文档收口：CLIENT_COMPATIBILITY/EGERN_FORMAT_SPEC 更新为 internal 已接真实 snapshot（仍 research、未 App 实测）。
 3. asn-origin-prefix 呈现方式与公开导出时机仍待阶段 3 与用户批准，不在本 PR 范围。
+
+## 2027-01-01：阶段 1 收口——全量 Egern 生成对账、auxiliary manifest 兼容修复与文档更新（Rules）
+
+### 推进详情
+- 回填 PR-6 记录：Rules PR #3（internal 模式+snapshot 适配层，head 5b2e25f）CI Run 53127518153 success，已合并，合并提交 c4d7db6（39 tests）。任务说明中的本地副本路径 `hidden_files/GeoSite-GeoIP-Rules-pr6` 实际不存在，本次以连接器取远端 main c4d7db6 文件为编辑基线，未整份覆盖旧克隆。
+- 全量生成（本地工作区磁盘、严禁 /tmp、不进 Git、不公开）：用适配层对 Database 内部 snapshot build_id `20270101-4e4359531611fc91`（manifest public_export=false，Source 数据 commit 750735a81f13f42cc97d17de410604e6f332dc0e）全量生成到 `internal/egern/`，两次（run1/run2）各约 32 秒。输入记录 1,823,899（geosite canonical 122,085 + ipverse 1,701,814）。
+- 对账结果（实测，零偏差）：3,433 个 YAML——geosite base 1,858、attribute 变体 607、rir-country 470、network-registration-country 496、asn 2（asn-registration 126,882 值、asn-origin-metadata 97,779 值）；YAML 值合计 1,306,659（geosite base 122,074、变体 11,418、rir-country 250,751、network-registration-country 697,755、asn 224,661）。geosite base 值比 canonical 记录少 11，为同一 label/matcher/value 以不同 attribute 集出现时在 base 集合内去重（变体文件保留区分），非数据丢失。excluded asn-origin-prefix 528,156、country-metadata 491，与 manifest 登记一致；无 geoip_set 文件；产物清单 build_id 与 snapshot manifest 一致，清单每文件 sha256/size/value_count 复核通过。
+- 语义隔离：rir-country（238 个国家/地区）与 network-registration-country（253 个）逐文件值集合与各自 semantics 独立复算精确匹配，不串扰；两命名空间前缀值本身重叠 229,944 条属来源数据事实（同一前缀可同时出现在两种注册语义中），不构成串扰证据。geosite 覆盖 1,572 labels，321 个 label 有 attribute 变体，带 attributes 记录 11,418，属性集 9 种（ads 3,998、cn 4,458、!cn 1,142、ads+telemetry 1,504、telemetry 234、cn+telemetry 33、!cn+ads 29、!cn+telemetry 14、!cn+ads+telemetry 6）；matcher 分布 domain_suffix 113,420、domain 8,287、domain_regex 378。
+- 确定性：两次生成各 3,436 个文件（3,433 YAML + INTERNAL_ONLY.txt + snapshot-manifest.json + internal-egern-manifest.json），逐文件 sha256 全部一致，目录 diff 为空。
+- 文档收口（设计 PR-7 的 Rules 部分）：README、docs/CLIENT_COMPATIBILITY.md、docs/EGERN_FORMAT_SPEC.md 更新为 internal 已接真实 snapshot 全量生成并对账、仍未 App 真机实测、仍 research、未公开无订阅地址；测试数更新为 40。
+
+### 当前进度
+- 阶段 1 Rules 侧完成：PR-5 renderer 语义修复、PR-6 internal 模式+适配层（c4d7db6）、本 PR 全量对账+文档收口。Egern 状态保持 research。
+- 底线保持：产物 internal 不公开，未开启公开导出，未批量批准 mapping，sing review 数据未进入 snapshot 与产物，注册国家不冒充真实地理位置，失败保留上一版。
+
+### 是否成功、失败与修复
+- 本次推进成功：全量生成、对账、确定性与本地测试均通过（见下）。
+- 失败与修复：全量生成首跑失败，报错 `data_file geoip/source-snapshots.json references undeclared source None`。根因：Database manifest schema 允许 multi-source auxiliary 文件 `source_id=null`（role `geoip-source-snapshots`），而 Rules 校验要求每个 data_file 的 source_id 必须为已声明来源，且 role 分类未识别 `geoip-source-snapshots`；PR-6 的 fixture 未包含该真实文件形态，故未暴露。修复（本 PR，`tools/generate_egern_rules.py`）：role 分类将 `source-snapshots`/`auxiliary` 归为 auxiliary；source_id=null 仅 auxiliary 允许，records/canonical/source-files 为 null 仍失败关闭，未声明的非空 source_id 仍拒绝。fixture 默认 snapshot 补入真实形态的 `geoip/source-snapshots.json`（source_id=null），新增回归测试 `test_null_source_id_only_for_auxiliary`。修复后全量生成与对账一次通过。未采用「改本地 manifest 副本绕过」的办法，避免伪造对账证据。
+
+### 测试结果
+- 本地：`python -m unittest discover -s tests`，40 tests OK（原 39 + 新增 1），Python 3.12.3。
+- 全量生成与独立复算对账：见上，零偏差；确定性逐文件 sha256 一致。
+- CI：本 PR 含 tools/tests 变更，触发 validate workflow，以 PR checks 为准；提交 SHA 以 PR head 为准，合并后下一次记录回填核对。未完成 CI 前不宣称 CI 通过。
+
+### 后续安排
+1. Egern App 真机导入抽查（geosite label 文件、rir-country 文件各一）需用户配合，完成前状态保持 research。
+2. 阶段 3：Mihomo/sing-box 适配、asn-origin-prefix 呈现方式决策（逐 ASN/union/asn_set）、公开 Raw 分发（须用户批准公开导出后）。
+3. 全程不开启公开导出、不批量批准 pending mapping、sing 数据保持 review 隔离。

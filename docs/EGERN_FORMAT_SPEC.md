@@ -6,7 +6,7 @@
 - Rules: https://egernapp.com/zh-CN/docs/configuration/rules/
 - Configuration Example: https://egernapp.com/docs/configuration/example/
 
-本规范是格式映射与语义约束，不代表适配器已实现，也不代表已通过 Egern App 实测。
+本规范是格式映射与语义约束。适配器已实现并以真实 Database internal snapshot 全量对账（见 §7），但尚未通过 Egern App 真机实测，状态仍为 research。
 
 ## 1. 规则集文件和引用方式
 
@@ -53,7 +53,7 @@ Egern 规则集还列出 url_regex_set、user_agent_set、dest_port_set、protoc
 - v2fly full 只能映射到 exact domain 语义；不得映射到 suffix。
 - v2fly domain 在上游模型中代表 suffix 语义；应映射到 domain_suffix_set。
 - sing domain 与 sing domain_suffix 必须分别保留，不得只按字段名称跨来源合并。
-- include、label attributes 和 rule attributes 未完成许可与语义审批前，不进入公开 Egern 文件。
+- include 已在 Database 侧展开；label/rule attributes 在 internal 产物中以 `geosite/<label>@<attrs>` 变体文件呈现（变体同时进入 base label 文件）；进入公开 Egern 文件仍须许可与语义审批及用户批准公开导出。
 
 ## 6. 测试验收
 
@@ -66,11 +66,13 @@ Egern 规则集还列出 url_regex_set、user_agent_set、dest_port_set、protoc
 6. 规则集 OR / AND / NOT 组合测试。
 7. 指定 Egern App 版本的导入或运行实测；仅 YAML 可解析不等于 App 兼容。
 
-当前状态：official format research complete for initial GeoSite/GeoIP target types; adapter implementation and App-version tests remain pending.
+当前状态：official format research complete；adapter 已实现并全量对账（internal）；App-version 真机测试仍 pending。
 
-## 7. Renderer 实现状态
+## 7. Renderer 实现状态（2027-01-01 阶段 1 收口）
 
-- 工具：`tools/generate_egern_rules.py`。
-- 输入记录必须明确包含 `public_export_allowed=true` 和 `license_status=approved`；否则拒绝生成。
-- 目前仅为初版 canonical fixture renderer，尚未连接 Database 生产 snapshot。
-- Run 53119989265 success，8 项 Egern 测试通过；尚未在 Egern App 真实版本中导入/运行，因此状态仍为 research，不是 tested。
+- 工具：`tools/generate_egern_rules.py`（`--mode public|internal`，默认 public）+ `tools/build_egern_from_snapshot.py`（snapshot 适配层）。
+- public 模式门禁不变：记录必须 `public_export_allowed=true` 且 `license_status=approved`，否则拒绝；internal 记录在 public 模式继续被拒。
+- internal 模式以 Database snapshot manifest 为门禁：`public_export=false`、`publication_target=internal`、来源白名单（v2fly MIT + ipverse 四产品 CC0-1.0，license_status 全 approved，review/restricted/未知来源拒绝）、data_file sha256/size/record_count 对账、记录级 public_export_allowed 必须为 false；license 由 manifest 推导不信任记录自带字段。产物强制 `internal/egern/` + INTERNAL_ONLY 标记 + 产物清单，拒绝 dist/public/raw，失败保留上一版。multi-source auxiliary 文件（如 `geoip/source-snapshots.json`，source_id=null）仅作辅助校验、不产生规则；记录类文件 source_id 为 null 仍失败关闭。
+- 全量对账（本地、不进 Git、不公开）：snapshot build_id `20270101-4e4359531611fc91`，输入 1,823,899 条；3,433 个 YAML（geosite base 1,858、attribute 变体 607、rir-country 470、network-registration-country 496、asn 2），YAML 值合计 1,306,659；excluded asn-origin-prefix 528,156、country-metadata 491；无 geoip_set 文件；两次生成 3,436 个文件（含 INTERNAL_ONLY 与两份 manifest）逐文件 sha256 一致；独立复算（不复用 renderer 分组代码）与产物逐文件值集合精确匹配。
+- 本地 40 tests OK；PR #3（internal 模式+适配层）合并 `c4d7db6`，CI Run 53127518153 success。
+- 尚未在 Egern App 真实版本中导入/运行，状态仍为 research，不是 tested；公开 Raw 分发未开启。

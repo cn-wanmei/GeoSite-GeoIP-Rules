@@ -38,21 +38,18 @@ Egern 为正式支持目标。其规则语法、字段、文件格式和版本�
 - [ ] P1：核实各客户端官方格式与版本要求。
 - [x] 建立 Attribution manifest Schema、sidecar generator 和合成 CI 测试（Run 52959293437 success，7/7 tests）。
 - [x] Database 已完成 GeoSite 全量解析和首轮 canonical candidate；当前有 2,032 条待审 mapping candidates，尚无批准映射；mapping review queue 已通过全量 CI 验收（2,032 项待审、批准数 0），Database Actions 67 次（49 success / 18 historical failure），Rules 不接收未批准公开数据。
-- [ ] P2：开发独立适配器和客户端文件署名注入测试。
-- [ ] P3：接入 Database 真实输入、自动构建及 Raw 目录分发。
+- [x] P2（Egern 部分）：internal 适配器已开发并全量对账；公开署名注入待公开阶段。
+- [~] P3：已接入 Database 真实 snapshot（internal）；自动构建 CI 与 Raw 目录分发未开启（公开导出须用户批准）。
 
-当前尚未生成客户端规则文件，尚未发布订阅地址。
+当前已生成 internal Egern 客户端规则文件（本地、不公开）；尚未发布任何订阅地址。
 
-## Egern 最新状态（2027-01-01）
+## Egern 状态（2027-01-01 阶段 1 收口）
 
-- [x] 官方 YAML Rule Set 语法和核心字段首轮核验完成。
-- [x] 明确 registered-country 不得映射成 Egern geoip_set。
-- [ ] Egern adapter、测试 fixture、App 版本实测尚未实现。
-- [ ] Database 真实生产输入和 attribution coverage 未完成，暂不生成或公开 Raw 规则。
+- [x] 官方 YAML Rule Set 语法和核心字段核验完成；registered-country 不得映射成 Egern geoip_set。
+- [x] renderer 语义修复：geosite 按 label 分文件、attribute 变体子集文件、asn 注册/origin 元数据分流、CIDR/country 校验、流式读与原子写；公开门禁不变（public 模式仍要求 public_export_allowed=true 且 license_status=approved）。
+- [x] internal 模式 + snapshot 适配层（`tools/build_egern_from_snapshot.py`）：以 Database snapshot manifest 为门禁（public_export=false、来源白名单 v2fly MIT + ipverse CC0、data_file sha256 对账），产物强制落 `internal/egern/` 并带 INTERNAL_ONLY 标记与产物清单，拒绝 dist/public/raw 路径，失败保留上一版。
+- [x] 已接真实 Database snapshot 全量生成并对账（本地、不进 Git、不公开）：snapshot build_id `20270101-4e4359531611fc91`，输入记录 1,823,899（geosite canonical 122,085 + ipverse 1,701,814）；3,433 个 YAML（geosite base 1,858、attribute 变体 607、rir-country 470、network-registration-country 496、asn 2），YAML 值合计 1,306,659；excluded asn-origin-prefix 528,156、country-metadata 491；无 geoip_set 文件；两次生成 3,436 个文件（含 INTERNAL_ONLY 与两份 manifest）逐文件 sha256 一致；独立复算（不复用 renderer 分组代码）与产物逐文件值集合精确匹配。geosite 覆盖 1,572 labels，其中 321 个 label 有 attribute 变体（带 attributes 记录 11,418，属性集 9 种）；rir-country 覆盖 238 个国家/地区、network-registration-country 覆盖 253 个，二者语义隔离、互不串扰（独立复算精确匹配；两命名空间前缀值本身有数据重叠属来源事实，不构成串扰）。
+- [ ] Egern App 真机导入抽查尚未做；状态仍为 research，不得标记 implemented/tested。
+- [ ] 正式 Raw 分发与公开导出未开启，须用户批准；当前无公开订阅地址。
 
-## Egern renderer 状态（2027-01-01）
-
-- [x] 初版 native YAML renderer 与 8 项语义回归测试。
-- [x] Rules CI Run 53119989265 success，15/15 tests。
-- [ ] 尚未接入真实 Database snapshot；当前只接受 approved fixture record。
-- [ ] Egern App 版本实测、完整客户端适配和正式 Raw 分发尚未完成。
+本地测试 40 tests OK（阶段 1 PR-6 合并时 39，收口修复 auxiliary manifest 兼容 +1，见 DEVELOPMENT_LOG）。Rules PR #3（internal 模式+适配层）合并 `c4d7db6`，CI Run 53127518153 success。

@@ -112,6 +112,13 @@ def default_files():
                 {"source_file_id": "geo-file-1",
                  "source_id": "geoip.ipverse.geo-ip-blocks", "license": "CC0-1.0"},
             ]),
+        # Real Database snapshot shape: multi-source auxiliary file with
+        # source_id=null (role geoip-source-snapshots); produces no rules.
+        "geoip/source-snapshots.json": (
+            "geoip-source-snapshots", None, [
+                {"products": ["as-ip-blocks", "as-metadata",
+                              "country-ip-blocks", "geo-ip-blocks"]},
+            ]),
     }
 
 
@@ -315,6 +322,19 @@ class InternalSnapshotAdapterTests(unittest.TestCase):
         data = self.snapshot / "geosite" / "v2fly-canonical.jsonl"
         data.write_text(data.read_text(encoding="utf-8") + "\n", encoding="utf-8")
         with self.assertRaisesRegex(ValueError, "sha256 mismatch"):
+            self.build()
+
+    def test_null_source_id_only_for_auxiliary(self):
+        # Auxiliary source-snapshots with source_id=null is accepted (fixture
+        # default); a records file with source_id=null must still fail closed.
+        def nullify_records(manifest):
+            for entry in manifest["data_files"]:
+                if entry["path"].endswith(".records.jsonl"):
+                    entry["source_id"] = None
+                    return
+
+        mutate_manifest(self.manifest_path, nullify_records)
+        with self.assertRaisesRegex(ValueError, "source_id=null must be auxiliary|ipverse source"):
             self.build()
 
     def test_record_count_mismatch_rejected(self):

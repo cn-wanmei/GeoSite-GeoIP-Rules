@@ -12,7 +12,7 @@
 | Shadowrocket | 待核验 | 待核验 | planned | 官方规则集语法和限制 |
 | Quantumult X | 待核验 | 待核验 | planned | filter 与资源格式 |
 | Loon | 待核验 | 待核验 | planned | RULE / 插件规则语法 |
-| Egern | 初版 matcher 映射已实现（fixture） | 初版 CIDR / ASN 语义映射已实现（fixture） | research | 真实 Database 输入、license gate、App 版本实测和完整适配器仍待完成 |
+| Egern | label/attribute 变体映射已实现并全量对账（internal） | CIDR / ASN 语义映射已实现并全量对账（internal） | research | App 真机实测未做；公开分发未开启 |
 | 通用 TXT / JSON / CSV | 待定义 | 待定义 | planned | 字段、编码、分隔符与 schema |
 
 ## 重要约束
@@ -27,4 +27,4 @@
 - 详细映射和语义门禁见 docs/EGERN_FORMAT_SPEC.md。
 - 当前仍为 research；没有 adapter、fixture 或 Egern App 实测，不得标记 implemented/tested。
 
-实现补充：`tools/generate_egern_rules.py` 已实现 fail-closed 初版 renderer，按 canonical matcher 生成 Egern native YAML rule-set；GeoIP registration-country 只输出带语义命名空间的 ip_cidr_set / ip_cidr6_set，禁止映射为 geoip_set。CI Run 53119989265 success，15/15 tests（包含 8 项 Egern 语义测试）。仍未接入真实 Database snapshot，也未进行 Egern App 实测。
+实现补充（2027-01-01 阶段 1 收口）：`tools/generate_egern_rules.py`（public/internal 双模式）+ `tools/build_egern_from_snapshot.py` 适配层已接真实 Database internal snapshot（build_id `20270101-4e4359531611fc91`，public_export=false）全量生成：3,433 个 YAML（geosite base 1,858、attribute 变体 607、rir-country 470、network-registration-country 496、asn 2），YAML 值合计 1,306,659；excluded asn-origin-prefix 528,156、country-metadata 491；无 geoip_set 文件；两次生成 3,436 个文件（含 INTERNAL_ONLY 与两份 manifest）逐文件 sha256 一致；独立复算（不复用 renderer 分组代码）与产物逐文件值集合精确匹配。注册国家只输出 rir-country/ 与 network-registration-country/ 命名空间的 ip_cidr_set / ip_cidr6_set，禁止映射为 geoip_set；asn-origin-prefix 与 country-metadata 按 excluded 登记不出文件。本地 40 tests OK；PR #3 合并 `c4d7db6`，CI Run 53127518153 success。仍未进行 Egern App 真机实测，状态保持 research，不得标记 implemented/tested；产物未公开、无订阅地址。
