@@ -90,3 +90,11 @@
 - [x] Validate Database manifest workflow 33 次（26 success / 7 failure）。
 - [x] 最新 Build Run 53088664433 success，99/99 tests；mapping review queue 2,032 项完整验收。
 - [ ] Rules 仍未接入正式 Database snapshot；客户端适配器、Egern 语法测试、Raw 分发仍未实现。
+
+## 2027-01-01：Egern 官方格式核验
+
+- [x] 核实 Egern 原生 YAML 规则集字段、主配置 rule_set 引用与 update_interval。
+- [x] 明确 domain / suffix / keyword / regex / wildcard、geoip、IPv4/IPv6 CIDR、ASN 的初始映射。
+- [x] 明确 Rule Set OR 语义和 GeoIP registration-country 与 true geolocation 的禁止混用。
+- [ ] 编写 Egern 适配器、fixture、CIDR / 域名边界 / ASN 测试。
+- [ ] 在指定 Egern App 版本中实测导入与运行；完成前状态保持 planned/research，不标记 tested。
