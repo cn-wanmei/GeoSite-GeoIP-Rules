@@ -67,3 +67,10 @@
 - [ ] 仍未接入 Database 正式生产 snapshot；2,032 个 label mapping 均为 candidate-review，approved=0。
 - [ ] 客户端文件内 attribution、Egern 适配器及语法测试、其他客户端适配器、GitHub Raw 正式发布均未实现。
 - [ ] DB-IP Lite attribution obligation 必须在每种真实客户端输出和 Web 目标逐项履行后，才可开放对应公开产物。
+
+
+## 2027-01-01 追加：Database mapping review queue CI
+- [x] Rules 侧确认 Database main HEAD：\`49f3f17f462483793ebfa51f5c8e6069ee46c920\`。
+- [x] Database Actions 当前 65 次：46 success / 18 historical failure / 1 in_progress；Run 53088664322 manifest validation success。
+- [ ] Database Build Run 53088664433 仍 in_progress；完成后需复核 review queue artifact 与 2,032 条队列记录。
+- [ ] Rules 仍未接收正式 Database snapshot；客户端适配器、Egern 语法测试、正式 Raw 分发均未实现。

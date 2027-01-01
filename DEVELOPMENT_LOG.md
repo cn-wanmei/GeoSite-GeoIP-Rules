@@ -137,3 +137,10 @@
 - Database Actions 全部 63 次：45 success / 18 historical failure；最新 Run 52990324520 success，92/92 tests，2,032 mapping candidates 均 candidate-review。
 - Source Actions 全部 238 次：142 success / 96 historical failure；八个 workflow 最新 run 均 success。
 - Rules 当前仍没有真实 Database snapshot ingestion、客户端适配器、Egern 语法测试或正式 Raw 产物；不将 attribution fixture CI 描述为客户端发布已完成。
+
+
+## 2027-01-01 追加：Database mapping review queue CI 状态同步
+- Database main HEAD：\`49f3f17f462483793ebfa51f5c8e6069ee46c920\`。
+- Database Actions 65 次：46 success / 18 historical failure / 1 in_progress；Run 53088664322 manifest validation success。
+- Run 53088664433 全量 canonical build 仍 in_progress；已完成测试、v2fly 解析/include 展开、sing SRS 解码；尚未确认 canonicalization 和 mapping review queue 结果。
+- Rules 不提前接收候选映射；当前仍无真实 Database snapshot ingestion、客户端适配器、Egern 格式验证或 Raw 产物。
