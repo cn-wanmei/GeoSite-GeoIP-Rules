@@ -1,0 +1,14 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270101-35797df122daaa64 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.vilavpn.com"
+  - "+.vilavpn.xyz"
+  - "+.vilavpn1.xyz"
+  - "+.vilavpn2.xyz"
+  - "+.vilavpn3.xyz"
+  - "+.vilavpn4.xyz"
+  - "+.vilavpn5.xyz"
+  - "+.vilavpn6.xyz"
+  - "+.vilavpn7.xyz"

@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain": [
+        "hk-global-bgp.hkg.speedtest.yecaoyun.com"
+      ]
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,32 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270101-35797df122daaa64 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.galaxyappstore.com"
+  - "+.galaxymobile.jp"
+  - "+.game-platform.net"
+  - "+.knoxemm.com"
+  - "+.ospserver.net"
+  - "+.samsung"
+  - "+.samsung.com"
+  - "+.samsung.com.cn"
+  - "+.samsungadhub.com"
+  - "+.samsungads.com"
+  - "+.samsungapps.com"
+  - "+.samsungcloud.com"
+  - "+.samsungcloudcn.com"
+  - "+.samsungconsent.com"
+  - "+.samsungdm.com"
+  - "+.samsungeshop.com.cn"
+  - "+.samsunggalaxyfriends.com"
+  - "+.samsunghealth.com"
+  - "+.samsunghealthcn.com"
+  - "+.samsungiotcloud.com"
+  - "+.samsungiots.com"
+  - "+.samsungknox.com"
+  - "+.samsungosp.com"
+  - "+.samsungqbe.com"
+  - "+.samsungrs.com"
+  - "+.smartthings.com"
+  - "+.xn--cg4bki"

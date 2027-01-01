@@ -1,0 +1,12 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "rednote.com",
+        "rednote.com.my",
+        "rednotecdn.com"
+      ]
+    }
+  ],
+  "version": 1
+}

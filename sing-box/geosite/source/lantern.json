@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "getlantern.org",
+        "lantern.io"
+      ]
+    }
+  ],
+  "version": 1
+}

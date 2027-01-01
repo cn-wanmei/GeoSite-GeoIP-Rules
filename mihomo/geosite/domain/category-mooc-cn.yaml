@@ -1,0 +1,16 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270101-35797df122daaa64 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "moocs.unipus.cn"
+  - "opencourse.pku.edu.cn"
+  - "study.163.com"
+  - "+.chinesemooc.org"
+  - "+.cnmooc.org"
+  - "+.icourse163.org"
+  - "+.icourses.cn"
+  - "+.icve.com.cn"
+  - "+.mooc.cn"
+  - "+.openlearning.com"
+  - "+.pmphmooc.com"

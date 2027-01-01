@@ -1,0 +1,23 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270101-35797df122daaa64 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.arknights.com"
+  - "+.arknights.com.cn"
+  - "+.gryphline.cn"
+  - "+.gryphline.com"
+  - "+.gryphline.com.cn"
+  - "+.gryphline.net"
+  - "+.hg-cdn.com"
+  - "+.hgto.cc"
+  - "+.hycdn.cn"
+  - "+.hycdn.com"
+  - "+.hypergryph.cn"
+  - "+.hypergryph.com"
+  - "+.hypergryph.com.cn"
+  - "+.hypergryph.net"
+  - "+.octavedge.com"
+  - "+.skland.com"
+  - "+.skland.net"
+  - "+.skport.com"

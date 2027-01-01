@@ -1,0 +1,18 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270101-35797df122daaa64 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.redd.it"
+  - "+.reddit.app.link"
+  - "+.reddit.com"
+  - "+.reddit.map.fastly.net"
+  - "+.redditblog.com"
+  - "+.reddithelp.com"
+  - "+.redditinc.com"
+  - "+.redditmail.com"
+  - "+.redditmedia.com"
+  - "+.redditspace.com"
+  - "+.redditstatic.com"
+  - "+.redditstatus.com"
+  - "+.reddituploads.com"

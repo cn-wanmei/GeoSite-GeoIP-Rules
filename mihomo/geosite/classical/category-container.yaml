@@ -1,0 +1,16 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270101-35797df122daaa64 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - DOMAIN-SUFFIX,azurecr.cn
+  - DOMAIN-SUFFIX,azurecr.io
+  - DOMAIN-SUFFIX,docker.io
+  - DOMAIN-SUFFIX,ecr.aws
+  - DOMAIN-SUFFIX,gcr.io
+  - DOMAIN-SUFFIX,ghcr.io
+  - DOMAIN-SUFFIX,mcr.microsoft.com
+  - DOMAIN-SUFFIX,quay.io
+  - DOMAIN-SUFFIX,registry.gitlab.com
+  - DOMAIN-SUFFIX,registry.k8s.io
+  - "DOMAIN-REGEX,.+\\.dkr\\.ecr\\.[^\\.]+\\.amazonaws\\.com$"

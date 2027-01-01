@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "postimages.org",
+        "postimg.cc"
+      ]
+    }
+  ],
+  "version": 1
+}

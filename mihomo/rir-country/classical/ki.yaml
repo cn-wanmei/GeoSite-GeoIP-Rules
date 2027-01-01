@@ -1,0 +1,15 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270101-35797df122daaa64 updated=2027-01-02
+# source: ipverse/country-ip-blocks (CC0-1.0); RIR registration country, not IP geolocation
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - IP-CIDR,103.250.0.0/22,no-resolve
+  - IP-CIDR,103.73.80.0/23,no-resolve
+  - IP-CIDR,119.160.212.0/24,no-resolve
+  - IP-CIDR,202.1.22.0/23,no-resolve
+  - IP-CIDR,202.58.248.0/22,no-resolve
+  - IP-CIDR,202.6.120.0/22,no-resolve
+  - IP-CIDR6,2001:df7:b8c0::/48,no-resolve
+  - IP-CIDR6,2401:dfc0::/32,no-resolve
+  - IP-CIDR6,2402:1de0::/32,no-resolve
+  - IP-CIDR6,2406:cd00::/32,no-resolve

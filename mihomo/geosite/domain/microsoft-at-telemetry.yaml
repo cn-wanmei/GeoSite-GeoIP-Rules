@@ -1,0 +1,17 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270101-35797df122daaa64 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "copilot-telemetry-service.githubusercontent.com"
+  - "copilot-telemetry.githubusercontent.com"
+  - "dc.services.visualstudio.com"
+  - "rt.services.visualstudio.com"
+  - "+.applicationinsights.azure.com"
+  - "+.applicationinsights.io"
+  - "+.applicationinsights.net"
+  - "+.aria.ms"
+  - "+.cafe.github.com"
+  - "+.collector.github.com"
+  - "+.data.microsoft.com"
+  - "+.telemetry.microsoft.com"

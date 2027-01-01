@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "illusion.co.jp",
+        "illusion.jp"
+      ]
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,17 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270101-35797df122daaa64 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.legendofzelda.cn"
+  - "+.legendofzelda.com.cn"
+  - "+.mariokart.cn"
+  - "+.mariokart.com.cn"
+  - "+.miitomo.com.cn"
+  - "+.nintendolabo.cn"
+  - "+.nintendoswitch.cn"
+  - "+.nintendoswitch.com.cn"
+  - "+.supermariobros.com.cn"
+  - "+.supersmashbros.cn"
+  - "+.supersmashbros.com.cn"
+  - "+.xn--mts47c3w9b1qr.cn"

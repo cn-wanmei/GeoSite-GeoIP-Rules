@@ -1,0 +1,11 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270101-35797df122daaa64 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+DOMAIN-SUFFIX,infzm.com
+DOMAIN-SUFFIX,nfncb.cn
+DOMAIN-SUFFIX,nfnews.com
+DOMAIN-SUFFIX,nfpeople.com
+DOMAIN-SUFFIX,nfzmy.com
+DOMAIN-SUFFIX,oeeee.com
+DOMAIN-SUFFIX,southcn.com

@@ -1,0 +1,15 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270101-35797df122daaa64 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - DOMAIN-SUFFIX,adashx.ut.youku.com
+  - DOMAIN-SUFFIX,e.stat.ykimg.com
+  - DOMAIN-SUFFIX,h-adashx.ut.youku.com
+  - DOMAIN-SUFFIX,lstat.youku.com
+  - DOMAIN-SUFFIX,p-log.ykimg.com
+  - DOMAIN-SUFFIX,passport-log.youku.com
+  - DOMAIN-SUFFIX,s-adashx.ut.youku.com
+  - DOMAIN-SUFFIX,stat.youku.com
+  - DOMAIN-SUFFIX,statis.api.3g.youku.com
+  - DOMAIN-SUFFIX,v6-adashx.ut.youku.com

@@ -1,0 +1,7 @@
+{
+  "build_id": "20270101-35797df122daaa64",
+  "client": "egern",
+  "public_export": true,
+  "note": "Matchers/values not representable in this client's distributed formats; scoped to distributed namespaces (geosite, rir-country, asn).",
+  "entries": []
+}

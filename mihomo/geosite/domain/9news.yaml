@@ -1,0 +1,19 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270101-35797df122daaa64 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.9cdn.net"
+  - "+.9nation.com.au"
+  - "+.9news.com.au"
+  - "+.9now.com.au"
+  - "+.freeviewplus.net.au"
+  - "+.mi9.com.au"
+  - "+.mi9cdn.com"
+  - "+.nine.com.au"
+  - "+.nineentertainment.com.au"
+  - "+.nineentertainmentco.com.au"
+  - "+.ninemediaroom.com.au"
+  - "+.ninemsn.com.au"
+  - "+.static9.net.au"
+  - "+.yourtv.com.au"

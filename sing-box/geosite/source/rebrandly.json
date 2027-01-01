@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "rb.gy",
+        "rebrandly.com"
+      ]
+    }
+  ],
+  "version": 1
+}

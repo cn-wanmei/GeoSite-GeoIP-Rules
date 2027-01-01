@@ -1,0 +1,15 @@
+{
+  "build_id": "20270101-35797df122daaa64",
+  "client": "xray",
+  "public_export": true,
+  "note": "Matchers/values not representable in this client's distributed formats; scoped to distributed namespaces (geosite, rir-country, asn).",
+  "entries": [
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "asn",
+      "namespace": "asn-registration",
+      "reason": "core routing has no ASN matcher field (official routing docs, 2027-01-01)",
+      "record_count": 126882
+    }
+  ]
+}

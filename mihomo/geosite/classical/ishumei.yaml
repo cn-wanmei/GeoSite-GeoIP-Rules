@@ -1,0 +1,15 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270101-35797df122daaa64 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - DOMAIN-SUFFIX,fengkongbao.com
+  - DOMAIN-SUFFIX,fengkongcloud.cn
+  - DOMAIN-SUFFIX,fengkongcloud.com
+  - DOMAIN-SUFFIX,ishumei.com
+  - DOMAIN-SUFFIX,portal101.cn
+  - DOMAIN-SUFFIX,portal102.cn
+  - DOMAIN-SUFFIX,portal201.cn
+  - DOMAIN-SUFFIX,portal301.cn
+  - DOMAIN-SUFFIX,tebiefuza.cloud
+  - DOMAIN-SUFFIX,tebiefuza.cn

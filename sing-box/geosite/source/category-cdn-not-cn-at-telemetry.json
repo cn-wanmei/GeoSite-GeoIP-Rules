@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "akstat.io",
+        "cloudflareinsights.com"
+      ]
+    }
+  ],
+  "version": 1
+}

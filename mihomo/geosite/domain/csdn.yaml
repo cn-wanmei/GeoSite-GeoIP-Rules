@@ -1,0 +1,21 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270101-35797df122daaa64 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.atomgit.com"
+  - "+.codechina.net"
+  - "+.csdn.com"
+  - "+.csdn.net"
+  - "+.csdn.net.cn"
+  - "+.csdnimg.cn"
+  - "+.csto.com"
+  - "+.datasea.cn"
+  - "+.gitbook.cn"
+  - "+.gitchat.cn"
+  - "+.gitcode.com"
+  - "+.gitcode.net"
+  - "+.iteye.com"
+  - "+.kaifayun.com"
+  - "+.programmer.com.cn"
+  - "+.programmer.net.cn"

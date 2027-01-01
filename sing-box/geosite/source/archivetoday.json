@@ -1,0 +1,16 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "archive.fo",
+        "archive.is",
+        "archive.li",
+        "archive.md",
+        "archive.ph",
+        "archive.today",
+        "archive.vn"
+      ]
+    }
+  ],
+  "version": 1
+}

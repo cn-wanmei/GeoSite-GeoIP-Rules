@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "rolfoundation.org",
+        "rolsociety.org"
+      ]
+    }
+  ],
+  "version": 1
+}

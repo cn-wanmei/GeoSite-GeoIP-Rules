@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "muji.com.cn"
+      ]
+    }
+  ],
+  "version": 1
+}

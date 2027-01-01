@@ -1,0 +1,12 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "farfetch.cn",
+        "farfetch.com.cn",
+        "farfetch.net.cn"
+      ]
+    }
+  ],
+  "version": 1
+}

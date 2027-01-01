@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "lagou.com",
+        "lgstatic.com"
+      ]
+    }
+  ],
+  "version": 1
+}

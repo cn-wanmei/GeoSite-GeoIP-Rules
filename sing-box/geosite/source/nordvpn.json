@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "nordcdn.com",
+        "nordvpn.com"
+      ]
+    }
+  ],
+  "version": 1
+}

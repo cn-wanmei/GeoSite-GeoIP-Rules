@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "att.cn",
+        "attcorp.cn"
+      ]
+    }
+  ],
+  "version": 1
+}

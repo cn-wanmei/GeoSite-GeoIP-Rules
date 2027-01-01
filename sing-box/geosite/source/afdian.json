@@ -1,0 +1,13 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "afdian.com",
+        "afdian.net",
+        "afdiancdn.com",
+        "ifdian.net"
+      ]
+    }
+  ],
+  "version": 1
+}

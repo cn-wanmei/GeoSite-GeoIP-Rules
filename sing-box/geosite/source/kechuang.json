@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "kechuang.org",
+        "kexinshe.com"
+      ]
+    }
+  ],
+  "version": 1
+}

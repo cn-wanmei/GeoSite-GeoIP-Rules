@@ -1,0 +1,12 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "browser.events.data.msn.cn",
+        "browser.events.data.msn.com",
+        "nelreports.net"
+      ]
+    }
+  ],
+  "version": 1
+}

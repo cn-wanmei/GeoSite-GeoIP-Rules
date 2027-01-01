@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "dcocsp.cn",
+        "digicert.cn"
+      ]
+    }
+  ],
+  "version": 1
+}

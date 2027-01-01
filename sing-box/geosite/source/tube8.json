@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "tube8.com",
+        "tube8.fr"
+      ]
+    }
+  ],
+  "version": 1
+}

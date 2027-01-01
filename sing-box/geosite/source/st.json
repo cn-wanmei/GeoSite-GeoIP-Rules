@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "st.com",
+        "stmicroelectronics.com.cn"
+      ]
+    }
+  ],
+  "version": 1
+}

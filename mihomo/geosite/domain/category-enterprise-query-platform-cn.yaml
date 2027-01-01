@@ -1,0 +1,20 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270101-35797df122daaa64 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.aiqicha.baidu.com"
+  - "+.aiqicha.cn"
+  - "+.aiqicha.com"
+  - "+.jindidata.com"
+  - "+.qcc.com"
+  - "+.qichacha.com"
+  - "+.qichamao.com"
+  - "+.qixin.com"
+  - "+.qizhidao.com"
+  - "+.qyyjt.cn"
+  - "+.shuidi.cn"
+  - "+.tianyancha.com"
+  - "+.x315.com"
+  - "+.xcc.cn"
+  - "+.xinchacha.com"

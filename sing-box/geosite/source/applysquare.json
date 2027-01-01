@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "applysquare.com",
+        "applysquare.net"
+      ]
+    }
+  ],
+  "version": 1
+}

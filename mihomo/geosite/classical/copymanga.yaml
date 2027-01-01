@@ -1,0 +1,12 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270101-35797df122daaa64 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - DOMAIN-SUFFIX,2025copy.com
+  - DOMAIN-SUFFIX,copy-manga.com
+  - DOMAIN-SUFFIX,copy20.com
+  - DOMAIN-SUFFIX,copy2000.online
+  - DOMAIN-SUFFIX,mangacopy.com
+  - DOMAIN-SUFFIX,mangafuna.xyz
+  - DOMAIN-SUFFIX,mangafunb.fun

@@ -1,0 +1,18 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270101-35797df122daaa64 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - DOMAIN,nix-community.github.io
+  - DOMAIN-SUFFIX,builtwithnix.org
+  - DOMAIN-SUFFIX,cachix.org
+  - DOMAIN-SUFFIX,mynixos.com
+  - DOMAIN-SUFFIX,nix-community.org
+  - DOMAIN-SUFFIX,nix.dev
+  - DOMAIN-SUFFIX,nix.store
+  - DOMAIN-SUFFIX,nixcon.org
+  - DOMAIN-SUFFIX,nixcon2017.org
+  - DOMAIN-SUFFIX,nixlang.com
+  - DOMAIN-SUFFIX,nixos.org
+  - DOMAIN-SUFFIX,nixos.wiki
+  - DOMAIN-SUFFIX,nixpkgs.org

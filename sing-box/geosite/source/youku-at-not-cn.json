@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "youku.tv",
+        "youkuplay.com"
+      ]
+    }
+  ],
+  "version": 1
+}

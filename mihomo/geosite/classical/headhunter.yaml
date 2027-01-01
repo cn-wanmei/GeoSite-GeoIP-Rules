@@ -1,0 +1,13 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270101-35797df122daaa64 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - DOMAIN-SUFFIX,hh.by
+  - DOMAIN-SUFFIX,hh.kz
+  - DOMAIN-SUFFIX,hh.ru
+  - DOMAIN-SUFFIX,hhcdn.ru
+  - DOMAIN-SUFFIX,rabota.by
+  - DOMAIN-SUFFIX,setka.ru
+  - DOMAIN-SUFFIX,talantix.ru
+  - DOMAIN-SUFFIX,zarplata.ru

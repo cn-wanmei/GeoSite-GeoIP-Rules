@@ -1,0 +1,4 @@
+domain_set:
+  - "dropbox.zendesk.com"
+  - "o4504926511693824.ingest.sentry.io"
+  - "paper-attachments.s3.amazonaws.com"
