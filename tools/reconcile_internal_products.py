@@ -22,7 +22,8 @@ from pathlib import Path
 from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from internal_snapshot import load_internal_manifest  # noqa: E402
+from internal_snapshot import (  # noqa: E402
+    CHINA_LIST_LABEL, CHINA_LIST_SOURCE_ID, load_internal_manifest)
 
 
 def expected_sets(manifest: dict[str, Any], root: Path):
@@ -47,6 +48,22 @@ def expected_sets(manifest: dict[str, Any], root: Path):
                     excluded["country-metadata"] += 1
                     continue
                 if record["dataset_kind"] == "geosite":
+                    # china-list专项: felixonmars WTFPL records are
+                    # china-list/domain_suffix only, and china-list
+                    # comes from that source only (independent of
+                    # the renderer gate, recomputed here).
+                    if entry.get("source_id") == CHINA_LIST_SOURCE_ID:
+                        if record["target_label"] != CHINA_LIST_LABEL \
+                                or record["matcher_type"] \
+                                != "domain_suffix" \
+                                or record.get("rule_attributes"):
+                            raise ValueError(
+                                "felixonmars record is not plain "
+                                f"china-list domain_suffix: {record!r}")
+                    elif record["target_label"] == CHINA_LIST_LABEL:
+                        raise ValueError(
+                            "china-list record from non-felixonmars "
+                            f"source {entry.get('source_id')!r}")
                     namespace = f"geosite/{record['target_label']}"
                     attrs = sorted(set(record.get("rule_attributes") or []))
                     placements = [namespace]
@@ -302,8 +319,15 @@ def reconcile(manifest_path: Path, internal_root: Path,
     manifest, _sources, _raw = load_internal_manifest(manifest_path)
     root = snapshot_root if snapshot_root is not None else manifest_path.parent
     expected, excluded, total = expected_sets(manifest, root)
-    result: dict[str, Any] = {"input_records": total,
-                              "excluded": dict(excluded)}
+    china_values = expected.get(
+        (f"geosite/{CHINA_LIST_LABEL}", "domain_suffix"), set())
+    result: dict[str, Any] = {
+        "input_records": total,
+        "excluded": dict(excluded),
+        "china_list": ({"source": CHINA_LIST_SOURCE_ID,
+                        "license": "WTFPL",
+                        "values": len(china_values)}
+                       if china_values else None)}
     checkers = (("mihomo", check_mihomo), ("sing-box", check_sing_box),
                 ("egern", check_egern),
                 ("surge", lambda d, e: check_list_client("surge", d, e)),
