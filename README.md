@@ -49,3 +49,10 @@ Egern 为正式支持目标。其规则语法、字段、文件格式和版本�
 - [x] 明确 registered-country 不得映射成 Egern geoip_set。
 - [ ] Egern adapter、测试 fixture、App 版本实测尚未实现。
 - [ ] Database 真实生产输入和 attribution coverage 未完成，暂不生成或公开 Raw 规则。
+
+## Egern renderer 状态（2027-01-01）
+
+- [x] 初版 native YAML renderer 与 8 项语义回归测试。
+- [x] Rules CI Run 53119989265 success，15/15 tests。
+- [ ] 尚未接入真实 Database snapshot；当前只接受 approved fixture record。
+- [ ] Egern App 版本实测、完整客户端适配和正式 Raw 分发尚未完成。
