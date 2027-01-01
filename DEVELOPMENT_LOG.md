@@ -236,3 +236,31 @@
 1. PR-6：internal 模式门禁 + snapshot 适配层（manifest 校验、来源白名单、INTERNAL_ONLY 隔离），接入 Database 内部 snapshot 全量生成并对账。
 2. asn-origin-prefix 逐 ASN 文件约 19 万个，阶段 1 不生成，完整保留在 snapshot 并登记 excluded，阶段 3 决策呈现方式。
 3. Egern App 真机导入抽查需用户配合；正式 Raw 分发与公开导出须用户批准。
+
+## 2027-01-01：阶段 1 PR-6 internal 模式与 snapshot 适配层
+
+### 推进详情
+- 基线：远端 main `d976542500a9bb4b0af96153a6bcfd53ad1dbb13`（PR #2 Egern renderer 语义修复已合并，21 tests）；本地以远端 main 重新克隆为基线，未整份覆盖旧克隆。
+- `tools/generate_egern_rules.py` 新增 `--mode {public,internal}`，默认 public，公开路径逻辑一行不放松：`require_publishable` 仍要求 `public_export_allowed=true` 且 `license_status=approved`，内部记录在 public 模式继续被拒。internal 模式必须同时提供 `--snapshot-manifest`，缺失即失败；无 force/skip 类参数；public 模式携带 manifest 亦拒绝。
+- 新增 `tools/build_egern_from_snapshot.py` 适配层：校验 manifest 的 `public_export=false`、`publication_target=internal`；来源白名单仅 `geosite.v2fly.domain-list-community`（MIT）与四个 `geoip.ipverse.*`（CC0-1.0），`license_status` 必须全为 approved，出现 review/restricted/blocked/approved-with-obligations、未知来源或 license 不符直接拒绝；每个 data_file 的 sha256（及登记的 size_bytes/record_count）与 manifest 对账；记录 `public_export_allowed` 若存在必须为 false；canonical 记录校验 `source_snapshots[].license_status` 全 approved 且 `source_family` 在白名单（sing 等拒绝）；geoip 记录的 `source_file_id` 必须能在同来源 source-files 中找到。license 由 manifest 白名单推导，不信任记录自带字段（记录自带非 approved 状态同样失败关闭）。manifest 未知附加字段宽容，只校验必需项与门禁字段，避免跨仓字段演进卡死；data_file role 命名变体（records/source-files/canonical）做归一识别，未知 role 拒绝。
+- 产物强制落 `<output-dir>/internal/egern/`，写 `INTERNAL_ONLY.txt`（public_export=false、build_id、来源与 license）、manifest 副本 `snapshot-manifest.json` 与产物清单 `internal-egern-manifest.json`（每文件 value_count/size_bytes/sha256、excluded 计数、geoip_set_generated=false）；拒绝写 dist/、public/、raw/ 路径。写入走 staging 目录 + 原子切换，失败保留上一版产物。
+- excluded：`asn-origin-prefix`（全量预期 528,156）与 `country-metadata`（全量预期 491）不出客户端文件，但计数登记于产物清单，并与 manifest `excluded_from_client` 登记值对账，不符即失败。无 `geoip_set` 生成：出现 geoip-country/ip-geolocation 语义即失败；rir-country 与 network-registration-country 注册国家语义隔离保持不变，永不冒充真实地理位置。
+- 新增 `.gitignore`：`internal/`、`build/`、`__pycache__/` 等产物目录不进 Git。
+
+### 当前进度
+- 阶段 1 PR-5（renderer 语义修复）已合并；本 PR 为 PR-6，internal 双模式门禁与 snapshot 适配层以 fixture 小 snapshot 完成端到端验证。
+- 未做全量生成：本地无现成 Database internal snapshot（Database 侧 snapshot 构建同步进行中），全量生成与 §4.2 对账（文件数、excluded 528,156/491、确定性 sha）待 snapshot 就绪后由协调者安排；本记录不宣称全量已跑通。
+- 产物先不公开：public_export 恒为 false，未开启公开导出，未批量批准 mapping，sing 保持 review 隔离，未做 Egern App 真机实测。
+
+### 是否成功、失败与修复
+- 本次推进成功：本地全套测试通过（见下），fixture 端到端产物、清单、excluded 登记、dist/public/raw 路径拒绝、确定性（两次生成逐文件 sha256 一致）、失败保留上一版均有用例覆盖。
+- 失败记录：无新增失败。负例覆盖：internal 无 manifest 拒、public_export=true 拒、publication_target=public 拒、白名单外来源拒、四种非 approved license_status 拒、license 不符拒、data_file sha/record_count 不符拒、记录 public_export_allowed=true 拒、canonical review source_snapshot 与 sing source_family 拒、geoip_set 语义拒、source_file_id 悬空拒、excluded 计数不符拒。
+
+### 测试结果
+- 本地：`python -m unittest discover -s tests`，39 tests OK（原 21 + 新增 18），Python 3.12.3。
+- CI：以本 PR checks 为准（tools/tests 路径触发 validate workflow）；提交 SHA 以 PR head 为准，合并后在下一次推进记录回填核对。
+
+### 后续安排
+1. Database snapshot 就绪后，用适配层做全量内部生成并按设计 §4.2 对账（geosite label/变体文件数、rir/network 命名空间、无 geoip_set、excluded 528,156/491、两次生成 sha 一致）。
+2. PR-7 文档收口：CLIENT_COMPATIBILITY/EGERN_FORMAT_SPEC 更新为 internal 已接真实 snapshot（仍 research、未 App 实测）。
+3. asn-origin-prefix 呈现方式与公开导出时机仍待阶段 3 与用户批准，不在本 PR 范围。
