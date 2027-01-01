@@ -1,0 +1,65 @@
+{
+  "branch": "dist",
+  "dist_commit": null,
+  "expected_from_local_gated_build": {
+    "build_id": "20270101-4e4359531611fc91",
+    "clients": {
+      "egern": {
+        "rule_files": 2936,
+        "values": 511125
+      },
+      "loon": {
+        "rule_files": 2313,
+        "values": 510700
+      },
+      "mihomo": {
+        "rule_files": 6922,
+        "values": 1400846
+      },
+      "sing-box": {
+        "rule_files": 4624,
+        "values": 768486
+      },
+      "surge": {
+        "rule_files": 2313,
+        "values": 510700
+      },
+      "v2ray": {
+        "rule_files": 1,
+        "values": 122085
+      },
+      "xray": {
+        "rule_files": 1,
+        "values": 122085
+      }
+    },
+    "file_count": 19140,
+    "note": "Local gated build counts (2027-01-01 snapshot). The CI publish rebuilds the snapshot, so build_id/date and header bytes differ; rule-file counts and values must match. Actual dist commit, file count and manifest sha256 are filled in after the first publish.",
+    "total_bytes": 98216118
+  },
+  "file_count": null,
+  "manifest_sha256": null,
+  "not_distributed": [
+    "sing review data",
+    "pending mapping detail",
+    "shadowrocket",
+    "quantumult-x",
+    "network-registration-country",
+    "asn-origin-prefix",
+    "surge DOMAIN-SET (this build)"
+  ],
+  "pins": {
+    "cn-wanmei/GeoSite-GeoIP-Database": "552bcd232eebe83fabbbe717eb282534c052b1d6",
+    "cn-wanmei/GeoSite-GeoIP-Source": "c58065a1aad66ff31fd257b0b6cc54b42589c9d3",
+    "mihomo": "v1.19.36",
+    "sing-box": "v1.14.13"
+  },
+  "public_export_scope": "MIT/CC0 only: v2fly geosite + ipverse country-ip-blocks + ipverse as-metadata",
+  "raw_base": "https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist",
+  "release_url": "https://github.com/cn-wanmei/GeoSite-GeoIP-Rules/releases/tag/rules-20270102",
+  "schema_version": "1.0.0",
+  "status": "pending-first-publish",
+  "tag": "rules-20270102",
+  "total_bytes": null,
+  "workflow": ".github/workflows/publish-dist.yml"
+}
