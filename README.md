@@ -42,3 +42,10 @@ Egern 为正式支持目标。其规则语法、字段、文件格式和版本�
 - [ ] P3：接入 Database 真实输入、自动构建及 Raw 目录分发。
 
 当前尚未生成客户端规则文件，尚未发布订阅地址。
+
+## Egern 最新状态（2027-01-01）
+
+- [x] 官方 YAML Rule Set 语法和核心字段首轮核验完成。
+- [x] 明确 registered-country 不得映射成 Egern geoip_set。
+- [ ] Egern adapter、测试 fixture、App 版本实测尚未实现。
+- [ ] Database 真实生产输入和 attribution coverage 未完成，暂不生成或公开 Raw 规则。
