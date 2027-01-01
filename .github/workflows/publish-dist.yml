@@ -39,7 +39,7 @@ on:
   workflow_dispatch:
     inputs:
       tag:
-        description: "Release tag rules-YYYYMMDD (empty = today, UTC)"
+        description: "Release tag rules-YYYYMMDD (empty = today, Asia/Hong_Kong)"
         required: false
         type: string
         default: ""
@@ -79,7 +79,7 @@ jobs:
           set -euo pipefail
           tag="${INPUT_TAG}"
           if [ -z "${tag}" ]; then
-            tag="rules-$(date -u +%Y%m%d)"
+            tag="rules-$(TZ=Asia/Hong_Kong date +%Y%m%d)"
           fi
           if ! printf '%s' "${tag}" | grep -Eq '^rules-[0-9]{8}$'; then
             echo "invalid tag: ${tag} (want rules-YYYYMMDD)" >&2
