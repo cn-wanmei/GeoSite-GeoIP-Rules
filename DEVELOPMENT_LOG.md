@@ -434,6 +434,23 @@
 1. 真机抽查（用户配合）：Surge DOMAIN-SET 导入与 RULE-SET 共存、Loon 引用/订阅行形态与优先级、QX force-policy、Shadowrocket IP-ASN 拒/忽略、注释头与文件名 URL 编码；完成前四客户端 research。
 2. 公开导出、Raw 承载、asn/geoip 决策仍待用户单独批准；Snapshot CI Workflows 403 未解决。
 
+## 2027-01-02 asn-origin 按需生成设计 + geoip.dat 可行性深化 + 决策简报摘要
+
+### 推进详情
+- 新增 docs/ASN_ORIGIN_ON_DEMAND_AND_GEOIP_FEASIBILITY.md（设计稿，未实施）：asn-origin-prefix 按需生成内部工具设计（显式 ASN 清单+硬上限、snapshot 绑定与 public_export=false 校验、四客户端输出契约 Mihomo ipcidr/sing-box ip_cidr/V2Ray/Xray ip JSON 片段、asn-origin/as<ASN> 自明命名、sidecar 溯源、勾稽与确定性、内部 only 门禁）；geoip.dat 可行性深化（注册冒充地理位置明确不做不变、已有显式 CIDR 替代足够、改名 ext 文件探针设计与未知点表、真地理定位立项条件）。
+- 官方文档 2027-01-02 复检：Mihomo v1.19.36（IP-ASN/GEOIP 国家代码/geodata-mode dat-mmdb 切换/ipcidr behavior）、sing-box v1.14.13（GeoIP 1.12 已移除、rule-set ip_cidr 替代、无 ASN matcher）、V2Ray v5.57.2（geoip 两字母代码/ext 与 ext-ip/!tag 负选）、Xray v26.12.31（geoip 代码或类别名、仅 ext: 形式、ext 负选未记载须探针）；版本/链接/日期见设计文档 §1。
+- pending 45（P2 TLD 集 6/P3 扩大 11+大规模 26/P4 2）与 Source 存储五项已整理为一页中文决策简报（每项选项/推荐/影响），存内部存储，公开树只记本摘要；推荐要点：P2 TLD 集与 P4 永久分开、P3 扩大逐项审查、P3 大规模保持 pending；存储采纳分层+公开 Release（限 approved）+私有存储暂缓+manifest storage 字段先行+Git 只停新增不改写。待用户决策，批准前不执行。
+
+### 当前进度 / 是否成功
+- 设计与简报完成；未开启生成、未改 excluded 登记与能力矩阵、未生成 geoip.dat、公开导出关闭、sing review 隔离。无失败。
+
+### 测试结果
+- 本 PR 仅文档变更（设计文档+本记录），未改代码；本地测试以仓库既有套件为准（69 tests，代码未变）。CI 以 PR checks 为准，不预先宣称通过。
+
+### 后续安排
+1. 待用户决策：按需生成是否实施（上限参数）、ext 改名探针是否授权、pending 45 与存储五项。
+2. 决策前现状不变；实施走独立 PR+固定版本真实解析。
+
 ## 2027-01-02：三仓库文档治理（Rules）
 
 ### 推进详情
