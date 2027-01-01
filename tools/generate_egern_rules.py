@@ -46,6 +46,8 @@ from internal_snapshot import (  # noqa: E402,F401
     internal_excluded_key,
     load_internal_manifest,
     require_internal_record,
+    safe_rmtree,
+    validate_relative_file_name,
     sha256_file,
     validate_internal_manifest,
 )
@@ -232,8 +234,17 @@ def resolve_internal_output_dir(output_dir: Path) -> Path:
         raise ValueError(
             f"internal output must not be written under a {forbidden[0]}/ path: {output_dir}")
     if len(parts) >= 2 and parts[-2:] == ["internal", "egern"]:
-        return output_dir
-    return output_dir / "internal" / "egern"
+        target = output_dir
+    else:
+        target = output_dir / "internal" / "egern"
+    if target.is_symlink() or target.parent.is_symlink():
+        raise ValueError(
+            f"internal output path must not be a symlink: {target}")
+    resolved_parts = [p.lower() for p in target.resolve().parts]
+    if len(resolved_parts) < 2 or resolved_parts[-2:] != ["internal", "egern"]:
+        raise ValueError(
+            f"internal output must resolve under internal/egern/: {output_dir}")
+    return target
 
 def write_internal_outputs(
     output_dir: Path,
@@ -307,12 +318,18 @@ def write_internal_outputs(
         json.dumps(product_manifest, ensure_ascii=False, indent=2, sort_keys=True) + "\n"
     ).encode("utf-8")
 
+    for name in all_files:
+        validate_relative_file_name(name)
+    if target.is_symlink() or target.parent.is_symlink():
+        raise ValueError(
+            f"internal output path must not be a symlink: {target}")
     target.parent.mkdir(parents=True, exist_ok=True)
     staging = target.parent / f".egern-staging-{os.getpid()}"
     backup = target.parent / f".egern-previous-{os.getpid()}"
+    pattern = r"\.egern-(?:staging|previous)-\d+"
     for stale in (staging, backup):
-        if stale.exists():
-            shutil.rmtree(stale)
+        safe_rmtree(stale, expected_parent=target.parent,
+                    name_pattern=pattern)
     try:
         for name, content in sorted(all_files.items()):
             destination = staging / name
@@ -326,11 +343,11 @@ def write_internal_outputs(
             if backup.exists() and not target.exists():
                 os.replace(backup, target)
             raise
-        if backup.exists():
-            shutil.rmtree(backup)
+        safe_rmtree(backup, expected_parent=target.parent,
+                    name_pattern=pattern)
     finally:
-        if staging.exists():
-            shutil.rmtree(staging)
+        safe_rmtree(staging, expected_parent=target.parent,
+                    name_pattern=pattern)
     return target
 
 def main(argv: list[str] | None = None) -> int:

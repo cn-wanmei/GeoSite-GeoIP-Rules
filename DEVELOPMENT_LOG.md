@@ -400,3 +400,9 @@
 1. 用户决策：asn-origin-prefix 维持 excluded 或定参、geoip.dat 维持不生成或授权 ext 标签探针、Raw 承载方式、真机清单与时间。
 2. 真机抽查完成前 iOS 四客户端 research、不标 tested；公开导出须单独批准。
 3. Snapshot CI 403 处置（补 workflows 权限或用户豁免记录）。
+
+## 2027-01-02：安全修复 stage_raw 任意删目录（Claude 审查线索核实属实）
+- 漏洞：`tools/stage_raw.py` 清单 build_id 路径穿越可任意删目录，rollback 同样属实。
+- 修复：safe_rmtree（expected_parent 约束）、单组件校验 validate_safe_component、符号链接拒绝；generate_egern_rules/internal_snapshot 同步改用 safe_rmtree。
+- 回归：tests/test_safe_deletion.py 11 例；stage4 66 例、stage3 60 例全过。
+- 公开导出仍关闭，sing review 隔离不变。
