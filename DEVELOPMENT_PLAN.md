@@ -57,3 +57,13 @@
 - [ ] 实现其余客户端适配器与 GitHub Raw 发布门禁；不使用 GitHub Release 或 Pages。
 
 当前 CI 不代表真实 DB-IP attribution 已完成，也不代表任何客户端产物已可公开分发。
+
+
+## 2027-01-01：三仓库状态复核
+- [x] 核验 Rules main HEAD：\`383e9fb2443684f62b0005c80c51d804f397e0b2\`。
+- [x] 核验 Rules Actions：2 次，1 success / 1 historical failure；最新 Run 52959293437 success，7/7 tests。
+- [x] 核验 Database：63 次，45 success / 18 historical failure；最新 canonical candidate Run 52990324520 success，92/92 tests。
+- [x] 核验 Source：238 次，142 success / 96 historical failure；八个 workflow 最新运行均成功。
+- [ ] 仍未接入 Database 正式生产 snapshot；2,032 个 label mapping 均为 candidate-review，approved=0。
+- [ ] 客户端文件内 attribution、Egern 适配器及语法测试、其他客户端适配器、GitHub Raw 正式发布均未实现。
+- [ ] DB-IP Lite attribution obligation 必须在每种真实客户端输出和 Web 目标逐项履行后，才可开放对应公开产物。

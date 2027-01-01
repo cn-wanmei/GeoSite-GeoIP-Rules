@@ -129,3 +129,11 @@
 - Source 全量审计已更新至 224 次 Actions runs，其中 134 success、90 historical failure；新增外部 GeoSite 快照核验 workflow 的 3 次失败也已由 Run 52971563866 成功闭环。详情见 Source 仓库根目录 CI_FAILURE_AUDIT.md。历史失败保持原始 GitHub conclusion，不删除、不改写。
 - 当前 Rules main HEAD：8c5d9a7a0c039bd20f8f6c95590711217b115da5；最新 workflow success。
 - 当前通过仅覆盖合成输入与 sidecar generator；客户端文件署名注入、真实 Database manifest ingestion、Egern 格式语法验证、Raw 发布 workflow 和正式产物仍未实现。DB-IP 公开分发继续关闭。
+
+
+## 2027-01-01：中断恢复后三仓库 CI / 进度核验
+- Rules main HEAD：\`383e9fb2443684f62b0005c80c51d804f397e0b2\`。
+- Rules Actions 全部 2 次：1 success / 1 historical failure；最新 Run 52959293437 success，7/7 tests。该 workflow 仅验证合成 attribution sidecar。
+- Database Actions 全部 63 次：45 success / 18 historical failure；最新 Run 52990324520 success，92/92 tests，2,032 mapping candidates 均 candidate-review。
+- Source Actions 全部 238 次：142 success / 96 historical failure；八个 workflow 最新 run 均 success。
+- Rules 当前仍没有真实 Database snapshot ingestion、客户端适配器、Egern 语法测试或正式 Raw 产物；不将 attribution fixture CI 描述为客户端发布已完成。
