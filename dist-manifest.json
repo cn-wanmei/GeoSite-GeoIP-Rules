@@ -1,44 +1,62 @@
 {
   "branch": "dist",
-  "dist_commit": "e9ee4b77710c2e14ebf3ab7204c91d5c3b03c7c9",
-  "expected_from_local_gated_build": {
-    "build_id": "20270101-4e4359531611fc91",
-    "clients": {
-      "egern": {
-        "rule_files": 2936,
-        "values": 511125
-      },
-      "loon": {
-        "rule_files": 2313,
-        "values": 510700
-      },
-      "mihomo": {
-        "rule_files": 6922,
-        "values": 1400846
-      },
-      "sing-box": {
-        "rule_files": 4624,
-        "values": 768486
-      },
-      "surge": {
-        "rule_files": 2313,
-        "values": 510700
-      },
-      "v2ray": {
-        "rule_files": 1,
-        "values": 122085
-      },
-      "xray": {
-        "rule_files": 1,
-        "values": 122085
-      }
-    },
-    "file_count": 19140,
-    "note": "Local gated build counts (2027-01-01 snapshot). The CI publish rebuilds the snapshot, so build_id/date and header bytes differ; rule-file counts and values must match. Actual dist commit, file count and manifest sha256 are filled in after the first publish.",
-    "total_bytes": 98216118
+  "build_id": "20270101-a44bb2a0cd79d8a3",
+  "china_list": {
+    "clients": [
+      "mihomo",
+      "sing-box",
+      "egern",
+      "surge",
+      "loon",
+      "v2ray (geosite.dat)",
+      "xray (geosite.dat)"
+    ],
+    "license": "WTFPL",
+    "repository": "felixonmars/dnsmasq-china-list",
+    "rule_count": 107645,
+    "source": "geosite.felixonmars.dnsmasq-china-list",
+    "upstream_commit": "1353593db277f38fc4fad54ead95b9671183c342"
   },
-  "file_count": 19140,
-  "manifest_sha256": "527cc395558c95c86ccf0f475f18904bef633c1d541fd51ff45c8e88ff0b31a0",
+  "clients": {
+    "egern": {
+      "rule_files": 2937,
+      "values": 618793
+    },
+    "loon": {
+      "rule_files": 2314,
+      "values": 618368
+    },
+    "mihomo": {
+      "rule_files": 6925,
+      "values": 1831476
+    },
+    "sing-box": {
+      "rule_files": 4626,
+      "values": 983794
+    },
+    "surge": {
+      "rule_files": 2314,
+      "values": 618368
+    },
+    "v2ray": {
+      "rule_files": 1,
+      "values": 229739
+    },
+    "xray": {
+      "rule_files": 1,
+      "values": 229739
+    }
+  },
+  "dist_commit": "e825c718755405940bfe8b1904ab745c8c2efa95",
+  "file_count": 19149,
+  "geosite_dat": {
+    "bytes": 4488619,
+    "categories": 1573,
+    "china_list_records": 107645,
+    "records": 229739,
+    "sha256": "e7e4976929ecb41ac518dd27a6e8f8874a59132185ed8e2bb8933b077e1d62ae"
+  },
+  "manifest_sha256": "2f00d20e0dacaefba3c6b2c405485a70f68ea27d8adcd6e9444b3ae4958a718d",
   "not_distributed": [
     "sing review data",
     "pending mapping detail",
@@ -49,55 +67,25 @@
     "surge DOMAIN-SET (this build)"
   ],
   "pins": {
-    "cn-wanmei/GeoSite-GeoIP-Database": "552bcd232eebe83fabbbe717eb282534c052b1d6",
-    "cn-wanmei/GeoSite-GeoIP-Source": "c58065a1aad66ff31fd257b0b6cc54b42589c9d3",
+    "cn-wanmei/GeoSite-GeoIP-Database": "2ddc558b2b9acd4887c9abab9fca85b5b5b04dc5",
+    "cn-wanmei/GeoSite-GeoIP-Source": "90980672b90a6634fca5db783527b674d1ad3431",
     "mihomo": "v1.19.36",
     "sing-box": "v1.14.13"
   },
-  "public_export_scope": "MIT/CC0 only: v2fly geosite + ipverse country-ip-blocks + ipverse as-metadata",
+  "public_export_scope": "MIT/CC0/WTFPL: v2fly geosite + ipverse country-ip-blocks + ipverse as-metadata + felixonmars dnsmasq-china-list (china-list)",
+  "published_at": "2027-01-01T23:31:56Z",
   "raw_base": "https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist",
-  "release_url": "https://github.com/cn-wanmei/GeoSite-GeoIP-Rules/releases/tag/rules-20270102",
+  "raw_verification": "tag rules-20270102-r3: china-list mihomo classical/domain, sing-box source, egern, surge, loon each 107645 unique; mrs/srs present; geosite.dat x3 identical 4488619 bytes/1573 categories/229739 records (CHINA-LIST 107645); manifest scope MIT/CC0/WTFPL; catalog/ATTRIBUTION/license WTFPL ok; file sha256 match manifest",
+  "release_url": "https://github.com/cn-wanmei/GeoSite-GeoIP-Rules/releases/tag/rules-20270102-r3",
+  "rules_commit": "7de12422a5139ea65bb50ffe3a59a36567c163d4",
   "schema_version": "1.0.0",
+  "snapshot_manifest_sha256": "0efc9ac739fbba6dd7327769dcc4b2f9121e729daecb4a73fb087e72f59bfb92",
+  "snapshot_schema_version": "1.1.0",
   "status": "published",
-  "tag": "rules-20270102",
-  "total_bytes": 98216235,
-  "workflow": ".github/workflows/publish-dist.yml",
-  "build_id": "20270101-35797df122daaa64",
+  "tag": "rules-20270102-r3",
+  "tag_object": "e49f3cf487c151ab8c1ae96d327d04b350d2bb97",
+  "total_bytes": 120731629,
   "updated": "2027-01-02",
-  "tag_object": "be29c99ee161348cf257c154c2d76c512b06b8f6",
-  "workflow_run": "https://github.com/cn-wanmei/GeoSite-GeoIP-Rules/actions/runs/53203401353",
-  "published_at": "2027-01-01T21:46:48Z",
-  "rules_commit": "faf6ed32bde270a94afb3490f35132d80b4da132",
-  "snapshot_manifest_sha256": "23b4a7104338a76dcf649b74e8381c0af7cdf453567f2313fe006ffb942615bb",
-  "clients": {
-    "mihomo": {
-      "rule_files": 6922,
-      "values": 1400846
-    },
-    "sing-box": {
-      "rule_files": 4624,
-      "values": 768486
-    },
-    "egern": {
-      "rule_files": 2936,
-      "values": 511125
-    },
-    "surge": {
-      "rule_files": 2313,
-      "values": 510700
-    },
-    "loon": {
-      "rule_files": 2313,
-      "values": 510700
-    },
-    "v2ray": {
-      "rule_files": 1,
-      "values": 122085
-    },
-    "xray": {
-      "rule_files": 1,
-      "values": 122085
-    }
-  },
-  "raw_verification": "verify_raw.py --ref rules-20270102 --sample 60: 60 ok, 0 failed"
+  "workflow": ".github/workflows/publish-dist.yml",
+  "workflow_run": "https://github.com/cn-wanmei/GeoSite-GeoIP-Rules/actions/runs/53215850801"
 }
