@@ -292,3 +292,25 @@
 1. Egern App 真机导入抽查（geosite label 文件、rir-country 文件各一）需用户配合，完成前状态保持 research。
 2. 阶段 3：Mihomo/sing-box 适配、asn-origin-prefix 呈现方式决策（逐 ASN/union/asn_set）、公开 Raw 分发（须用户批准公开导出后）。
 3. 全程不开启公开导出、不批量批准 pending mapping、sing 数据保持 review 隔离。
+
+## 2027-01-01：根目录 MIT LICENSE（自有代码）
+
+### 推进详情
+- 回填：阶段 1 收口 PR #4 已合并（合并提交 7a65dfc），CI validate Run 53131178511 success，本地 40 tests。
+- 用户 2027-01-01 决策三仓库根目录采用 MIT LICENSE（版权人 cn-wanmei）。本 PR 为 Rules 添加根目录 LICENSE：MIT 全文（Copyright (c) 2027 cn-wanmei）+ 范围附注——仅覆盖本仓库自有代码与文档；由上游数据生成或衍生的规则数据不被重新授权，仍遵循各自上游许可证与 attribution（以仓库文档与生成的 attribution 文件为准）；license_status=review/restricted 的数据不因本文件获得任何额外权利，本文件不授权任何数据的公开分发。
+- 冲突核对：已核对 README 与 docs（CLIENT_COMPATIBILITY.md、EGERN_FORMAT_SPEC.md），许可证表述均为上游数据许可证、attribution 义务与公开门禁（public 模式要求 public_export_allowed=true 且 license_status=approved），无自有代码许可证的既有声明，与新增 LICENSE 无冲突；根目录此前无 LICENSE。
+- 本 PR 不修改任何代码、产物与门禁；产物继续 internal 不公开，sing 数据保持 review 隔离，未开启公开导出。
+
+### 当前进度
+- Rules 自有代码许可证已明确为 MIT；数据许可证与公开门禁不变。Source/Database 同步添加（Database 随第 1 步子集 19 项批准摘要同 PR 合并）。
+
+### 是否成功、失败与修复
+- 本次推进成功，无失败。
+
+### 测试结果
+- 本地：本 PR 仅新增 LICENSE 与本记录，无代码变更；本地工作副本 `python -m unittest discover -s tests` 40 tests OK，Python 3.12.3。
+- CI：以本 PR checks 为准（LICENSE/DEVELOPMENT_LOG 路径预计无 check runs），不宣称 CI 通过。提交 SHA 以 PR head 为准，合并后下一次记录回填。
+
+### 后续安排
+1. Egern App 真机导入抽查需用户配合，完成前状态保持 research。
+2. 阶段 3 Mihomo/sing-box 适配与公开 Raw 分发（须用户批准公开导出后）；全程 sing 数据保持 review 隔离。
