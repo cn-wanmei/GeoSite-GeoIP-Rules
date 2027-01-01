@@ -20,9 +20,11 @@ def require_publishable(record: dict[str, Any]) -> None:
     if record.get("license_status") != "approved":
         raise ValueError("record license status is not approved")
 
-def classify(record: dict[str, Any]) -> tuple[str, str, str]:
+def classify(record: dict[str, Any]) -> tuple[str, str, str] | None:
     require_publishable(record)
     kind = record.get("dataset_kind")
+    if kind == "country-metadata":
+        return None
     if kind == "geosite":
         matcher = record.get("matcher_type")
         field = DOMAIN_FIELDS.get(matcher)
@@ -84,7 +86,10 @@ def render_rule_set(field: str, values: Iterable[str]) -> str:
 def build_rule_sets(records: Iterable[dict[str, Any]]) -> dict[str, str]:
     grouped: dict[tuple[str, str], set[str]] = {}
     for record in records:
-        field, value, namespace = classify(record)
+        classified = classify(record)
+        if classified is None:
+            continue
+        field, value, namespace = classified
         grouped.setdefault((namespace, field), set()).add(value)
     return {
         f"{namespace}.{field}.yaml": render_rule_set(field, values)
