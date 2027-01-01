@@ -1,0 +1,172 @@
+"""Unit tests for tools/build_dist.py (public dist boundary).
+
+Covers the fail-closed decisions that must never regress: MIT/CC0
+allowlist, excluded namespaces/clients/formats (incl. Surge
+DOMAIN-SET), attribute filename stems, and header sanitization.
+Full-tree build+gate is exercised by the publish-dist workflow.
+"""
+import pathlib
+import sys
+import unittest
+
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1]
+                       / "tools"))
+import build_dist  # noqa: E402
+
+
+def entry(namespace, fmt, path="x"):
+    return {"namespace": namespace, "format": fmt, "path": path,
+            "value_count": 1, "sha256": "0" * 64}
+
+
+def snapshot(sources):
+    return {"snapshot_kind": "internal-production",
+            "public_export": False, "publication_target": "internal",
+            "build_id": "test", "sources": sources}
+
+
+def source(sid, license_, status="approved"):
+    return {"source_id": sid, "license": license_,
+            "license_status": status, "upstream_commit": "abc",
+            "upstream_repository": "example/repo",
+            "attribution_text": "example"}
+
+
+GOOD_SOURCES = [
+    source("geosite.v2fly.domain-list-community", "MIT"),
+    source("geoip.ipverse.as-metadata", "CC0-1.0"),
+    source("geoip.ipverse.country-ip-blocks", "CC0-1.0"),
+]
+
+
+class StemTest(unittest.TestCase):
+    def test_attribute_and_negation(self):
+        self.assertEqual(build_dist.stem("google@cn"), "google-at-cn")
+        self.assertEqual(build_dist.stem("geolocation-!cn"),
+                         "geolocation-not-cn")
+        self.assertEqual(build_dist.stem("category-ads-all"),
+                         "category-ads-all")
+
+
+class AllowlistTest(unittest.TestCase):
+    def test_mit_cc0_approved_passes(self):
+        sources = build_dist.assert_public_export_allowlist(
+            snapshot(GOOD_SOURCES))
+        self.assertEqual(set(sources),
+                         set(build_dist.DISTRIBUTED_SOURCES))
+
+    def test_review_source_rejected(self):
+        bad = GOOD_SOURCES + [source("geosite.sing.example", "GPL-3.0",
+                                     status="review")]
+        with self.assertRaises(ValueError):
+            build_dist.assert_public_export_allowlist(snapshot(bad))
+
+    def test_wrong_license_rejected(self):
+        bad = [source("geosite.v2fly.domain-list-community", "GPL-3.0"),
+               *GOOD_SOURCES[1:]]
+        with self.assertRaises(ValueError):
+            build_dist.assert_public_export_allowlist(snapshot(bad))
+
+    def test_unapproved_status_rejected(self):
+        bad = [source("geosite.v2fly.domain-list-community", "MIT",
+                      status="pending"), *GOOD_SOURCES[1:]]
+        with self.assertRaises(ValueError):
+            build_dist.assert_public_export_allowlist(snapshot(bad))
+
+    def test_merged_snapshot_rejected(self):
+        snap = snapshot(GOOD_SOURCES)
+        snap["snapshot_kind"] = "merged"
+        with self.assertRaises(ValueError):
+            build_dist.assert_public_export_allowlist(snap)
+
+    def test_public_export_snapshot_rejected(self):
+        snap = snapshot(GOOD_SOURCES)
+        snap["public_export"] = True
+        with self.assertRaises(ValueError):
+            build_dist.assert_public_export_allowlist(snap)
+
+
+class MappingTest(unittest.TestCase):
+    def test_excluded_namespaces(self):
+        for client in build_dist.CLIENTS:
+            for ns in ("network-registration-country/CN",
+                       "asn-origin-metadata", "asn-origin-prefix/AS1"):
+                e = entry(ns, "classical-yaml")
+                self.assertIsNone(build_dist.map_path(client, e), (client, ns))
+                self.assertIsNotNone(
+                    build_dist.exclusion_reason(client, e), (client, ns))
+
+    def test_surge_domain_set_excluded_rule_set_kept(self):
+        derived = entry("geosite/google", "surge-domain-set-research",
+                        "surge-domain-set/geosite/google.txt")
+        self.assertIsNone(build_dist.map_path("surge", derived))
+        self.assertIsNotNone(
+            build_dist.exclusion_reason("surge", derived))
+        main = entry("geosite/google", "surge-list-research",
+                     "geosite/google.list")
+        self.assertEqual(build_dist.map_path("surge", main),
+                         ("geosite", "google",
+                          "surge/geosite/rule-set/google.list"))
+
+    def test_attribute_variant_paths(self):
+        e = entry("geosite/google@cn", "classical-yaml",
+                  "geosite/google@cn.yaml")
+        self.assertEqual(
+            build_dist.map_path("mihomo", e)[2],
+            "mihomo/geosite/classical/google-at-cn.yaml")
+        e = entry("geosite/geolocation-!cn", "binary-srs",
+                  "geosite/geolocation-!cn.srs")
+        self.assertEqual(
+            build_dist.map_path("sing-box", e)[2],
+            "sing-box/geosite/binary/geolocation-not-cn.srs")
+
+    def test_v2ray_xray_dat_only(self):
+        frag = entry("geosite/google", "routing-rule-fragment-json",
+                     "geosite/google.json")
+        self.assertIsNone(build_dist.map_path("v2ray", frag))
+        dat = entry("geosite", "geosite-dat", "geosite.dat")
+        self.assertEqual(build_dist.map_path("xray", dat),
+                         ("geosite-dat", None, "xray/geosite.dat"))
+
+    def test_unknown_format_is_unmapped_and_not_excluded(self):
+        # plan_records turns this into a hard error (renderer drift).
+        e = entry("geosite/google", "brand-new-format",
+                  "geosite/google.new")
+        self.assertIsNone(build_dist.map_path("mihomo", e))
+        self.assertIsNone(build_dist.exclusion_reason("mihomo", e))
+
+    def test_no_shadowrocket_or_qx(self):
+        self.assertNotIn("shadowrocket", build_dist.CLIENTS)
+        self.assertNotIn("quantumult-x", build_dist.CLIENTS)
+
+
+class HeaderTest(unittest.TestCase):
+    def test_internal_header_replaced(self):
+        data = (b"# INTERNAL ONLY - do not distribute\n"
+                b"# build_id=x\npayload:\n  - DOMAIN,example.com\n")
+        out = build_dist.transform_text(data, "geosite", "b1",
+                                        "2027-01-02").decode()
+        self.assertNotIn("INTERNAL", out)
+        self.assertIn("# build_id=b1 updated=2027-01-02", out)
+        self.assertIn("v2fly/domain-list-community (MIT)", out)
+        self.assertTrue(out.endswith("  - DOMAIN,example.com\n"))
+
+    def test_rir_header_states_registration_semantics(self):
+        data = b"# INTERNAL ONLY\nIP-CIDR,192.0.2.0/24,no-resolve\n"
+        out = build_dist.transform_text(data, "rir-country", "b1",
+                                        "2027-01-02").decode()
+        self.assertIn("RIR registration country, not IP geolocation",
+                      out)
+
+
+class CategoryTest(unittest.TestCase):
+    def test_categories(self):
+        self.assertEqual(build_dist.category("category-ads-all"),
+                         "categories")
+        self.assertEqual(build_dist.category("geolocation-cn"), "regions")
+        self.assertEqual(build_dist.category("cn"), "regions")
+        self.assertEqual(build_dist.category("google"), "services")
+
+
+if __name__ == "__main__":
+    unittest.main()

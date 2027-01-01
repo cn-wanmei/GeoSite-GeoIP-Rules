@@ -1,0 +1,407 @@
+name: Publish dist (Raw + Release)
+
+# Public distribution channel (user-approved 2027-01-02, layout v2 + 5
+# fixes). Builds in CI because the dist tree is ~19k files: pushing it
+# through the Git Data API would need thousands of blob uploads and hit
+# secondary rate limits, while git push from the runner is one pack.
+#
+# Scope and bottom lines (do not weaken without a reviewed PR + user
+# decision):
+# - MIT/CC0 only: v2fly geosite + ipverse country-ip-blocks +
+#   as-metadata. Source is sparse-checked-out (v2fly + ipverse trees
+#   only; sing/review data is never fetched into this job), the
+#   snapshot builder asserts stage-1 counts, the renderer allowlist
+#   rejects non-approved sources, and tools/build_dist.py re-asserts
+#   the MIT/CC0 public-export allowlist before writing any file.
+# - Clients: mihomo, sing-box, egern, surge, loon, v2ray, xray.
+#   Shadowrocket / Quantumult X are not distributed (unverified
+#   formats). network-registration-country and asn-origin-* are not
+#   distributed; rir-country is RIR registration country, never IP
+#   geolocation, and no geoip.dat is generated. Surge DOMAIN-SET is
+#   not distributed in this build (stated in surge/README.md).
+# - Gate before publish: build_dist.py runs its full gate (reverse
+#   scan, manifest/sha256sums, catalog subset, per-client
+#   included+excluded reconciliation). Any failure aborts the job and
+#   the dist branch / tag / Release keep the previous version.
+# - dist branch is an orphan single commit, force-pushed each release
+#   (no history growth in main). Tag rules-YYYYMMDD points at that
+#   commit and is never overwritten: if the tag (or Release) already
+#   exists the job fails before building. Rollback = reset dist to a
+#   previous tag.
+# - Pins: Source and Database commits below, Mihomo v1.19.36 and
+#   sing-box v1.14.13 official release assets with pinned SHA-256
+#   (archive and binary). Updating any pin requires a reviewed PR.
+# - Triggers: manual dispatch (optional explicit tag) and a weekly
+#   schedule (Mondays 03:17 UTC). With unchanged pins a scheduled run
+#   republishes the same data under a new date tag.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag rules-YYYYMMDD (empty = today, UTC)"
+        required: false
+        type: string
+        default: ""
+  schedule:
+    - cron: "17 3 * * 1"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-dist
+  cancel-in-progress: false
+  queue: max
+
+env:
+  SOURCE_COMMIT: "c58065a1aad66ff31fd257b0b6cc54b42589c9d3"
+  DATABASE_COMMIT: "552bcd232eebe83fabbbe717eb282534c052b1d6"
+  MIHOMO_VERSION: "v1.19.36"
+  MIHOMO_ASSET: "mihomo-linux-amd64-v1.19.36.gz"
+  MIHOMO_ASSET_SHA256: "05b3d60ccfd828ce62f5b70e1e24f15b8e4cda312e4795d82775ed3ce0c0ffcf"
+  MIHOMO_BIN_SHA256: "63e07c9ba9de49c6f5433bfeb4690a4b79e7542f1c8f50f14d708b3399fbeff9"
+  SING_BOX_VERSION: "v1.14.13"
+  SING_BOX_ASSET: "sing-box-1.14.13-linux-amd64.tar.gz"
+  SING_BOX_ASSET_SHA256: "330664c1c5e10594ca2800a92365459afff3edaf1fae23d8231704f9c136bdb6"
+  SING_BOX_BIN_SHA256: "c6b9612fd7c51d0933604ed0d02c063bba9fa98e6cac665a82f64d5424b26751"
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - name: Resolve and validate tag
+        id: tag
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          tag="${INPUT_TAG}"
+          if [ -z "${tag}" ]; then
+            tag="rules-$(date -u +%Y%m%d)"
+          fi
+          if ! printf '%s' "${tag}" | grep -Eq '^rules-[0-9]{8}$'; then
+            echo "invalid tag: ${tag} (want rules-YYYYMMDD)" >&2
+            exit 1
+          fi
+          updated="$(printf '%s' "${tag}" | sed -E 's/^rules-([0-9]{4})([0-9]{2})([0-9]{2})$/\1-\2-\3/')"
+          echo "tag=${tag}" >> "$GITHUB_OUTPUT"
+          echo "updated=${updated}" >> "$GITHUB_OUTPUT"
+          echo "Publishing ${tag} (updated ${updated})"
+
+      - name: Checkout Rules
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          path: rules
+          fetch-depth: 1
+
+      # Fail before the long build if this version was already
+      # published: tags and Releases are immutable anchors, never
+      # overwritten by a rerun.
+      - name: Assert tag and Release do not exist yet
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          set -euo pipefail
+          if gh api "repos/${GITHUB_REPOSITORY}/git/ref/tags/${TAG}" \
+              >/dev/null 2>&1; then
+            echo "tag ${TAG} already exists; refusing to overwrite" >&2
+            exit 1
+          fi
+          if gh release view "${TAG}" --repo "${GITHUB_REPOSITORY}" \
+              >/dev/null 2>&1; then
+            echo "release ${TAG} already exists; refusing to overwrite" >&2
+            exit 1
+          fi
+          echo "tag/release ${TAG} are free"
+
+      - name: Checkout Database (pinned)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: cn-wanmei/GeoSite-GeoIP-Database
+          ref: ${{ env.DATABASE_COMMIT }}
+          path: database
+          fetch-depth: 1
+
+      # Sparse checkout: only the ipverse archive and the v2fly data
+      # tree. No other Source dataset (sing included) is fetched.
+      - name: Checkout pinned Source archive (sparse, v2fly + ipverse)
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: cn-wanmei/GeoSite-GeoIP-Source
+          ref: ${{ env.SOURCE_COMMIT }}
+          path: source
+          fetch-depth: 1
+          sparse-checkout: |
+            manifests/generated/geoip/ipverse
+            sources/geoip/ipverse
+            sources/geosite/v2fly/domain-list-community
+          sparse-checkout-cone-mode: true
+
+      - name: Verify pinned commits
+        run: |
+          set -euo pipefail
+          test "$(git -C database rev-parse HEAD)" = "${DATABASE_COMMIT}"
+          test "$(git -C source rev-parse HEAD)" = "${SOURCE_COMMIT}"
+          echo "Rules HEAD:    $(git -C rules rev-parse HEAD)"
+          echo "Database HEAD: ${DATABASE_COMMIT}"
+          echo "Source HEAD:   ${SOURCE_COMMIT}"
+          df -h .
+
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+
+      - name: Install Database validation dependencies
+        run: python -m pip install -r database/requirements-dev.txt
+
+      - name: Build internal snapshot (stage-1 counts asserted)
+        id: snapshot
+        run: |
+          set -euo pipefail
+          python database/tools/build_internal_snapshot.py \
+            --source-root source \
+            --output-root build/snapshots \
+            --keep 3 \
+            --source-commit "${SOURCE_COMMIT}" \
+            --database-commit "${DATABASE_COMMIT}" \
+            --assert-stage1-counts
+          build_id="$(readlink build/snapshots/current)"
+          test -n "${build_id}"
+          echo "build_id=${build_id}" >> "$GITHUB_OUTPUT"
+          echo "Built internal snapshot ${build_id}"
+
+      - name: Validate snapshot and assert MIT/CC0 allowlist
+        env:
+          BUILD_ID: ${{ steps.snapshot.outputs.build_id }}
+        run: |
+          set -euo pipefail
+          python database/tools/validate_internal_snapshot.py \
+            "build/snapshots/${BUILD_ID}"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          manifest = json.loads(Path(
+              "build/snapshots", os.environ["BUILD_ID"], "manifest.json"
+          ).read_text(encoding="utf-8"))
+          assert manifest["build_id"] == os.environ["BUILD_ID"]
+          assert manifest["public_export"] is False
+          assert manifest["publication_target"] == "internal"
+          assert manifest["source_repository"]["commit_sha"] == \
+              os.environ["SOURCE_COMMIT"]
+          assert manifest["database_repository"]["commit_sha"] == \
+              os.environ["DATABASE_COMMIT"]
+          allowed = {
+              "geosite.v2fly.domain-list-community": "MIT",
+              "geoip.ipverse.as-ip-blocks": "CC0-1.0",
+              "geoip.ipverse.as-metadata": "CC0-1.0",
+              "geoip.ipverse.country-ip-blocks": "CC0-1.0",
+              "geoip.ipverse.geo-ip-blocks": "CC0-1.0",
+          }
+          for s in manifest["sources"]:
+              assert allowed.get(s["source_id"]) == s["license"], s
+              assert s["license_status"] == "approved", s
+          print("MIT/CC0 ALLOWLIST OK:", manifest["build_id"])
+          PY
+
+      - name: Download pinned Mihomo and sing-box (official releases)
+        run: |
+          set -euo pipefail
+          mkdir -p build/toolchain
+          curl -fsSL --retry 3 -o "build/toolchain/${MIHOMO_ASSET}" \
+            "https://github.com/MetaCubeX/mihomo/releases/download/${MIHOMO_VERSION}/${MIHOMO_ASSET}"
+          echo "${MIHOMO_ASSET_SHA256}  build/toolchain/${MIHOMO_ASSET}" \
+            | sha256sum -c -
+          gzip -dc "build/toolchain/${MIHOMO_ASSET}" > build/toolchain/mihomo
+          chmod +x build/toolchain/mihomo
+          echo "${MIHOMO_BIN_SHA256}  build/toolchain/mihomo" \
+            | sha256sum -c -
+          curl -fsSL --retry 3 -o "build/toolchain/${SING_BOX_ASSET}" \
+            "https://github.com/SagerNet/sing-box/releases/download/${SING_BOX_VERSION}/${SING_BOX_ASSET}"
+          echo "${SING_BOX_ASSET_SHA256}  build/toolchain/${SING_BOX_ASSET}" \
+            | sha256sum -c -
+          tar -xzf "build/toolchain/${SING_BOX_ASSET}" -C build/toolchain
+          cp build/toolchain/sing-box-*/sing-box build/toolchain/sing-box
+          chmod +x build/toolchain/sing-box
+          echo "${SING_BOX_BIN_SHA256}  build/toolchain/sing-box" \
+            | sha256sum -c -
+          build/toolchain/mihomo -v | head -1
+          build/toolchain/sing-box version | head -1
+
+      # Renderer refuses mismatched tool versions; output stays
+      # internal-only under build/internal-products/internal/<client>.
+      - name: Render 7 clients (internal products)
+        env:
+          BUILD_ID: ${{ steps.snapshot.outputs.build_id }}
+        run: |
+          set -euo pipefail
+          python rules/tools/build_internal_clients.py \
+            --snapshot-manifest "build/snapshots/${BUILD_ID}/manifest.json" \
+            --output-dir build/internal-products \
+            --client mihomo --client sing-box --client egern \
+            --client surge --client loon --client v2ray --client xray \
+            --mihomo-bin build/toolchain/mihomo \
+            --sing-box-bin build/toolchain/sing-box
+          df -h .
+
+      # Assembly + full gate; a gate failure aborts before publish.
+      - name: Build dist tree and run gate
+        env:
+          BUILD_ID: ${{ steps.snapshot.outputs.build_id }}
+          TAG: ${{ steps.tag.outputs.tag }}
+          UPDATED: ${{ steps.tag.outputs.updated }}
+        run: |
+          set -euo pipefail
+          python rules/tools/build_dist.py \
+            --internal-dir build/internal-products/internal \
+            --snapshot-manifest "build/snapshots/${BUILD_ID}/manifest.json" \
+            --output-dir build/dist-tree \
+            --rules-commit "${GITHUB_SHA}" \
+            --updated "${UPDATED}" \
+            --tag "${TAG}" \
+            --summary-out build/dist-summary.json \
+            --gate-report-out build/dist-gate-report.json
+          cat build/dist-summary.json
+
+      - name: Publish summary
+        env:
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          python - <<'PY'
+          import json, os
+          summary = json.load(open("build/dist-summary.json"))
+          lines = [
+              f"## Dist publish {os.environ['TAG']}",
+              "",
+              f"- build_id: `{summary['build_id']}`",
+              f"- files: {summary['files']}, bytes: {summary['total_bytes']}",
+              f"- gate checks passed: {summary['gate_checks_passed']}",
+              "- scope: MIT/CC0 only (v2fly + ipverse); "
+              "Shadowrocket/QX, network-registration-country, "
+              "asn-origin and Surge DOMAIN-SET not distributed",
+          ]
+          for client, count in summary["client_rule_files"].items():
+              lines.append(
+                  f"- {client}: {count} rule files, "
+                  f"{summary['client_values'][client]} values")
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a",
+                    encoding="utf-8") as f:
+              f.write("\n".join(lines) + "\n")
+          print("\n".join(lines))
+          PY
+
+      # Orphan single commit -> force-push dist branch; tag is pushed
+      # without force and was asserted free above (re-asserted here).
+      - name: Push orphan dist branch and tag
+        id: push
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.tag.outputs.tag }}
+          BUILD_ID: ${{ steps.snapshot.outputs.build_id }}
+        run: |
+          set -euo pipefail
+          if gh api "repos/${GITHUB_REPOSITORY}/git/ref/tags/${TAG}" \
+              >/dev/null 2>&1; then
+            echo "tag ${TAG} appeared during build; aborting" >&2
+            exit 1
+          fi
+          mkdir -p build/dist-repo
+          cp -a build/dist-tree/. build/dist-repo/
+          cd build/dist-repo
+          git init -q -b dist
+          git config user.name "github-actions[bot]"
+          git config user.email \
+            "41898282+github-actions[bot]@users.noreply.github.com"
+          git config credential.helper \
+            '!f() { echo username=x-access-token; echo "password=$GH_TOKEN"; }; f'
+          git add -A
+          git commit -q -m "dist: ${TAG} (build_id ${BUILD_ID})"
+          git tag -a "${TAG}" -m "GeoSite-GeoIP-Rules ${TAG} (build_id ${BUILD_ID})"
+          dist_commit="$(git rev-parse HEAD)"
+          echo "dist_commit=${dist_commit}" >> "$GITHUB_OUTPUT"
+          echo "dist commit: ${dist_commit}"
+          git remote add origin \
+            "https://github.com/${GITHUB_REPOSITORY}.git"
+          git push --force origin HEAD:refs/heads/dist
+          git push origin "refs/tags/${TAG}"
+          echo "pushed dist branch and tag ${TAG}"
+
+      - name: Create Release with geosite.dat x3, manifest, sha256sums
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.tag.outputs.tag }}
+          BUILD_ID: ${{ steps.snapshot.outputs.build_id }}
+          DIST_COMMIT: ${{ steps.push.outputs.dist_commit }}
+        run: |
+          set -euo pipefail
+          mkdir -p build/release-assets
+          cp build/dist-tree/mihomo/geosite.dat \
+            build/release-assets/mihomo-geosite.dat
+          cp build/dist-tree/v2ray/geosite.dat \
+            build/release-assets/v2ray-geosite.dat
+          cp build/dist-tree/xray/geosite.dat \
+            build/release-assets/xray-geosite.dat
+          cp build/dist-tree/manifest.json build/release-assets/
+          cp build/dist-tree/sha256sums.txt build/release-assets/
+          python - <<'PY'
+          import json, os
+          summary = json.load(open("build/dist-summary.json"))
+          tag = os.environ["TAG"]
+          raw = ("https://raw.githubusercontent.com/"
+                 f"{os.environ['GITHUB_REPOSITORY']}")
+          lines = [
+              f"GeoSite-GeoIP-Rules dist release {tag}.",
+              "",
+              f"- build_id: `{summary['build_id']}`",
+              f"- dist commit: `{os.environ['DIST_COMMIT']}`",
+              f"- files: {summary['files']} "
+              f"({summary['total_bytes']} bytes), "
+              f"gate checks passed: {summary['gate_checks_passed']}",
+              "- scope: MIT/CC0 only (v2fly/domain-list-community, "
+              "ipverse country-ip-blocks + as-metadata); see "
+              "ATTRIBUTION.md in the dist tree",
+              "- rir-country is RIR registration country, not IP "
+              "geolocation; no geoip.dat",
+              "",
+              "Subscribe via Raw (dist branch, or this tag for a fixed "
+              "version), e.g.:",
+              "",
+              f"- `{raw}/dist/mihomo/geosite/classical/google.yaml`",
+              f"- `{raw}/{tag}/sing-box/geosite/binary/google.srs`",
+              f"- `{raw}/dist/surge/geosite/rule-set/google.list`",
+              "",
+              "Assets: geosite.dat per client (identical bytes), "
+              "manifest.json and sha256sums.txt for verification. "
+              "catalog/*.json in the dist tree is an index, not a "
+              "subscription file.",
+          ]
+          open("build/release-notes.md", "w", encoding="utf-8").write(
+              "\n".join(lines) + "\n")
+          PY
+          gh release create "${TAG}" \
+            --repo "${GITHUB_REPOSITORY}" \
+            --verify-tag \
+            --title "GeoSite-GeoIP-Rules ${TAG}" \
+            --notes-file build/release-notes.md \
+            build/release-assets/mihomo-geosite.dat \
+            build/release-assets/v2ray-geosite.dat \
+            build/release-assets/xray-geosite.dat \
+            build/release-assets/manifest.json \
+            build/release-assets/sha256sums.txt
+          gh release view "${TAG}" --repo "${GITHUB_REPOSITORY}" \
+            --json url,tagName,assets \
+            --jq '{url, tagName, assets: [.assets[].name]}'
+
+      - name: Note failure retention (previous dist untouched)
+        if: failure()
+        run: |
+          {
+            echo "## Dist publish failed"
+            echo ""
+            echo "- If the failure was before the push step, the dist"
+            echo "  branch, existing tags and Releases are untouched."
+            echo "- A gate failure never publishes."
+          } >> "$GITHUB_STEP_SUMMARY"

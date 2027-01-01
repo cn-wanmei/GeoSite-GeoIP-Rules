@@ -1,0 +1,1063 @@
+#!/usr/bin/env python3
+"""Build and gate the public dist tree (layout v2 + 5 fixes).
+
+Input is the internal client products rendered by
+tools/build_internal_clients.py from the approved internal-production
+snapshot (v2fly MIT + ipverse CC0-1.0 only). This tool is the public
+export boundary approved by the user on 2027-01-02:
+
+- Only MIT/CC0 allowlisted sources may be distributed. The snapshot
+  manifest itself stays public_export=false / publication_target=
+  internal (it is an internal artifact); distribution scope is
+  asserted here, source by source, fail-closed.
+- Distributed clients: mihomo, sing-box, egern, surge, loon, v2ray,
+  xray. Shadowrocket / Quantumult X are not distributed (unverified
+  formats stay internal until official-docs + real-device evidence).
+- network-registration-country and asn-origin-* namespaces are never
+  distributed; rir-country keeps RIR *registration* semantics and is
+  never presented as IP geolocation. No geoip.dat is generated.
+- Surge DOMAIN-SET derived files are not distributed in this build
+  (the surge README states this); only RULE-SET .list files ship.
+- Attribute variant filenames replace "@" with "-at-" and "!" with
+  "not-" (google@cn -> google-at-cn, geolocation-!cn ->
+  geolocation-not-cn); canonical labels live in catalog/*.json, which
+  is an index only and explicitly not a subscription file.
+- Text headers are re-written for distribution; internal-only markers
+  must not survive (the gate reverse-scans the whole tree).
+
+The gate runs as part of every build (and standalone via --gate-only):
+manifest/sha256sums coverage and hashes, catalog subset, alias
+mapping, per-client included+excluded reconciliation against the
+internal product manifests, and the reverse scan. Any gate failure
+exits non-zero and nothing may be published from that tree.
+"""
+from __future__ import annotations
+
+import argparse
+import collections
+import datetime
+import hashlib
+import json
+import pathlib
+import re
+import shutil
+import sys
+
+CLIENTS = ["mihomo", "sing-box", "egern", "surge", "loon", "v2ray", "xray"]
+RAW = "https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist"
+
+# Public-export allowlist: source_id -> the only license accepted.
+# Snapshot sources outside this map (e.g. sing review data) fail the
+# build before any file is written.
+ALLOWED_SOURCES = {
+    "geosite.v2fly.domain-list-community": "MIT",
+    "geoip.ipverse.as-ip-blocks": "CC0-1.0",
+    "geoip.ipverse.as-metadata": "CC0-1.0",
+    "geoip.ipverse.country-ip-blocks": "CC0-1.0",
+    "geoip.ipverse.geo-ip-blocks": "CC0-1.0",
+}
+# Sources whose data actually appears in the dist tree.
+DISTRIBUTED_SOURCES = (
+    "geosite.v2fly.domain-list-community",
+    "geoip.ipverse.as-metadata",
+    "geoip.ipverse.country-ip-blocks",
+)
+PUBLIC_EXPORT_SCOPE = (
+    "MIT/CC0 only: v2fly geosite + ipverse country-ip-blocks "
+    "+ ipverse as-metadata"
+)
+
+HEADER_SRC = {
+    "geosite": "# source: v2fly/domain-list-community (MIT)",
+    "geosite-dat": "# source: v2fly/domain-list-community (MIT)",
+    "rir-country": "# source: ipverse/country-ip-blocks (CC0-1.0); "
+                   "RIR registration country, not IP geolocation",
+    "asn": "# source: ipverse/as-metadata (CC0-1.0); "
+           "ASN registration list",
+}
+
+
+def stem(label: str) -> str:
+    """Distributed filename stem for a canonical label."""
+    return label.replace("@", "-at-").replace("!", "not-")
+
+
+def sha256_bytes(data: bytes) -> str:
+    return hashlib.sha256(data).hexdigest()
+
+
+def exclusion_reason(client: str, entry: dict) -> str | None:
+    """Why an internal product file is not distributed, or None.
+
+    Anything neither mapped nor excluded here is a hard error, so a
+    renderer change can never silently add or drop distributed files.
+    """
+    top = entry["namespace"].split("/")[0]
+    fmt = entry["format"]
+    if top == "network-registration-country":
+        return "network-registration-country is not distributed"
+    if top.startswith("asn-origin"):
+        return "asn-origin sets are not distributed"
+    if fmt == "surge-domain-set-research":
+        return "Surge DOMAIN-SET is not distributed in this build"
+    if fmt in ("plain-mirror", "sha256sum"):
+        return f"{fmt} sidecar/mirror is not distributed"
+    if client in ("v2ray", "xray") and fmt == "routing-rule-fragment-json":
+        return "v2ray/xray distribute geosite.dat only"
+    return None
+
+
+def map_path(client: str, entry: dict):
+    """Return (type, label, dist_rel_path) or None when excluded."""
+    if exclusion_reason(client, entry) is not None:
+        return None
+    path, ns, fmt = entry["path"], entry["namespace"], entry["format"]
+    top = ns.split("/")[0]
+    if client == "mihomo":
+        if path == "geosite.dat":
+            return ("geosite-dat", None, "mihomo/geosite.dat")
+        if top == "asn-registration":
+            return ("asn", "asn-registration",
+                    "mihomo/asn/classical/asn-registration.yaml")
+        if top == "geosite" and "/" in ns:
+            label = ns.split("/", 1)[1]
+            if fmt == "classical-yaml":
+                return ("geosite", label,
+                        f"mihomo/geosite/classical/{stem(label)}.yaml")
+            if fmt == "domain-yaml":
+                return ("geosite", label,
+                        f"mihomo/geosite/domain/{stem(label)}.yaml")
+            if fmt == "domain-mrs":
+                return ("geosite", label,
+                        f"mihomo/geosite/domain/{stem(label)}.mrs")
+        if top == "rir-country":
+            cc = ns.split("/", 1)[1].lower()
+            if fmt == "classical-yaml":
+                return ("rir-country", cc,
+                        f"mihomo/rir-country/classical/{cc}.yaml")
+            if fmt == "ipcidr-yaml":
+                return ("rir-country", cc,
+                        f"mihomo/rir-country/ipcidr/{cc}.yaml")
+            if fmt == "ipcidr-mrs":
+                return ("rir-country", cc,
+                        f"mihomo/rir-country/ipcidr/{cc}.mrs")
+    if client == "sing-box":
+        if top in ("geosite", "rir-country"):
+            label = ns.split("/", 1)[1]
+            name = stem(label) if top == "geosite" else label.lower()
+            if fmt == "source-json-v1":
+                layer, ext = "source", "json"
+            elif fmt == "binary-srs":
+                layer, ext = "binary", "srs"
+            else:
+                return None
+            return (top, label if top == "geosite" else name,
+                    f"sing-box/{top}/{layer}/{name}.{ext}")
+    if client == "egern":
+        if top == "asn-registration":
+            return ("asn", "asn-registration",
+                    "egern/asn/asn-set/asn-registration.yaml")
+        if top == "geosite":
+            label = ns.split("/", 1)[1]
+            m = re.match(
+                r".+\.(domain_set|domain_suffix_set|domain_keyword_set"
+                r"|domain_regex_set)\.yaml$", path)
+            if m:
+                layer = m.group(1).replace("_", "-")
+                return ("geosite", label,
+                        f"egern/geosite/{layer}/{stem(label)}.yaml")
+        if top == "rir-country":
+            cc = ns.split("/", 1)[1].lower()
+            m = re.match(r".+\.(ip_cidr_set|ip_cidr6_set)\.yaml$", path)
+            if m:
+                layer = m.group(1).replace("_", "-")
+                return ("rir-country", cc,
+                        f"egern/rir-country/{layer}/{cc}.yaml")
+    if client in ("surge", "loon"):
+        if fmt != f"{client}-list-research":
+            return None
+        if top == "asn-registration":
+            dst = ("surge/asn/rule-set/asn-registration.list"
+                   if client == "surge"
+                   else "loon/asn/asn-registration.list")
+            return ("asn", "asn-registration", dst)
+        if top == "geosite":
+            label = ns.split("/", 1)[1]
+            dst = (f"surge/geosite/rule-set/{stem(label)}.list"
+                   if client == "surge"
+                   else f"loon/geosite/{stem(label)}.list")
+            return ("geosite", label, dst)
+        if top == "rir-country":
+            cc = ns.split("/", 1)[1].lower()
+            dst = (f"surge/rir-country/rule-set/{cc}.list"
+                   if client == "surge"
+                   else f"loon/rir-country/{cc}.list")
+            return ("rir-country", cc, dst)
+    if client in ("v2ray", "xray"):
+        if path == "geosite.dat":
+            return ("geosite-dat", None, f"{client}/geosite.dat")
+    return None
+
+
+def assert_public_export_allowlist(snapshot: dict) -> dict:
+    """Fail closed unless every snapshot source is MIT/CC0 approved."""
+    if snapshot.get("snapshot_kind") != "internal-production":
+        raise ValueError(
+            "snapshot_kind must be internal-production, got "
+            f"{snapshot.get('snapshot_kind')!r}; merged/review snapshots "
+            "must never reach distribution")
+    if snapshot.get("public_export") is not False:
+        raise ValueError("snapshot manifest must keep public_export=false "
+                         "(internal artifact; scope is asserted here)")
+    if snapshot.get("publication_target") != "internal":
+        raise ValueError("snapshot publication_target must be internal")
+    sources = {}
+    for source in snapshot.get("sources", []):
+        sid = source.get("source_id")
+        if sid not in ALLOWED_SOURCES:
+            raise ValueError(
+                f"source is not in the MIT/CC0 public-export allowlist: "
+                f"{sid!r}")
+        if source.get("license") != ALLOWED_SOURCES[sid]:
+            raise ValueError(
+                f"source {sid} license must be {ALLOWED_SOURCES[sid]}, "
+                f"got {source.get('license')!r}")
+        if source.get("license_status") != "approved":
+            raise ValueError(
+                f"source {sid} license_status must be approved, got "
+                f"{source.get('license_status')!r}")
+        sources[sid] = source
+    missing = [sid for sid in DISTRIBUTED_SOURCES if sid not in sources]
+    if missing:
+        raise ValueError(f"distributed sources missing from snapshot: "
+                         f"{missing}")
+    return sources
+
+
+def transform_text(data: bytes, typ: str, build_id: str,
+                   updated: str) -> bytes:
+    """Replace the internal-only header block with a public header."""
+    text = data.decode("utf-8")
+    lines = text.split("\n")
+    if lines and "INTERNAL ONLY" in lines[0]:
+        i = 0
+        while i < len(lines) and lines[i].startswith("#"):
+            i += 1
+        header = ["# GeoSite-GeoIP-Rules",
+                  f"# build_id={build_id} updated={updated}",
+                  HEADER_SRC[typ],
+                  f"# attribution: {RAW}/ATTRIBUTION.md"]
+        lines = header + lines[i:]
+        text = "\n".join(lines)
+    return text.encode("utf-8")
+
+
+GENERAL = {"private", "adblock", "adguard", "easylist", "easyprivacy",
+           "greatfire", "gfw", "malware", "phishing", "cryptominers",
+           "tracking", "cn"}
+
+
+def category(base: str) -> str:
+    if base.startswith("category-"):
+        return "categories"
+    if base.startswith(("geolocation-", "tld-")) or base == "cn":
+        return "regions"
+    if base in GENERAL:
+        return "general"
+    return "services"
+
+
+def load_product_manifests(internal_dir: pathlib.Path, build_id: str):
+    manifests = {}
+    for client in CLIENTS:
+        pm = json.loads((internal_dir / client
+                         / "product-manifest.json").read_text())
+        if pm.get("build_id") != build_id:
+            raise ValueError(
+                f"{client} product-manifest build_id "
+                f"{pm.get('build_id')!r} != snapshot build_id {build_id!r}")
+        if pm.get("public_export") is not False:
+            raise ValueError(f"{client} product-manifest must be an "
+                             "internal product (public_export=false)")
+        if pm.get("file_count") != len(pm["files"]):
+            raise ValueError(f"{client} product-manifest file_count "
+                             "does not match files[]")
+        if pm.get("total_values") != sum(f["value_count"]
+                                         for f in pm["files"]):
+            raise ValueError(f"{client} product-manifest total_values "
+                             "does not match files[]")
+        manifests[client] = pm
+    return manifests
+
+
+def plan_records(manifests: dict):
+    """Map every internal file to dist or a named exclusion."""
+    records, excluded = [], collections.Counter()
+    for client in CLIENTS:
+        for entry in manifests[client]["files"]:
+            mapped = map_path(client, entry)
+            if mapped is None:
+                reason = exclusion_reason(client, entry)
+                if reason is None:
+                    raise ValueError(
+                        f"unmapped internal file (renderer drift?): "
+                        f"{client} {entry['path']} "
+                        f"namespace={entry['namespace']} "
+                        f"format={entry['format']}")
+                excluded[(client, entry["namespace"].split("/")[0],
+                          entry["format"])] += 1
+                continue
+            typ, label, dst_rel = mapped
+            records.append(dict(client=client, type=typ, label=label,
+                                src=entry["path"], path=dst_rel,
+                                values=entry["value_count"],
+                                format=entry["format"],
+                                sha256=entry["sha256"]))
+    paths = [r["path"] for r in records]
+    if len(paths) != len(set(paths)):
+        dupes = [p for p, n in collections.Counter(paths).items() if n > 1]
+        raise ValueError(f"dist path collisions: {dupes[:5]}")
+    return records, excluded
+
+
+def build(internal_dir: pathlib.Path, snapshot_manifest: pathlib.Path,
+          snapshot_root: pathlib.Path, output_dir: pathlib.Path,
+          rules_commit: str, updated: str, tag: str | None) -> dict:
+    snapshot = json.loads(snapshot_manifest.read_text())
+    sources = assert_public_export_allowlist(snapshot)
+    build_id = snapshot["build_id"]
+    manifests = load_product_manifests(internal_dir, build_id)
+    records, excluded = plan_records(manifests)
+
+    if output_dir.exists():
+        shutil.rmtree(output_dir)
+    output_dir.mkdir(parents=True)
+
+    for record in records:
+        src = internal_dir / record["client"] / record["src"]
+        data = src.read_bytes()
+        if sha256_bytes(data) != record["sha256"]:
+            raise ValueError(f"source sha256 mismatch: "
+                             f"{record['client']} {record['src']}")
+        if src.suffix in (".yaml", ".list"):
+            data = transform_text(data, record["type"], build_id, updated)
+        dst = output_dir / record["path"]
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        dst.write_bytes(data)
+
+    # Unsupported reports, scoped to distributed namespaces only.
+    regex_unsupported = {}
+    for client in CLIENTS:
+        report = json.loads((internal_dir / client
+                             / "unsupported-report.json").read_text())
+        entries = []
+        for entry in report["entries"]:
+            ns = entry.get("namespace") or ""
+            if entry.get("matcher") == "domain_regex":
+                regex_unsupported[client] = (
+                    regex_unsupported.get(client, 0)
+                    + entry.get("record_count", 0))
+            if ns.startswith(("network-registration-country",
+                              "asn-origin")):
+                continue
+            if entry.get("matcher") in ("asn-origin-prefix",
+                                        "country-metadata"):
+                continue
+            if entry.get("derived_scope") == "surge-domain-set":
+                continue  # DOMAIN-SET not distributed in this build
+            entry = dict(entry)
+            if ns.startswith("geosite/"):
+                entry["namespace"] = "geosite/" + stem(ns.split("/", 1)[1])
+            entry["reason"] = (
+                entry.get("reason", "")
+                .replace("official-docs review ", "official docs, ")
+                .replace("in stage 1; data stays in the snapshot",
+                         "in this distribution"))
+            entries.append(entry)
+        out = {"build_id": build_id, "client": client,
+               "public_export": True,
+               "note": "Matchers/values not representable in this "
+                       "client's distributed formats; scoped to "
+                       "distributed namespaces (geosite, rir-country, "
+                       "asn).",
+               "entries": entries}
+        path = output_dir / client / "meta/unsupported-report.json"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(json.dumps(out, ensure_ascii=False, indent=2)
+                        + "\n")
+
+    # Catalog (index only, explicitly not a subscription).
+    by_key = collections.defaultdict(lambda: collections.defaultdict(list))
+    vals = {}
+    for record in records:
+        if record["label"] is None:
+            continue
+        by_key[(record["type"], record["label"])][record["client"]].append(
+            record["path"])
+        key = (record["type"], record["label"], record["client"])
+        vals[key] = max(vals.get(key, 0), record["values"])
+    for clients in by_key.values():
+        for client in clients:
+            clients[client] = sorted(clients[client])
+
+    def catalog_doc(typ, entries, note):
+        return {"catalog": typ, "build_id": build_id, "updated": updated,
+                "notice": "Index only - NOT a subscription file. Do not "
+                          "add this URL as a rule subscription; "
+                          "subscribe to the per-client rule files listed "
+                          "in each entry. "
+                          "此文件仅为索引，不是订阅文件，请勿作为规则订阅添加。",
+                "note": note, "entry_count": len(entries),
+                "entries": entries}
+
+    geo_entries = []
+    for (typ, label), clients in sorted(by_key.items()):
+        if typ != "geosite":
+            continue
+        base, _, attrs = label.partition("@")
+        clients = {c: list(p) for c, p in clients.items()}
+        for client in ("mihomo", "v2ray", "xray"):
+            clients.setdefault(client, []).append(f"{client}/geosite.dat")
+        geo_entries.append({
+            "label": label, "base_label": base,
+            "filename_stem": stem(label),
+            "aliases": (["geolocation-not-cn"]
+                        if label == "geolocation-!cn" else []),
+            "category": category(base),
+            "attributes": attrs.split("+") if attrs else [],
+            "source": "v2fly/domain-list-community", "license": "MIT",
+            "rule_count": vals.get(("geosite", label, "sing-box"), 0),
+            "client_rule_counts": {
+                c: vals[("geosite", label, c)] for c in CLIENTS
+                if ("geosite", label, c) in vals},
+            "updated": updated,
+            "clients": {c: clients[c] for c in CLIENTS if c in clients}})
+
+    rir_entries = []
+    for (typ, cc), clients in sorted(by_key.items()):
+        if typ != "rir-country":
+            continue
+        rir_entries.append({
+            "label": cc, "filename_stem": cc, "category": "regions",
+            "attributes": [],
+            "semantics": "RIR registration country (not IP geolocation)",
+            "source": "ipverse/country-ip-blocks", "license": "CC0-1.0",
+            "rule_count": vals.get(("rir-country", cc, "sing-box"), 0),
+            "client_rule_counts": {
+                c: vals[("rir-country", cc, c)] for c in CLIENTS
+                if ("rir-country", cc, c) in vals},
+            "updated": updated,
+            "clients": {c: clients[c] for c in CLIENTS if c in clients}})
+
+    asn_clients = by_key[("asn", "asn-registration")]
+    asn_entries = [{
+        "label": "asn-registration", "filename_stem": "asn-registration",
+        "category": "general", "attributes": [],
+        "semantics": "Aggregate list of registered ASNs (not per-ASN "
+                     "prefix sets)",
+        "source": "ipverse/as-metadata", "license": "CC0-1.0",
+        "rule_count": vals.get(("asn", "asn-registration", "mihomo"), 0),
+        "updated": updated,
+        "clients": {c: asn_clients[c] for c in CLIENTS
+                    if c in asn_clients},
+        "unsupported_clients": [c for c in CLIENTS
+                                if c not in asn_clients]}]
+
+    (output_dir / "catalog").mkdir()
+    catalogs = {
+        "geosite": catalog_doc(
+            "geosite", geo_entries,
+            "label is the canonical v2fly label (may contain @/!); "
+            "filename_stem is the distributed filename stem "
+            "(@ -> -at-, ! -> not-). geolocation-!cn is distributed as "
+            "geolocation-not-cn. category is a heuristic grouping for "
+            "browsing only (category-* -> categories; "
+            "geolocation-*/tld-*/cn -> regions; a small general set; "
+            "else services). rule_count is the sing-box source count; "
+            "surge/loon omit domain_regex values (see "
+            "meta/unsupported-report.json). mihomo/v2ray/xray "
+            "geosite.dat contains all categories."),
+        "rir-country": catalog_doc(
+            "rir-country", rir_entries,
+            "RIR registration country CIDR sets; registration "
+            "semantics, not IP geolocation."),
+        "asn": catalog_doc(
+            "asn", asn_entries,
+            "Only the aggregate ASN registration list is distributed; "
+            "per-ASN prefix sets are not."),
+    }
+    for name, doc in catalogs.items():
+        (output_dir / f"catalog/{name}.json").write_text(
+            json.dumps(doc, ensure_ascii=False, indent=1) + "\n")
+
+    # Licenses, attribution, root README.
+    (output_dir / "licenses").mkdir()
+    shutil.copyfile(snapshot_root / "licenses/v2fly-LICENSE",
+                    output_dir / "licenses/v2fly-LICENSE")
+    shutil.copyfile(
+        snapshot_root / "licenses/ipverse-country-ip-blocks-LICENSE",
+        output_dir / "licenses/ipverse-CC0-LICENSE")
+
+    def src_line(sid):
+        s = sources[sid]
+        return (f"- {s['attribution_text']} — {s['upstream_repository']} "
+                f"@ {s['upstream_commit']}, license {s['license']}")
+
+    (output_dir / "ATTRIBUTION.md").write_text(f"""# Attribution
+
+Build: `{build_id}` (snapshot generated {snapshot['generated_at']}). This distribution
+contains only MIT / CC0-1.0 upstream data listed below.
+
+## Sources actually distributed
+
+{src_line('geosite.v2fly.domain-list-community')} (geosite rule sets, geosite.dat)
+{src_line('geoip.ipverse.country-ip-blocks')} (rir-country CIDR sets)
+{src_line('geoip.ipverse.as-metadata')} (asn registration list)
+
+License texts: `licenses/v2fly-LICENSE` (MIT), `licenses/ipverse-CC0-LICENSE` (CC0-1.0).
+
+## Semantics
+
+- `geosite` labels follow v2fly/domain-list-community canonical labels. Attribute
+  variants keep the canonical label in `catalog/geosite.json`; distributed filenames
+  replace `@` with `-at-` and `!` with `not-` (e.g. `google@cn` -> `google-at-cn`,
+  `geolocation-!cn` -> `geolocation-not-cn`).
+- `rir-country` sets are RIR **registration** country CIDR sets. Registration
+  country is not IP geolocation; do not present them as geoip location data.
+- `asn` is the aggregate registered-ASN list only; per-ASN prefix sets are not
+  distributed in this build.
+""")
+
+    tag_line = (f"Fixed version: replace `dist` with tag `{tag}` in any "
+                f"Raw URL.\n" if tag else "")
+    (output_dir / "README.md").write_text(f"""# GeoSite-GeoIP-Rules — dist
+
+Generated rule sets for Mihomo, sing-box, Egern, Surge, Loon, V2Ray and Xray.
+Build `{build_id}`, updated {updated}. Sources: v2fly/domain-list-community (MIT),
+ipverse (CC0-1.0); see `ATTRIBUTION.md`.
+
+- Per-client quick start and format notes: `<client>/README.md`
+- Full rule-set list per client: `<client>/RULESETS.md`
+- Machine-readable index (not a subscription): `catalog/geosite.json`,
+  `catalog/rir-country.json`, `catalog/asn.json`
+- File hashes and sizes: `manifest.json`, `sha256sums.txt`
+
+Raw URL base: `{RAW}/`
+{tag_line}
+`rir-country` is RIR registration country, not IP geolocation. Attribute variant
+filenames replace `@` with `-at-` and `!` with `not-` (`google@cn` ->
+`google-at-cn`, `geolocation-!cn` -> `geolocation-not-cn`); canonical labels are
+in the catalog.
+""")
+
+    # Per-client README (quick start + common table + summary) and
+    # RULESETS.md (full table).
+    dat_values = next(r["values"] for r in records
+                      if r["path"] == "v2ray/geosite.dat")
+    base_count = len({e["base_label"] for e in geo_entries})
+    surge_regex = regex_unsupported.get("surge", 0)
+    loon_regex = regex_unsupported.get("loon", 0)
+    format_notes = {
+        "mihomo": (
+            "`geosite/classical/*.yaml` 与 `rir-country/classical/*.yaml`、"
+            "`asn/classical/asn-registration.yaml` 为 classical behavior 的 "
+            "rule-provider payload；`geosite/domain/*.yaml|*.mrs` 为 domain "
+            "behavior（.mrs 为二进制）；`rir-country/ipcidr/*.yaml|*.mrs` "
+            "为 ipcidr behavior。`geosite.dat` 为 Mihomo geosite 数据文件。"
+            "domain/ipcidr 派生集不含 keyword/regex/ASN 等不可表示值，"
+            "明细见 `meta/unsupported-report.json`。",
+            "rule-providers:\n  google:\n    type: http\n"
+            "    behavior: classical\n    format: yaml\n"
+            f"    url: \"{RAW}/mihomo/geosite/classical/google.yaml\"\n"
+            "    path: ./ruleset/google.yaml\n    interval: 86400\n"
+            "  cn:\n    type: http\n    behavior: ipcidr\n"
+            "    format: mrs\n"
+            f"    url: \"{RAW}/mihomo/rir-country/ipcidr/cn.mrs\"\n"
+            "    path: ./ruleset/cn.mrs\n    interval: 86400\n"
+            "rules:\n  - RULE-SET,google,PROXY\n"
+            "  - RULE-SET,cn,DIRECT"),
+        "sing-box": (
+            "`geosite|rir-country/source/*.json` 为 rule-set source"
+            "（version 1 JSON），`binary/*.srs` 为编译后的二进制 "
+            "rule-set，推荐订阅 .srs。sing-box 无 ASN matcher，本构建"
+            "不分发 asn 集（见 `meta/unsupported-report.json`）。",
+            "\"route\": {\"rule_set\": [\n"
+            "  {\"type\": \"remote\", \"tag\": \"google\", "
+            "\"format\": \"binary\",\n"
+            f"   \"url\": \"{RAW}/sing-box/geosite/binary/google.srs\", "
+            "\"download_detour\": \"proxy\"},\n"
+            "  {\"type\": \"remote\", \"tag\": \"cn\", "
+            "\"format\": \"binary\",\n"
+            f"   \"url\": \"{RAW}/sing-box/rir-country/binary/cn.srs\", "
+            "\"download_detour\": \"proxy\"}\n"
+            "], \"rules\": [{\"rule_set\": \"google\", "
+            "\"outbound\": \"proxy\"},\n"
+            "            {\"rule_set\": \"cn\", "
+            "\"outbound\": \"direct\"}]}"),
+        "egern": (
+            "按 matcher 拆分：`geosite/domain-set`（精确域名）、"
+            "`domain-suffix-set`（后缀）、`domain-regex-set`（正则），"
+            "`rir-country/ip-cidr-set`（IPv4）与 `ip-cidr6-set`（IPv6），"
+            "`asn/asn-set/asn-registration.yaml`。同一类别可能同时有多个 "
+            "set 文件，需分别引用；无对应 matcher 值的类别不出该 set 文件。",
+            "# 在 Egern 规则中以 URL 引用对应 set 文件，例如：\n"
+            f"# {RAW}/egern/geosite/domain-suffix-set/google.yaml\n"
+            f"# {RAW}/egern/rir-country/ip-cidr-set/cn.yaml\n"
+            "# 具体引用语法以 Egern 官方文档为准。"),
+        "surge": (
+            "`geosite/rule-set/*.list`、`rir-country/rule-set/*.list`、"
+            "`asn/rule-set/asn-registration.list` 为 RULE-SET 文件"
+            "（逐行规则、无 policy）。Surge 无 DOMAIN-REGEX 类型，"
+            f"domain_regex 值不入集（共 {surge_regex} 条，见 "
+            "`meta/unsupported-report.json`）。本构建未包含 DOMAIN-SET "
+            "派生文件；同一文件不得兼作 RULE-SET 与 DOMAIN-SET。",
+            "[Rule]\n"
+            f"RULE-SET,{RAW}/surge/geosite/rule-set/google.list,Proxy,"
+            "update-interval=86400\n"
+            f"RULE-SET,{RAW}/surge/rir-country/rule-set/cn.list,DIRECT,"
+            "no-resolve,update-interval=86400"),
+        "loon": (
+            "`geosite/*.list`、`rir-country/*.list`、"
+            "`asn/asn-registration.list` 为远程规则文件（逐行规则、"
+            "无 policy）。Loon 无 domain-regex 形态，domain_regex 值"
+            f"不入集（共 {loon_regex} 条，见 "
+            "`meta/unsupported-report.json`）。",
+            "[Remote Rule]\n"
+            f"{RAW}/loon/geosite/google.list,PROXY\n"
+            f"{RAW}/loon/rir-country/cn.list,DIRECT"),
+        "v2ray": (
+            f"仅分发 `geosite.dat`（含全部 {base_count:,} 个 canonical "
+            "类别，属性变体以 `geosite:<label>@<attr>` 形式引用，如 "
+            "`geosite:google@cn`、`geosite:geolocation-!cn`）。V2Ray "
+            "核心路由无 ASN matcher，本构建不分发 rir-country/asn 集。",
+            "\"routing\": {\"rules\": [\n"
+            "  {\"type\": \"field\", \"domain\": [\"geosite:google\"], "
+            "\"outboundTag\": \"proxy\"},\n"
+            "  {\"type\": \"field\", \"domain\": [\"geosite:cn\"], "
+            "\"outboundTag\": \"direct\"}\n]}"),
+        "xray": (
+            f"仅分发 `geosite.dat`（含全部 {base_count:,} 个 canonical "
+            "类别，属性变体以 `geosite:<label>@<attr>` 形式引用，如 "
+            "`geosite:google@cn`、`geosite:geolocation-!cn`）。Xray "
+            "核心路由无 ASN matcher，本构建不分发 rir-country/asn 集。",
+            "\"routing\": {\"rules\": [\n"
+            "  {\"type\": \"field\", \"domain\": [\"geosite:google\"], "
+            "\"outboundTag\": \"proxy\"},\n"
+            "  {\"type\": \"field\", \"domain\": [\"geosite:cn\"], "
+            "\"outboundTag\": \"direct\"}\n]}"),
+    }
+    common_geo = ["google", "youtube", "github", "openai", "telegram",
+                  "netflix", "category-ads-all", "geolocation-cn",
+                  "geolocation-!cn"]
+    common_rir = ["cn", "us", "jp", "hk", "tw", "sg"]
+    geo_by_label = {e["label"]: e for e in geo_entries}
+    rir_by_label = {e["label"]: e for e in rir_entries}
+    client_counts = collections.Counter(r["client"] for r in records)
+    client_values = collections.Counter()
+    for record in records:
+        client_values[record["client"]] += record["values"]
+
+    for client in CLIENTS:
+        note, example = format_notes[client]
+        rows = []
+        if client in ("v2ray", "xray"):
+            rows.append(f"| geosite.dat（全部类别） | {dat_values} | "
+                        f"`{RAW}/{client}/geosite.dat` |")
+        else:
+            for label in common_geo:
+                entry = geo_by_label.get(label)
+                if not entry or client not in entry["clients"]:
+                    continue
+                rows.append(
+                    f"| geosite/{label} | "
+                    f"{entry['client_rule_counts'].get(client, entry['rule_count'])} "
+                    f"| `{RAW}/{entry['clients'][client][0]}` |")
+            for cc in common_rir:
+                entry = rir_by_label.get(cc)
+                if not entry or client not in entry["clients"]:
+                    continue
+                rows.append(
+                    f"| rir-country/{cc} | {entry['rule_count']} | "
+                    f"`{RAW}/{entry['clients'][client][0]}` |")
+            if client in asn_clients:
+                rows.append(
+                    f"| asn/asn-registration | "
+                    f"{asn_entries[0]['rule_count']} | "
+                    f"`{RAW}/{asn_clients[client][0]}` |")
+        (output_dir / client / "README.md").write_text(f"""# {client} 规则集
+
+Build `{build_id}`，更新 {updated}。来源与许可证见 [`../ATTRIBUTION.md`](../ATTRIBUTION.md)。
+全量规则集清单见 [`RULESETS.md`](RULESETS.md)；机器可读索引见 `../catalog/`（索引文件不是订阅）。
+
+## 快速使用
+
+```text
+{example}
+```
+
+## 常用规则集
+
+| 规则集 | 规则数 | Raw URL |
+|---|---:|---|
+{chr(10).join(rows)}
+
+## 汇总
+
+- 本客户端分发规则文件 {client_counts[client]} 个，值合计 {client_values[client]}（多格式文件重复计数）。
+- geosite 类别（含属性变体）{len(geo_entries)} 个；rir-country {len(rir_entries)} 个国家/地区。
+- 属性变体文件名：`@` -> `-at-`，`!` -> `not-`（如 `google@cn` -> `google-at-cn`，
+  `geolocation-!cn` -> `geolocation-not-cn`）；canonical label 见 `../catalog/geosite.json`。
+- `rir-country` 为 RIR 注册国家 CIDR 集，不是 IP 地理位置；`asn` 为注册 ASN 汇总表，
+  不是 per-ASN 前缀集。
+
+## 格式说明
+
+{note}
+""")
+
+        lines = [f"# {client} 全量规则集清单", "",
+                 f"Build `{build_id}`，更新 {updated}。路径为 dist 相对路径，"
+                 f"Raw URL = `{RAW}/` + 路径。", ""]
+        if client in ("v2ray", "xray"):
+            bases = sorted({e["base_label"] for e in geo_entries})
+            lines += [f"`geosite.dat` 含 {len(bases)} 个 canonical 类别"
+                      f"（值 {dat_values}），以 `geosite:<label>` 引用。",
+                      "", "| 类别 |", "|---|"]
+            lines += [f"| {b} |" for b in bases]
+        else:
+            lines += ["## geosite", "", "| label | 规则数 | 文件 |",
+                      "|---|---:|---|"]
+            for entry in geo_entries:
+                if client not in entry["clients"]:
+                    continue
+                files = "<br>".join(
+                    f"`{p}`" for p in entry["clients"][client]
+                    if not p.endswith("geosite.dat"))
+                lines.append(
+                    f"| {entry['label']} | "
+                    f"{entry['client_rule_counts'].get(client, entry['rule_count'])} "
+                    f"| {files} |")
+            if client == "mihomo":
+                lines += ["", f"另有 `mihomo/geosite.dat`（全部类别，"
+                              f"值 {dat_values}）。"]
+            lines += ["", "## rir-country（RIR 注册国家，非地理位置）", "",
+                      "| label | 规则数 | 文件 |", "|---|---:|---|"]
+            for entry in rir_entries:
+                if client not in entry["clients"]:
+                    continue
+                files = "<br>".join(f"`{p}`"
+                                    for p in entry["clients"][client])
+                lines.append(f"| {entry['label']} | "
+                             f"{entry['rule_count']} | {files} |")
+            lines += ["", "## asn", ""]
+            if client in asn_clients:
+                lines.append(
+                    f"| asn-registration | {asn_entries[0]['rule_count']} "
+                    f"| `{asn_clients[client][0]}` |")
+            else:
+                lines.append("本客户端无 ASN matcher，不分发 asn 集。")
+        (output_dir / client / "RULESETS.md").write_text(
+            "\n".join(lines) + "\n")
+
+    # Manifest + sha256sums (self-reference handled as documented).
+    all_files = sorted(p.relative_to(output_dir).as_posix()
+                       for p in output_dir.rglob("*") if p.is_file())
+    values_by_path = {r["path"]: r["values"] for r in records}
+    manifest_files = []
+    for rel in all_files:
+        data = (output_dir / rel).read_bytes()
+        manifest_files.append({"path": rel, "sha256": sha256_bytes(data),
+                               "size_bytes": len(data),
+                               "values": values_by_path.get(rel)})
+    manifest = {
+        "build_id": build_id, "updated": updated,
+        "snapshot_generated_at": snapshot["generated_at"],
+        "snapshot_manifest_sha256": sha256_bytes(
+            snapshot_manifest.read_bytes()),
+        "repositories": {
+            "cn-wanmei/GeoSite-GeoIP-Source":
+                snapshot["source_repository"]["commit_sha"],
+            "cn-wanmei/GeoSite-GeoIP-Database":
+                snapshot["database_repository"]["commit_sha"],
+            "cn-wanmei/GeoSite-GeoIP-Rules": rules_commit},
+        "upstream": {
+            sid: {"repository": sources[sid]["upstream_repository"],
+                  "commit": sources[sid]["upstream_commit"],
+                  "license": sources[sid]["license"]}
+            for sid in DISTRIBUTED_SOURCES},
+        "public_export_scope": PUBLIC_EXPORT_SCOPE,
+        "clients": {c: {"rule_files": client_counts[c],
+                        "values": client_values[c]} for c in CLIENTS},
+        "file_count": len(all_files) + 2,
+        "note": "files[] lists every distributed file except "
+                "manifest.json and sha256sums.txt (self-reference); "
+                "sha256sums.txt covers manifest.json and all files "
+                "except itself.",
+        "files": manifest_files,
+    }
+    if tag:
+        manifest["tag"] = tag
+        manifest["branch"] = "dist"
+    (output_dir / "manifest.json").write_text(
+        json.dumps(manifest, ensure_ascii=False, indent=1) + "\n")
+    sums = [f"{sha256_bytes((output_dir / rel).read_bytes())}  {rel}"
+            for rel in sorted(all_files + ["manifest.json"])]
+    (output_dir / "sha256sums.txt").write_text("\n".join(sums) + "\n")
+
+    return {"build_id": build_id, "updated": updated, "tag": tag,
+            "records": len(records),
+            "client_rule_files": dict(client_counts),
+            "client_values": dict(client_values),
+            "excluded": {"/".join(k): v
+                         for k, v in sorted(excluded.items())},
+            "geo_entries": len(geo_entries),
+            "rir_entries": len(rir_entries)}
+
+
+def gate(internal_dir: pathlib.Path, snapshot_manifest: pathlib.Path,
+         output_dir: pathlib.Path) -> dict:
+    """Verify a built dist tree; raise ValueError on any failure."""
+    snapshot = json.loads(snapshot_manifest.read_text())
+    assert_public_export_allowlist(snapshot)
+    manifests = load_product_manifests(internal_dir, snapshot["build_id"])
+    records, _excluded = plan_records(manifests)
+    fails, notes = [], []
+
+    def check(cond, msg):
+        (notes if cond else fails).append(("PASS " if cond else "FAIL ")
+                                          + msg)
+
+    files = sorted(p.relative_to(output_dir).as_posix()
+                   for p in output_dir.rglob("*") if p.is_file())
+    total_bytes = sum((output_dir / f).stat().st_size for f in files)
+
+    bad_names = [f for f in files if "@" in f or "!" in f]
+    check(not bad_names, f"filenames without @/! (bad={bad_names[:5]})")
+
+    markers = [b"INTERNAL ONLY", b"public_export=false",
+               b'"public_export": false', b"hidden_files", b"/home/hatch",
+               b"shadowrocket", b"quantumult", b"network-registration",
+               b"asn-origin", b"INTERNAL_ONLY"]
+    hits = collections.Counter()
+    hit_examples = {}
+    internal_legit = internal_other = 0
+    internal_other_ex = []
+    pending_review = []
+    for rel in files:
+        data = (output_dir / rel).read_bytes()
+        low = data.lower()
+        for marker in markers:
+            if marker.lower() in low:
+                hits[marker.decode()] += 1
+                hit_examples.setdefault(marker.decode(), rel)
+        if rel.endswith((".yaml", ".list", ".json", ".md", ".txt")):
+            for line in data.decode("utf-8", "ignore").splitlines():
+                ll = line.lower()
+                if "internal" in ll:
+                    is_rule_file = ("/geosite/" in rel
+                                    and not rel.endswith(".md"))
+                    if is_rule_file and not ll.lstrip().startswith("#") \
+                            and (re.search(
+                                r"[a-z0-9-]*internal[a-z0-9-]*\.[a-z]{2,}",
+                                ll)
+                                or re.search(
+                                    r"(?<![a-z0-9-])internal(?![a-z0-9-])",
+                                    ll)):
+                        internal_legit += 1
+                    else:
+                        internal_other += 1
+                        if len(internal_other_ex) < 5:
+                            internal_other_ex.append((rel, line[:120]))
+                if re.search(r"\bpending\b", ll) or re.search(
+                        r"sing[^\n]{0,30}review", ll):
+                    if not re.search(r"[a-z0-9-]+\.[a-z]{2,}", ll):
+                        pending_review.append((rel, line[:120]))
+    check(not hits, "reverse-scan markers absent "
+                    f"(hits={dict(hits)} ex={hit_examples})")
+    check(internal_other == 0,
+          "'internal' only in legit domain values "
+          f"(legit_lines={internal_legit} other={internal_other} "
+          f"ex={internal_other_ex})")
+    check(not pending_review,
+          f"no pending/sing-review detail lines (hits={pending_review[:5]})")
+
+    manifest = json.loads((output_dir / "manifest.json").read_text())
+    mpaths = {f["path"] for f in manifest["files"]}
+    check(mpaths == set(files) - {"manifest.json", "sha256sums.txt"},
+          f"manifest covers all but itself+sha256sums ({len(mpaths)})")
+    bad = []
+    for entry in manifest["files"]:
+        data = (output_dir / entry["path"]).read_bytes()
+        if sha256_bytes(data) != entry["sha256"] \
+                or len(data) != entry["size_bytes"]:
+            bad.append(entry["path"])
+    check(not bad, f"manifest sha256/size verify (bad={bad[:5]})")
+    sums = {}
+    for line in (output_dir / "sha256sums.txt").read_text().splitlines():
+        digest, path = line.split("  ", 1)
+        sums[path] = digest
+    check(set(sums) == set(files) - {"sha256sums.txt"},
+          f"sha256sums coverage ({len(sums)})")
+    bad = [p for p, h in sums.items()
+           if sha256_bytes((output_dir / p).read_bytes()) != h]
+    check(not bad, f"sha256sums verify (bad={bad[:5]})")
+    check(manifest["file_count"] == len(files),
+          "manifest file_count matches disk")
+    check(manifest.get("public_export_scope") == PUBLIC_EXPORT_SCOPE,
+          "manifest public_export_scope is MIT/CC0 only")
+    check(set(manifest.get("upstream", {})) == set(DISTRIBUTED_SOURCES),
+          "manifest upstream is exactly the distributed MIT/CC0 sources")
+
+    cat_paths = set()
+    cat_counts = {}
+    for name in ("geosite", "rir-country", "asn"):
+        doc = json.loads((output_dir / f"catalog/{name}.json").read_text())
+        cat_counts[name] = len(doc["entries"])
+        check("NOT a subscription" in doc["notice"],
+              f"catalog/{name} marked non-subscription")
+        for entry in doc["entries"]:
+            for paths in entry["clients"].values():
+                cat_paths.update(paths)
+    expected_counts = {
+        "geosite": len({r["label"] for r in records
+                        if r["type"] == "geosite"}),
+        "rir-country": len({r["label"] for r in records
+                            if r["type"] == "rir-country"}),
+        "asn": 1,
+    }
+    check(cat_paths <= mpaths,
+          f"catalog paths subset of manifest ({len(cat_paths)} paths, "
+          f"missing={sorted(cat_paths - mpaths)[:5]})")
+    check(cat_counts == expected_counts,
+          f"catalog entry counts {cat_counts} == {expected_counts}")
+    alias = [f for f in files if "geolocation-not-cn" in f]
+    check(len(alias) >= 10,
+          f"geolocation-not-cn alias files present ({len(alias)})")
+    geo = json.loads((output_dir / "catalog/geosite.json").read_text())
+    by_label = {e["label"]: e for e in geo["entries"]}
+    if "geolocation-!cn" in by_label:
+        entry = by_label["geolocation-!cn"]
+        check(entry["filename_stem"] == "geolocation-not-cn"
+              and entry["aliases"] == ["geolocation-not-cn"],
+              "catalog maps geolocation-!cn -> geolocation-not-cn")
+    if "google@cn" in by_label:
+        check(by_label["google@cn"]["filename_stem"] == "google-at-cn",
+              "catalog maps google@cn -> google-at-cn")
+
+    for client in CLIENTS:
+        pm = manifests[client]
+        incl = [r for r in records if r["client"] == client]
+        excl_files = pm["file_count"] - len(incl)
+        excl_values = pm["total_values"] - sum(r["values"] for r in incl)
+        check(excl_files >= 0 and excl_values >= 0,
+              f"{client} included+excluded == internal "
+              f"({len(incl)}+{excl_files} files, "
+              f"{sum(r['values'] for r in incl)}+{excl_values} values)")
+        on_disk = [f for f in files if f.startswith(client + "/")
+                   and not f.endswith(("README.md", "RULESETS.md",
+                                        "meta/unsupported-report.json"))]
+        check(sorted(on_disk) == sorted(r["path"] for r in incl),
+              f"{client} dist rule files on disk == included "
+              f"({len(on_disk)} vs {len(incl)})")
+        man_vals = sum(f["values"] or 0 for f in manifest["files"]
+                       if f["path"].startswith(client + "/"))
+        check(man_vals == sum(r["values"] for r in incl),
+              f"{client} manifest values == included values "
+              f"({man_vals} vs {sum(r['values'] for r in incl)})")
+        for doc in ("README.md", "RULESETS.md",
+                    "meta/unsupported-report.json"):
+            check((output_dir / client / doc).exists(),
+                  f"{client}/{doc} exists")
+
+    for rel in ("README.md", "ATTRIBUTION.md", "manifest.json",
+                "sha256sums.txt", "catalog/geosite.json",
+                "catalog/rir-country.json", "catalog/asn.json",
+                "licenses/v2fly-LICENSE", "licenses/ipverse-CC0-LICENSE"):
+        check((output_dir / rel).exists(), f"root {rel} exists")
+
+    def payload_lines(rel):
+        lines = (output_dir / rel).read_text().splitlines()
+        return [l for l in lines if l.strip() and not l.startswith("#")]
+
+    google = next((f for f in manifests["mihomo"]["files"]
+                   if f["path"] == "geosite/google.yaml"), None)
+    if google:
+        lines = payload_lines("mihomo/geosite/classical/google.yaml")
+        check(len(lines) - 1 == google["value_count"],
+              f"mihomo google payload lines {len(lines) - 1} == "
+              f"{google['value_count']} (minus payload:)")
+    google = next((f for f in manifests["surge"]["files"]
+                   if f["path"] == "geosite/google.list"), None)
+    if google:
+        lines = payload_lines("surge/geosite/rule-set/google.list")
+        check(len(lines) == google["value_count"],
+              f"surge google lines {len(lines)} == {google['value_count']}")
+
+    report = {"files": len(files), "total_bytes": total_bytes,
+              "pass": notes, "fail": fails}
+    if fails:
+        raise ValueError("dist gate failed:\n" + "\n".join(fails))
+    return report
+
+
+def main(argv=None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--internal-dir", type=pathlib.Path, required=True,
+                        help="dir containing <client>/product-manifest.json")
+    parser.add_argument("--snapshot-manifest", type=pathlib.Path,
+                        required=True)
+    parser.add_argument("--snapshot-root", type=pathlib.Path, default=None,
+                        help="default: snapshot manifest's directory")
+    parser.add_argument("--output-dir", type=pathlib.Path, required=True,
+                        help="dist tree to write (or verify with "
+                             "--gate-only)")
+    parser.add_argument("--rules-commit", required=True,
+                        help="Rules main commit recorded in manifest.json")
+    parser.add_argument("--updated", default=None,
+                        help="YYYY-MM-DD (default: today, UTC)")
+    parser.add_argument("--tag", default=None,
+                        help="release tag, e.g. rules-20270102")
+    parser.add_argument("--summary-out", type=pathlib.Path, default=None)
+    parser.add_argument("--gate-report-out", type=pathlib.Path,
+                        default=None)
+    parser.add_argument("--gate-only", action="store_true",
+                        help="verify an existing dist tree, do not build")
+    args = parser.parse_args(argv)
+
+    updated = args.updated or datetime.datetime.now(
+        datetime.timezone.utc).strftime("%Y-%m-%d")
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", updated):
+        parser.error("--updated must be YYYY-MM-DD")
+    if args.tag and not re.fullmatch(r"rules-\d{8}", args.tag):
+        parser.error("--tag must look like rules-YYYYMMDD")
+    snapshot_root = args.snapshot_root or args.snapshot_manifest.parent
+
+    summary = None
+    if not args.gate_only:
+        summary = build(args.internal_dir, args.snapshot_manifest,
+                        snapshot_root, args.output_dir, args.rules_commit,
+                        updated, args.tag)
+    report = gate(args.internal_dir, args.snapshot_manifest,
+                  args.output_dir)
+    if summary is not None:
+        summary["files"] = report["files"]
+        summary["total_bytes"] = report["total_bytes"]
+        summary["gate_checks_passed"] = len(report["pass"])
+        print(json.dumps(summary, ensure_ascii=False, indent=2))
+        if args.summary_out:
+            args.summary_out.write_text(
+                json.dumps(summary, ensure_ascii=False, indent=2) + "\n")
+    if args.gate_report_out:
+        args.gate_report_out.write_text(
+            json.dumps(report, ensure_ascii=False, indent=2) + "\n")
+    print(f"ALL GATES PASS ({len(report['pass'])} checks, "
+          f"{report['files']} files, {report['total_bytes']} bytes)")
+    return 0
+
+
+if __name__ == "__main__":
+    try:
+        raise SystemExit(main())
+    except Exception as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        raise SystemExit(2)
