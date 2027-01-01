@@ -158,3 +158,11 @@
 - Database Actions 最终 67 次：49 success / 18 historical failure / 0 in_progress。此前 65 次是中间快照，新增 53088664322 与 53088664433 两个 success run 后达到 67。
 - 最新 canonical build Run 53088664433 success，99/99 tests；2,032 条 mapping review queue 全量生成，approved=0。
 - Rules 当前仍无真实 Database snapshot ingestion、Egern 适配器、客户端格式测试或正式 GitHub Raw 产物。
+
+## 2027-01-01：Egern 官方规则集规范首轮核验
+
+- 官方 Egern Rules 文档已核验：规则集支持 domain_set、domain_suffix_set、domain_keyword_set、domain_regex_set、domain_wildcard_set、geoip_set、ip_cidr_set、ip_cidr6_set、asn_set 等字段；远程 rule_set 通过主配置引用，支持 update_interval。
+- Egern 规则按配置顺序匹配；Rule Set 条件使用 OR 语义；官方规则字段包含 match、policy、name、no_resolve、disabled。
+- 新增 docs/EGERN_FORMAT_SPEC.md，记录原生 YAML 映射、测试验收要求和 GeoIP 语义门禁。
+- 明确 ipverse country-ip-blocks（RIR delegation country）与 geo-ip-blocks（network registration country）都不是实际地理定位，禁止直接生成 Egern geoip_set；如输出必须标注为注册国家 CIDR 集合。
+- 本轮只完成官方格式研究和文档，不修改客户端兼容矩阵为 implemented/tested，不生成规则文件，不开放 Raw 发布。
