@@ -166,3 +166,13 @@
 - 新增 docs/EGERN_FORMAT_SPEC.md，记录原生 YAML 映射、测试验收要求和 GeoIP 语义门禁。
 - 明确 ipverse country-ip-blocks（RIR delegation country）与 geo-ip-blocks（network registration country）都不是实际地理定位，禁止直接生成 Egern geoip_set；如输出必须标注为注册国家 CIDR 集合。
 - 本轮只完成官方格式研究和文档，不修改客户端兼容矩阵为 implemented/tested，不生成规则文件，不开放 Raw 发布。
+
+## 2027-01-01：Egern 原生 YAML renderer 第一版实现
+
+- 新增 `tools/generate_egern_rules.py`：canonical GeoSite matcher 映射到 domain_set / domain_suffix_set / domain_keyword_set / domain_regex_set；IPv4/IPv6 CIDR 分别输出 ip_cidr_set / ip_cidr6_set；ASN metadata 输出 asn_set。
+- renderer 强制 `public_export_allowed=true` 且 `license_status=approved`；review 或 public export false 的记录 fail-closed。
+- ipverse RIR delegated country / network registration country 只能进入带语义命名空间的 CIDR set，不会生成 geoip_set；只有 `ip-geolocation-country` 真实地理定位语义可进入 geoip_set。
+- 输出按 namespace / field 分组，值排序去重，YAML 双引号采用 JSON escaping 的合法 YAML 子集；创建嵌套目录并生成确定性文件。
+- 新增 8 项 Egern 回归测试，覆盖 exact/suffix 不混淆、注册国家与 GeoIP 分离、true geolocation、ASN、审批门禁、稳定输出、不同语义命名空间。
+- Run 53119989265 completed/success，Rules 总测试 15/15（7 attribution + 8 Egern）。
+- 当前只完成 renderer 和合成 fixture；未接入真实 Database canonical snapshot，未做 Egern App 版本实测，未生成正式 Raw 产物。
