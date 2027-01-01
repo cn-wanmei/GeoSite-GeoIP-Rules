@@ -100,7 +100,9 @@ def main() -> int:
     outputs = build_rule_sets(records)
     args.output_dir.mkdir(parents=True, exist_ok=True)
     for name, content in outputs.items():
-        (args.output_dir / name).write_text(content, encoding="utf-8")
+        output_path = args.output_dir / name
+        output_path.parent.mkdir(parents=True, exist_ok=True)
+        output_path.write_text(content, encoding="utf-8")
     print(f"Generated {len(outputs)} Egern YAML rule sets")
     return 0
 
