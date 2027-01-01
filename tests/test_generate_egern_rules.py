@@ -4,7 +4,7 @@ from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"tools"))
-from generate_egern_rules import classify, render_rule_set, build_rule_sets
+from generate_egern_rules import classify, classify_all, render_rule_set, build_rule_sets
 
 def approved(record):
  record["public_export_allowed"]=True
@@ -57,5 +57,40 @@ class EgernRuleSetTests(unittest.TestCase):
   record=approved({"dataset_kind":"country-metadata","semantics":"rir-delegated-country-metadata","country_code":"US"})
   self.assertIsNone(classify(record))
   self.assertEqual(build_rule_sets([record]),{})
+
+
+ def test_geosite_labels_are_not_flattened(self):
+  a=approved({"dataset_kind":"geosite","target_label":"google","matcher_type":"domain_suffix","matcher_value":"a.com"})
+  b=approved({"dataset_kind":"geosite","target_label":"github","matcher_type":"domain_suffix","matcher_value":"a.com"})
+  outputs=build_rule_sets([a,b])
+  self.assertIn("geosite/google.domain_suffix_set.yaml",outputs)
+  self.assertIn("geosite/github.domain_suffix_set.yaml",outputs)
+
+ def test_attribute_variant_is_subset_of_base_label(self):
+  plain=approved({"dataset_kind":"geosite","target_label":"category-ai-!cn","matcher_type":"domain_suffix","matcher_value":"plain.com","rule_attributes":[]})
+  tagged=approved({"dataset_kind":"geosite","target_label":"category-ai-!cn","matcher_type":"domain_suffix","matcher_value":"tagged.com","rule_attributes":["cn"]})
+  outputs=build_rule_sets([plain,tagged])
+  base=outputs["geosite/category-ai-!cn.domain_suffix_set.yaml"]
+  variant=outputs["geosite/category-ai-!cn@cn.domain_suffix_set.yaml"]
+  self.assertIn("plain.com",base); self.assertIn("tagged.com",base)
+  self.assertIn("tagged.com",variant); self.assertNotIn("plain.com",variant)
+
+ def test_asn_metadata_semantics_are_separated(self):
+  reg=approved({"dataset_kind":"asn-metadata","semantics":"asn-registration-metadata","asn":13335})
+  org=approved({"dataset_kind":"asn-metadata","semantics":"asn-origin-metadata","asn":13335})
+  self.assertEqual(classify(reg)[2],"asn-registration")
+  self.assertEqual(classify(org)[2],"asn-origin-metadata")
+
+ def test_invalid_cidr_and_country_fail_closed(self):
+  bad=approved({"dataset_kind":"ip-prefix","semantics":"rir-delegated-country","prefix":"192.0.2.1/24","address_family":4,"country_code":"US"})
+  with self.assertRaisesRegex(ValueError,"canonical CIDR"): classify(bad)
+  bad2=approved({"dataset_kind":"ip-prefix","semantics":"rir-delegated-country","prefix":"192.0.2.0/24","address_family":4,"country_code":"USA"})
+  with self.assertRaisesRegex(ValueError,"alpha-2"): classify(bad2)
+  bad3=approved({"dataset_kind":"ip-prefix","semantics":"rir-delegated-country","prefix":"192.0.2.0/24","address_family":6,"country_code":"US"})
+  with self.assertRaisesRegex(ValueError,"does not match"): classify(bad3)
+
+ def test_unsupported_geosite_semantics_fail_closed(self):
+  rec=approved({"dataset_kind":"geosite","target_label":"x","matcher_type":"domain","matcher_value":"a.com","invert":True})
+  with self.assertRaisesRegex(ValueError,"not supported"): classify(rec)
 
 if __name__=="__main__": unittest.main()
