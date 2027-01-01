@@ -1,6 +1,8 @@
-# asn-origin-prefix 按需生成设计 + geoip.dat 可行性深化（内部 only，未开启）
+# asn-origin-prefix 按需生成设计 + geoip.dat 可行性深化（内部 only；§2 已实施，geoip.dat 未开启）
 
-> 状态：**设计稿，未实施**（2027-01-02）。本文不开启任何生成、
+> 状态：**§2 按需生成已按本设计实施为内部工具**（2027-01-02，见
+> `docs/ASN_ORIGIN_ON_DEMAND.md`；硬上限采纳建议初值 ASN ≤ 256、
+> 前缀 ≤ 100,000）；§3 geoip.dat 仍未实施、未授权探针。本文不开启任何公开生成、
 > 不改 `excluded_from_client` 登记、不改能力矩阵、不生成
 > `geoip.dat`、不开启公开导出。实施须用户单独批准 + 独立 PR +
 > 固定版本真实解析证据。底线不变：公开导出关闭、sing review
@@ -164,8 +166,8 @@ V2Ray/Xray geoip.dat、sing-box rule-set）逐项真实
 
 ## 4. 决策请求（待用户）
 
-1. asn-origin 按需生成：维持 excluded 不实施，或批准
-   §2 设计实施（内部工具，上限参数一并确认）？
+1. asn-origin 按需生成：**已批准并实施**（内部工具，上限采纳
+   建议初值；excluded 登记不变，见 `docs/ASN_ORIGIN_ON_DEMAND.md`）。
 2. geoip.dat：维持不生成，或授权 §3.3 ext 改名标签
    探针（只探针、不分发）？
 3. 真地理定位数据源是否立项评估（选项 D），或明确
