@@ -74,6 +74,62 @@ EXCLUDED_REASONS = {
 }
 FORBIDDEN_OUTPUT_COMPONENTS = {"dist", "public", "raw"}
 
+SAFE_COMPONENT_RE = re.compile(r"^[A-Za-z0-9][A-Za-z0-9._-]*$")
+
+
+def validate_safe_component(value: str, what: str) -> str:
+    """A single path component (build_id, client, version name): no
+    separators, no absolute path, no "." / ".." traversal."""
+    if not isinstance(value, str) or value in (".", "..") \
+            or not SAFE_COMPONENT_RE.fullmatch(value):
+        raise ValueError(f"unsafe {what} (must be one path component): "
+                         f"{value!r}")
+    return value
+
+
+def validate_relative_file_name(name: str) -> str:
+    """A relative file path inside an output tree: no absolute path, no
+    ".." / "." / empty components, no backslash separators."""
+    if not isinstance(name, str) or not name or "\\" in name \
+            or "\x00" in name:
+        raise ValueError(f"unsafe output file name: {name!r}")
+    parts = name.split("/")
+    if name.startswith("/") or any(p in ("", ".", "..") for p in parts):
+        raise ValueError(f"unsafe output file name: {name!r}")
+    return name
+
+
+def safe_rmtree(path: Path, *, expected_parent: Path,
+                allowed_names: set[str] | None = None,
+                name_pattern: str | None = None) -> None:
+    """Delete a directory tree only if it is exactly where the caller
+    expects: a real (non-symlink) direct child of ``expected_parent``
+    with an allowed name. Refuses the filesystem root, the expected
+    parent itself, anything outside it, and symlinks (a pre-planted
+    symlink or a manifest-controlled ``../`` / absolute path must never
+    turn cleanup into arbitrary-directory deletion). Missing path is a
+    no-op."""
+    path = Path(path)
+    if path.is_symlink():
+        raise ValueError(f"refusing to delete symlink: {path}")
+    if not path.exists():
+        return
+    if not path.is_dir():
+        raise ValueError(f"refusing to delete non-directory: {path}")
+    resolved = path.resolve()
+    parent = Path(expected_parent).resolve()
+    if resolved == Path(resolved.anchor) or resolved == parent \
+            or resolved.parent != parent:
+        raise ValueError(
+            f"refusing to delete outside expected root {parent}: {path}")
+    if allowed_names is not None and path.name not in allowed_names:
+        raise ValueError(f"refusing to delete unexpected name: {path}")
+    if name_pattern is not None \
+            and not re.fullmatch(name_pattern, path.name):
+        raise ValueError(f"refusing to delete unexpected name: {path}")
+    shutil.rmtree(resolved)
+
+
 
 def sha256_file(path: Path) -> str:
     digest = hashlib.sha256()
@@ -812,6 +868,7 @@ def attribution_header(manifest: dict[str, Any]) -> str:
 
 
 def resolve_client_output_dir(output_dir: Path, client: str) -> Path:
+    validate_safe_component(client, "client name")
     parts = [part.lower() for part in output_dir.parts]
     forbidden = [part for part in parts if part in FORBIDDEN_OUTPUT_COMPONENTS]
     if forbidden:
@@ -819,8 +876,23 @@ def resolve_client_output_dir(output_dir: Path, client: str) -> Path:
             f"internal output must not be written under a {forbidden[0]}/ "
             f"path: {output_dir}")
     if len(parts) >= 2 and parts[-2:] == ["internal", client]:
-        return output_dir
-    return output_dir / "internal" / client
+        target = output_dir
+    else:
+        target = output_dir / "internal" / client
+    # The last two components decide what the atomic replace / cleanup
+    # may delete; a pre-planted symlink there must not redirect it into
+    # an unrelated tree, and ".." must not escape the internal/<client>
+    # shape.
+    if target.is_symlink() or target.parent.is_symlink():
+        raise ValueError(
+            f"internal output path must not be a symlink: {target}")
+    resolved_parts = [p.lower() for p in target.resolve().parts]
+    if len(resolved_parts) < 2 \
+            or resolved_parts[-2:] != ["internal", client]:
+        raise ValueError(
+            f"internal output must resolve under internal/{client}/: "
+            f"{output_dir}")
+    return target
 
 
 def write_client_outputs(
@@ -934,12 +1006,18 @@ def write_client_outputs(
     for name, content in sorted((license_files or {}).items()):
         all_files[f"licenses/{name}"] = content
 
+    for name in all_files:
+        validate_relative_file_name(name)
+    if target.is_symlink() or target.parent.is_symlink():
+        raise ValueError(
+            f"internal output path must not be a symlink: {target}")
     target.parent.mkdir(parents=True, exist_ok=True)
     staging = target.parent / f".{client}-staging-{os.getpid()}"
     backup = target.parent / f".{client}-previous-{os.getpid()}"
+    pattern = rf"\.{re.escape(client)}-(?:staging|previous)-\d+"
     for stale in (staging, backup):
-        if stale.exists():
-            shutil.rmtree(stale)
+        safe_rmtree(stale, expected_parent=target.parent,
+                    name_pattern=pattern)
     try:
         for name, content in sorted(all_files.items()):
             destination = staging / name
@@ -953,9 +1031,9 @@ def write_client_outputs(
             if backup.exists() and not target.exists():
                 os.replace(backup, target)
             raise
-        if backup.exists():
-            shutil.rmtree(backup)
+        safe_rmtree(backup, expected_parent=target.parent,
+                    name_pattern=pattern)
     finally:
-        if staging.exists():
-            shutil.rmtree(staging)
+        safe_rmtree(staging, expected_parent=target.parent,
+                    name_pattern=pattern)
     return target

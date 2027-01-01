@@ -22,7 +22,8 @@ from pathlib import Path
 from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from internal_snapshot import sha256_file  # noqa: E402
+from internal_snapshot import (  # noqa: E402
+    safe_rmtree, sha256_file, validate_safe_component)
 
 CLIENTS = ("mihomo", "sing-box", "egern")
 KEEP_VERSIONS = 3
@@ -37,13 +38,34 @@ def _product_files(client_dir: Path) -> list[Path]:
                   and "licenses" not in p.relative_to(client_dir).parts)
 
 
-def stage(internal_root: Path, staging_root: Path) -> dict[str, Any]:
-    """Copy internal products into raw-staging layout (still internal)."""
+def _validate_staging_root(staging_root: Path) -> Path:
+    """Staging must be exactly <output>/internal/raw-staging, real
+    directories (no symlink at the last two components, so cleanup can
+    never be redirected into an unrelated tree)."""
+    staging_root = Path(staging_root)
     if staging_root.name != "raw-staging" or \
             staging_root.parent.name != "internal":
         raise ValueError(
             "staging must live at <output>/internal/raw-staging/ "
             f"(design exercise only): {staging_root}")
+    if staging_root.is_symlink() or staging_root.parent.is_symlink():
+        raise ValueError(
+            f"staging path must not be a symlink: {staging_root}")
+    resolved_parts = [p.lower() for p in staging_root.resolve().parts]
+    if len(resolved_parts) < 2 \
+            or resolved_parts[-2:] != ["internal", "raw-staging"]:
+        raise ValueError(
+            "staging must resolve to <output>/internal/raw-staging/: "
+            f"{staging_root}")
+    versions = staging_root / "versions"
+    if versions.is_symlink():
+        raise ValueError(f"staging versions must not be a symlink: {versions}")
+    return staging_root
+
+
+def stage(internal_root: Path, staging_root: Path) -> dict[str, Any]:
+    """Copy internal products into raw-staging layout (still internal)."""
+    staging_root = _validate_staging_root(staging_root)
     build_ids = set()
     staged: list[dict[str, Any]] = []
     for client in CLIENTS:
@@ -57,10 +79,20 @@ def stage(internal_root: Path, staging_root: Path) -> dict[str, Any]:
         build_ids.add(product["build_id"])
     if len(build_ids) != 1:
         raise ValueError(f"client products disagree on build_id: {build_ids}")
-    build_id = build_ids.pop()
+    # build_id comes from the product manifests (untrusted input): it
+    # must be one safe component, never "../.." or an absolute path,
+    # or the cleanup below would delete an arbitrary directory.
+    build_id = validate_safe_component(build_ids.pop(), "build_id")
+    # Pre-planted symlinks at the stable paths would redirect the
+    # copies below outside staging; refuse them.
+    for name in CLIENTS + ("licenses", "manifest.json", "checksums.txt",
+                           "INTERNAL_ONLY.txt", "CURRENT"):
+        if (staging_root / name).is_symlink():
+            raise ValueError(
+                f"staging entry must not be a symlink: {staging_root / name}")
     version_dir = staging_root / "versions" / build_id
-    if version_dir.exists():
-        shutil.rmtree(version_dir)
+    safe_rmtree(version_dir, expected_parent=staging_root / "versions",
+                allowed_names={build_id})
     for client in CLIENTS:
         client_dir = internal_root / client
         for source in _product_files(client_dir):
@@ -110,25 +142,37 @@ def stage(internal_root: Path, staging_root: Path) -> dict[str, Any]:
             f"build_id={build_id}\n", encoding="utf-8")
     (staging_root / "CURRENT").write_text(build_id + "\n", encoding="utf-8")
     versions = sorted(p.name for p in (staging_root / "versions").iterdir()
-                      if p.is_dir())
+                      if p.is_dir() and not p.is_symlink())
     for stale in versions[:-KEEP_VERSIONS]:
-        shutil.rmtree(staging_root / "versions" / stale)
+        safe_rmtree(staging_root / "versions" / stale,
+                    expected_parent=staging_root / "versions",
+                    allowed_names={stale})
     return {"build_id": build_id, "file_count": len(staged),
             "staging_root": str(staging_root)}
 
 
 def rollback(staging_root: Path, build_id: str) -> dict[str, Any]:
     """Restore stable paths from versions/<build_id> (local exercise)."""
+    staging_root = _validate_staging_root(staging_root)
+    build_id = validate_safe_component(build_id, "build_id")
     version_dir = staging_root / "versions" / build_id
-    if not version_dir.is_dir():
+    if version_dir.is_symlink() or not version_dir.is_dir():
         raise ValueError(f"no staged version to roll back to: {build_id}")
     for client in CLIENTS + ("licenses",):
         current = staging_root / client
-        if current.exists():
-            shutil.rmtree(current)
+        safe_rmtree(current, expected_parent=staging_root,
+                    allowed_names=set(CLIENTS + ("licenses",)))
         source = version_dir / client
+        if source.is_symlink():
+            raise ValueError(
+                f"staged version entry must not be a symlink: {source}")
         if source.is_dir():
             shutil.copytree(source, current)
+    for name in ("manifest.json", "checksums.txt", "INTERNAL_ONLY.txt",
+                 "CURRENT"):
+        if (staging_root / name).is_symlink() \
+                or (version_dir / name).is_symlink():
+            raise ValueError(f"staging entry must not be a symlink: {name}")
     for name in ("manifest.json", "checksums.txt", "INTERNAL_ONLY.txt"):
         shutil.copyfile(version_dir / name, staging_root / name)
     (staging_root / "CURRENT").write_text(build_id + "\n", encoding="utf-8")
@@ -137,6 +181,7 @@ def rollback(staging_root: Path, build_id: str) -> dict[str, Any]:
 
 def publish(staging_root: Path) -> None:
     """Refuse by design until public export is separately approved."""
+    staging_root = _validate_staging_root(staging_root)
     markers = list(staging_root.rglob("INTERNAL_ONLY.txt"))
     manifest_path = staging_root / "manifest.json"
     public_export = None
