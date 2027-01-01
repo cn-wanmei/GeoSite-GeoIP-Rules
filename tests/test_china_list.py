@@ -81,7 +81,7 @@ def add_licenses(snapshot_root: Path, china=True):
     (licenses / "ipverse-country-ip-blocks-LICENSE").write_text(
         "CC0 fixture\n")
     if china:
-        (licenses / "felixonmars-LICENSE").write_text("WTFPL fixture\n")
+        (licenses / "china-list-LICENSE").write_text("WTFPL fixture\n")
 
 
 class ChinaListInternalTest(unittest.TestCase):

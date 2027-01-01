@@ -656,3 +656,20 @@
 ### 后续安排
 1. Source/Database china-list 合并后：升级 publish-dist 双 pin（同一 PR 评审），确认 Database snapshot 含 WTFPL 来源与 `licenses/felixonmars-LICENSE`，再 dispatch 发布并 Raw 回验 china-list 五客户端条数/catalog/ATTRIBUTION。
 2. 发布后更新 dist-manifest.json 的 scope/pins/计数（当前文件描述的是已发布 dist，不提前改写）。
+
+## 2027-01-02：china-list 全链收尾——publish-dist 双 pin 升级（发布前）
+
+### 推进详情
+- 用户已批准 china-list + WTFPL 并全量分发。Source main `90980672b90a6634fca5db783527b674d1ad3431`（felixonmars pin `1353593d`，accelerated 107,645 唯一域名）；Database PR #28 合并 `2ddc558b2b9acd4887c9abab9fca85b5b5b04dc5`（china-list canonical 107,645 条 domain_suffix，snapshot schema 1.1.0 六来源，`geosite/china-list-canonical.jsonl`）；Rules PR #25 合并 `df1ec184b28ec73c14b8c5018f12c604cb73f7d4`（allowlist/catalog/对账门禁就绪，未 dispatch）。
+- 本 PR：`.github/workflows/publish-dist.yml` 双 pin 升级到上述 Source/Database 当前 main；snapshot 断言收紧为 schema_version=1.1.0、来源集合恰为六个批准来源（v2fly MIT + felixonmars WTFPL + ipverse 四产品 CC0-1.0）、counts.china_list canonical/unique 均 =107,645，china-list 不得静默缺失；scope 文案去掉「when in snapshot」可选表述。
+- 适配修复（schema 1.1.0/六来源对接时发现）：Database snapshot 许可证文件名为 `licenses/china-list-LICENSE`，而 `tools/build_dist.py` 接受的命名变体不含该名，CI 构建会 fail-closed 报错。已把 `china-list-LICENSE` 加入接受清单（其余变体保留），`tests/test_china_list.py` fixture 改用真实生产命名覆盖此路径。Rules 内部 snapshot 校验对 schema_version 只要求非空字符串、六来源 allowlist 已含 WTFPL，故 1.1.0 无需改校验器。
+
+### 当前进度 / 是否成功
+- 发布前准备完成；PR 号、CI run、合并 SHA 待合并后回填，不预先宣称成功。合并且 CI 通过后 dispatch publish-dist 发布同日修订 tag `rules-20270102-r3`（r2 已存在、不覆盖），再 Raw 回验 china-list 各客户端条数=107,645、geosite.dat 字节/类别/记录数、manifest scope 含 WTFPL，并回填 dist-manifest.json/README/本日志。
+
+### 失败与修复
+- 许可证命名不匹配如上，属跨仓契约细节，发布前静态核对发现并修复，未等 CI 失败。无其他失败。
+
+### 后续安排
+1. 合并后 dispatch `rules-20270102-r3`，Raw 回验全量 china-list 与 geosite.dat。
+2. 回填 dist-manifest.json（scope/pins/计数/tag）、README 分发状态与本日志发布结果。

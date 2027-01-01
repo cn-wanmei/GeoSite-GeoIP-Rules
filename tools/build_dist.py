@@ -641,6 +641,7 @@ def build(internal_dir: pathlib.Path, snapshot_manifest: pathlib.Path,
         # Database snapshot carries none of them.
         china_license = next(
             (snapshot_root / "licenses" / name for name in (
+                "china-list-LICENSE",
                 "felixonmars-LICENSE",
                 "felixonmars-dnsmasq-china-list-LICENSE",
                 "dnsmasq-china-list-LICENSE")
@@ -649,7 +650,7 @@ def build(internal_dir: pathlib.Path, snapshot_manifest: pathlib.Path,
             raise ValueError(
                 "china-list source present but no felixonmars license "
                 "file under snapshot licenses/ (expected "
-                "felixonmars-LICENSE or dnsmasq-china-list-LICENSE)")
+                "china-list-LICENSE or felixonmars-LICENSE)")
         shutil.copyfile(
             china_license,
             output_dir / "licenses/felixonmars-WTFPL-LICENSE")

@@ -9,9 +9,11 @@ name: Publish dist (Raw + Release)
 # decision):
 # - MIT/CC0/WTFPL only: v2fly geosite + ipverse country-ip-blocks +
 #   as-metadata + felixonmars dnsmasq-china-list (standalone
-#   china-list category, user-approved 2027-01-02; optional until
-#   the Source/Database pins below are upgraded to a snapshot that
-#   contains it -- do not dispatch for china-list before then).
+#   china-list category, user-approved 2027-01-02; pins upgraded
+#   2027-01-02 to Source/Database mains carrying it, and the
+#   snapshot assert below requires exactly the six approved
+#   sources at schema 1.1.0, so china-list can never silently
+#   drop out of a publish).
 #   Source is sparse-checked-out (v2fly + ipverse + felixonmars
 #   trees only; sing/review data is never fetched into this job), the
 #   snapshot builder asserts stage-1 counts, the renderer allowlist
@@ -59,12 +61,12 @@ concurrency:
   queue: max
 
 env:
-  # TODO(stage C): upgrade both pins together once Source/Database
-  # china-list work is merged; until then scheduled runs republish
-  # without china-list (optional source) and china-list must not be
-  # dispatched/announced.
-  SOURCE_COMMIT: "c58065a1aad66ff31fd257b0b6cc54b42589c9d3"
-  DATABASE_COMMIT: "552bcd232eebe83fabbbe717eb282534c052b1d6"
+  # Upgraded together 2027-01-02 (china-list full distribution):
+  # Source main carries felixonmars pin 1353593d (accelerated
+  # 107,645 unique domains); Database main builds the schema
+  # 1.1.0 six-source snapshot with china-list canonical 107,645.
+  SOURCE_COMMIT: "90980672b90a6634fca5db783527b674d1ad3431"
+  DATABASE_COMMIT: "2ddc558b2b9acd4887c9abab9fca85b5b5b04dc5"
   MIHOMO_VERSION: "v1.19.36"
   MIHOMO_ASSET: "mihomo-linux-amd64-v1.19.36.gz"
   MIHOMO_ASSET_SHA256: "05b3d60ccfd828ce62f5b70e1e24f15b8e4cda312e4795d82775ed3ce0c0ffcf"
@@ -212,10 +214,17 @@ jobs:
               "geoip.ipverse.country-ip-blocks": "CC0-1.0",
               "geoip.ipverse.geo-ip-blocks": "CC0-1.0",
           }
+          assert manifest["schema_version"] == "1.1.0", manifest["schema_version"]
+          assert {s["source_id"] for s in manifest["sources"]} == set(allowed), \
+              [s["source_id"] for s in manifest["sources"]]
           for s in manifest["sources"]:
               assert allowed.get(s["source_id"]) == s["license"], s
               assert s["license_status"] == "approved", s
-          print("MIT/CC0/WTFPL ALLOWLIST OK:", manifest["build_id"])
+          china = manifest["counts"]["china_list"]
+          assert china["canonical_records"] == 107645, china
+          assert china["unique_domains"] == 107645, china
+          print("MIT/CC0/WTFPL ALLOWLIST OK (schema 1.1.0, six sources, "
+                "china-list 107645):", manifest["build_id"])
           PY
 
       - name: Download pinned Mihomo and sing-box (official releases)
@@ -291,7 +300,7 @@ jobs:
               f"- files: {summary['files']}, bytes: {summary['total_bytes']}",
               f"- gate checks passed: {summary['gate_checks_passed']}",
               "- scope: MIT/CC0/WTFPL (v2fly + ipverse + felixonmars "
-              "china-list when in snapshot); "
+              "china-list 107,645); "
               "Shadowrocket/QX, network-registration-country, "
               "asn-origin and Surge DOMAIN-SET not distributed",
           ]
@@ -374,7 +383,7 @@ jobs:
               f"gate checks passed: {summary['gate_checks_passed']}",
               "- scope: MIT/CC0/WTFPL (v2fly/domain-list-community, "
               "ipverse country-ip-blocks + as-metadata, felixonmars "
-              "dnsmasq-china-list china-list when in snapshot); see "
+              "dnsmasq-china-list china-list); see "
               "ATTRIBUTION.md in the dist tree",
               "- rir-country is RIR registration country, not IP "
               "geolocation; no geoip.dat",
