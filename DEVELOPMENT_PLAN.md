@@ -98,3 +98,11 @@
 - [x] 明确 Rule Set OR 语义和 GeoIP registration-country 与 true geolocation 的禁止混用。
 - [ ] 编写 Egern 适配器、fixture、CIDR / 域名边界 / ASN 测试。
 - [ ] 在指定 Egern App 版本中实测导入与运行；完成前状态保持 planned/research，不标记 tested。
+
+## 2027-01-01：Egern renderer 第一版
+
+- [x] 新增 Egern YAML renderer，覆盖初版 GeoSite matcher、CIDR、ASN set。
+- [x] fail-closed：仅 public_export_allowed=true 且 license_status=approved 的记录可输出。
+- [x] 8 项 Egern 语义测试；Run 53119989265 success，Rules 全套 15/15 tests。
+- [ ] 接入 Database 已批准 canonical snapshot 与 GeoIP normalized records。
+- [ ] 在指定 Egern App 版本实测 rule_set YAML 文件；未完成前不标记 tested、不发布 Raw。
