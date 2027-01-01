@@ -7,12 +7,16 @@ name: Publish dist (Raw + Release)
 #
 # Scope and bottom lines (do not weaken without a reviewed PR + user
 # decision):
-# - MIT/CC0 only: v2fly geosite + ipverse country-ip-blocks +
-#   as-metadata. Source is sparse-checked-out (v2fly + ipverse trees
-#   only; sing/review data is never fetched into this job), the
+# - MIT/CC0/WTFPL only: v2fly geosite + ipverse country-ip-blocks +
+#   as-metadata + felixonmars dnsmasq-china-list (standalone
+#   china-list category, user-approved 2027-01-02; optional until
+#   the Source/Database pins below are upgraded to a snapshot that
+#   contains it -- do not dispatch for china-list before then).
+#   Source is sparse-checked-out (v2fly + ipverse + felixonmars
+#   trees only; sing/review data is never fetched into this job), the
 #   snapshot builder asserts stage-1 counts, the renderer allowlist
 #   rejects non-approved sources, and tools/build_dist.py re-asserts
-#   the MIT/CC0 public-export allowlist before writing any file.
+#   the MIT/CC0/WTFPL public-export allowlist before writing any file.
 # - Clients: mihomo, sing-box, egern, surge, loon, v2ray, xray.
 #   Shadowrocket / Quantumult X are not distributed (unverified
 #   formats). network-registration-country and asn-origin-* are not
@@ -55,6 +59,10 @@ concurrency:
   queue: max
 
 env:
+  # TODO(stage C): upgrade both pins together once Source/Database
+  # china-list work is merged; until then scheduled runs republish
+  # without china-list (optional source) and china-list must not be
+  # dispatched/announced.
   SOURCE_COMMIT: "c58065a1aad66ff31fd257b0b6cc54b42589c9d3"
   DATABASE_COMMIT: "552bcd232eebe83fabbbe717eb282534c052b1d6"
   MIHOMO_VERSION: "v1.19.36"
@@ -125,9 +133,10 @@ jobs:
           path: database
           fetch-depth: 1
 
-      # Sparse checkout: only the ipverse archive and the v2fly data
-      # tree. No other Source dataset (sing included) is fetched.
-      - name: Checkout pinned Source archive (sparse, v2fly + ipverse)
+      # Sparse checkout: only the ipverse archive, the v2fly data
+      # tree and the felixonmars dnsmasq-china-list tree. No other
+      # Source dataset (sing included) is fetched.
+      - name: Checkout pinned Source archive (sparse, v2fly + ipverse + felixonmars)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: cn-wanmei/GeoSite-GeoIP-Source
@@ -138,6 +147,7 @@ jobs:
             manifests/generated/geoip/ipverse
             sources/geoip/ipverse
             sources/geosite/v2fly/domain-list-community
+            sources/geosite/felixonmars/dnsmasq-china-list
           sparse-checkout-cone-mode: true
 
       - name: Verify pinned commits
@@ -174,7 +184,7 @@ jobs:
           echo "build_id=${build_id}" >> "$GITHUB_OUTPUT"
           echo "Built internal snapshot ${build_id}"
 
-      - name: Validate snapshot and assert MIT/CC0 allowlist
+      - name: Validate snapshot and assert MIT/CC0/WTFPL allowlist
         env:
           BUILD_ID: ${{ steps.snapshot.outputs.build_id }}
         run: |
@@ -196,6 +206,7 @@ jobs:
               os.environ["DATABASE_COMMIT"]
           allowed = {
               "geosite.v2fly.domain-list-community": "MIT",
+              "geosite.felixonmars.dnsmasq-china-list": "WTFPL",
               "geoip.ipverse.as-ip-blocks": "CC0-1.0",
               "geoip.ipverse.as-metadata": "CC0-1.0",
               "geoip.ipverse.country-ip-blocks": "CC0-1.0",
@@ -204,7 +215,7 @@ jobs:
           for s in manifest["sources"]:
               assert allowed.get(s["source_id"]) == s["license"], s
               assert s["license_status"] == "approved", s
-          print("MIT/CC0 ALLOWLIST OK:", manifest["build_id"])
+          print("MIT/CC0/WTFPL ALLOWLIST OK:", manifest["build_id"])
           PY
 
       - name: Download pinned Mihomo and sing-box (official releases)
@@ -279,7 +290,8 @@ jobs:
               f"- build_id: `{summary['build_id']}`",
               f"- files: {summary['files']}, bytes: {summary['total_bytes']}",
               f"- gate checks passed: {summary['gate_checks_passed']}",
-              "- scope: MIT/CC0 only (v2fly + ipverse); "
+              "- scope: MIT/CC0/WTFPL (v2fly + ipverse + felixonmars "
+              "china-list when in snapshot); "
               "Shadowrocket/QX, network-registration-country, "
               "asn-origin and Surge DOMAIN-SET not distributed",
           ]
@@ -360,8 +372,9 @@ jobs:
               f"- files: {summary['files']} "
               f"({summary['total_bytes']} bytes), "
               f"gate checks passed: {summary['gate_checks_passed']}",
-              "- scope: MIT/CC0 only (v2fly/domain-list-community, "
-              "ipverse country-ip-blocks + as-metadata); see "
+              "- scope: MIT/CC0/WTFPL (v2fly/domain-list-community, "
+              "ipverse country-ip-blocks + as-metadata, felixonmars "
+              "dnsmasq-china-list china-list when in snapshot); see "
               "ATTRIBUTION.md in the dist tree",
               "- rir-country is RIR registration country, not IP "
               "geolocation; no geoip.dat",

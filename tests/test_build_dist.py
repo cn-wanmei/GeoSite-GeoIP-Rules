@@ -1,7 +1,7 @@
 """Unit tests for tools/build_dist.py (public dist boundary).
 
-Covers the fail-closed decisions that must never regress: MIT/CC0
-allowlist, excluded namespaces/clients/formats (incl. Surge
+Covers the fail-closed decisions that must never regress: MIT/CC0/WTFPL
+allowlist (china-list cases in test_china_list.py), excluded namespaces/clients/formats (incl. Surge
 DOMAIN-SET), attribute filename stems, and header sanitization.
 Full-tree build+gate is exercised by the publish-dist workflow.
 """

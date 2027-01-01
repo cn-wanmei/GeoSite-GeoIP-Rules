@@ -4,8 +4,9 @@
 Single source of truth for: internal snapshot manifest validation
 (public_export=false, publication_target=internal, snapshot_kind
 allowlist = internal-production only -- merged/review snapshots are
-rejected), source allowlist (v2fly MIT + ipverse CC0-1.0, approved
-only; sing review data is not allowlisted and cannot enter), data_file
+rejected), source allowlist (v2fly MIT + ipverse CC0-1.0 +
+felixonmars dnsmasq-china-list WTFPL, approved only; sing review
+data is not allowlisted and cannot enter), data_file
 sha256/size/record_count verification, geoip source_file_id referential
 integrity, neutral grouped IR, per-client capability matrix and
 unsupported-report accounting, attribution sidecars, and atomic
@@ -42,18 +43,32 @@ DOMAIN_FIELDS = {
 # approved-with-obligations, wrong license) is rejected fail-closed.
 ALLOWED_INTERNAL_SOURCES = {
     "geosite.v2fly.domain-list-community": "MIT",
+    # User-approved 2027-01-02 (stage C): felixonmars
+    # dnsmasq-china-list, WTFPL, distributed only as the standalone
+    # china-list category (never merged into cn/geolocation-cn).
+    "geosite.felixonmars.dnsmasq-china-list": "WTFPL",
     "geoip.ipverse.as-ip-blocks": "CC0-1.0",
     "geoip.ipverse.as-metadata": "CC0-1.0",
     "geoip.ipverse.country-ip-blocks": "CC0-1.0",
     "geoip.ipverse.geo-ip-blocks": "CC0-1.0",
 }
 V2FLY_SOURCE_ID = "geosite.v2fly.domain-list-community"
+CHINA_LIST_SOURCE_ID = "geosite.felixonmars.dnsmasq-china-list"
+CHINA_LIST_LABEL = "china-list"
+GEOSITE_SOURCE_IDS = {V2FLY_SOURCE_ID, CHINA_LIST_SOURCE_ID}
 ALLOWED_GEOSITE_SOURCE_FAMILIES = {
     "v2fly",
     "geosite.v2fly",
     "domain-list-community",
     "v2fly-domain-list-community",
     V2FLY_SOURCE_ID,
+}
+ALLOWED_CHINA_LIST_SOURCE_FAMILIES = {
+    "felixonmars",
+    "geosite.felixonmars",
+    "dnsmasq-china-list",
+    "felixonmars-dnsmasq-china-list",
+    CHINA_LIST_SOURCE_ID,
 }
 INTERNAL_GEOIP_SEMANTICS = {
     "asn-origin-prefix",
@@ -270,8 +285,10 @@ def classify_data_file(entry: dict[str, Any]) -> str:
         kind = "auxiliary"
     else:
         raise ValueError(f"unknown data_file role: {entry.get('role')!r} for {entry.get('path')!r}")
-    if kind == "geosite-canonical" and source_id != V2FLY_SOURCE_ID:
-        raise ValueError("geosite-canonical data_file must come from the v2fly source")
+    if kind == "geosite-canonical" and source_id not in GEOSITE_SOURCE_IDS:
+        raise ValueError(
+            "geosite-canonical data_file must come from the v2fly or "
+            "felixonmars dnsmasq-china-list source")
     if kind in {"geoip-records", "geoip-source-files"} \
             and not str(source_id).startswith("geoip.ipverse."):
         raise ValueError(f"{kind} data_file must come from an ipverse source")
@@ -301,12 +318,50 @@ def require_internal_record(
         raise ValueError("internal record license status is not approved")
     kind = record.get("dataset_kind")
     if kind == "geosite":
-        if source_id is not None and source_id != V2FLY_SOURCE_ID:
-            raise ValueError("geosite canonical records must come from the v2fly source")
+        if source_id is not None and source_id not in GEOSITE_SOURCE_IDS:
+            raise ValueError(
+                "geosite canonical records must come from the v2fly or "
+                "felixonmars dnsmasq-china-list source")
+        # china-list is reserved for felixonmars WTFPL data, and that
+        # source may produce china-list only (fail-closed both ways:
+        # WTFPL data must never leak into v2fly categories, and the
+        # china-list label must never be filled from another source).
+        is_china_list = source_id == CHINA_LIST_SOURCE_ID or (
+            source_id is None
+            and record.get("target_label") == CHINA_LIST_LABEL)
+        if is_china_list:
+            if record.get("target_label") != CHINA_LIST_LABEL:
+                raise ValueError(
+                    "felixonmars dnsmasq-china-list records must have "
+                    f"target_label={CHINA_LIST_LABEL!r}, got "
+                    f"{record.get('target_label')!r}")
+            # dnsmasq server=/domain/ semantics are domain_suffix;
+            # any other matcher would misrepresent the upstream.
+            if record.get("matcher_type") != "domain_suffix":
+                raise ValueError(
+                    "china-list records must be domain_suffix, got "
+                    f"{record.get('matcher_type')!r}")
+            if record.get("rule_attributes"):
+                raise ValueError(
+                    "china-list records must not carry rule_attributes")
+            expected_family = ALLOWED_CHINA_LIST_SOURCE_FAMILIES
+            family_token = ("felixonmars", "dnsmasq-china-list")
+            expected_license = "WTFPL"
+            source_name = "felixonmars dnsmasq-china-list"
+        else:
+            if record.get("target_label") == CHINA_LIST_LABEL:
+                raise ValueError(
+                    "target_label china-list is reserved for the "
+                    "felixonmars dnsmasq-china-list source")
+            expected_family = ALLOWED_GEOSITE_SOURCE_FAMILIES
+            family_token = ("v2fly",)
+            expected_license = "MIT"
+            source_name = "v2fly"
         family = record.get("source_family")
         if not isinstance(family, str) or "sing" in family.lower() or (
-                family not in ALLOWED_GEOSITE_SOURCE_FAMILIES
-                and "v2fly" not in family.lower()):
+                family not in expected_family
+                and not any(token in family.lower()
+                            for token in family_token)):
             raise ValueError(f"geosite source_family is not in the internal allowlist: {family!r}")
         snapshots = record.get("source_snapshots")
         if not isinstance(snapshots, list) or not snapshots:
@@ -315,14 +370,19 @@ def require_internal_record(
             if not isinstance(snapshot, dict) \
                     or snapshot.get("license_status") != "approved":
                 raise ValueError("geosite source_snapshot license status is not approved")
-            if snapshot.get("license") not in (None, "MIT"):
-                raise ValueError("geosite source_snapshot license must be MIT")
+            if snapshot.get("license") not in (None, expected_license):
+                raise ValueError(
+                    f"geosite source_snapshot license must be "
+                    f"{expected_license}")
             snapshot_source = snapshot.get("source_id")
             if snapshot_source is not None and (
                     not isinstance(snapshot_source, str)
                     or "sing" in snapshot_source.lower()
-                    or "v2fly" not in snapshot_source.lower()):
-                raise ValueError("geosite source_snapshot is not from the v2fly source")
+                    or not any(token in snapshot_source.lower()
+                               for token in family_token)):
+                raise ValueError(
+                    f"geosite source_snapshot is not from the "
+                    f"{source_name} source")
     elif kind in {"ip-prefix", "asn-metadata", "country-metadata"}:
         if source_id is not None and not source_id.startswith("geoip.ipverse."):
             raise ValueError("geoip records must come from an ipverse source")
