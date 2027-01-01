@@ -450,3 +450,24 @@
 ### 后续安排
 1. 待用户决策：按需生成是否实施（上限参数）、ext 改名探针是否授权、pending 45 与存储五项。
 2. 决策前现状不变；实施走独立 PR+固定版本真实解析。
+
+## 2027-01-02：三仓库文档治理（Rules）
+
+### 推进详情
+- 回填：iOS 适配深化 PR #9 已合并（合并提交 1a0a1ec，CI validate Run 53166409188 success，本地 69 tests）；远端 main 现为 1a0a1ec，本次以远端 main 新鲜内容为基线。
+- README 新增「当前状态（2027-01-02，单一事实源）」：上游 active 1,987、pending 45、内部合并 snapshot 190,553、阶段 3/4 九客户端内部适配、MIT LICENSE 范围；修正 P0/P1 未完成、2,032 待审、40 tests 等过期表述。
+- DEVELOPMENT_PLAN 追加 2027-01-02 当前状态节；docs/CLIENT_COMPATIBILITY.md、docs/DISTRIBUTION.md 补当前状态（Raw 仅模板、公开导出关闭）；新增 tests/test_docs_governance.py 守卫并触发 CI validate。
+
+### 当前进度
+- 三仓库 README/状态文档已与实测一致：active 1,987、pending 45、内部合并 snapshot 190,553、阶段 3/4 内部适配完成、根目录 MIT LICENSE（仅自有代码/文档）。
+- 公开导出保持关闭，sing review 隔离，公开树只摘要；本次未改任何数据、批准状态与公开门禁。
+
+### 是否成功、失败与修复
+- 本次推进成功（文档与守卫测试）。无失败；GEBSITE 报告旧文件因 workflow 引用与 Workflows 403 暂保留，已如实记录，不冒充已删除。
+
+### 测试结果
+- 本地新增文档治理守卫测试 2 项 OK（README 当前状态真值、MIT LICENSE 范围）；全量套件以本 PR CI checks 为准，无 check runs 时不宣称 CI 通过。提交 SHA 以 PR head 为准，合并后下一次记录回填。
+
+### 后续安排
+1. pending 45 决策、Snapshot CI Workflows 403、真机抽查、存储决策等遗留不变，待用户决策/配合。
+2. 公开导出仍须单独批准；真值变更时同步 README 当前状态段与守卫测试。
