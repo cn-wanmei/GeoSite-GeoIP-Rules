@@ -541,3 +541,8 @@
 ### 后续安排
 1. Source/Database 按同一治理原则处理：一次性 workflow 归档为仅 workflow_dispatch、回推 workflow 共享串行 concurrency 组并加 rebase/push 重试、文档追加冲突用 union merge。
 2. 公开导出仍须单独批准，未开启。
+
+### 回填（2027-01-02，治理合并核对）
+- 治理 PR #16 已合并，合并提交 `dbebdc6a235715e5f3e3de274c9e820c7396610c`，head `3f129f9f0b87100fb65aa08191a29bda1e173af3`。
+- PR CI：Validate attribution outputs Run 53194323871 success（实证 `queue: max` concurrency 语法被 GitHub Actions 接受，Source/Database 已据此采用）；合并 push main Run 53194368316 success。
+- Source/Database 治理亦已合并验证（Source PR #13、Database PR #24，详见各仓 DEVELOPMENT_LOG）。public_export=false、sing review 隔离不变。
