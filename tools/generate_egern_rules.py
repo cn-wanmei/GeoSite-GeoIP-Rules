@@ -177,12 +177,22 @@ def validate_internal_manifest(manifest: Any) -> dict[str, dict[str, Any]]:
         if path in seen_paths:
             raise ValueError(f"duplicate data_file path in snapshot manifest: {path}")
         seen_paths.add(path)
-        if entry["source_id"] not in sources_by_id:
+        kind = classify_data_file(entry)  # rejects unknown roles / source-role mismatch
+        # Multi-source auxiliary files (e.g. Database geoip/source-snapshots.json,
+        # role geoip-source-snapshots) carry source_id=null in the snapshot
+        # manifest schema. Null is tolerated only for auxiliary files, which
+        # produce no client rules; records/canonical/source-files must still
+        # name a declared allowlisted source (fail-closed).
+        if entry["source_id"] is None:
+            if kind != "auxiliary":
+                raise ValueError(
+                    f"data_file {path} with source_id=null must be auxiliary, "
+                    f"got kind {kind!r}")
+        elif entry["source_id"] not in sources_by_id:
             raise ValueError(
                 f"data_file {path} references undeclared source {entry['source_id']!r}")
         if not isinstance(entry["sha256"], str) or not SHA256_RE.match(entry["sha256"]):
             raise ValueError(f"data_file {path} sha256 must be 64 lowercase hex chars")
-        classify_data_file(entry)  # rejects unknown roles / source-role mismatch
     return sources_by_id
 
 
@@ -192,7 +202,8 @@ def classify_data_file(entry: dict[str, Any]) -> str:
     role = str(entry.get("role", "")).lower()
     path = str(entry.get("path", "")).lower()
     source_id = entry.get("source_id")
-    if any(token in role for token in ("summary", "license", "attribution")) \
+    if any(token in role for token in
+           ("summary", "license", "attribution", "source-snapshots", "auxiliary")) \
             and "record" not in role and "canonical" not in role:
         kind = "auxiliary"
     elif "source-file" in role or "source_files" in role \
