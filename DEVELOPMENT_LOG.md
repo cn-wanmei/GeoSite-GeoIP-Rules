@@ -568,3 +568,11 @@
 1. PR CI success 后合并，dispatch 首次发布并回验；失败则定位修复（新 PR）重跑，门禁失败不发布并汇报。
 2. 周更自动运行；Source/Database pin 与客户端钉版升级走 PR 并记录计数变化预期。
 3. Shadowrocket/Quantumult X 官方文档+真机证实后按 loon 同构加入；Surge DOMAIN-SET 分发与否另行决策；iOS/Egern 真机抽查仍待做，不标 tested。
+
+### 回填（2027-01-02，首次发布完成核对）
+- 通道 PR #18 已合并，合并提交 `d1d2dd4487b058647d2844600dc5c5388850e747`；PR CI Validate attribution outputs Run 53203282124 success，合并 push Run 53203331465 success。修复 PR #19（默认 tag 按 Asia/Hong_Kong 日期，避免 UTC 差一天；仅 workflow 文件、不在 validate 触发路径内，无 CI check，如实记录）合并提交 `faf6ed32bde270a94afb3490f35132d80b4da132`。
+- 首次发布 workflow_dispatch Run 53203401353（https://github.com/cn-wanmei/GeoSite-GeoIP-Rules/actions/runs/53203401353）completed / success：snapshot 构建（build_id `20270101-35797df122daaa64`，UTC 日期 + Database pin builder 哈希，与本地 `20270101-4e4359531611fc91` 不同属预期）-> 7 客户端渲染 -> build_dist 门禁全过 -> orphan dist 分支 force-push -> tag -> Release。
+- dist commit `e9ee4b77710c2e14ebf3ab7204c91d5c3b03c7c9`，tag `rules-20270102`（annotated tag object `be29c99ee161348cf257c154c2d76c512b06b8f6`，指向 dist commit），Release https://github.com/cn-wanmei/GeoSite-GeoIP-Rules/releases/tag/rules-20270102（2027-01-01T21:46:48Z），资产 mihomo/v2ray/xray-geosite.dat（各 2,594,018 字节）+ manifest.json + sha256sums.txt。
+- 规模与计数：19,140 文件 / 98,216,235 字节；各客户端规则文件与值与本地门禁构建完全一致（mihomo 6,922/1,400,846，sing-box 4,624/768,486，egern 2,936/511,125，surge 2,313/510,700，loon 2,313/510,700，v2ray/xray 各 1/122,085），总体积差 +117 字节为 manifest tag/branch 字段与根 README tag 行。manifest.json SHA-256 `527cc395558c95c86ccf0f475f18904bef633c1d541fd51ff45c8e88ff0b31a0`，与 sha256sums.txt 登记一致；main `dist-manifest.json` 已回填实际值。
+- 发布后回验：verify_raw.py --ref rules-20270102 抽样 60 文件（seed 20270102，含 catalog/manifest/geosite.dat 与各客户端样本）60 ok / 0 failed；dist 分支 Raw 示例 google.yaml 哈希与 sha256sums 一致。回验中 --from-sha256sums 直拉 2MB sums 文件曾超时，改用同内容本地 sums 文件（manifest 哈希已核对）完成抽样，结论不变。
+- 后续：周更 schedule 自动发布（pin 不变时新日期 tag 重发同一数据）；pin/钉版升级走 PR；Shadowrocket/QX、Surge DOMAIN-SET、真机抽查维持既定后续。
