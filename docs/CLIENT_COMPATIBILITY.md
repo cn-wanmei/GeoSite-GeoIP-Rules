@@ -12,7 +12,7 @@
 | Shadowrocket | 待核验 | 待核验 | planned | 官方规则集语法和限制 |
 | Quantumult X | 待核验 | 待核验 | planned | filter 与资源格式 |
 | Loon | 待核验 | 待核验 | planned | RULE / 插件规则语法 |
-| Egern | 待核验 | 待核验 | planned | 官方 schema、规则语义和实际版本测试 |
+| Egern | 初版 matcher 映射已实现（fixture） | 初版 CIDR / ASN 语义映射已实现（fixture） | research | 真实 Database 输入、license gate、App 版本实测和完整适配器仍待完成 |
 | 通用 TXT / JSON / CSV | 待定义 | 待定义 | planned | 字段、编码、分隔符与 schema |
 
 ## 重要约束
@@ -26,3 +26,5 @@
 - 已核实规则集字段：domain_set、domain_suffix_set、domain_keyword_set、domain_regex_set、domain_wildcard_set、geoip_set、ip_cidr_set、ip_cidr6_set、asn_set；远程 rule_set 支持 update_interval。
 - 详细映射和语义门禁见 docs/EGERN_FORMAT_SPEC.md。
 - 当前仍为 research；没有 adapter、fixture 或 Egern App 实测，不得标记 implemented/tested。
+
+实现补充：`tools/generate_egern_rules.py` 已实现 fail-closed 初版 renderer，按 canonical matcher 生成 Egern native YAML rule-set；GeoIP registration-country 只输出带语义命名空间的 ip_cidr_set / ip_cidr6_set，禁止映射为 geoip_set。CI Run 53119989265 success，15/15 tests（包含 8 项 Egern 语义测试）。仍未接入真实 Database snapshot，也未进行 Egern App 实测。
