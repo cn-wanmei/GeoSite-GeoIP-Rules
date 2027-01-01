@@ -290,6 +290,70 @@ def aggregate_client_values(records) -> dict:
     return vals
 
 
+def regex_unsupported_entries(records, client: str) -> list:
+    """Per-category domain_regex drops for surge/loon/mihomo-derived.
+
+    The internal renderer reports unsupported canonical *records*
+    once, attributed to the attribute-variant namespace (378 regex
+    records in 52 namespaces for the 2027-01-02 snapshot).  That
+    does not reconcile per distributed file: the same regex value
+    is also absent from the base-label file (e.g. geosite/cn and
+    geosite/cn@cn both omit the same 3 regex values), so per-file
+    accounting rendered + unsupported = canonical category count
+    needs 68 entries / 425 drops.  Derive them from the dist
+    records themselves: canonical category count is the egern
+    split-set sum (disjoint matcher partitions), rendered is the
+    client's own file (surge/loon .list, mihomo domain .yaml).
+    """
+    canonical = {}
+    rendered = {}
+    for record in records:
+        if record["type"] != "geosite" or record["label"] is None:
+            continue
+        label = record["label"]
+        if record["client"] == "egern":
+            canonical[label] = canonical.get(label, 0) + record["values"]
+        if client in ("surge", "loon") and record["client"] == client:
+            rendered[label] = record["values"]
+        if client == "mihomo" and record["client"] == "mihomo" \
+                and record["path"].startswith("mihomo/geosite/domain/") \
+                and record["path"].endswith(".yaml"):
+            rendered[label] = record["values"]
+    entries = []
+    for label in sorted(canonical):
+        dropped = canonical[label] - rendered.get(label, 0)
+        if dropped < 0:
+            raise ValueError(
+                f"{client} geosite/{label} rendered "
+                f"{rendered.get(label, 0)} exceeds canonical "
+                f"{canonical[label]}")
+        if dropped == 0:
+            continue
+        if client == "mihomo":
+            entries.append({
+                "capability_status": "derived-lossy",
+                "derived_scope": "mihomo-derived-mrs",
+                "matcher": "domain_regex",
+                "namespace": f"geosite/{stem(label)}",
+                "reason": "derived domain/ipcidr (.mrs) format cannot "
+                          "express regex; kept in classical main "
+                          "product",
+                "record_count": dropped,
+            })
+        else:
+            entries.append({
+                "capability_status": "unsupported-report",
+                "matcher": "domain_regex",
+                "namespace": f"geosite/{stem(label)}",
+                "reason": "client documents no domain-regex rule "
+                          "type (official docs, 2027-01-01); counted "
+                          "in unsupported-report, never silently "
+                          "dropped",
+                "record_count": dropped,
+            })
+    return entries
+
+
 def load_product_manifests(internal_dir: pathlib.Path, build_id: str):
     manifests = {}
     for client in CLIENTS:
@@ -369,17 +433,26 @@ def build(internal_dir: pathlib.Path, snapshot_manifest: pathlib.Path,
         dst.write_bytes(data)
 
     # Unsupported reports, scoped to distributed namespaces only.
+    # domain_regex entries are re-derived per distributed category
+    # file (see regex_unsupported_entries) so that, for every
+    # category, rendered + unsupported = canonical category count;
+    # the internal per-record attribution (378) understated the
+    # per-file drops (425 across base + attribute-variant files).
     regex_unsupported = {}
     for client in CLIENTS:
         report = json.loads((internal_dir / client
                              / "unsupported-report.json").read_text())
         entries = []
+        if client in ("surge", "loon", "mihomo"):
+            regex_entries = regex_unsupported_entries(records, client)
+            regex_unsupported[client] = sum(
+                e["record_count"] for e in regex_entries)
+            entries.extend(regex_entries)
         for entry in report["entries"]:
             ns = entry.get("namespace") or ""
-            if entry.get("matcher") == "domain_regex":
-                regex_unsupported[client] = (
-                    regex_unsupported.get(client, 0)
-                    + entry.get("record_count", 0))
+            if entry.get("matcher") == "domain_regex" and client in (
+                    "surge", "loon", "mihomo"):
+                continue  # replaced by per-category entries above
             if ns.startswith(("network-registration-country",
                               "asn-origin")):
                 continue
@@ -402,7 +475,14 @@ def build(internal_dir: pathlib.Path, snapshot_manifest: pathlib.Path,
                "note": "Matchers/values not representable in this "
                        "client's distributed formats; scoped to "
                        "distributed namespaces (geosite, rir-country, "
-                       "asn).",
+                       "asn). domain_regex entries are per "
+                       "distributed category file (base and "
+                       "attribute-variant files counted separately), "
+                       "so rendered + unsupported = canonical "
+                       "category count for every category. Entries "
+                       "with derived_scope describe a derived format "
+                       "only; the main product still carries those "
+                       "values losslessly.",
                "entries": entries}
         path = output_dir / client / "meta/unsupported-report.json"
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -1047,7 +1127,8 @@ def main(argv=None) -> int:
     parser.add_argument("--updated", default=None,
                         help="YYYY-MM-DD (default: today, UTC)")
     parser.add_argument("--tag", default=None,
-                        help="release tag, e.g. rules-20270102")
+                        help="release tag, e.g. rules-20270102 or same-day revision "
+                        "rules-20270102-r2")
     parser.add_argument("--summary-out", type=pathlib.Path, default=None)
     parser.add_argument("--gate-report-out", type=pathlib.Path,
                         default=None)
@@ -1059,8 +1140,9 @@ def main(argv=None) -> int:
         datetime.timezone.utc).strftime("%Y-%m-%d")
     if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", updated):
         parser.error("--updated must be YYYY-MM-DD")
-    if args.tag and not re.fullmatch(r"rules-\d{8}", args.tag):
-        parser.error("--tag must look like rules-YYYYMMDD")
+    if args.tag and not re.fullmatch(r"rules-\d{8}(-r\d+)?", args.tag):
+        parser.error("--tag must look like rules-YYYYMMDD or "
+                     "rules-YYYYMMDD-rN (same-day revision)")
     snapshot_root = args.snapshot_root or args.snapshot_manifest.parent
 
     summary = None
