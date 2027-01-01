@@ -46,4 +46,4 @@
 
 ## 当前状态补充（2027-01-02）
 
-上游 Database mapping active 1,987、pending 45，内部合并 snapshot 190,553 条（public_export=false、sing license_status=review）；本仓库九客户端内部产物仍只消费 approved 基础 snapshot，合并 snapshot 未放行。阶段 3/4 适配与 iOS 深化均已完成内部全量对账（见 README 当前状态）；未真机抽查的客户端保持 research。根目录 MIT LICENSE 仅覆盖自有代码/文档。公开导出与 Raw 分发关闭，无订阅地址。
+上游 Database mapping active 2,005、pending 30，内部合并 snapshot 185,655 条（public_export=false、sing license_status=review）；本仓库九客户端内部产物仍只消费 approved 基础 snapshot，合并 snapshot 未放行。阶段 3/4 适配与 iOS 深化均已完成内部全量对账（见 README 当前状态）；未真机抽查的客户端保持 research。根目录 MIT LICENSE 仅覆盖自有代码/文档。公开导出与 Raw 分发关闭，无订阅地址。
