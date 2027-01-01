@@ -26,7 +26,7 @@ Egern 为正式支持目标。其规则语法、字段、文件格式和版本�
 
 - 主通道 GitHub Raw：生成产物位于独立 `dist` 分支（orphan 单提交、每次发布 force-push，main 不承载海量生成文件）；固定版本用 tag `rules-YYYYMMDD` 替换 URL 中的 `dist`。
 - 大文件与校验锚点同步 GitHub Release（geosite.dat×3、manifest.json、sha256sums.txt），与 Raw 同源同哈希；不使用 GitHub Pages，不依赖第三方 CDN。
-- 首批范围仅 MIT/CC0（v2fly + ipverse）：sing review、pending 明细、network-registration-country、asn-origin 前缀集不进分发树；Shadowrocket / Quantumult X 格式未证实，暂不分发；Surge 本次无 DOMAIN-SET（见 dist 内 surge/README.md）。
+- 分发范围 MIT/CC0/WTFPL（v2fly + ipverse + felixonmars dnsmasq-china-list 独立 `china-list` 类别，用户 2027-01-02 批准；不并入 `cn`/`geolocation-cn`，待 Source/Database pin 升级到含该来源的 snapshot 后随发布生效，当前 dist 尚未包含）：sing review、pending 明细、network-registration-country、asn-origin 前缀集不进分发树；Shadowrocket / Quantumult X 格式未证实，暂不分发；Surge 本次无 DOMAIN-SET（见 dist 内 surge/README.md）。
 - `rir-country` 为 RIR 注册国家 CIDR 集，不是 IP 地理位置；不生成 geoip.dat。
 - 构建与门禁（`tools/build_dist.py`）全部通过后才发布；任一门禁失败不发布，dist 保持上一版。周更（每周一 UTC 自动发布）+ 手动 dispatch，tag 已存在则失败、不覆盖。
 - 不承诺 Raw 无限带宽或绝对可用性。
@@ -95,5 +95,5 @@ Raw 基础地址：`https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Ru
 - **上游实测**：Database mapping active **2,005**、pending **30**，内部合并 snapshot **185,655** 条（public_export=false、sing license_status=review）。本仓库客户端产物仍只消费 approved 基础 snapshot（v2fly+ipverse）；合并 snapshot 未获公开/客户端放行，门禁负例拒绝不变。
 - **适配进度**：阶段 3（Mihomo v1.19.36、sing-box v1.14.13、Egern）与阶段 4（Surge、Shadowrocket、Quantumult X、Loon、V2Ray、Xray）内部适配已完成，九客户端全量独立复算对账与确定性双跑通过；iOS 深化（Surge DOMAIN-SET 派生等）已落地。iOS 四客户端与 Egern 未真机抽查，保持 research，不标 tested/native。
 - **许可证**：根目录 `LICENSE` 为 MIT（Copyright cn-wanmei），仅覆盖本仓库自有代码与文档，不重新许可由上游数据生成的规则数据；review/restricted 数据不因该文件获得额外权利。
-- **分发**：用户已于 2027-01-02 批准 layout v2 + 5 修正并开启全量分发（MIT/CC0 首批）：`dist` 分支 Raw + tag `rules-YYYYMMDD` + Release 大文件，通道为 `.github/workflows/publish-dist.yml`（dispatch + 周更），门禁失败不发布。Shadowrocket/Quantumult X、network-registration-country、asn-origin、Surge DOMAIN-SET 不分发；sing review 与 pending 明细不进分发树。iOS 四客户端与 Egern 真机抽查仍未做，保持 research，不标 tested/native。
+- **分发**：用户已于 2027-01-02 批准 layout v2 + 5 修正并开启全量分发（MIT/CC0 首批；同日追加批准 WTFPL `china-list` 类别，代码与门禁已接入，pin 升级后发布）：`dist` 分支 Raw + tag `rules-YYYYMMDD` + Release 大文件，通道为 `.github/workflows/publish-dist.yml`（dispatch + 周更），门禁失败不发布。Shadowrocket/Quantumult X、network-registration-country、asn-origin、Surge DOMAIN-SET 不分发；sing review 与 pending 明细不进分发树。iOS 四客户端与 Egern 真机抽查仍未做，保持 research，不标 tested/native。
 - **测试**：本地 69 tests OK（2027-01-02 PR #9 合并时，CI Run 53166409188 success）。
