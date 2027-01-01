@@ -406,3 +406,30 @@
 - 修复：safe_rmtree（expected_parent 约束）、单组件校验 validate_safe_component、符号链接拒绝；generate_egern_rules/internal_snapshot 同步改用 safe_rmtree。
 - 回归：tests/test_safe_deletion.py 11 例；stage4 66 例、stage3 60 例全过。
 - 公开导出仍关闭，sing review 隔离不变。
+
+## 2027-01-02：iOS 适配内部推进（Surge/Loon 先行，Shadowrocket/Quantumult X research）
+
+### 推进详情
+- 前置：远端 main `b70f160`（PR #8 安全修复合并）为基线，经 GitHub 连接器逐文件取得新鲜工作副本（34 文件 blob SHA 逐一核对），不用陈旧克隆；底线不变：公开导出关闭、sing review 隔离（只消费 approved 基础 snapshot，合并 snapshot 负例拒绝）、明细不入公开树、能力矩阵+unsupported 勾稽不静默删除、每客户端先详细检阅最新官方文档。
+- 官方文档复核（2027-01-02，版本/链接见 docs/IOS_ADAPTER_DEEPENING.md）：Surge iOS 6.1.1/Mac 6.13.1 官方手册（RULE-SET/DOMAIN-SET 文件形态、注释、无效行跳过、引用行 no-resolve/extended-matching/update-interval 全集语义、同文件不可兼作 RULE-SET 与 DOMAIN-SET、域名语义、无 DOMAIN-REGEX）；Loon 3.5.5 官方文档（优先级本地>插件>订阅、域名>IP、规则订阅官方示例 `<url>,PROXY`、规则类型表）；Shadowrocket 2.2.94 仍无官方公开规则语法文档；Quantumult X 1.9.1 官方样本口径不变。第三方/仿冒风险站点不作依据。
+- Surge 落地：新增 DOMAIN-SET 派生产物 `surge-domain-set/geosite/<label>[@attrs].txt`（裸行=domain 精确、前导点行=domain_suffix 本身+子域，路径与 RULE-SET 严格分离）；keyword/regex/IP/ASN 不入派生集，逐 namespace composition/lossy 计数 + `derived_scope=surge-domain-set` derived-lossy 条目登记，能力矩阵新增 `surge-domain-set` 行（domain/domain_suffix research-native，其余 derived-lossy），product-manifest 以 derived_capability_matrices 携带；派生值不重复计入 rendered records，主勾稽不变。`extended-matching` 永不生成（集内一行带标记即全集扩大 SNI/Host 匹配面），模板仅注释说明。
+- 行形态 fail-closed 校验（四 .list 客户端共用 `validate_list_value`）：官方「无效行跳过」不得成静默丢数据通道；值非空、无空白/逗号/控制字符、domain/suffix 无前导/尾随点、CIDR canonical 且地址族一致、ASN 裸十进制，渲染行禁 FINAL/pre-matching/extended-matching，不合格构建失败。
+- Loon 修正：引用模板改为官方示例 `<url>,<policy>`；阶段 4 模板 `policy=/tag=/enabled=` 官方订阅页未证实，已移除并标注 research 假设，真机核实前不作推荐、不渲染；优先级语义（订阅最低、域名>IP）文档化。渲染形态与 research 状态不变，domain_regex 继续 unsupported-report。
+- Shadowrocket/Quantumult X 维持 research：前者 IP-ASN 官方未证实不渲染 unsupported-report；后者占位 policy+force-policy、无 no-resolve 语义差登记不变；边界在 docs/IOS_ADAPTER_DEEPENING.md 明示。独立对账 `reconcile_internal_products.py` 新增 Surge DOMAIN-SET 集合等式复算（derived_values_checked）。
+
+### 当前进度（全量内部产物，build_id 20270101-4e4359531611fc91，不公开）
+- 输入 1,823,899 记录；excluded asn-origin-prefix 528,156、country-metadata 491；逐客户端 输入=渲染+unsupported+excluded 精确成立，主产物与阶段 4 逐数一致：Surge/QX/Loon 各 2,567 文件/1,306,234 值、渲染 1,294,874、unsupported regex 378；Shadowrocket 2,565/1,081,573、渲染 1,070,213、unsupported 225,039。
+- Surge DOMAIN-SET 派生 2,066 文件/133,067 值（合计 4,633 文件/1,439,301 值）；derived-lossy 登记记录 1,173,545。独立复算主产物各核 1,306,234/1,081,573 值、派生集另核 133,067 值精确相等；Surge 确定性双跑逐文件一致；extended-matching 全量零命中。
+
+### 是否成功、失败与修复
+- 本次推进成功（见全量对账）；无静默删除，官方未证实参数不渲染。
+- 失败与修复：① 新增派生 regex 条目与主 unsupported 同 matcher 名，旧测试计数双计，改为按 derived_scope 区分（勾稽口径本身正确，accounting 不变）。② 全量产物首跑写 /tmp（512MiB tmpfs）中途 Operation not permitted，改写工作区内部目录后四客户端全量成功；产物不入仓、不公开。
+
+### 测试结果
+- 本地：`python -m unittest discover -s tests` 69 tests OK（原 66 + 新增 3：DOMAIN-SET 派生语义/计数/路径分离/extended-matching 永不生成、行形态校验负例与毒化 IR 构建失败、派生集对账），Python 3.12.3。
+- 全量生成/独立复算/确定性双跑：见上，零 unexplained 偏差。iOS 无桌面内核，未真机不标 tested。
+- CI：本 PR 含 tools/tests/docs 变更，以 PR checks 为准；提交 SHA 以 PR head 为准，合并后下一次记录回填核对。未完成 CI 前不宣称 CI 通过。
+
+### 后续安排
+1. 真机抽查（用户配合）：Surge DOMAIN-SET 导入与 RULE-SET 共存、Loon 引用/订阅行形态与优先级、QX force-policy、Shadowrocket IP-ASN 拒/忽略、注释头与文件名 URL 编码；完成前四客户端 research。
+2. 公开导出、Raw 承载、asn/geoip 决策仍待用户单独批准；Snapshot CI Workflows 403 未解决。

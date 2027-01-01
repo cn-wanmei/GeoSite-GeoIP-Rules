@@ -7,7 +7,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools"))
 sys.path.insert(0, str(ROOT / "tests"))
-from build_internal_clients import build_clients  # noqa: E402
+from build_internal_clients import (  # noqa: E402
+    build_clients, render_list_client, validate_list_value)
 from geosite_dat import decode_geosite_dat  # noqa: E402
 from internal_snapshot import CAPABILITY_MATRIX  # noqa: E402
 from reconcile_internal_products import reconcile  # noqa: E402
@@ -62,7 +63,8 @@ class Stage4ClientsTest(unittest.TestCase):
                              "unsupported-report")
             report = self.unsupported(client)
             regex = [e for e in report["entries"]
-                     if e["matcher"] == "domain_regex"]
+                     if e["matcher"] == "domain_regex"
+                     and not e.get("derived_scope")]
             self.assertEqual(sum(e["record_count"] for e in regex), 1)
             self.assertIn("no domain-regex", regex[0]["reason"])
             self.assert_accounting(client)
@@ -135,6 +137,92 @@ class Stage4ClientsTest(unittest.TestCase):
         for client in STAGE4_CLIENTS:
             self.assertIn(client, result)
             self.assertGreater(result[client]["values_checked"], 0)
+
+    def test_surge_domain_set_derived(self):
+        # Bare line = exact domain, leading-dot = suffix (official
+        # manual 2027-01-02); keyword/regex/IP/ASN never enter the
+        # derived set and are counted, not silently dropped.
+        path = (self.internal / "surge"
+                / "surge-domain-set/geosite/google.txt")
+        lines = [line for line in path.read_text().splitlines()
+                 if line and not line.startswith("#")]
+        self.assertIn("www.google.com", lines)
+        self.assertIn(".google.com", lines)
+        self.assertNotIn("tube", lines)
+        self.assertFalse(any("," in line for line in lines))
+        # Path strictly separate from the RULE-SET main product.
+        self.assertTrue((self.internal / "surge"
+                         / "geosite/google.list").is_file())
+        product = json.loads((self.internal / "surge"
+                              / "product-manifest.json").read_text())
+        meta = {f["path"]: f for f in product["files"]}
+        derived = meta["surge-domain-set/geosite/google.txt"]
+        self.assertEqual(derived["format"], "surge-domain-set-research")
+        self.assertTrue(derived["lossy_derived"])
+        self.assertEqual(derived["matcher_composition"]["domain_keyword"],
+                         1)
+        self.assertEqual(derived["matcher_composition"]["domain_regex"],
+                         1)
+        self.assertGreaterEqual(derived["lossy_missing_values"], 2)
+        self.assertEqual(
+            product["derived_capability_matrices"]["surge-domain-set"]
+            ["domain"], "research-native")
+        self.assertEqual(
+            CAPABILITY_MATRIX["surge-domain-set"]["domain_keyword"],
+            "derived-lossy")
+        self.assertEqual(
+            CAPABILITY_MATRIX["surge-domain-set"]["asn"], "derived-lossy")
+        # Derived-lossy entries registered with derived_scope; main
+        # accounting unchanged (regex still unsupported-report once).
+        report = self.unsupported("surge")
+        lossy = [e for e in report["entries"]
+                 if e.get("derived_scope") == "surge-domain-set"]
+        self.assertTrue(lossy)
+        self.assertTrue(all(e["capability_status"] == "derived-lossy"
+                            for e in lossy))
+        self.assertTrue(any("DOMAIN-SET" in e["reason"] for e in lossy))
+        acc = self.assert_accounting("surge")
+        self.assertEqual(acc["unsupported_records"], 1)  # domain_regex
+        # extended-matching / FINAL / pre-matching never generated.
+        for entry in product["files"]:
+            if entry["path"].endswith((".list", ".txt")):
+                text = (self.internal / "surge"
+                        / entry["path"]).read_text()
+                self.assertNotIn("extended-matching", text)
+                self.assertNotIn("pre-matching", text)
+                self.assertNotIn("\nFINAL", text)
+
+    def test_list_value_validation_fail_closed(self):
+        # Surge skips invalid lines with a warning; the renderer must
+        # fail the build instead of relying on that.
+        for matcher, value in (
+                ("domain", ".google.com"), ("domain", "google.com."),
+                ("domain_suffix", ".google.com"),
+                ("domain", "www google.com"),
+                ("domain_keyword", "a,b"), ("domain_keyword", "a b"),
+                ("domain", ""), ("ip_cidr4", "192.0.2.1/24"),
+                ("ip_cidr4", "2001:db8::/32"),
+                ("ip_cidr6", "192.0.2.0/24"), ("asn", "AS13335"),
+                ("asn", "013335"), ("asn", "-1")):
+            with self.assertRaises(ValueError, msg=f"{matcher} {value}"):
+                validate_list_value(matcher, value)
+        for matcher, value in (
+                ("domain", "www.google.com"),
+                ("domain_suffix", "google.com"),
+                ("domain_keyword", "tube"),
+                ("ip_cidr4", "192.0.2.0/24"),
+                ("ip_cidr6", "2001:db8::/32"), ("asn", "13335")):
+            validate_list_value(matcher, value)  # must not raise
+        # A poisoned IR fails rendering, not silently skipped.
+        ir = {"manifest": {"build_id": "x", "sources": []},
+              "grouped": {("geosite/bad", "domain"): {".evil.example"}}}
+        with self.assertRaises(ValueError):
+            render_list_client(ir, "surge")
+
+    def test_reconcile_checks_surge_domain_set(self):
+        result = reconcile(self.manifest, self.internal,
+                           snapshot_root=self.root / "snapshot")
+        self.assertGreater(result["surge"]["derived_values_checked"], 0)
 
     def test_no_geoip_naming_anywhere(self):
         for client in STAGE4_CLIENTS:

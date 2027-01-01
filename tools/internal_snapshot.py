@@ -429,6 +429,25 @@ CAPABILITY_MATRIX: dict[str, dict[str, str]] = {
         "label_attribute/logical/invert": "unsupported-reject",
         "registered-country-as-geoip": "unsupported-reject",
     },
+    # Surge DOMAIN-SET derived product (official-docs review
+    # 2027-01-02; docs/IOS_ADAPTER_DEEPENING.md): plain hostname list,
+    # bare line = exact (DOMAIN), leading-dot line = itself +
+    # subdomains (DOMAIN-SUFFIX); comments only # or //. It cannot
+    # express keyword/regex/IP/ASN, so those are derived-lossy: the
+    # RULE-SET main product carries them losslessly and the derived
+    # set never changes main-product accounting. Research until
+    # real-device verification, like the main product.
+    "surge-domain-set": {
+        "domain": "research-native", "domain_suffix": "research-native",
+        "domain_keyword": "derived-lossy",
+        "domain_regex": "derived-lossy",
+        "ip_cidr4": "derived-lossy", "ip_cidr6": "derived-lossy",
+        "asn": "derived-lossy",
+        "asn-origin-prefix": "unsupported-report",
+        "country-metadata": "unsupported-report",
+        "label_attribute/logical/invert": "unsupported-reject",
+        "registered-country-as-geoip": "unsupported-reject",
+    },
     "shadowrocket": {
         "domain": "research-native", "domain_suffix": "research-native",
         "domain_keyword": "research-native",
@@ -500,6 +519,14 @@ UNSUPPORTED_REASONS_BY_CLIENT["shadowrocket"]["asn"] = (
     "no official public Shadowrocket rule-syntax documentation "
     "confirms an IP-ASN form (App Store listing only, 2027-01-01); "
     "not rendered until real-device verification")
+UNSUPPORTED_REASONS_BY_CLIENT["surge-domain-set"] = {
+    matcher: "Surge DOMAIN-SET is a plain hostname list (bare line = "
+             "exact, leading-dot line = suffix; official manual, "
+             "2027-01-02) and cannot express this matcher; kept "
+             "losslessly in the Surge RULE-SET main product"
+    for matcher in ("domain_keyword", "domain_regex",
+                    "ip_cidr4", "ip_cidr6", "asn")
+}
 for _client in ("v2ray", "xray"):
     UNSUPPORTED_REASONS_BY_CLIENT[_client] = {
         "asn": "core routing has no ASN matcher field "
@@ -663,7 +690,10 @@ def unsupported_entries(client_matrix: str, ir: dict[str, Any],
                     "namespace": namespace, "matcher": matcher,
                     "record_count": int(count),
                     "capability_status": status,
-                    "reason": UNSUPPORTED_REASONS.get(matcher, "derived-lossy"),
+                    "reason": UNSUPPORTED_REASONS_BY_CLIENT.get(
+                        client_matrix, {}).get(
+                        matcher,
+                        UNSUPPORTED_REASONS.get(matcher, "derived-lossy")),
                 })
     for semantics, count in sorted(ir["excluded"].items()):
         if count:
@@ -907,6 +937,7 @@ def write_client_outputs(
     tool_info: dict[str, Any] | None = None,
     license_files: dict[str, bytes] | None = None,
     extra_files: dict[str, bytes] | None = None,
+    derived_capability_matrices: dict[str, Any] | None = None,
 ) -> Path:
     """Atomically write one client's internal product tree.
 
@@ -963,6 +994,7 @@ def write_client_outputs(
         "snapshot_manifest_sha256": hashlib.sha256(manifest_raw).hexdigest(),
         "capability_matrix": CAPABILITY_MATRIX.get(
             "mihomo-classical" if client == "mihomo" else client, {}),
+        "derived_capability_matrices": derived_capability_matrices or {},
         "accounting": accounting,
         "unsupported_summary": {
             "entry_count": len(unsupported),
