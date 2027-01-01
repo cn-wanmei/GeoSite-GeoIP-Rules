@@ -20,6 +20,13 @@ on:
 permissions:
   contents: read
 
+# Workflow failure 治理（2027-01-02）：同 ref 串行排队，避免并发运行互相干扰；
+# queue: max 允许至多 100 个 pending 排队而非互相取消（GitHub 官方 concurrency 语义）。
+concurrency:
+  group: validate-attribution-${{ github.ref }}
+  cancel-in-progress: false
+  queue: max
+
 jobs:
   validate:
     runs-on: ubuntu-latest
