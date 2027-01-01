@@ -27,269 +27,34 @@ from collections import Counter
 from pathlib import Path
 from typing import Any, Iterable
 
-LABEL_RE = re.compile(r"^[A-Za-z0-9!_-]+$")
-ATTR_RE = re.compile(r"^!?[A-Za-z0-9_-]+$")
-COUNTRY_RE = re.compile(r"^[A-Z]{2}$")
-SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
-
-DOMAIN_FIELDS = {
-    "domain": "domain_set",
-    "domain_suffix": "domain_suffix_set",
-    "domain_keyword": "domain_keyword_set",
-    "domain_regex": "domain_regex_set",
-}
-
-# Internal mode allowlist: source_id -> the only license accepted for it.
-# Anything else (unknown source, review/restricted/blocked/
-# approved-with-obligations, wrong license) is rejected fail-closed.
-ALLOWED_INTERNAL_SOURCES = {
-    "geosite.v2fly.domain-list-community": "MIT",
-    "geoip.ipverse.as-ip-blocks": "CC0-1.0",
-    "geoip.ipverse.as-metadata": "CC0-1.0",
-    "geoip.ipverse.country-ip-blocks": "CC0-1.0",
-    "geoip.ipverse.geo-ip-blocks": "CC0-1.0",
-}
-V2FLY_SOURCE_ID = "geosite.v2fly.domain-list-community"
-ALLOWED_GEOSITE_SOURCE_FAMILIES = {
-    "v2fly",
-    "geosite.v2fly",
-    "domain-list-community",
-    "v2fly-domain-list-community",
+import sys as _sys
+_sys.path.insert(0, str(Path(__file__).resolve().parent))
+from internal_snapshot import (  # noqa: E402,F401
+    ALLOWED_GEOSITE_SOURCE_FAMILIES,
+    ALLOWED_INTERNAL_SOURCES,
+    ATTR_RE,
+    COUNTRY_METADATA_SEMANTICS,
+    COUNTRY_RE,
+    DOMAIN_FIELDS,
+    EXCLUDED_REASONS,
+    FORBIDDEN_OUTPUT_COMPONENTS,
+    INTERNAL_GEOIP_SEMANTICS,
+    LABEL_RE,
+    SHA256_RE,
     V2FLY_SOURCE_ID,
-}
-INTERNAL_GEOIP_SEMANTICS = {
-    "asn-origin-prefix",
-    "asn-origin-metadata",
-    "rir-delegated-country",
-    "rir-delegated-country-metadata",
-    "network-registration-country",
-    "network-registration-country-metadata",
-    "asn-registration-metadata",
-}
-COUNTRY_METADATA_SEMANTICS = {
-    "rir-delegated-country-metadata",
-    "network-registration-country-metadata",
-}
-EXCLUDED_REASONS = {
-    "asn-origin-prefix": "per-ASN files are not generated in stage 1; data stays in the snapshot",
-    "country-metadata": "metadata records do not produce client rules",
-}
-FORBIDDEN_OUTPUT_COMPONENTS = {"dist", "public", "raw"}
-
+    classify_data_file,
+    internal_excluded_key,
+    load_internal_manifest,
+    require_internal_record,
+    sha256_file,
+    validate_internal_manifest,
+)
 
 def require_publishable(record: dict[str, Any]) -> None:
     if record.get("public_export_allowed") is not True:
         raise ValueError("record is not approved for public export")
     if record.get("license_status") != "approved":
         raise ValueError("record license status is not approved")
-
-
-def sha256_file(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as fh:
-        for chunk in iter(lambda: fh.read(1024 * 1024), b""):
-            digest.update(chunk)
-    return digest.hexdigest()
-
-
-def validate_internal_manifest(manifest: Any) -> dict[str, dict[str, Any]]:
-    """Validate the gate-critical fields of an internal snapshot manifest.
-
-    Unknown extra fields are tolerated so the Database side can evolve the
-    manifest without breaking this consumer; required fields and every
-    license/publication gate are enforced strictly.
-    """
-    if not isinstance(manifest, dict):
-        raise ValueError("snapshot manifest must be a JSON object")
-    required = [
-        "schema_version", "snapshot_kind", "build_id", "generated_at",
-        "publication_target", "public_export", "source_repository",
-        "database_repository", "sources", "data_files",
-    ]
-    missing = [key for key in required if key not in manifest]
-    if missing:
-        raise ValueError(f"snapshot manifest is missing required fields: {missing}")
-    if manifest.get("public_export") is not False:
-        raise ValueError("internal snapshot manifest must have public_export=false")
-    if manifest.get("publication_target") != "internal":
-        raise ValueError("internal snapshot manifest must have publication_target=internal")
-    for key in ("schema_version", "snapshot_kind", "build_id", "generated_at"):
-        if not isinstance(manifest.get(key), str) or not manifest[key]:
-            raise ValueError(f"snapshot manifest field {key} must be a non-empty string")
-    source_repo = manifest.get("source_repository")
-    if not isinstance(source_repo, dict) or not source_repo.get("repository") \
-            or not source_repo.get("commit_sha"):
-        raise ValueError("snapshot manifest source_repository needs repository and commit_sha")
-    database_repo = manifest.get("database_repository")
-    if not isinstance(database_repo, dict) or not database_repo.get("commit_sha"):
-        raise ValueError("snapshot manifest database_repository needs commit_sha")
-    for key, kind in (("counts", dict), ("generation", dict), ("validation", dict)):
-        if key in manifest and not isinstance(manifest[key], kind):
-            raise ValueError(f"snapshot manifest field {key} must be an object")
-    if "excluded_from_client" in manifest \
-            and not isinstance(manifest["excluded_from_client"], list):
-        raise ValueError("snapshot manifest excluded_from_client must be a list")
-    validation = manifest.get("validation")
-    if isinstance(validation, dict) and "status" in validation \
-            and validation["status"] not in {"passed", "pass", "ok", "success"}:
-        raise ValueError("snapshot manifest validation status is not passed")
-
-    sources = manifest.get("sources")
-    if not isinstance(sources, list) or not sources:
-        raise ValueError("snapshot manifest sources must be a non-empty list")
-    sources_by_id: dict[str, dict[str, Any]] = {}
-    for source in sources:
-        if not isinstance(source, dict):
-            raise ValueError("snapshot manifest source entries must be objects")
-        source_id = source.get("source_id")
-        if source_id not in ALLOWED_INTERNAL_SOURCES:
-            raise ValueError(f"source is not in the internal allowlist: {source_id!r}")
-        if source_id in sources_by_id:
-            raise ValueError(f"duplicate source in snapshot manifest: {source_id}")
-        expected_license = ALLOWED_INTERNAL_SOURCES[source_id]
-        if source.get("license") != expected_license:
-            raise ValueError(
-                f"source {source_id} license must be {expected_license}, "
-                f"got {source.get('license')!r}")
-        if source.get("license_status") != "approved":
-            raise ValueError(
-                f"source {source_id} license_status must be approved, "
-                f"got {source.get('license_status')!r}")
-        if not isinstance(source.get("upstream_commit"), str) \
-                or not source["upstream_commit"]:
-            raise ValueError(f"source {source_id} is missing upstream_commit")
-        sources_by_id[source_id] = source
-
-    data_files = manifest.get("data_files")
-    if not isinstance(data_files, list) or not data_files:
-        raise ValueError("snapshot manifest data_files must be a non-empty list")
-    seen_paths: set[str] = set()
-    for entry in data_files:
-        if not isinstance(entry, dict):
-            raise ValueError("snapshot manifest data_files entries must be objects")
-        for key in ("path", "role", "source_id", "sha256"):
-            if key not in entry:
-                raise ValueError(f"snapshot manifest data_file is missing {key}: {entry!r}")
-        path = entry["path"]
-        if not isinstance(path, str) or not path or path.startswith("/") \
-                or ".." in Path(path).parts:
-            raise ValueError(f"snapshot manifest data_file path is not a safe relative path: {path!r}")
-        if path in seen_paths:
-            raise ValueError(f"duplicate data_file path in snapshot manifest: {path}")
-        seen_paths.add(path)
-        kind = classify_data_file(entry)  # rejects unknown roles / source-role mismatch
-        # Multi-source auxiliary files (e.g. Database geoip/source-snapshots.json,
-        # role geoip-source-snapshots) carry source_id=null in the snapshot
-        # manifest schema. Null is tolerated only for auxiliary files, which
-        # produce no client rules; records/canonical/source-files must still
-        # name a declared allowlisted source (fail-closed).
-        if entry["source_id"] is None:
-            if kind != "auxiliary":
-                raise ValueError(
-                    f"data_file {path} with source_id=null must be auxiliary, "
-                    f"got kind {kind!r}")
-        elif entry["source_id"] not in sources_by_id:
-            raise ValueError(
-                f"data_file {path} references undeclared source {entry['source_id']!r}")
-        if not isinstance(entry["sha256"], str) or not SHA256_RE.match(entry["sha256"]):
-            raise ValueError(f"data_file {path} sha256 must be 64 lowercase hex chars")
-    return sources_by_id
-
-
-def classify_data_file(entry: dict[str, Any]) -> str:
-    """Map a manifest data_file to geosite-canonical / geoip-records /
-    geoip-source-files / auxiliary, tolerating role naming variants."""
-    role = str(entry.get("role", "")).lower()
-    path = str(entry.get("path", "")).lower()
-    source_id = entry.get("source_id")
-    if any(token in role for token in
-           ("summary", "license", "attribution", "source-snapshots", "auxiliary")) \
-            and "record" not in role and "canonical" not in role:
-        kind = "auxiliary"
-    elif "source-file" in role or "source_files" in role \
-            or path.endswith(".source-files.jsonl"):
-        kind = "geoip-source-files"
-    elif "geosite" in role or "canonical" in role:
-        kind = "geosite-canonical"
-    elif "record" in role or path.endswith(".records.jsonl"):
-        kind = "geoip-records"
-    elif any(token in role for token in ("license", "summary", "attribution", "auxiliary")):
-        kind = "auxiliary"
-    else:
-        raise ValueError(f"unknown data_file role: {entry.get('role')!r} for {entry.get('path')!r}")
-    if kind == "geosite-canonical" and source_id != V2FLY_SOURCE_ID:
-        raise ValueError("geosite-canonical data_file must come from the v2fly source")
-    if kind in {"geoip-records", "geoip-source-files"} \
-            and not str(source_id).startswith("geoip.ipverse."):
-        raise ValueError(f"{kind} data_file must come from an ipverse source")
-    return kind
-
-
-def load_internal_manifest(path: Path) -> tuple[dict[str, Any], dict[str, dict[str, Any]], bytes]:
-    raw = path.read_bytes()
-    try:
-        manifest = json.loads(raw.decode("utf-8"))
-    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
-        raise ValueError(f"snapshot manifest is not valid JSON: {path}") from exc
-    sources_by_id = validate_internal_manifest(manifest)
-    return manifest, sources_by_id, raw
-
-
-def require_internal_record(
-    record: dict[str, Any],
-    source_id: str | None = None,
-) -> None:
-    """Internal-mode record gate. License is derived from the manifest by the
-    caller; a record claiming public export or a non-approved license status
-    contradicts the internal snapshot and is rejected fail-closed."""
-    if "public_export_allowed" in record and record["public_export_allowed"] is not False:
-        raise ValueError("internal record must have public_export_allowed=false")
-    if "license_status" in record and record["license_status"] != "approved":
-        raise ValueError("internal record license status is not approved")
-    kind = record.get("dataset_kind")
-    if kind == "geosite":
-        if source_id is not None and source_id != V2FLY_SOURCE_ID:
-            raise ValueError("geosite canonical records must come from the v2fly source")
-        family = record.get("source_family")
-        if not isinstance(family, str) or "sing" in family.lower() or (
-                family not in ALLOWED_GEOSITE_SOURCE_FAMILIES
-                and "v2fly" not in family.lower()):
-            raise ValueError(f"geosite source_family is not in the internal allowlist: {family!r}")
-        snapshots = record.get("source_snapshots")
-        if not isinstance(snapshots, list) or not snapshots:
-            raise ValueError("geosite canonical record is missing source_snapshots provenance")
-        for snapshot in snapshots:
-            if not isinstance(snapshot, dict) \
-                    or snapshot.get("license_status") != "approved":
-                raise ValueError("geosite source_snapshot license status is not approved")
-            if snapshot.get("license") not in (None, "MIT"):
-                raise ValueError("geosite source_snapshot license must be MIT")
-            snapshot_source = snapshot.get("source_id")
-            if snapshot_source is not None and (
-                    not isinstance(snapshot_source, str)
-                    or "sing" in snapshot_source.lower()
-                    or "v2fly" not in snapshot_source.lower()):
-                raise ValueError("geosite source_snapshot is not from the v2fly source")
-    elif kind in {"ip-prefix", "asn-metadata", "country-metadata"}:
-        if source_id is not None and not source_id.startswith("geoip.ipverse."):
-            raise ValueError("geoip records must come from an ipverse source")
-        semantics = record.get("semantics")
-        if semantics not in INTERNAL_GEOIP_SEMANTICS:
-            raise ValueError(f"geoip semantics is not in the internal allowlist: {semantics!r}")
-    elif kind == "geoip-country" or record.get("semantics") == "ip-geolocation-country":
-        raise ValueError("geoip_set (true geolocation) must not be generated in internal mode")
-    else:
-        raise ValueError(f"unsupported internal record dataset_kind: {kind}")
-
-
-def internal_excluded_key(record: dict[str, Any]) -> str | None:
-    """Semantics excluded from stage-1 client output but counted/registered."""
-    if record.get("semantics") == "asn-origin-prefix":
-        return "asn-origin-prefix"
-    if record.get("dataset_kind") == "country-metadata" \
-            or record.get("semantics") in COUNTRY_METADATA_SEMANTICS:
-        return "country-metadata"
-    return None
 
 
 def classify(record: dict[str, Any], mode: str = "public") -> tuple[str, str, str] | None:

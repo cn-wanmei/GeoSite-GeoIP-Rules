@@ -1,0 +1,864 @@
+#!/usr/bin/env python3
+"""Shared fail-closed gate layer for internal client renderers (stage 3.0).
+
+Single source of truth for: internal snapshot manifest validation
+(public_export=false, publication_target=internal, snapshot_kind
+allowlist = internal-production only -- merged/review snapshots are
+rejected), source allowlist (v2fly MIT + ipverse CC0-1.0, approved
+only; sing review data is not allowlisted and cannot enter), data_file
+sha256/size/record_count verification, geoip source_file_id referential
+integrity, neutral grouped IR, per-client capability matrix and
+unsupported-report accounting, attribution sidecars, and atomic
+internal output writing under <output>/internal/<client>/.
+
+No renderer may copy these gates; Mihomo/sing-box/Egern all consume
+this module. There is no force/skip flag.
+"""
+from __future__ import annotations
+import hashlib
+import ipaddress
+import json
+import os
+import re
+import shutil
+from collections import Counter
+from pathlib import Path
+from typing import Any, Iterable, Iterator
+
+LABEL_RE = re.compile(r"^[A-Za-z0-9!_-]+$")
+ATTR_RE = re.compile(r"^!?[A-Za-z0-9_-]+$")
+COUNTRY_RE = re.compile(r"^[A-Z]{2}$")
+SHA256_RE = re.compile(r"^[0-9a-f]{64}$")
+
+DOMAIN_FIELDS = {
+    "domain": "domain_set",
+    "domain_suffix": "domain_suffix_set",
+    "domain_keyword": "domain_keyword_set",
+    "domain_regex": "domain_regex_set",
+}
+
+# Internal mode allowlist: source_id -> the only license accepted for it.
+# Anything else (unknown source, review/restricted/blocked/
+# approved-with-obligations, wrong license) is rejected fail-closed.
+ALLOWED_INTERNAL_SOURCES = {
+    "geosite.v2fly.domain-list-community": "MIT",
+    "geoip.ipverse.as-ip-blocks": "CC0-1.0",
+    "geoip.ipverse.as-metadata": "CC0-1.0",
+    "geoip.ipverse.country-ip-blocks": "CC0-1.0",
+    "geoip.ipverse.geo-ip-blocks": "CC0-1.0",
+}
+V2FLY_SOURCE_ID = "geosite.v2fly.domain-list-community"
+ALLOWED_GEOSITE_SOURCE_FAMILIES = {
+    "v2fly",
+    "geosite.v2fly",
+    "domain-list-community",
+    "v2fly-domain-list-community",
+    V2FLY_SOURCE_ID,
+}
+INTERNAL_GEOIP_SEMANTICS = {
+    "asn-origin-prefix",
+    "asn-origin-metadata",
+    "rir-delegated-country",
+    "rir-delegated-country-metadata",
+    "network-registration-country",
+    "network-registration-country-metadata",
+    "asn-registration-metadata",
+}
+COUNTRY_METADATA_SEMANTICS = {
+    "rir-delegated-country-metadata",
+    "network-registration-country-metadata",
+}
+EXCLUDED_REASONS = {
+    "asn-origin-prefix": "per-ASN files are not generated in stage 1; data stays in the snapshot",
+    "country-metadata": "metadata records do not produce client rules",
+}
+FORBIDDEN_OUTPUT_COMPONENTS = {"dist", "public", "raw"}
+
+
+def sha256_file(path: Path) -> str:
+    digest = hashlib.sha256()
+    with path.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(1024 * 1024), b""):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def validate_internal_manifest(manifest: Any) -> dict[str, dict[str, Any]]:
+    """Validate the gate-critical fields of an internal snapshot manifest.
+
+    Unknown extra fields are tolerated so the Database side can evolve the
+    manifest without breaking this consumer; required fields and every
+    license/publication gate are enforced strictly.
+    """
+    if not isinstance(manifest, dict):
+        raise ValueError("snapshot manifest must be a JSON object")
+    if "snapshot_kind" in manifest \
+            and manifest.get("snapshot_kind") != "internal-production":
+        raise ValueError(
+            "snapshot_kind is not in the renderer allowlist "
+            f"(only internal-production): {manifest.get('snapshot_kind')!r}; "
+            "merged/review snapshots must never reach a client renderer")
+    required = [
+        "schema_version", "snapshot_kind", "build_id", "generated_at",
+        "publication_target", "public_export", "source_repository",
+        "database_repository", "sources", "data_files",
+    ]
+    missing = [key for key in required if key not in manifest]
+    if missing:
+        raise ValueError(f"snapshot manifest is missing required fields: {missing}")
+    if manifest.get("public_export") is not False:
+        raise ValueError("internal snapshot manifest must have public_export=false")
+    if manifest.get("publication_target") != "internal":
+        raise ValueError("internal snapshot manifest must have publication_target=internal")
+    for key in ("schema_version", "snapshot_kind", "build_id", "generated_at"):
+        if not isinstance(manifest.get(key), str) or not manifest[key]:
+            raise ValueError(f"snapshot manifest field {key} must be a non-empty string")
+    source_repo = manifest.get("source_repository")
+    if not isinstance(source_repo, dict) or not source_repo.get("repository") \
+            or not source_repo.get("commit_sha"):
+        raise ValueError("snapshot manifest source_repository needs repository and commit_sha")
+    database_repo = manifest.get("database_repository")
+    if not isinstance(database_repo, dict) or not database_repo.get("commit_sha"):
+        raise ValueError("snapshot manifest database_repository needs commit_sha")
+    for key, kind in (("counts", dict), ("generation", dict), ("validation", dict)):
+        if key in manifest and not isinstance(manifest[key], kind):
+            raise ValueError(f"snapshot manifest field {key} must be an object")
+    if "excluded_from_client" in manifest \
+            and not isinstance(manifest["excluded_from_client"], list):
+        raise ValueError("snapshot manifest excluded_from_client must be a list")
+    validation = manifest.get("validation")
+    if isinstance(validation, dict) and "status" in validation \
+            and validation["status"] not in {"passed", "pass", "ok", "success"}:
+        raise ValueError("snapshot manifest validation status is not passed")
+
+    sources = manifest.get("sources")
+    if not isinstance(sources, list) or not sources:
+        raise ValueError("snapshot manifest sources must be a non-empty list")
+    sources_by_id: dict[str, dict[str, Any]] = {}
+    for source in sources:
+        if not isinstance(source, dict):
+            raise ValueError("snapshot manifest source entries must be objects")
+        source_id = source.get("source_id")
+        if source_id not in ALLOWED_INTERNAL_SOURCES:
+            raise ValueError(f"source is not in the internal allowlist: {source_id!r}")
+        if source_id in sources_by_id:
+            raise ValueError(f"duplicate source in snapshot manifest: {source_id}")
+        expected_license = ALLOWED_INTERNAL_SOURCES[source_id]
+        if source.get("license") != expected_license:
+            raise ValueError(
+                f"source {source_id} license must be {expected_license}, "
+                f"got {source.get('license')!r}")
+        if source.get("license_status") != "approved":
+            raise ValueError(
+                f"source {source_id} license_status must be approved, "
+                f"got {source.get('license_status')!r}")
+        if not isinstance(source.get("upstream_commit"), str) \
+                or not source["upstream_commit"]:
+            raise ValueError(f"source {source_id} is missing upstream_commit")
+        sources_by_id[source_id] = source
+
+    data_files = manifest.get("data_files")
+    if not isinstance(data_files, list) or not data_files:
+        raise ValueError("snapshot manifest data_files must be a non-empty list")
+    seen_paths: set[str] = set()
+    for entry in data_files:
+        if not isinstance(entry, dict):
+            raise ValueError("snapshot manifest data_files entries must be objects")
+        for key in ("path", "role", "source_id", "sha256"):
+            if key not in entry:
+                raise ValueError(f"snapshot manifest data_file is missing {key}: {entry!r}")
+        path = entry["path"]
+        if not isinstance(path, str) or not path or path.startswith("/") \
+                or ".." in Path(path).parts:
+            raise ValueError(f"snapshot manifest data_file path is not a safe relative path: {path!r}")
+        if path in seen_paths:
+            raise ValueError(f"duplicate data_file path in snapshot manifest: {path}")
+        seen_paths.add(path)
+        kind = classify_data_file(entry)  # rejects unknown roles / source-role mismatch
+        # Multi-source auxiliary files (e.g. Database geoip/source-snapshots.json,
+        # role geoip-source-snapshots) carry source_id=null in the snapshot
+        # manifest schema. Null is tolerated only for auxiliary files, which
+        # produce no client rules; records/canonical/source-files must still
+        # name a declared allowlisted source (fail-closed).
+        if entry["source_id"] is None:
+            if kind != "auxiliary":
+                raise ValueError(
+                    f"data_file {path} with source_id=null must be auxiliary, "
+                    f"got kind {kind!r}")
+        elif entry["source_id"] not in sources_by_id:
+            raise ValueError(
+                f"data_file {path} references undeclared source {entry['source_id']!r}")
+        if not isinstance(entry["sha256"], str) or not SHA256_RE.match(entry["sha256"]):
+            raise ValueError(f"data_file {path} sha256 must be 64 lowercase hex chars")
+    return sources_by_id
+
+
+def classify_data_file(entry: dict[str, Any]) -> str:
+    """Map a manifest data_file to geosite-canonical / geoip-records /
+    geoip-source-files / auxiliary, tolerating role naming variants."""
+    role = str(entry.get("role", "")).lower()
+    path = str(entry.get("path", "")).lower()
+    source_id = entry.get("source_id")
+    if any(token in role for token in
+           ("summary", "license", "attribution", "source-snapshots", "auxiliary")) \
+            and "record" not in role and "canonical" not in role:
+        kind = "auxiliary"
+    elif "source-file" in role or "source_files" in role \
+            or path.endswith(".source-files.jsonl"):
+        kind = "geoip-source-files"
+    elif "geosite" in role or "canonical" in role:
+        kind = "geosite-canonical"
+    elif "record" in role or path.endswith(".records.jsonl"):
+        kind = "geoip-records"
+    elif any(token in role for token in ("license", "summary", "attribution", "auxiliary")):
+        kind = "auxiliary"
+    else:
+        raise ValueError(f"unknown data_file role: {entry.get('role')!r} for {entry.get('path')!r}")
+    if kind == "geosite-canonical" and source_id != V2FLY_SOURCE_ID:
+        raise ValueError("geosite-canonical data_file must come from the v2fly source")
+    if kind in {"geoip-records", "geoip-source-files"} \
+            and not str(source_id).startswith("geoip.ipverse."):
+        raise ValueError(f"{kind} data_file must come from an ipverse source")
+    return kind
+
+
+def load_internal_manifest(path: Path) -> tuple[dict[str, Any], dict[str, dict[str, Any]], bytes]:
+    raw = path.read_bytes()
+    try:
+        manifest = json.loads(raw.decode("utf-8"))
+    except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+        raise ValueError(f"snapshot manifest is not valid JSON: {path}") from exc
+    sources_by_id = validate_internal_manifest(manifest)
+    return manifest, sources_by_id, raw
+
+
+def require_internal_record(
+    record: dict[str, Any],
+    source_id: str | None = None,
+) -> None:
+    """Internal-mode record gate. License is derived from the manifest by the
+    caller; a record claiming public export or a non-approved license status
+    contradicts the internal snapshot and is rejected fail-closed."""
+    if "public_export_allowed" in record and record["public_export_allowed"] is not False:
+        raise ValueError("internal record must have public_export_allowed=false")
+    if "license_status" in record and record["license_status"] != "approved":
+        raise ValueError("internal record license status is not approved")
+    kind = record.get("dataset_kind")
+    if kind == "geosite":
+        if source_id is not None and source_id != V2FLY_SOURCE_ID:
+            raise ValueError("geosite canonical records must come from the v2fly source")
+        family = record.get("source_family")
+        if not isinstance(family, str) or "sing" in family.lower() or (
+                family not in ALLOWED_GEOSITE_SOURCE_FAMILIES
+                and "v2fly" not in family.lower()):
+            raise ValueError(f"geosite source_family is not in the internal allowlist: {family!r}")
+        snapshots = record.get("source_snapshots")
+        if not isinstance(snapshots, list) or not snapshots:
+            raise ValueError("geosite canonical record is missing source_snapshots provenance")
+        for snapshot in snapshots:
+            if not isinstance(snapshot, dict) \
+                    or snapshot.get("license_status") != "approved":
+                raise ValueError("geosite source_snapshot license status is not approved")
+            if snapshot.get("license") not in (None, "MIT"):
+                raise ValueError("geosite source_snapshot license must be MIT")
+            snapshot_source = snapshot.get("source_id")
+            if snapshot_source is not None and (
+                    not isinstance(snapshot_source, str)
+                    or "sing" in snapshot_source.lower()
+                    or "v2fly" not in snapshot_source.lower()):
+                raise ValueError("geosite source_snapshot is not from the v2fly source")
+    elif kind in {"ip-prefix", "asn-metadata", "country-metadata"}:
+        if source_id is not None and not source_id.startswith("geoip.ipverse."):
+            raise ValueError("geoip records must come from an ipverse source")
+        semantics = record.get("semantics")
+        if semantics not in INTERNAL_GEOIP_SEMANTICS:
+            raise ValueError(f"geoip semantics is not in the internal allowlist: {semantics!r}")
+    elif kind == "geoip-country" or record.get("semantics") == "ip-geolocation-country":
+        raise ValueError("geoip_set (true geolocation) must not be generated in internal mode")
+    else:
+        raise ValueError(f"unsupported internal record dataset_kind: {kind}")
+
+
+def internal_excluded_key(record: dict[str, Any]) -> str | None:
+    """Semantics excluded from stage-1 client output but counted/registered."""
+    if record.get("semantics") == "asn-origin-prefix":
+        return "asn-origin-prefix"
+    if record.get("dataset_kind") == "country-metadata" \
+            or record.get("semantics") in COUNTRY_METADATA_SEMANTICS:
+        return "country-metadata"
+    return None
+
+
+
+# ---------------------------------------------------------------------------
+# Neutral grouped IR + capability matrix + unsupported accounting (stage 3.0)
+# ---------------------------------------------------------------------------
+
+IR_MATCHERS = ("domain", "domain_suffix", "domain_keyword", "domain_regex",
+               "ip_cidr4", "ip_cidr6", "asn")
+
+# Capability matrix (official-docs review 2027-01-01; see
+# docs/STAGE3_INTERNAL_ADAPTERS.md). Status: native / derived-lossy /
+# unsupported-report / unsupported-reject. Egern stays research-* until
+# real-device verification: the *_set rule-set file format is not
+# documented in Egern's official docs.
+CAPABILITY_MATRIX: dict[str, dict[str, str]] = {
+    "mihomo-classical": {
+        "domain": "native", "domain_suffix": "native",
+        "domain_keyword": "native", "domain_regex": "native",
+        "ip_cidr4": "native", "ip_cidr6": "native", "asn": "native",
+        "asn-origin-prefix": "unsupported-report",
+        "country-metadata": "unsupported-report",
+        "label_attribute/logical/invert": "unsupported-reject",
+        "registered-country-as-geoip": "unsupported-reject",
+    },
+    "mihomo-derived-mrs": {
+        "domain": "native", "domain_suffix": "native",
+        "domain_keyword": "derived-lossy", "domain_regex": "derived-lossy",
+        "ip_cidr4": "derived-lossy", "ip_cidr6": "derived-lossy",
+        "asn": "unsupported-report",
+        "asn-origin-prefix": "unsupported-report",
+        "country-metadata": "unsupported-report",
+        "label_attribute/logical/invert": "unsupported-reject",
+        "registered-country-as-geoip": "unsupported-reject",
+    },
+    "mihomo-geosite-dat": {
+        "domain": "native", "domain_suffix": "native",
+        "domain_keyword": "native", "domain_regex": "native",
+        "ip_cidr4": "unsupported-report", "ip_cidr6": "unsupported-report",
+        "asn": "unsupported-report",
+        "asn-origin-prefix": "unsupported-report",
+        "country-metadata": "unsupported-report",
+        "label_attribute/logical/invert": "unsupported-reject",
+        "registered-country-as-geoip": "unsupported-reject",
+    },
+    "sing-box": {
+        "domain": "native", "domain_suffix": "native",
+        "domain_keyword": "native", "domain_regex": "native",
+        "ip_cidr4": "native", "ip_cidr6": "native",
+        "asn": "unsupported-report",
+        "asn-origin-prefix": "unsupported-report",
+        "country-metadata": "unsupported-report",
+        "label_attribute/logical/invert": "unsupported-reject",
+        "registered-country-as-geoip": "unsupported-reject",
+    },
+    "egern": {
+        "domain": "research-native", "domain_suffix": "research-native",
+        "domain_keyword": "research-native",
+        "domain_regex": "research-native",
+        "ip_cidr4": "research-native", "ip_cidr6": "research-native",
+        "asn": "research-native",
+        "asn-origin-prefix": "unsupported-report",
+        "country-metadata": "unsupported-report",
+        "label_attribute/logical/invert": "unsupported-reject",
+        "registered-country-as-geoip": "unsupported-reject",
+    },
+}
+
+UNSUPPORTED_REASONS = {
+    "asn": "client has no ASN matcher field in the rule-set format",
+    "asn-origin-prefix": EXCLUDED_REASONS["asn-origin-prefix"],
+    "country-metadata": EXCLUDED_REASONS["country-metadata"],
+    "domain_keyword": "derived domain/ipcidr (.mrs) format cannot express keyword; kept in classical main product",
+    "domain_regex": "derived domain/ipcidr (.mrs) format cannot express regex; kept in classical main product",
+    "ip_cidr4": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+    "ip_cidr6": "derived ipcidr/.mrs no-resolve equivalence is not officially documented; classical main product carries explicit no-resolve",
+}
+
+
+def classify_ir(record: dict[str, Any]) -> tuple[str, str, str] | None:
+    """Neutral (namespace, matcher, value) placement; None = excluded.
+
+    Mirrors the Egern namespace semantics exactly (attribute variants
+    also join the base label) so every client means the same thing by
+    the same namespace. ASN value is the bare number as a string.
+    """
+    kind = record.get("dataset_kind")
+    if internal_excluded_key(record) is not None:
+        return None
+    if kind == "geosite":
+        matcher = record.get("matcher_type")
+        if matcher not in ("domain", "domain_suffix", "domain_keyword",
+                           "domain_regex"):
+            raise ValueError(f"unsupported geosite matcher: {matcher}")
+        if record.get("label_attribute") or record.get("logical_context") \
+                or record.get("invert"):
+            raise ValueError(
+                "geosite label_attribute/logical_context/invert semantics "
+                "are unsupported-reject")
+        label = record.get("target_label") or "geosite"
+        if not isinstance(label, str) or not LABEL_RE.match(label):
+            raise ValueError(f"invalid geosite target_label: {label!r}")
+        attrs = record.get("rule_attributes") or []
+        if not isinstance(attrs, list) or any(
+                not isinstance(a, str) or not ATTR_RE.match(a) for a in attrs):
+            raise ValueError(f"invalid geosite rule_attributes: {attrs!r}")
+        value = record.get("matcher_value")
+        if not isinstance(value, str) or not value:
+            raise ValueError("geosite matcher_value must be a non-empty string")
+        namespace = f"geosite/{label}"
+        if attrs:
+            namespace += "@" + "+".join(sorted(set(attrs)))
+        return namespace, matcher, value
+    if kind == "ip-prefix":
+        semantics = record.get("semantics")
+        prefix = record.get("prefix")
+        if not isinstance(prefix, str) or "/" not in prefix:
+            raise ValueError("IP prefix record has no valid CIDR")
+        try:
+            network = ipaddress.ip_network(prefix, strict=True)
+        except ValueError as exc:
+            raise ValueError(f"IP prefix is not a canonical CIDR: {prefix}") from exc
+        family = record.get("address_family")
+        if family in {4, 6} and network.version != family:
+            raise ValueError("IP prefix address_family does not match CIDR version")
+        if family not in {4, 6}:
+            raise ValueError("IP prefix has unsupported address_family")
+        if semantics in {"rir-delegated-country",
+                         "network-registration-country"}:
+            country = record.get("country_code")
+            if not isinstance(country, str) or not COUNTRY_RE.match(country):
+                raise ValueError(
+                    "registered-country CIDR record requires ISO alpha-2 country_code")
+            base = "rir-country" if semantics == "rir-delegated-country" \
+                else "network-registration-country"
+            return f"{base}/{country}", f"ip_cidr{family}", prefix
+        raise ValueError(f"unsupported IP prefix semantics: {semantics}")
+    if kind == "asn-metadata":
+        asn = record.get("asn")
+        if not isinstance(asn, int) or isinstance(asn, bool) or asn < 0:
+            raise ValueError("ASN metadata record has invalid ASN")
+        namespace = {"asn-registration-metadata": "asn-registration",
+                     "asn-origin-metadata": "asn-origin-metadata"}.get(
+                         record.get("semantics"))
+        if namespace is None:
+            raise ValueError(
+                f"unsupported internal asn-metadata semantics: {record.get('semantics')}")
+        return namespace, "asn", str(asn)
+    raise ValueError(f"unsupported internal record dataset_kind: {kind}")
+
+
+def collect_ir(items: Iterable[tuple[dict[str, Any], str]]) -> dict[str, Any]:
+    """Group (record, manifest source_id) pairs into neutral IR.
+
+    Returns grouped {(namespace, matcher): set(values)}, excluded
+    Counter, total record count, and per-(namespace, matcher) record
+    counts (pre-dedup, variant records counted once under their variant
+    namespace) for unsupported accounting.
+    """
+    grouped: dict[tuple[str, str], set[str]] = {}
+    geosite_entries: dict[str, set[tuple[str, str, tuple[str, ...]]]] = {}
+    record_counts: Counter = Counter()
+    excluded: Counter = Counter()
+    total = 0
+    for record, source_id in items:
+        if source_id not in ALLOWED_INTERNAL_SOURCES:
+            raise ValueError(f"source is not in the internal allowlist: {source_id!r}")
+        require_internal_record(record, source_id=source_id)
+        total += 1
+        excluded_key = internal_excluded_key(record)
+        if excluded_key is not None:
+            excluded[excluded_key] += 1
+            continue
+        placed = classify_ir(record)
+        assert placed is not None
+        namespace, matcher, value = placed
+        if record.get("dataset_kind") == "geosite":
+            label = record.get("target_label") or "geosite"
+            attrs = tuple(sorted(set(record.get("rule_attributes") or [])))
+            geosite_entries.setdefault(label, set()).add((matcher, value, attrs))
+        record_counts[(namespace, matcher)] += 1
+        grouped.setdefault((namespace, matcher), set()).add(value)
+        if namespace.startswith("geosite/") and "@" in namespace:
+            base = namespace.split("@", 1)[0]
+            grouped.setdefault((base, matcher), set()).add(value)
+    return {"grouped": grouped, "excluded": excluded, "total_records": total,
+            "record_counts": record_counts,
+            "geosite_entries": geosite_entries}
+
+
+def unsupported_entries(client_matrix: str, ir: dict[str, Any],
+                        ) -> tuple[list[dict[str, Any]], int, int]:
+    """Build unsupported-report entries from the capability matrix.
+
+    Returns (entries, unsupported_record_count, rendered_record_count).
+    derived-lossy entries are reported but their records still count as
+    rendered (the main product carries them losslessly).
+    """
+    matrix = CAPABILITY_MATRIX[client_matrix]
+    entries: list[dict[str, Any]] = []
+    unsupported_records = 0
+    rendered_records = 0
+    for (namespace, matcher), count in sorted(ir["record_counts"].items()):
+        status = matrix[matcher]
+        if status == "unsupported-reject":
+            raise ValueError(
+                f"matcher {matcher} in {namespace} is unsupported-reject "
+                f"for {client_matrix}")
+        if status == "unsupported-report":
+            unsupported_records += count
+            entries.append({
+                "namespace": namespace, "matcher": matcher,
+                "record_count": int(count),
+                "capability_status": status,
+                "reason": UNSUPPORTED_REASONS.get(matcher, "unsupported"),
+            })
+        else:
+            rendered_records += count
+            if status == "derived-lossy":
+                entries.append({
+                    "namespace": namespace, "matcher": matcher,
+                    "record_count": int(count),
+                    "capability_status": status,
+                    "reason": UNSUPPORTED_REASONS.get(matcher, "derived-lossy"),
+                })
+    for semantics, count in sorted(ir["excluded"].items()):
+        if count:
+            entries.append({
+                "namespace": None, "matcher": semantics,
+                "record_count": int(count),
+                "capability_status": "unsupported-report",
+                "reason": UNSUPPORTED_REASONS.get(semantics, "excluded"),
+            })
+    entries.sort(key=lambda e: (e["namespace"] or "", e["matcher"]))
+    return entries, unsupported_records, rendered_records
+
+
+def verify_accounting(ir: dict[str, Any], unsupported_records: int,
+                      rendered_records: int) -> None:
+    """input = rendered + excluded + unsupported, or the build fails."""
+    excluded_total = sum(int(v) for v in ir["excluded"].values())
+    accounted = rendered_records + unsupported_records + excluded_total
+    if accounted != ir["total_records"]:
+        raise ValueError(
+            f"unsupported accounting mismatch: input {ir['total_records']} != "
+            f"rendered {rendered_records} + unsupported {unsupported_records} "
+            f"+ excluded {excluded_total}")
+
+
+# ---------------------------------------------------------------------------
+# Snapshot loading (data_file verification + provenance + record stream)
+# ---------------------------------------------------------------------------
+
+def _iter_jsonl(path: Path) -> Iterator[dict[str, Any]]:
+    with path.open(encoding="utf-8") as fh:
+        for line_number, line in enumerate(fh, start=1):
+            if not line.strip():
+                continue
+            try:
+                record = json.loads(line)
+            except json.JSONDecodeError as exc:
+                raise ValueError(f"{path}:{line_number} is not valid JSON") from exc
+            if not isinstance(record, dict):
+                raise ValueError(f"{path}:{line_number} is not a JSON object")
+            yield record
+
+
+def _count_jsonl(path: Path) -> int:
+    count = 0
+    with path.open(encoding="utf-8") as fh:
+        for line in fh:
+            if line.strip():
+                count += 1
+    return count
+
+
+def verify_data_files(manifest: dict[str, Any], snapshot_root: Path,
+                      ) -> list[tuple[dict[str, Any], str, Path]]:
+    verified = []
+    root = snapshot_root.resolve()
+    for entry in manifest["data_files"]:
+        kind = classify_data_file(entry)
+        path = (root / entry["path"]).resolve()
+        if root not in path.parents and path != root:
+            raise ValueError(f"data_file escapes the snapshot root: {entry['path']}")
+        if not path.is_file():
+            raise ValueError(f"data_file is missing from the snapshot: {entry['path']}")
+        actual_sha = sha256_file(path)
+        if actual_sha != entry["sha256"]:
+            raise ValueError(
+                f"data_file sha256 mismatch for {entry['path']}: "
+                f"manifest {entry['sha256']}, actual {actual_sha}")
+        if "size_bytes" in entry and entry["size_bytes"] != path.stat().st_size:
+            raise ValueError(
+                f"data_file size_bytes mismatch for {entry['path']}: "
+                f"manifest {entry['size_bytes']}, actual {path.stat().st_size}")
+        if "record_count" in entry and entry["path"].endswith(".jsonl"):
+            actual_count = _count_jsonl(path)
+            if entry["record_count"] != actual_count:
+                raise ValueError(
+                    f"data_file record_count mismatch for {entry['path']}: "
+                    f"manifest {entry['record_count']}, actual {actual_count}")
+        verified.append((entry, kind, path))
+    return verified
+
+
+def load_snapshot_ir(manifest_path: Path,
+                     snapshot_root: Path | None = None) -> dict[str, Any]:
+    """Full gate chain: manifest -> data_files -> provenance -> IR."""
+    manifest, _sources, manifest_raw = load_internal_manifest(manifest_path)
+    root = snapshot_root if snapshot_root is not None else manifest_path.parent
+    verified = verify_data_files(manifest, root)
+    source_file_ids: dict[str, set[str]] = {}
+    for entry, kind, path in verified:
+        if kind != "geoip-source-files":
+            continue
+        ids = source_file_ids.setdefault(entry["source_id"], set())
+        for record in _iter_jsonl(path):
+            file_id = record.get("source_file_id")
+            if not isinstance(file_id, str) or not file_id:
+                raise ValueError(
+                    f"source-files record without source_file_id in {entry['path']}")
+            ids.add(file_id)
+
+    def record_items() -> Iterable[tuple[dict[str, Any], str]]:
+        for entry, kind, path in verified:
+            if kind not in {"geosite-canonical", "geoip-records"}:
+                continue
+            source_id = entry["source_id"]
+            known_ids = None
+            if kind == "geoip-records":
+                if source_id not in source_file_ids:
+                    raise ValueError(
+                        f"geoip records for {source_id} have no source-files "
+                        "data_file in the snapshot manifest")
+                known_ids = source_file_ids[source_id]
+            for record in _iter_jsonl(path):
+                if known_ids is not None \
+                        and record.get("source_file_id") not in known_ids:
+                    raise ValueError(
+                        f"geoip record references unknown source_file_id "
+                        f"{record.get('source_file_id')!r} for {source_id}")
+                yield record, source_id
+
+    ir = collect_ir(record_items())
+    for declared in manifest.get("excluded_from_client") or []:
+        if not isinstance(declared, dict):
+            continue
+        semantics = declared.get("semantics")
+        if semantics in {"asn-origin-prefix", "country-metadata"} \
+                and "record_count" in declared \
+                and declared["record_count"] != int(ir["excluded"].get(semantics, 0)):
+            raise ValueError(
+                f"excluded count mismatch for {semantics}: manifest "
+                f"{declared['record_count']}, actual "
+                f"{int(ir['excluded'].get(semantics, 0))}")
+    ir.update({"manifest": manifest, "manifest_raw": manifest_raw,
+               "snapshot_root": root})
+    return ir
+
+
+# ---------------------------------------------------------------------------
+# Attribution sidecars + atomic internal output writing
+# ---------------------------------------------------------------------------
+
+def attribution_documents(manifest: dict[str, Any]) -> tuple[str, dict[str, Any]]:
+    """ATTRIBUTION.md text + attribution.json object from manifest sources.
+
+    Only allowlisted approved sources may appear; a review source (e.g.
+    sing) here means isolation was breached and fails the build.
+    """
+    sources = sorted(manifest["sources"], key=lambda s: s["source_id"])
+    for source in sources:
+        if source["source_id"] not in ALLOWED_INTERNAL_SOURCES \
+                or source.get("license_status") != "approved" \
+                or "sing" in source["source_id"].lower():
+            raise ValueError(
+                f"attribution source is not approved/allowlisted: {source['source_id']!r}")
+    lines = [
+        "# Attribution (INTERNAL ONLY - not for public distribution)",
+        "",
+        f"build_id: {manifest['build_id']}",
+        "public_export: false",
+        "",
+    ]
+    entries = []
+    for source in sources:
+        text = source.get("attribution_text") or source["source_id"]
+        lines.append(f"- {text} -- license {source['license']}, "
+                     f"upstream {source.get('upstream_repository', '')} "
+                     f"@ {source.get('upstream_commit', '')}")
+        entries.append({
+            "source_id": source["source_id"],
+            "license": source["license"],
+            "license_status": source["license_status"],
+            "upstream_repository": source.get("upstream_repository"),
+            "upstream_commit": source.get("upstream_commit"),
+            "attribution_text": text,
+        })
+    lines += ["",
+              "Registered-country CIDR sets (rir-country/, "
+              "network-registration-country/) are registration semantics, "
+              "not IP geolocation.",
+              ""]
+    document = {
+        "schema_version": "1.0.0",
+        "kind": "internal-attribution",
+        "public_export": False,
+        "build_id": manifest["build_id"],
+        "sources": entries,
+    }
+    return "\n".join(lines), document
+
+
+def attribution_header(manifest: dict[str, Any]) -> str:
+    """YAML comment header (Mihomo/Egern); JSON/binary use sidecars."""
+    sources = sorted(manifest["sources"], key=lambda s: s["source_id"])
+    lines = ["# INTERNAL ONLY - NOT FOR PUBLIC DISTRIBUTION",
+             f"# build_id={manifest['build_id']} public_export=false"]
+    for source in sources:
+        if "sing" in source["source_id"].lower():
+            raise ValueError("review source must not appear in attribution")
+        lines.append(f"# source {source['source_id']} "
+                     f"license={source['license']}")
+    return "\n".join(lines) + "\n"
+
+
+def resolve_client_output_dir(output_dir: Path, client: str) -> Path:
+    parts = [part.lower() for part in output_dir.parts]
+    forbidden = [part for part in parts if part in FORBIDDEN_OUTPUT_COMPONENTS]
+    if forbidden:
+        raise ValueError(
+            f"internal output must not be written under a {forbidden[0]}/ "
+            f"path: {output_dir}")
+    if len(parts) >= 2 and parts[-2:] == ["internal", client]:
+        return output_dir
+    return output_dir / "internal" / client
+
+
+def write_client_outputs(
+    output_dir: Path,
+    client: str,
+    files: dict[str, bytes],
+    file_meta: dict[str, dict[str, Any]],
+    manifest: dict[str, Any],
+    manifest_raw: bytes,
+    unsupported: list[dict[str, Any]],
+    accounting: dict[str, int],
+    tool_info: dict[str, Any] | None = None,
+    license_files: dict[str, bytes] | None = None,
+    extra_files: dict[str, bytes] | None = None,
+) -> Path:
+    """Atomically write one client's internal product tree.
+
+    Always emits INTERNAL_ONLY.txt, snapshot-manifest.json (copy),
+    product-manifest.json, unsupported-report.json (even when empty),
+    ATTRIBUTION.md and attribution.json. Failure leaves the previous
+    tree untouched. Registered-country products must never carry
+    geoip naming.
+    """
+    target = resolve_client_output_dir(output_dir, client)
+    for name in files:
+        lowered = name.lower()
+        if "geoip" in lowered:
+            raise ValueError(
+                f"geoip naming is forbidden for registration-country "
+                f"products: {name}")
+    attribution_md, attribution_json = attribution_documents(manifest)
+    build_id = manifest["build_id"]
+    sources = sorted(manifest["sources"], key=lambda s: s["source_id"])
+    internal_only = "\n".join([
+        "INTERNAL ONLY - NOT FOR PUBLIC DISTRIBUTION",
+        "public_export=false",
+        "publication_target=internal",
+        f"client={client}",
+        f"build_id={build_id}",
+        f"snapshot_generated_at={manifest['generated_at']}",
+        "sources:",
+        *[f"  - {s['source_id']} license={s['license']} "
+          f"license_status={s['license_status']} "
+          f"upstream_commit={s['upstream_commit']}" for s in sources],
+        "Registered-country CIDR sets (rir-country/, "
+        "network-registration-country/) are registration semantics, "
+        "not IP geolocation.",
+        "",
+    ])
+    file_entries = []
+    for name in sorted(files):
+        content = files[name]
+        entry = {
+            "path": name,
+            "size_bytes": len(content),
+            "sha256": hashlib.sha256(content).hexdigest(),
+        }
+        entry.update(file_meta.get(name, {}))
+        file_entries.append(entry)
+    product_manifest = {
+        "schema_version": "1.0.0",
+        "kind": f"internal-{client}-output",
+        "client": client,
+        "public_export": False,
+        "publication_target": "internal",
+        "build_id": build_id,
+        "snapshot_generated_at": manifest["generated_at"],
+        "snapshot_manifest_sha256": hashlib.sha256(manifest_raw).hexdigest(),
+        "capability_matrix": CAPABILITY_MATRIX.get(
+            "mihomo-classical" if client == "mihomo" else client, {}),
+        "accounting": accounting,
+        "unsupported_summary": {
+            "entry_count": len(unsupported),
+            "unsupported_records": sum(
+                e["record_count"] for e in unsupported
+                if e["capability_status"] == "unsupported-report"
+                and e["namespace"] is not None
+                and not e.get("derived_scope")),
+            "derived_lossy_records": sum(
+                e["record_count"] for e in unsupported
+                if e["capability_status"] == "derived-lossy"),
+        },
+        "tool": tool_info or {},
+        "file_count": len(file_entries),
+        "total_values": sum(int(e.get("value_count", 0)) for e in file_entries),
+        "files": file_entries,
+    }
+    unsupported_doc = {
+        "schema_version": "1.0.0",
+        "kind": "unsupported-report",
+        "client": client,
+        "build_id": build_id,
+        "public_export": False,
+        "accounting": accounting,
+        "entries": unsupported,
+    }
+    all_files: dict[str, bytes] = dict(files)
+    all_files.update(extra_files or {})
+    all_files["INTERNAL_ONLY.txt"] = internal_only.encode("utf-8")
+    all_files["snapshot-manifest.json"] = manifest_raw
+    all_files["product-manifest.json"] = (
+        json.dumps(product_manifest, ensure_ascii=False, indent=2,
+                   sort_keys=True) + "\n").encode("utf-8")
+    all_files["unsupported-report.json"] = (
+        json.dumps(unsupported_doc, ensure_ascii=False, indent=2,
+                   sort_keys=True) + "\n").encode("utf-8")
+    all_files["ATTRIBUTION.md"] = attribution_md.encode("utf-8")
+    all_files["attribution.json"] = (
+        json.dumps(attribution_json, ensure_ascii=False, indent=2,
+                   sort_keys=True) + "\n").encode("utf-8")
+    for name, content in sorted((license_files or {}).items()):
+        all_files[f"licenses/{name}"] = content
+
+    target.parent.mkdir(parents=True, exist_ok=True)
+    staging = target.parent / f".{client}-staging-{os.getpid()}"
+    backup = target.parent / f".{client}-previous-{os.getpid()}"
+    for stale in (staging, backup):
+        if stale.exists():
+            shutil.rmtree(stale)
+    try:
+        for name, content in sorted(all_files.items()):
+            destination = staging / name
+            destination.parent.mkdir(parents=True, exist_ok=True)
+            destination.write_bytes(content)
+        if target.exists():
+            os.replace(target, backup)
+        try:
+            os.replace(staging, target)
+        except Exception:
+            if backup.exists() and not target.exists():
+                os.replace(backup, target)
+            raise
+        if backup.exists():
+            shutil.rmtree(backup)
+    finally:
+        if staging.exists():
+            shutil.rmtree(staging)
+    return target
