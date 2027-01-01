@@ -599,3 +599,25 @@
 1. 周更 publish-dist 自动带上计数/README 修复；如用户希望立即生效，可单独 dispatch 新 tag 重发（规则文件哈希不变，仅 catalog/README/RULESETS/manifest 变化）。
 2. Egern 真机系统矩阵（*_set 各字段、asn_set AS 前缀、ip-cidr 无 no_resolve 的默认行为、regex 引擎）仍待做，完成前保持 research。
 3. cn/!cn 属性过滤与否如需偏离上游语义，另行决策。
+
+## 2027-01-02：CN 条数对账 + 全量逐条核对 + 元数据计数修复与重分发
+
+### 推进详情
+- 用户质疑 CN 域名/IP 只有几千条，要求逐层对账找丢失点，并追加要求全部客户端逐条规则与上游对账、不一致清单入报告、修复后重新分发并 Raw 回验。完整报告见 `docs/CN_COUNT_RECONCILIATION_20270102.md`（公开只摘要/计数，逐条明细内部保存）。
+- CN 域名：v2fly 固定 commit a54b3198，geolocation-cn 原始 2,476 行/直接规则 1,802/include 160，展开贡献 9,348，去重 8,856（domain 69 + domain_suffix 8,784 + domain_regex 3）；cn 展开 9,396 去重 8,887（多 tld-cn 31 条新后缀）。canonical 与上游展开去重集差集 0；dist mihomo classical/sing-box/egern/v2ray/xray 逐值相等，mihomo domain 派生与 surge/loon 少 3 条 regex（unsupported-report 登记）。属性变体文件为基础集子集。
+- CN IP：ipverse country-ip-blocks 固定 commit 69be18f7 aggregated，CN IPv4 5,516 + IPv6 2,034 = 7,550，JSON/txt 逐条相等，进一步 collapse 为 0；canonical 与各客户端 dist 逐值相等。IPv4 覆盖 342,984,960 地址，条数少因前缀大（/10 等大块），非丢失。
+- 量级口径：meta-rules-dat/Loyalsoldier 的 cn 约 10.8 万条系合并 felixonmars dnsmasq-china-list（107,611 唯一域名，WTFPL，已在 Source 归档、未纳入 MIT/CC0 首批分发）；同口径 meta geolocation-cn 8,780 为本项目 8,853 的真子集（其后缀包含剪枝少 73）。meta geoip cn 5,407 条（地理位置口径）少于本项目 rir-country 7,550（RIR 注册口径，覆盖更宽），不冒充 geoip。是否新增 china-list 类别待用户决策，不擅自改语义。
+- 全量逐条对账（独立复算，不 import 渲染器）：geosite 1,572 类别 + 502 属性变体、rir 238 国、asn 126,882；上游展开 vs canonical 全部相等（125,286 贡献 → 122,085 canonical）；每客户端每类别 rendered + unsupported = canonical（mihomo classical/egern 511,125、sing-box 384,243+126,882、surge/loon 510,700+425、v2ray/xray dat 各 122,085、mihomo domain 派生 133,067+425、ipcidr 250,751），逐值差集 0、无重复；.mrs/.srs 4,616 文件计数与同源文本逐一相等。已发布 dist manifest 每文件 values 与本地构建逐一相等，结论适用于 tag rules-20270102。
+- 不一致清单（均为元数据，规则本体零不一致）：① catalog egern client_rule_counts 取 max 非求和，579 条目偏低（修复已在 PR #21 合并，待重分发生效）；② unsupported-report domain_regex 按 canonical 记录计 52 类别/378 条，逐文件口径应为 68 类别/425 条，逐类别无法勾稽；③ 11 条 canonical 记录在基础文件折叠为同值条目（两种属性集），变体与 dat 保留，无语义丢失，如实记录。
+- 修复：`tools/build_dist.py` 新增 `regex_unsupported_entries`，按分发文件逐类别派生 surge/loon/mihomo-derived 的 regex unsupported 条目（68/425），报告 note 写明逐类别勾稽口径与 derived_scope 语义；surge/loon README regex 条数同步 425。新增 3 项回归测试。tag 允许同日修订 `rules-YYYYMMDD-rN`（build_dist 与 publish-dist workflow 同步），旧 tag 不覆盖。
+
+### 当前进度 / 是否成功
+- 对账完成，结论无真丢失；修复随本 PR 提交，合并后以 tag rules-20270102-r2 重分发并 Raw 回验，PR 号/CI run/合并 SHA/发布 run 待回填，不预先宣称成功。
+- 本地已用真实 dist manifest 模拟 records 验证新函数输出 68 类别/425 条（surge/loon/mihomo 一致）；仓库测试以 PR CI 为准。
+
+### 失败与修复
+- 对账脚本初版文件名映射未处理 !cn→not-cn 与 IP-CIDR 的 ,no-resolve 后缀，产生假阳性不一致，修正脚本后规则本体零不一致；非数据问题。
+
+### 后续安排
+1. 合并后 dispatch publish-dist tag=rules-20270102-r2，Raw 回验 catalog egern cn=8,887、surge unsupported 68/425、CN 规则文件计数不变。
+2. china-list 类别（dnsmasq-china-list 合并）与后缀剪枝待用户决策；真地理位置 geoip 维持新数据源立项条件。

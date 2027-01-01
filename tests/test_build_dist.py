@@ -201,6 +201,64 @@ class AggregateClientValuesTest(unittest.TestCase):
         self.assertEqual(vals, {})
 
 
+class RegexUnsupportedEntriesTest(unittest.TestCase):
+    """Per-category-file regex accounting (2027-01-02 CN audit).
+
+    The same 3 regex values are absent from both geosite/cn and
+    geosite/cn@cn files, so both categories must appear; counting
+    canonical records once (378) understated per-file drops (425).
+    """
+
+    def record(self, client, label, values, path):
+        return {"client": client, "type": "geosite", "label": label,
+                "values": values, "path": path}
+
+    def records(self):
+        recs = []
+        # cn: 69 domain + 8815 suffix + 3 regex (egern split sets);
+        # cn@cn variant: 23 + 53 + 3. Surge renders without regex.
+        for label, parts, surge in (
+                ("cn", (69, 8815, 3), 8884),
+                ("cn@cn", (23, 53, 3), 76),
+                ("google", (0, 10, 0), 10)):
+            for values in parts:
+                if values:
+                    recs.append(self.record(
+                        "egern", label, values,
+                        f"egern/geosite/domain-set/{label}.yaml"))
+            recs.append(self.record(
+                "surge", label, surge,
+                f"surge/geosite/rule-set/{label}.list"))
+            recs.append(self.record(
+                "mihomo", label, surge,
+                f"mihomo/geosite/domain/{label}.yaml"))
+        return recs
+
+    def test_base_and_variant_both_counted(self):
+        entries = build_dist.regex_unsupported_entries(
+            self.records(), "surge")
+        self.assertEqual(
+            [(e["namespace"], e["record_count"]) for e in entries],
+            [("geosite/cn", 3), ("geosite/cn-at-cn", 3)])
+
+    def test_mihomo_derived_scope(self):
+        entries = build_dist.regex_unsupported_entries(
+            self.records(), "mihomo")
+        self.assertEqual(len(entries), 2)
+        self.assertTrue(all(
+            e["capability_status"] == "derived-lossy"
+            and e["derived_scope"] == "mihomo-derived-mrs"
+            for e in entries))
+
+    def test_rendered_exceeding_canonical_fails_closed(self):
+        recs = self.records()
+        recs.append(self.record("surge", "google", 11,
+                                "surge/geosite/rule-set/google.list"))
+        # last surge record for google wins in rendered map
+        with self.assertRaises(ValueError):
+            build_dist.regex_unsupported_entries(recs, "surge")
+
+
 class CategoryTest(unittest.TestCase):
     def test_categories(self):
         self.assertEqual(build_dist.category("category-ads-all"),
