@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "livejournal.com",
+        "livejournal.net"
+      ]
+    }
+  ],
+  "version": 1
+}

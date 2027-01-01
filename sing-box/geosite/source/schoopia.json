@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "schoopia.com",
+        "tongxuepie.com"
+      ]
+    }
+  ],
+  "version": 1
+}

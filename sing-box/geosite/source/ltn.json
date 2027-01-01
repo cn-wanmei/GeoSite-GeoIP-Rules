@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "ltn.com.tw",
+        "yes123.com.tw"
+      ]
+    }
+  ],
+  "version": 1
+}

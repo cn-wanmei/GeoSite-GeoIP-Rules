@@ -1,0 +1,13 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270101-35797df122daaa64 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - DOMAIN-SUFFIX,ad.m.iqiyi.com
+  - DOMAIN-SUFFIX,afp.iqiyi.com
+  - DOMAIN-SUFFIX,c.uaa.iqiyi.com
+  - DOMAIN-SUFFIX,cloudpush.iqiyi.com
+  - DOMAIN-SUFFIX,cupid.iqiyi.com
+  - DOMAIN-SUFFIX,msg.video.qiyi.com
+  - DOMAIN-SUFFIX,msg2.video.qiyi.com
+  - DOMAIN-SUFFIX,policy.video.iqiyi.com

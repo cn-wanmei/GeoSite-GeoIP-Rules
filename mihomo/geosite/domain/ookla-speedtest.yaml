@@ -1,0 +1,25 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270101-35797df122daaa64 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "www.speedtest.net.cdn.cloudflare.net"
+  - "+.cdnst.net"
+  - "+.cellmaps.com"
+  - "+.ekahau.cloud"
+  - "+.ekahau.com"
+  - "+.ookla-speedtest-central.hgconair.hgc.com.hk"
+  - "+.ookla.com"
+  - "+.ooklaserver.net"
+  - "+.pingtest.net"
+  - "+.speedtest.app"
+  - "+.speedtest.cc"
+  - "+.speedtest.co"
+  - "+.speedtest.ee"
+  - "+.speedtest.in"
+  - "+.speedtest.me"
+  - "+.speedtest.net"
+  - "+.speedtest.ng"
+  - "+.speedtest.tv"
+  - "+.speedtestcustom.com"
+  - "+.webtest.net"

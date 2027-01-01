@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "gandi.net"
+      ]
+    }
+  ],
+  "version": 1
+}

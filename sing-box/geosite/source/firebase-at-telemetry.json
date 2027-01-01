@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain": [
+        "firebaselogging-pa.googleapis.com",
+        "firebaselogging.googleapis.com"
+      ]
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "ziroom.com",
+        "ziroomapartment.com"
+      ]
+    }
+  ],
+  "version": 1
+}

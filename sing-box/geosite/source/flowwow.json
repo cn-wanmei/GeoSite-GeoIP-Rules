@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "flowwow-images.com",
+        "flowwow.com"
+      ]
+    }
+  ],
+  "version": 1
+}

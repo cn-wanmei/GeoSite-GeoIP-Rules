@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "codeberg.org",
+        "codeberg.page"
+      ]
+    }
+  ],
+  "version": 1
+}

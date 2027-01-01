@@ -1,0 +1,11 @@
+domain_set:
+  - "a.ppy.sh"
+  - "assets.ppy.sh"
+  - "c.ppy.sh"
+  - "csis-prod.s3.amazonaws.com"
+  - "lazer.ppy.sh"
+  - "m1.ppy.sh"
+  - "notify.ppy.sh"
+  - "osu.ppy.sh"
+  - "sentry.ppy.sh"
+  - "spectator.ppy.sh"

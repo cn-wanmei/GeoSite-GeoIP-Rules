@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "roborock.cn",
+        "rockrobo.cn"
+      ]
+    }
+  ],
+  "version": 1
+}

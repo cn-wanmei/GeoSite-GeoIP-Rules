@@ -1,0 +1,17 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270101-35797df122daaa64 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - DOMAIN-SUFFIX,cash.app
+  - DOMAIN-SUFFIX,cashbycashapp.com
+  - DOMAIN-SUFFIX,gosq.co
+  - DOMAIN-SUFFIX,gosq.com
+  - DOMAIN-SUFFIX,issquaredown.com
+  - DOMAIN-SUFFIX,issquareup.com
+  - DOMAIN-SUFFIX,mkt.com
+  - DOMAIN-SUFFIX,sellercommunity.com
+  - DOMAIN-SUFFIX,squarecapital.com
+  - DOMAIN-SUFFIX,squarecdn.com
+  - DOMAIN-SUFFIX,squarecloudservices.com
+  - DOMAIN-SUFFIX,squareup.com

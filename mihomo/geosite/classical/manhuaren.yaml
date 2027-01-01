@@ -1,0 +1,15 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270101-35797df122daaa64 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - DOMAIN-SUFFIX,1kkk.com
+  - DOMAIN-SUFFIX,cdndm5.com
+  - DOMAIN-SUFFIX,dm5.cn
+  - DOMAIN-SUFFIX,dm5.com
+  - DOMAIN-SUFFIX,dm9.com
+  - DOMAIN-SUFFIX,gmanhua.com
+  - DOMAIN-SUFFIX,hkmanga.com
+  - DOMAIN-SUFFIX,manben.com
+  - DOMAIN-SUFFIX,manbenapi.com
+  - DOMAIN-SUFFIX,manhuaren.com

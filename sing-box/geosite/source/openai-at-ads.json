@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain": [
+        "openai.qualtrics.com"
+      ]
+    }
+  ],
+  "version": 1
+}

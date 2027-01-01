@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "accuweather.com",
+        "awxcdn.com"
+      ]
+    }
+  ],
+  "version": 1
+}

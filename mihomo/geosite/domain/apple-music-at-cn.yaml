@@ -1,0 +1,13 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270101-35797df122daaa64 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "amp-api-edge.media.apple.com"
+  - "amp-api-edge.music.apple.com"
+  - "amp-api.music.apple.com"
+  - "js-cdn.music.apple.com"
+  - "music.apple.com"
+  - "musicstatus.music.apple.com"
+  - "play.music.apple.com"
+  - "speedysub.music.apple.com"

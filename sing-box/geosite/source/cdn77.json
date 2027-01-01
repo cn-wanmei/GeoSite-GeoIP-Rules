@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "cdn77.com",
+        "cdn77.org"
+      ]
+    }
+  ],
+  "version": 1
+}

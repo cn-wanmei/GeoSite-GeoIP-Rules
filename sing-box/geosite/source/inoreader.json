@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "inoreader.com"
+      ]
+    }
+  ],
+  "version": 1
+}

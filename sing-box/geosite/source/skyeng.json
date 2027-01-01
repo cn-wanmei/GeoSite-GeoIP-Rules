@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "sky.pro",
+        "skyeng.ru"
+      ]
+    }
+  ],
+  "version": 1
+}

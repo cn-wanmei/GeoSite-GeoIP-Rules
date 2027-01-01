@@ -1,0 +1,11 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270101-35797df122daaa64 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.sci-hub.ee"
+  - "+.sci-hub.it.nf"
+  - "+.sci-hub.mksa.top"
+  - "+.sci-hub.se"
+  - "+.sci-hub.st"
+  - "+.sci.hubg.org"

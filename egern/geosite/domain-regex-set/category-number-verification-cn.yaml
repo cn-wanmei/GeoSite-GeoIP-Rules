@@ -1,0 +1,2 @@
+domain_regex_set:
+  - "^nis.+\\.10010\\.com$"

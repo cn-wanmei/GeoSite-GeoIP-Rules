@@ -1,0 +1,12 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "uber-assets.com",
+        "uber.com",
+        "ubereats.com"
+      ]
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "cdncl.net",
+        "cowlevel.net"
+      ]
+    }
+  ],
+  "version": 1
+}

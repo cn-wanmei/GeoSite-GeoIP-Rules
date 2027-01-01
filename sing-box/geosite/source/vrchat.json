@@ -1,0 +1,12 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "vrchat.cloud",
+        "vrchat.com",
+        "vrchat.net"
+      ]
+    }
+  ],
+  "version": 1
+}

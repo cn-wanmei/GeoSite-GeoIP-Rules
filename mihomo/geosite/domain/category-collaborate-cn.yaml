@@ -1,0 +1,31 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270101-35797df122daaa64 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.asklink.com"
+  - "+.easytier.cn"
+  - "+.feihengip.com"
+  - "+.ganjiangvpn.com"
+  - "+.glxcc.net"
+  - "+.nlark.com"
+  - "+.oray.com"
+  - "+.oray.net"
+  - "+.orayer.com"
+  - "+.orayimg.com"
+  - "+.privateapi.xyz"
+  - "+.shimo.im"
+  - "+.shimonote.com"
+  - "+.smgv.cn"
+  - "+.sunlogin.net"
+  - "+.todesk.cn"
+  - "+.todesk.com"
+  - "+.tower.im"
+  - "+.tritoninfo.net"
+  - "+.woodo.cn"
+  - "+.worktile.com"
+  - "+.xedge.cc"
+  - "+.xiumi.us"
+  - "+.xiumius.com"
+  - "+.xn0.cc"
+  - "+.yuque.com"

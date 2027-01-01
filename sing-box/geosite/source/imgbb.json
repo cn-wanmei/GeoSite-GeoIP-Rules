@@ -1,0 +1,12 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "ibb.co",
+        "imgbb.com",
+        "simgbb.com"
+      ]
+    }
+  ],
+  "version": 1
+}

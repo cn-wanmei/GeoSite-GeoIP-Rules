@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "softether-download.com",
+        "softether.org"
+      ]
+    }
+  ],
+  "version": 1
+}

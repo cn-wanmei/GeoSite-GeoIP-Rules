@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "spiceworks.com",
+        "spiceworksstatic.com"
+      ]
+    }
+  ],
+  "version": 1
+}

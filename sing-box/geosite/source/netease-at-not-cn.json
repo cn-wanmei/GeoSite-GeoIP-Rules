@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "easebar.com"
+      ]
+    }
+  ],
+  "version": 1
+}

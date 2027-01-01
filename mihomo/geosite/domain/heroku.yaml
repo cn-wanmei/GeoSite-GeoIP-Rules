@@ -1,0 +1,17 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270101-35797df122daaa64 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.codei.sh"
+  - "+.codeish.co"
+  - "+.codeish.io"
+  - "+.heroku-app.com"
+  - "+.heroku-charge.com"
+  - "+.heroku.co"
+  - "+.heroku.com"
+  - "+.heroku.me"
+  - "+.herokuapp.com"
+  - "+.herokucdn.com"
+  - "+.herokucharge.com"
+  - "+.herokussl.com"

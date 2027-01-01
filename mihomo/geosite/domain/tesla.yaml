@@ -1,0 +1,16 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270101-35797df122daaa64 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.solarcity.com"
+  - "+.tesla.cn"
+  - "+.tesla.com"
+  - "+.tesla.com.cn"
+  - "+.tesla.services"
+  - "+.teslaenergy.services"
+  - "+.teslamotors.cn"
+  - "+.teslamotors.com"
+  - "+.teslamotors.com.cn"
+  - "+.teslazta.net"
+  - "+.ts.la"

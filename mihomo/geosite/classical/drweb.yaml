@@ -1,0 +1,17 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270101-35797df122daaa64 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - DOMAIN-SUFFIX,drweb-av.de
+  - DOMAIN-SUFFIX,drweb-av.es
+  - DOMAIN-SUFFIX,drweb-av.it
+  - DOMAIN-SUFFIX,drweb-av.pl
+  - DOMAIN-SUFFIX,drweb.by
+  - DOMAIN-SUFFIX,drweb.cn
+  - DOMAIN-SUFFIX,drweb.co.jp
+  - DOMAIN-SUFFIX,drweb.com
+  - DOMAIN-SUFFIX,drweb.fr
+  - DOMAIN-SUFFIX,drweb.kz
+  - DOMAIN-SUFFIX,drweb.ru
+  - DOMAIN-SUFFIX,drweb.uz

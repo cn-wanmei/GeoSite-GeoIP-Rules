@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "jindidata.com",
+        "tianyancha.com"
+      ]
+    }
+  ],
+  "version": 1
+}

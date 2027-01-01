@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "steamunlocked.net"
+      ]
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,22 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270101-35797df122daaa64 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.securecloudtransformation.com"
+  - "+.securitypreview.com"
+  - "+.threatlabz.com"
+  - "+.zdxbeta.net"
+  - "+.zdxcloud.net"
+  - "+.zpagov.net"
+  - "+.zpath.com"
+  - "+.zscaler.com"
+  - "+.zscaler.jp"
+  - "+.zscaler.net"
+  - "+.zscalerbeta.net"
+  - "+.zscalergov.net"
+  - "+.zscalerone.net"
+  - "+.zscalershift.com"
+  - "+.zscalerthree.net"
+  - "+.zscalertwo.net"
+  - "+.zscloud.net"

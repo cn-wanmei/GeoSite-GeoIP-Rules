@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "fffdm.com",
+        "fzdm.com"
+      ]
+    }
+  ],
+  "version": 1
+}

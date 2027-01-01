@@ -1,0 +1,12 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "guanggaotongapp.cn",
+        "jutongbao.online",
+        "jutongbao.top"
+      ]
+    }
+  ],
+  "version": 1
+}

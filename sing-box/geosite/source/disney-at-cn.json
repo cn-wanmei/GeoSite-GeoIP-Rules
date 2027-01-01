@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "shanghaidisneyresort.com"
+      ]
+    }
+  ],
+  "version": 1
+}

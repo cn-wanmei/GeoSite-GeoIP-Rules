@@ -1,0 +1,14 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "feidee.cn",
+        "feidee.com",
+        "feidee.net",
+        "ssjlicai.com",
+        "sui.com"
+      ]
+    }
+  ],
+  "version": 1
+}

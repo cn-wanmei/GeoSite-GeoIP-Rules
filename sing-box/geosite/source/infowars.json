@@ -1,0 +1,12 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "banned.video",
+        "infowars.com",
+        "infowarsmedia.com"
+      ]
+    }
+  ],
+  "version": 1
+}
