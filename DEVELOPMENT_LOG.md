@@ -621,3 +621,11 @@
 ### 后续安排
 1. 合并后 dispatch publish-dist tag=rules-20270102-r2，Raw 回验 catalog egern cn=8,887、surge unsupported 68/425、CN 规则文件计数不变。
 2. china-list 类别（dnsmasq-china-list 合并）与后缀剪枝待用户决策；真地理位置 geoip 维持新数据源立项条件。
+
+## 2027-01-02：三上游 pin 升级后九客户端内部产物重生成（Rules 阶段）
+
+- 上游新真值：Database active 2,005、pending 30（候选 2,035），内部合并 snapshot 185,655 条（build_id `20270101-ad617660e628d81f`，public_export=false、sing license_status=review）；内部生产 snapshot build_id `20270101-ee51cd50a5cb7881`（v2fly canonical 122,094 + ipverse normalized 1,698,102）。
+- 按新 base snapshot 重生成九客户端内部产物（Mihomo v1.19.36 / sing-box v1.14.13 钉版工具，格式口径不变，未凭旧经验改格式）：mihomo 7,684 文件/3,703,521 values、sing-box 5,130/2,157,014、egern 3,433/1,303,169、surge 4,633/1,435,820、shadowrocket 2,565/1,078,082、quantumult-x 2,567/1,302,744、loon 2,567/1,302,744、v2ray 2,567/1,200,601、xray 2,567/1,200,601。
+- 独立对账 `reconcile_internal_products.py` 全过（exit 0）；双跑确定性 diff 为空；merged/review snapshot 负例拒绝验证通过（exit 2，snapshot_kind 不在 allowlist）。
+- 跨仓勾稽审计 43/43 pass（Database reports/cross-repo-reconciliation/），公开候选反向扫描 merged/mihomo/sing-box 均 reject（未授权公开导出）。
+- README/CLIENT_COMPATIBILITY/DISTRIBUTION 上游计数与 docs governance 测试同步更新。真机抽查仍未做，iOS/Egern 保持 research，不标 tested/native；public_export 关闭不变。

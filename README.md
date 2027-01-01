@@ -56,7 +56,7 @@ Raw 基础地址：`https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Ru
 - [x] P0：上游数据授权与输入契约已核实并以 manifest/能力矩阵门禁固化（review 数据隔离、公开导出关闭）。
 - [x] P1：各客户端官方格式与版本要求已逐客户端检阅最新官方文档（阶段 3/4 与 iOS 深化记录）。
 - [x] 建立 Attribution manifest Schema、sidecar generator 和合成 CI 测试（Run 52959293437 success，7/7 tests）。
-- [x] Database 已完成 GeoSite 全量解析与 mapping 治理：候选 2,032 项中 active 1,987、pending 45，内部合并 snapshot 190,553 条（public_export=false）；Rules 不接收未批准公开数据，合并 snapshot 对公开/客户端产物保持负例拒绝（见文末当前状态）。
+- [x] Database 已完成 GeoSite 全量解析与 mapping 治理：候选 2,035 项中 active 2,005、pending 30，内部合并 snapshot 185,655 条（public_export=false）；Rules 不接收未批准公开数据，合并 snapshot 对公开/客户端产物保持负例拒绝（见文末当前状态）。
 - [x] P2（Egern 部分）：internal 适配器已开发并全量对账；公开署名注入待公开阶段。
 - [~] P3：已接入 Database 真实 snapshot（internal）；自动构建 CI 与 Raw 目录分发未开启（公开导出须用户批准）。
 
@@ -92,7 +92,7 @@ Raw 基础地址：`https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Ru
 
 ## 当前状态（2027-01-02，单一事实源）
 
-- **上游实测**：Database mapping active **1,987**、pending **45**，内部合并 snapshot **190,553** 条（public_export=false、sing license_status=review）。本仓库客户端产物仍只消费 approved 基础 snapshot（v2fly+ipverse）；合并 snapshot 未获公开/客户端放行，门禁负例拒绝不变。
+- **上游实测**：Database mapping active **2,005**、pending **30**，内部合并 snapshot **185,655** 条（public_export=false、sing license_status=review）。本仓库客户端产物仍只消费 approved 基础 snapshot（v2fly+ipverse）；合并 snapshot 未获公开/客户端放行，门禁负例拒绝不变。
 - **适配进度**：阶段 3（Mihomo v1.19.36、sing-box v1.14.13、Egern）与阶段 4（Surge、Shadowrocket、Quantumult X、Loon、V2Ray、Xray）内部适配已完成，九客户端全量独立复算对账与确定性双跑通过；iOS 深化（Surge DOMAIN-SET 派生等）已落地。iOS 四客户端与 Egern 未真机抽查，保持 research，不标 tested/native。
 - **许可证**：根目录 `LICENSE` 为 MIT（Copyright cn-wanmei），仅覆盖本仓库自有代码与文档，不重新许可由上游数据生成的规则数据；review/restricted 数据不因该文件获得额外权利。
 - **分发**：用户已于 2027-01-02 批准 layout v2 + 5 修正并开启全量分发（MIT/CC0 首批）：`dist` 分支 Raw + tag `rules-YYYYMMDD` + Release 大文件，通道为 `.github/workflows/publish-dist.yml`（dispatch + 周更），门禁失败不发布。Shadowrocket/Quantumult X、network-registration-country、asn-origin、Surge DOMAIN-SET 不分发；sing review 与 pending 明细不进分发树。iOS 四客户端与 Egern 真机抽查仍未做，保持 research，不标 tested/native。

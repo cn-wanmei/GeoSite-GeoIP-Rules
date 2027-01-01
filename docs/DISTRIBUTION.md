@@ -37,4 +37,4 @@ GitHub Raw 作为直接文件分发入口，不依赖 GitHub Pages 或第三方 
 当前生成器的 CI 输入是合成 fixture，不是正式 Database snapshot。生成 sidecar 不等于已在各客户端文件或 Web 页面完成署名。Egern 与其他客户端必须在适配器阶段分别注入并验证。
 ## 当前状态（2027-01-02）
 
-公开导出与 Raw 分发保持关闭，尚无任何正式产物或订阅地址，上文地址仅为模板。开启分发须用户单独批准，并先完成真机抽查、attribution 逐格式验证与许可证门禁；上游内部合并 snapshot（190,553 条，public_export=false）不构成发布许可。
+公开导出与 Raw 分发保持关闭，尚无任何正式产物或订阅地址，上文地址仅为模板。开启分发须用户单独批准，并先完成真机抽查、attribution 逐格式验证与许可证门禁；上游内部合并 snapshot（185,655 条，public_export=false）不构成发布许可。
