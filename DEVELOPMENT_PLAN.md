@@ -106,3 +106,12 @@
 - [x] 8 项 Egern 语义测试；Run 53119989265 success，Rules 全套 15/15 tests。
 - [ ] 接入 Database 已批准 canonical snapshot 与 GeoIP normalized records。
 - [ ] 在指定 Egern App 版本实测 rule_set YAML 文件；未完成前不标记 tested、不发布 Raw。
+
+## 2027-01-02：文档治理与当前状态（取代上方过期「当前」表述）
+
+上方各节为按日期追加的历史计划与当时状态，其中「未接入 snapshot、适配器未实现、approved=0」等表述已被后续推进取代；当前真值以 README「当前状态（2027-01-02，单一事实源）」为准，要点：
+
+- 上游 Database mapping active 1,987、pending 45，内部合并 snapshot 190,553 条（public_export=false、sing review）；本仓库产物只消费 approved 基础 snapshot。
+- 阶段 3（Mihomo/sing-box/Egern）与阶段 4（Surge/Shadowrocket/Quantumult X/Loon/V2Ray/Xray）内部适配已完成，九客户端全量对账；iOS 深化已落地，未真机保持 research。
+- 根目录 MIT LICENSE 已落地（仅自有代码/文档，规则数据遵循上游）；公开导出与 Raw 分发关闭，无订阅地址，开启须用户单独批准。
+- 本地 69 tests OK（2027-01-02 PR #9 合并时）。

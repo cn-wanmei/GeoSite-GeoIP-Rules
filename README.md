@@ -30,18 +30,18 @@ Egern 为正式支持目标。其规则语法、字段、文件格式和版本�
 - 不承诺 Raw 无限带宽或绝对可用性。
 - 构建成功并通过测试后才更新正式文件；失败保留最后有效产物。
 
-## 当前进度（2027-01-01）
+## 当前进度（历史里程碑，当前真值见文末「当前状态」）
 
 - [x] 仓库已创建并核验可写。
 - [x] 初始化项目说明、开发规划、客户端矩阵和分发规范。
-- [ ] P0：核实上游数据授权和输入契约。
-- [ ] P1：核实各客户端官方格式与版本要求。
+- [x] P0：上游数据授权与输入契约已核实并以 manifest/能力矩阵门禁固化（review 数据隔离、公开导出关闭）。
+- [x] P1：各客户端官方格式与版本要求已逐客户端检阅最新官方文档（阶段 3/4 与 iOS 深化记录）。
 - [x] 建立 Attribution manifest Schema、sidecar generator 和合成 CI 测试（Run 52959293437 success，7/7 tests）。
-- [x] Database 已完成 GeoSite 全量解析和首轮 canonical candidate；当前有 2,032 条待审 mapping candidates，尚无批准映射；mapping review queue 已通过全量 CI 验收（2,032 项待审、批准数 0），Database Actions 67 次（49 success / 18 historical failure），Rules 不接收未批准公开数据。
+- [x] Database 已完成 GeoSite 全量解析与 mapping 治理：候选 2,032 项中 active 1,987、pending 45，内部合并 snapshot 190,553 条（public_export=false）；Rules 不接收未批准公开数据，合并 snapshot 对公开/客户端产物保持负例拒绝（见文末当前状态）。
 - [x] P2（Egern 部分）：internal 适配器已开发并全量对账；公开署名注入待公开阶段。
 - [~] P3：已接入 Database 真实 snapshot（internal）；自动构建 CI 与 Raw 目录分发未开启（公开导出须用户批准）。
 
-当前已生成 internal Egern 客户端规则文件（本地、不公开）；尚未发布任何订阅地址。
+九客户端 internal 规则文件均已生成并全量对账（本地、不公开）；尚未发布任何订阅地址。
 
 ## Egern 状态（2027-01-01 阶段 1 收口）
 
@@ -52,7 +52,7 @@ Egern 为正式支持目标。其规则语法、字段、文件格式和版本�
 - [ ] Egern App 真机导入抽查尚未做；状态仍为 research，不得标记 implemented/tested。
 - [ ] 正式 Raw 分发与公开导出未开启，须用户批准；当前无公开订阅地址。
 
-本地测试 40 tests OK（阶段 1 PR-6 合并时 39，收口修复 auxiliary manifest 兼容 +1，见 DEVELOPMENT_LOG）。Rules PR #3（internal 模式+适配层）合并 `c4d7db6`，CI Run 53127518153 success。
+本地测试当时 40 tests OK（阶段 1 PR-6 合并时 39，收口修复 +1）；现 69 tests OK（2027-01-02 iOS 深化 PR #9 合并时）。Rules PR #3（internal 模式+适配层）合并 `c4d7db6`，CI Run 53127518153 success。
 
 ## 阶段 3 内部适配（2027-01-01）
 
@@ -70,3 +70,11 @@ Egern 为正式支持目标。其规则语法、字段、文件格式和版本�
 - [x] V2Ray/Xray routing JSON 片段 + geosite.dat 内部适配（钉版 v5.57.2/v26.12.31 配置测试真实解析；ASN unsupported-report；不生成 geoip 命名）。
 - [x] 全量内部产物独立复算对账与确定性双跑（九客户端）；详见 docs/STAGE4_INTERNAL_ADAPTERS.md。
 - [ ] asn-origin-prefix / geoip.dat 决策待用户（分析见 docs/ASN_GEOIP_DECISION.md，未开启）；真机抽查、公开 Raw 分发与公开导出未开启，须用户批准；当前无公开订阅地址。
+
+## 当前状态（2027-01-02，单一事实源）
+
+- **上游实测**：Database mapping active **1,987**、pending **45**，内部合并 snapshot **190,553** 条（public_export=false、sing license_status=review）。本仓库客户端产物仍只消费 approved 基础 snapshot（v2fly+ipverse）；合并 snapshot 未获公开/客户端放行，门禁负例拒绝不变。
+- **适配进度**：阶段 3（Mihomo v1.19.36、sing-box v1.14.13、Egern）与阶段 4（Surge、Shadowrocket、Quantumult X、Loon、V2Ray、Xray）内部适配已完成，九客户端全量独立复算对账与确定性双跑通过；iOS 深化（Surge DOMAIN-SET 派生等）已落地。iOS 四客户端与 Egern 未真机抽查，保持 research，不标 tested/native。
+- **许可证**：根目录 `LICENSE` 为 MIT（Copyright cn-wanmei），仅覆盖本仓库自有代码与文档，不重新许可由上游数据生成的规则数据；review/restricted 数据不因该文件获得额外权利。
+- **分发**：公开导出与 Raw 分发保持关闭，无公开订阅地址；开启须用户单独批准并先完成真机抽查。docs/DISTRIBUTION.md 中 Raw 地址仅为模板示意。
+- **测试**：本地 69 tests OK（2027-01-02 PR #9 合并时，CI Run 53166409188 success）。
