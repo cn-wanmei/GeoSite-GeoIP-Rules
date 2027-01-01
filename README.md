@@ -37,7 +37,7 @@ Egern 为正式支持目标。其规则语法、字段、文件格式和版本�
 - [ ] P0：核实上游数据授权和输入契约。
 - [ ] P1：核实各客户端官方格式与版本要求。
 - [x] 建立 Attribution manifest Schema、sidecar generator 和合成 CI 测试（Run 52959293437 success，7/7 tests）。
-- [x] Database 已完成 GeoSite 全量解析和首轮 canonical candidate；当前有 2,032 条待审 mapping candidates，尚无批准映射；mapping review queue 已通过全量 CI 验收（2,032 项待审、批准数 0），Rules 不接收未批准公开数据。
+- [x] Database 已完成 GeoSite 全量解析和首轮 canonical candidate；当前有 2,032 条待审 mapping candidates，尚无批准映射；mapping review queue 已通过全量 CI 验收（2,032 项待审、批准数 0），Database Actions 67 次（49 success / 18 historical failure），Rules 不接收未批准公开数据。
 - [ ] P2：开发独立适配器和客户端文件署名注入测试。
 - [ ] P3：接入 Database 真实输入、自动构建及 Raw 目录分发。
 

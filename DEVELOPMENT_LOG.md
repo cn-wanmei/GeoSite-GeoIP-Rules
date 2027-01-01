@@ -152,3 +152,9 @@
 - 2,032 条 mapping review queue：exact-set 1,401、partial-overlap 521、disjoint 110；全部 pending，approved=0。
 - Artifact 18380389283；Database 仍未交付正式可公开 snapshot。
 - Rules 仍无真实 Database ingestion、客户端适配器、Egern 语法验证或 GitHub Raw 正式产物；本仓库 attribution CI 仍仅为合成 sidecar 测试。
+
+
+## 2027-01-01 最终 Database CI 计数复核
+- Database Actions 最终 67 次：49 success / 18 historical failure / 0 in_progress。此前 65 次是中间快照，新增 53088664322 与 53088664433 两个 success run 后达到 67。
+- 最新 canonical build Run 53088664433 success，99/99 tests；2,032 条 mapping review queue 全量生成，approved=0。
+- Rules 当前仍无真实 Database snapshot ingestion、Egern 适配器、客户端格式测试或正式 GitHub Raw 产物。

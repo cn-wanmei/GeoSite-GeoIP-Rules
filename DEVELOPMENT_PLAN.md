@@ -82,3 +82,11 @@
 - [x] 2,032 条 mapping review queue 已生成：exact-set 1,401 / partial-overlap 521 / disjoint 110；approved=0。
 - [x] Artifact 18380389283；所有记录 public_export_allowed=false。
 - [ ] Rules 仍未接入正式 Database snapshot；Egern 和其他客户端适配器、语法测试、Raw 分发均未实现。
+
+
+## 2027-01-01 最终 Database CI 计数复核
+- [x] Database Actions 全部 67 次：49 success / 18 historical failure / 0 in_progress。
+- [x] Build canonical GeoSite candidate workflow 11 次（7 success / 4 failure）。
+- [x] Validate Database manifest workflow 33 次（26 success / 7 failure）。
+- [x] 最新 Build Run 53088664433 success，99/99 tests；mapping review queue 2,032 项完整验收。
+- [ ] Rules 仍未接入正式 Database snapshot；客户端适配器、Egern 语法测试、Raw 分发仍未实现。
