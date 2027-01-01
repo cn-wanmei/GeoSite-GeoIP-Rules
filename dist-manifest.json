@@ -1,6 +1,6 @@
 {
   "branch": "dist",
-  "dist_commit": null,
+  "dist_commit": "e9ee4b77710c2e14ebf3ab7204c91d5c3b03c7c9",
   "expected_from_local_gated_build": {
     "build_id": "20270101-4e4359531611fc91",
     "clients": {
@@ -37,8 +37,8 @@
     "note": "Local gated build counts (2027-01-01 snapshot). The CI publish rebuilds the snapshot, so build_id/date and header bytes differ; rule-file counts and values must match. Actual dist commit, file count and manifest sha256 are filled in after the first publish.",
     "total_bytes": 98216118
   },
-  "file_count": null,
-  "manifest_sha256": null,
+  "file_count": 19140,
+  "manifest_sha256": "527cc395558c95c86ccf0f475f18904bef633c1d541fd51ff45c8e88ff0b31a0",
   "not_distributed": [
     "sing review data",
     "pending mapping detail",
@@ -58,8 +58,46 @@
   "raw_base": "https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist",
   "release_url": "https://github.com/cn-wanmei/GeoSite-GeoIP-Rules/releases/tag/rules-20270102",
   "schema_version": "1.0.0",
-  "status": "pending-first-publish",
+  "status": "published",
   "tag": "rules-20270102",
-  "total_bytes": null,
-  "workflow": ".github/workflows/publish-dist.yml"
+  "total_bytes": 98216235,
+  "workflow": ".github/workflows/publish-dist.yml",
+  "build_id": "20270101-35797df122daaa64",
+  "updated": "2027-01-02",
+  "tag_object": "be29c99ee161348cf257c154c2d76c512b06b8f6",
+  "workflow_run": "https://github.com/cn-wanmei/GeoSite-GeoIP-Rules/actions/runs/53203401353",
+  "published_at": "2027-01-01T21:46:48Z",
+  "rules_commit": "faf6ed32bde270a94afb3490f35132d80b4da132",
+  "snapshot_manifest_sha256": "23b4a7104338a76dcf649b74e8381c0af7cdf453567f2313fe006ffb942615bb",
+  "clients": {
+    "mihomo": {
+      "rule_files": 6922,
+      "values": 1400846
+    },
+    "sing-box": {
+      "rule_files": 4624,
+      "values": 768486
+    },
+    "egern": {
+      "rule_files": 2936,
+      "values": 511125
+    },
+    "surge": {
+      "rule_files": 2313,
+      "values": 510700
+    },
+    "loon": {
+      "rule_files": 2313,
+      "values": 510700
+    },
+    "v2ray": {
+      "rule_files": 1,
+      "values": 122085
+    },
+    "xray": {
+      "rule_files": 1,
+      "values": 122085
+    }
+  },
+  "raw_verification": "verify_raw.py --ref rules-20270102 --sample 60: 60 ok, 0 failed"
 }
