@@ -711,3 +711,23 @@
 - Rules PR #29（分支 `muse/readme-faq-issue-templates-20270102`，head `c66e9c0c48eceb576dc8a5cc1f02fce88bbed8ca`，8 文件）已合并，合并提交 `3eff168176d09334751e1c5a09638aacfcfae23f`；PR CI Validate attribution outputs Run 53220162370 success，合并后 main push Run 53220287113 success。
 - Source PR #22 合并 `c6a95724ab27994e8bff6c38c5bbaff282459a35`、Database PR #29 合并 `f0971b3bc743f0fcf442e655a031f7097c5a77ac`（均无 CI check runs，文档/模板路径未触发 workflow，不宣称 CI 通过）；三仓 .github/ISSUE_TEMPLATE 四文件已在 main 核对存在。
 - dist/tag 不变：生成器更新下次周更分发生效，届时回验七客户端 README。
+
+## 2027-01-02：Shadowrocket/Quantumult X 证据核查 + Quantumult X 加入 dist + sing 许可证决策包
+
+### 推进详情
+- 任务 2 官方文档检阅（2027-01-02）：Quantumult X 1.9.1（App Store，Cross Utility Ltd），官方仓库 crossutility/Quantumult-X 的 `sample.conf`（v1.9.0 build 973）+ `filter.snippet` 证实小写 host/host-suffix/host-keyword/ip-cidr/ip6-cidr/ip-asn、行内 policy 必填、逗号后空格行形态、`[filter_remote]` 的 tag/force-policy/enabled 与 force-policy 覆盖文件内 policy、`;`/`#`/`//` 注释。Shadowrocket 2.2.94（App Store，Shadow Launch Technology Limited）无官方公开规则语法文档，检索到的 shadowrocket*「官方站」为第三方/仿冒风险 SEO 站点不作依据。证据全文见 `docs/SHADOWROCKET_QUANTUMULTX_EVIDENCE_20270102.md`。
+- Quantumult X 加入 dist：路径一次定版 `quantumultx/`（geosite/rir-country/asn，与 `loon/` 同构；`shadowrocket/` 同构预留，真机证实后启用）。`tools/build_dist.py` CLIENTS 增加 quantumult-x + DIST_DIR 映射、map_path 同构 loon、domain_regex 逐类别 unsupported 同 surge/loon 派生（68/425）、china-list 门禁纳入 quantumultx 计数与文件、catalog/README/RULESETS/unsupported-report 路径走 DIST_DIR、反向扫描移除 quantumult 标记但保留 shadowrocket 拒绝。渲染器 QX 行形态对齐官方样本空格（`host-suffix, value, proxy`，此前无空格形态官方未记载），独立复算解析同步 strip。publish-dist 改为渲染 8 客户端（含 --client quantumult-x，不渲染 shadowrocket）。
+- Shadowrocket 保持 research：内部产物继续生成对账，IP-ASN/domain_regex 不渲染登记 unsupported，不进 dist；真机样本包在用户文件区（两种行形态样本+引用片段+核对表），全部证实后才按预留路径加入。
+- 内部生成与逐条对账（snapshot 20270101-ee51cd50a5cb7881，本地早于 china-list）：shadowrocket 2,565 文件/1,078,082 值、quantumult-x 2,567/1,302,744、loon 对照 2,567/1,302,744；独立复算逐文件集合等式 QX=loon 全部相等（不一致 0）、SR=loon 对应文件相等（loon 独有恰 asn-registration/asn-origin-metadata 两文件）；dist 口径 QX 2,313 文件/510,723 值，含 china-list 后预期 2,314/618,368 与 loon r3 一致。
+- 任务 3 sing 许可证决策包 `docs/SING_LICENSE_DECISION_PACK_20270102.md`（只决策不放行）：SagerNet/sing-geosite GPL-3.0-or-later 覆盖生成器与 .srs 数据同仓同证，上游实质源自 v2fly MIT 但 SagerNet 产物不能按 MIT 再分发；增量量化：2,035 标签=1,572 基础（与 v2fly 一一对应、无独有基础类别）+463 属性变体（所谓独有约 460），sing-only 规则 16,085（87.6% 与已分发 v2fly 重叠）、sing-only 变体名 100/734 条、pending 30 标签 63,561 条中 sing-only 仅 7,323。选项 A 不放行（推荐）/B 全量 GPL 隔离分发/C 只用 v2fly MIT 派生补齐变体（推荐增量路径）/D 部分 GPL（不推荐）；待用户决策，不擅自放行，license_status=review 与 public_export_allowed=false 不变。
+
+### 当前进度 / 是否成功
+- 代码/文档/测试随本 PR 提交；合并后 dispatch publish-dist 新 tag（r4）重新分发并 Raw 回验 quantumultx/，PR 号/CI run/合并 SHA/tag 待回填，不预先宣称成功。真机抽查未做，QX 不标 tested，Shadowrocket 保持 research。
+
+### 失败与修复
+- 无构建失败。QX 无空格行形态与官方样本不一致已修正并加测试期望更新；china-list 合成测试客户端清单同步增加 quantumult-x。
+
+### 后续安排
+1. 合并后 dispatch 新 tag，Raw 回验 quantumultx geosite/rir-country/asn/china-list 计数与 loon 一致、catalog/manifest 含 quantumult-x、shadowrocket 不在分发树。
+2. 用户真机样本包核对（QX force-policy/注释头/大文件；Shadowrocket 行形态/IP-ASN 证实门槛）。
+3. sing 放行与否按决策包待用户拍板；批准前不改 allowlist。
