@@ -125,3 +125,45 @@ Shadowrocket（2.2.94）待核（证实门槛）：远程 RULE-SET 引用形态�
 `#` 注释头容忍；IP-CIDR/IP-CIDR6 + no-resolve；DOMAIN-KEYWORD；
 IP-ASN 是否存在（证伪则维持不渲染）；大文件上限。全部通过后
 才按 §3 预留路径加入 dist 并重新分发。
+
+## 6. 追加（2027-01-02 晚）：真机样本与 Shadowrocket 代码层全量加入
+
+§3/§5 的「保持 research、不进 dist」结论已被用户真机证据更新，
+本节为准（历史记录保留不改写）：
+
+- **Quantumult X 真机通过**：用户 2027-01-02 真机验证 QX 规则集
+  通过。全量真机矩阵（大文件、全部 matcher 命中）未做，仍不标
+  tested。
+- **Shadowrocket 真机格式样本**（用户提供，以此为准）：
+  `DOMAIN,xxx` / `DOMAIN-SUFFIX,xxx` / `DOMAIN-KEYWORD,xxx` /
+  `IP-ASN,20473,no-resolve` / `IP-CIDR,x.x.x.x/32,no-resolve`，
+  行内无 policy 后缀（policy 由 RULE-SET 引用行指定）。据此
+  IP-ASN 由 unsupported-report 改为渲染
+  `IP-ASN,<asn>,no-resolve`，asn 命名空间与 loon/quantumultx
+  同口径分发 `shadowrocket/asn/asn-registration.list`。
+- **IP-CIDR6 证据等级**：用户样本未直接含 IPv6 行，官方仍无公开
+  规则语法文档（§1 结论不变，shadowrocket*「官方站」仍为
+  第三方/仿冒风险，不作依据）。`IP-CIDR6,<cidr>,no-resolve`
+  为公开社区 Shadowrocket 规则集的一致惯例形态（多个公开
+  GitHub 规则仓库的 .list 样本均以此形态写 IPv6 且 IP 行带
+  no-resolve、无 policy 列；亦有个别生成器把 IPv6 并入
+  IP-CIDR 类型，属少数派且与 Surge 同族形态不一致，不采）。
+  证据等级：社区惯例（中），低于真机样本（高）；渲染采用
+  IP-CIDR6，待用户真机抽查 IPv6 类别（如
+  `shadowrocket/rir-country/cn.list` 的 IPv6 行）后升级证据
+  等级。在此之前不标 tested。
+- **domain_regex**：样本与社区惯例均无 domain-regex 形态，
+  继续 unsupported-report 逐类别实际值清单（与
+  surge/loon/quantumultx 同口径，rendered + unsupported =
+  canonical 逐值对账），不静默删除。
+- **路径一次定版**：`shadowrocket/geosite/<stem>.list`、
+  `shadowrocket/rir-country/<cc>.list`、
+  `shadowrocket/geoip-country/<cc>.list`、
+  `shadowrocket/geoip-service/<svc>.list`、
+  `shadowrocket/asn/asn-registration.list`，与 loon/quantumultx
+  同构；catalog/manifest/能力矩阵/README 生成器/RULESETS
+  全量表/逐条对账门禁（含行形态严格校验与变异拦截）同步纳入。
+- **分发时点**：本次仅代码层加入，不单独发布 dist；下次统一
+  分发时 shadowrocket/ 随 dist 进入。当前 tag
+  `rules-20270102-r7` 的 dist 树不含 shadowrocket/，
+  `dist-manifest.json` 仍如实记录 r7。
