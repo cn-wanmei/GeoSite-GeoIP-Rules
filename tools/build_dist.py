@@ -17,8 +17,12 @@ category added the same day, stage C):
   internal (it is an internal artifact); distribution scope is
   asserted here, source by source, fail-closed.
 - Distributed clients: mihomo, sing-box, egern, surge, loon, v2ray,
-  xray. Shadowrocket / Quantumult X are not distributed (unverified
-  formats stay internal until official-docs + real-device evidence).
+  xray, quantumult-x (dist dir quantumultx/, layout isomorphic to
+  loon/; official sample verified 2027-01-02, real-device check
+  pending, not labelled tested). Shadowrocket is not distributed:
+  no official public rule-syntax documentation exists (rechecked
+  2027-01-02), so it stays research/internal until real-device
+  evidence; see docs/SHADOWROCKET_QUANTUMULTX_EVIDENCE_20270102.md.
 - network-registration-country and asn-origin-* namespaces are never
   distributed; rir-country keeps RIR *registration* semantics and is
   never presented as IP geolocation. No geoip.dat is generated.
@@ -49,7 +53,13 @@ import re
 import shutil
 import sys
 
-CLIENTS = ["mihomo", "sing-box", "egern", "surge", "loon", "v2ray", "xray"]
+CLIENTS = ["mihomo", "sing-box", "egern", "surge", "loon",
+           "quantumult-x", "v2ray", "xray"]
+# Dist directory per client (path layout fixed 2027-01-02):
+# quantumult-x ships under quantumultx/, isomorphic to loon/;
+# shadowrocket/ is reserved the same way if/when it is verified.
+DIST_DIR = {client: client for client in CLIENTS}
+DIST_DIR["quantumult-x"] = "quantumultx"
 RAW = "https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist"
 # Optional third-party mirror of the same public files; branch
 # references are cached up to ~12h, tag references are fixed.
@@ -192,26 +202,31 @@ def map_path(client: str, entry: dict):
                 layer = m.group(1).replace("_", "-")
                 return ("rir-country", cc,
                         f"egern/rir-country/{layer}/{cc}.yaml")
-    if client in ("surge", "loon"):
+    if client in ("surge", "loon", "quantumult-x"):
         if fmt != f"{client}-list-research":
             return None
+        if client == "surge":
+            base = "surge"
+            geosite_dir, rir_dir, asn_dst = (
+                "surge/geosite/rule-set", "surge/rir-country/rule-set",
+                "surge/asn/rule-set/asn-registration.list")
+        else:
+            # loon/ and quantumultx/ share one layout (fixed
+            # 2027-01-02): <dir>/geosite/<stem>.list,
+            # <dir>/rir-country/<cc>.list, <dir>/asn/*.list.
+            base = DIST_DIR[client]
+            geosite_dir = f"{base}/geosite"
+            rir_dir = f"{base}/rir-country"
+            asn_dst = f"{base}/asn/asn-registration.list"
         if top == "asn-registration":
-            dst = ("surge/asn/rule-set/asn-registration.list"
-                   if client == "surge"
-                   else "loon/asn/asn-registration.list")
-            return ("asn", "asn-registration", dst)
+            return ("asn", "asn-registration", asn_dst)
         if top == "geosite":
             label = ns.split("/", 1)[1]
-            dst = (f"surge/geosite/rule-set/{stem(label)}.list"
-                   if client == "surge"
-                   else f"loon/geosite/{stem(label)}.list")
-            return ("geosite", label, dst)
+            return ("geosite", label,
+                    f"{geosite_dir}/{stem(label)}.list")
         if top == "rir-country":
             cc = ns.split("/", 1)[1].lower()
-            dst = (f"surge/rir-country/rule-set/{cc}.list"
-                   if client == "surge"
-                   else f"loon/rir-country/{cc}.list")
-            return ("rir-country", cc, dst)
+            return ("rir-country", cc, f"{rir_dir}/{cc}.list")
     if client in ("v2ray", "xray"):
         if path == "geosite.dat":
             return ("geosite-dat", None, f"{client}/geosite.dat")
@@ -323,7 +338,8 @@ def aggregate_client_values(records) -> dict:
 
 
 def regex_unsupported_entries(records, client: str) -> list:
-    """Per-category domain_regex drops for surge/loon/mihomo-derived.
+    """Per-category domain_regex drops for surge/loon/quantumult-x/
+    mihomo-derived.
 
     The internal renderer reports unsupported canonical *records*
     once, attributed to the attribute-variant namespace (378 regex
@@ -335,7 +351,8 @@ def regex_unsupported_entries(records, client: str) -> list:
     needs 68 entries / 425 drops.  Derive them from the dist
     records themselves: canonical category count is the egern
     split-set sum (disjoint matcher partitions), rendered is the
-    client's own file (surge/loon .list, mihomo domain .yaml).
+    client's own file (surge/loon/quantumultx .list, mihomo domain
+    .yaml).
     """
     canonical = {}
     rendered = {}
@@ -345,7 +362,8 @@ def regex_unsupported_entries(records, client: str) -> list:
         label = record["label"]
         if record["client"] == "egern":
             canonical[label] = canonical.get(label, 0) + record["values"]
-        if client in ("surge", "loon") and record["client"] == client:
+        if client in ("surge", "loon", "quantumult-x") \
+                and record["client"] == client:
             rendered[label] = record["values"]
         if client == "mihomo" and record["client"] == "mihomo" \
                 and record["path"].startswith("mihomo/geosite/domain/") \
@@ -477,7 +495,7 @@ def build(internal_dir: pathlib.Path, snapshot_manifest: pathlib.Path,
         report = json.loads((internal_dir / client
                              / "unsupported-report.json").read_text())
         entries = []
-        if client in ("surge", "loon", "mihomo"):
+        if client in ("surge", "loon", "quantumult-x", "mihomo"):
             regex_entries = regex_unsupported_entries(records, client)
             regex_unsupported[client] = sum(
                 e["record_count"] for e in regex_entries)
@@ -485,7 +503,7 @@ def build(internal_dir: pathlib.Path, snapshot_manifest: pathlib.Path,
         for entry in report["entries"]:
             ns = entry.get("namespace") or ""
             if entry.get("matcher") == "domain_regex" and client in (
-                    "surge", "loon", "mihomo"):
+                    "surge", "loon", "quantumult-x", "mihomo"):
                 continue  # replaced by per-category entries above
             if ns.startswith(("network-registration-country",
                               "asn-origin")):
@@ -518,7 +536,8 @@ def build(internal_dir: pathlib.Path, snapshot_manifest: pathlib.Path,
                        "only; the main product still carries those "
                        "values losslessly.",
                "entries": entries}
-        path = output_dir / client / "meta/unsupported-report.json"
+        path = (output_dir / DIST_DIR[client]
+                / "meta/unsupported-report.json")
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(json.dumps(out, ensure_ascii=False, indent=2)
                         + "\n")
@@ -615,7 +634,7 @@ def build(internal_dir: pathlib.Path, snapshot_manifest: pathlib.Path,
             "is felixonmars/dnsmasq-china-list (WTFPL), standalone "
             "and not merged into cn/geolocation-cn; all other labels "
             "are v2fly (MIT). rule_count is the sing-box source count; "
-            "surge/loon omit domain_regex values (see "
+            "surge/loon/quantumultx omit domain_regex values (see "
             "meta/unsupported-report.json). mihomo/v2ray/xray "
             "geosite.dat contains all categories."),
         "rir-country": catalog_doc(
@@ -712,7 +731,8 @@ License texts: `licenses/v2fly-LICENSE` (MIT), `licenses/ipverse-CC0-LICENSE` (C
         if has_china_list else "")
     (output_dir / "README.md").write_text(f"""# GeoSite-GeoIP-Rules — dist
 
-Generated rule sets for Mihomo, sing-box, Egern, Surge, Loon, V2Ray and Xray.
+Generated rule sets for Mihomo, sing-box, Egern, Surge, Loon,
+Quantumult X, V2Ray and Xray.
 Build `{build_id}`, updated {updated}. Sources: v2fly/domain-list-community (MIT),
 ipverse (CC0-1.0){", felixonmars/dnsmasq-china-list (WTFPL)" if has_china_list else ""}; see `ATTRIBUTION.md`.{china_readme}
 
@@ -742,6 +762,7 @@ in the catalog.
     base_count = len({e["base_label"] for e in geo_entries})
     surge_regex = regex_unsupported.get("surge", 0)
     loon_regex = regex_unsupported.get("loon", 0)
+    qx_regex = regex_unsupported.get("quantumult-x", 0)
     format_notes = {
         "mihomo": (
             "`geosite/classical/*.yaml` 与 `rir-country/classical/*.yaml`、"
@@ -833,6 +854,24 @@ in the catalog.
             f"{RAW}/loon/geosite/google.list,PROXY\n"
             f"{RAW}/loon/geosite/china-list.list,DIRECT\n"
             f"{RAW}/loon/rir-country/cn.list,DIRECT"),
+        "quantumult-x": (
+            "`geosite/*.list`、`rir-country/*.list`、"
+            "`asn/asn-registration.list` 为 Quantumult X filter 远程资源"
+            "（官方样本 crossutility/Quantumult-X sample.conf v1.9.0 "
+            "build 973 / filter.snippet，2027-01-02 复核；App 1.9.1）。"
+            "行形态 `host-suffix, example.com, proxy`：小写 "
+            "host/host-suffix/host-keyword/ip-cidr/ip6-cidr/ip-asn，"
+            "行内 policy 为占位 `proxy`，引用时必须用 `force-policy` "
+            "覆盖为你的策略（官方样本：force-policy 存在时文件内 "
+            "policy 被忽略）。官方样本无 domain-regex 与 no-resolve "
+            f"形态：domain_regex 值不入集（共 {qx_regex} 条，见 "
+            "`meta/unsupported-report.json`），IP 行不带 no-resolve，"
+            "域名流量可能触发解析。真机抽查未做，不标 tested。",
+            "[filter_remote]\n"
+            f"{RAW}/quantumultx/geosite/google.list, tag=google, "
+            "force-policy=proxy, enabled=true\n"
+            f"{RAW}/quantumultx/rir-country/cn.list, tag=rir-cn, "
+            "force-policy=direct, enabled=true"),
         "v2ray": (
             f"仅分发 `geosite.dat`（含全部 {base_count:,} 个 canonical "
             "类别，属性变体以 `geosite:<label>@<attr>` 形式引用，如 "
@@ -912,7 +951,7 @@ in the catalog.
                     f"| asn/asn-registration | "
                     f"{asn_entries[0]['rule_count']} | "
                     f"`{RAW}/{asn_clients[client][0]}` |")
-        (output_dir / client / "README.md").write_text(f"""# {client} 规则集
+        (output_dir / DIST_DIR[client] / "README.md").write_text(f"""# {client} 规则集
 
 Build `{build_id}`，更新 {updated}。来源与许可证见 [`../ATTRIBUTION.md`](../ATTRIBUTION.md)。
 全量规则集清单见 [`RULESETS.md`](RULESETS.md)；机器可读索引见 `../catalog/`（索引文件不是订阅）。
@@ -941,8 +980,8 @@ Build `{build_id}`，更新 {updated}。来源与许可证见 [`../ATTRIBUTION.m
 
 ## 镜像与更新
 
-- 主通道 Raw：`{RAW}/{client}/...`（`dist` 为滚动最新，周更发布；固定版本把 `dist` 换成 tag）。
-- 可选 jsDelivr 镜像：`{JSDELIVR}/{client}/...`（路径不变，`@dist` 可换 `@<tag>`）。分支镜像缓存最长约 12 小时，周更后可能延迟；不一致时以 Raw + `../sha256sums.txt` 为准。第三方 CDN 可用性不作承诺。
+- 主通道 Raw：`{RAW}/{DIST_DIR[client]}/...`（`dist` 为滚动最新，周更发布；固定版本把 `dist` 换成 tag）。
+- 可选 jsDelivr 镜像：`{JSDELIVR}/{DIST_DIR[client]}/...`（路径不变，`@dist` 可换 `@<tag>`）。分支镜像缓存最长约 12 小时，周更后可能延迟；不一致时以 Raw + `../sha256sums.txt` 为准。第三方 CDN 可用性不作承诺。
 - 构建失败不发布，`dist` 保持上一版。`../catalog/*.json` 是索引、不是订阅；`cn`/`geolocation-cn` 为 v2fly 类别，`china-list` 为独立类别、互不包含；`rir-country` 是注册国家、不是地理位置。
 - 报错反馈：到仓库 Issues 用「真机报错」/「规则错误」模板，附客户端、版本、完整链接、预期与实际。
 
@@ -1001,7 +1040,7 @@ Build `{build_id}`，更新 {updated}。来源与许可证见 [`../ATTRIBUTION.m
                     f"| `{asn_clients[client][0]}` |")
             else:
                 lines.append("本客户端无 ASN matcher，不分发 asn 集。")
-        (output_dir / client / "RULESETS.md").write_text(
+        (output_dir / DIST_DIR[client] / "RULESETS.md").write_text(
             "\n".join(lines) + "\n")
 
     # Manifest + sha256sums (self-reference handled as documented).
@@ -1096,7 +1135,7 @@ def china_list_gate_checks(records, files, by_label, manifest,
         vals = aggregate_client_values(records)
         counts = {c: vals.get(("geosite", CHINA_LIST_LABEL, c))
                   for c in ("mihomo", "sing-box", "egern", "surge",
-                            "loon")}
+                            "loon", "quantumult-x")}
         check(all(counts.values())
               and len(set(counts.values())) == 1,
               f"china-list per-client rule counts identical {counts}")
@@ -1109,6 +1148,7 @@ def china_list_gate_checks(records, files, by_label, manifest,
             "egern/geosite/domain-suffix-set/china-list.yaml",
             "surge/geosite/rule-set/china-list.list",
             "loon/geosite/china-list.list",
+            "quantumultx/geosite/china-list.list",
             "licenses/felixonmars-WTFPL-LICENSE",
         }
         # Binary products exist only when the pinned client tools
@@ -1171,7 +1211,7 @@ def gate(internal_dir: pathlib.Path, snapshot_manifest: pathlib.Path,
 
     markers = [b"INTERNAL ONLY", b"public_export=false",
                b'"public_export": false', b"hidden_files", b"/home/hatch",
-               b"shadowrocket", b"quantumult", b"network-registration",
+               b"shadowrocket", b"network-registration",
                b"asn-origin", b"INTERNAL_ONLY"]
     hits = collections.Counter()
     hit_examples = {}
@@ -1296,20 +1336,21 @@ def gate(internal_dir: pathlib.Path, snapshot_manifest: pathlib.Path,
               f"{client} included+excluded == internal "
               f"({len(incl)}+{excl_files} files, "
               f"{sum(r['values'] for r in incl)}+{excl_values} values)")
-        on_disk = [f for f in files if f.startswith(client + "/")
+        on_disk = [f for f in files
+                   if f.startswith(DIST_DIR[client] + "/")
                    and not f.endswith(("README.md", "RULESETS.md",
                                         "meta/unsupported-report.json"))]
         check(sorted(on_disk) == sorted(r["path"] for r in incl),
               f"{client} dist rule files on disk == included "
               f"({len(on_disk)} vs {len(incl)})")
         man_vals = sum(f["values"] or 0 for f in manifest["files"]
-                       if f["path"].startswith(client + "/"))
+                       if f["path"].startswith(DIST_DIR[client] + "/"))
         check(man_vals == sum(r["values"] for r in incl),
               f"{client} manifest values == included values "
               f"({man_vals} vs {sum(r['values'] for r in incl)})")
         for doc in ("README.md", "RULESETS.md",
                     "meta/unsupported-report.json"):
-            check((output_dir / client / doc).exists(),
+            check((output_dir / DIST_DIR[client] / doc).exists(),
                   f"{client}/{doc} exists")
 
     for rel in ("README.md", "ATTRIBUTION.md", "manifest.json",
