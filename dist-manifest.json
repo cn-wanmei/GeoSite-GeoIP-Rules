@@ -1,6 +1,6 @@
 {
   "branch": "dist",
-  "build_id": "20270101-a44bb2a0cd79d8a3",
+  "build_id": "20270102-a44bb2a0cd79d8a3",
   "china_list": {
     "clients": [
       "mihomo",
@@ -9,7 +9,8 @@
       "surge",
       "loon",
       "v2ray (geosite.dat)",
-      "xray (geosite.dat)"
+      "xray (geosite.dat)",
+      "quantumultx"
     ],
     "license": "WTFPL",
     "repository": "felixonmars/dnsmasq-china-list",
@@ -30,6 +31,10 @@
       "rule_files": 6925,
       "values": 1831476
     },
+    "quantumult-x": {
+      "rule_files": 2314,
+      "values": 618368
+    },
     "sing-box": {
       "rule_files": 4626,
       "values": 983794
@@ -47,8 +52,8 @@
       "values": 229739
     }
   },
-  "dist_commit": "e825c718755405940bfe8b1904ab745c8c2efa95",
-  "file_count": 19149,
+  "dist_commit": "9aa0ebf133b992f0571c555ceab0fa47242ae888",
+  "file_count": 21466,
   "geosite_dat": {
     "bytes": 4488619,
     "categories": 1573,
@@ -56,12 +61,11 @@
     "records": 229739,
     "sha256": "e7e4976929ecb41ac518dd27a6e8f8874a59132185ed8e2bb8933b077e1d62ae"
   },
-  "manifest_sha256": "2f00d20e0dacaefba3c6b2c405485a70f68ea27d8adcd6e9444b3ae4958a718d",
+  "manifest_sha256": "83108c7d6858ec1653ce228586bb3acaa082deddd258d0262d8a3508f7141d97",
   "not_distributed": [
     "sing review data",
     "pending mapping detail",
     "shadowrocket",
-    "quantumult-x",
     "network-registration-country",
     "asn-origin-prefix",
     "surge DOMAIN-SET (this build)"
@@ -73,19 +77,19 @@
     "sing-box": "v1.14.13"
   },
   "public_export_scope": "MIT/CC0/WTFPL: v2fly geosite + ipverse country-ip-blocks + ipverse as-metadata + felixonmars dnsmasq-china-list (china-list)",
-  "published_at": "2027-01-01T23:31:56Z",
+  "published_at": "2027-01-02T00:20:09Z",
   "raw_base": "https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist",
-  "raw_verification": "tag rules-20270102-r3: china-list mihomo classical/domain, sing-box source, egern, surge, loon each 107645 unique; mrs/srs present; geosite.dat x3 identical 4488619 bytes/1573 categories/229739 records (CHINA-LIST 107645); manifest scope MIT/CC0/WTFPL; catalog/ATTRIBUTION/license WTFPL ok; file sha256 match manifest",
-  "release_url": "https://github.com/cn-wanmei/GeoSite-GeoIP-Rules/releases/tag/rules-20270102-r3",
-  "rules_commit": "7de12422a5139ea65bb50ffe3a59a36567c163d4",
+  "raw_verification": "tag rules-20270102-r4: quantumultx 2314 rule files/618368 values = loon/surge; china-list quantumultx 107645 unique; google 1157 host lines; rir cn 7549; asn 126896; regex unsupported 68/425; shadowrocket absent (404, 0 files in manifest); manifest sha256 match",
+  "release_url": "https://github.com/cn-wanmei/GeoSite-GeoIP-Rules/releases/tag/rules-20270102-r4",
+  "rules_commit": "7d48a7cab9893629adb2a62310dcc011df0cf945",
   "schema_version": "1.0.0",
   "snapshot_manifest_sha256": "0efc9ac739fbba6dd7327769dcc4b2f9121e729daecb4a73fb087e72f59bfb92",
   "snapshot_schema_version": "1.1.0",
   "status": "published",
-  "tag": "rules-20270102-r3",
-  "tag_object": "e49f3cf487c151ab8c1ae96d327d04b350d2bb97",
-  "total_bytes": 120731629,
+  "tag": "rules-20270102-r4",
+  "tag_object": "3bce78ae433afc48c4a9bee94eb389eaaad0d7e3",
+  "total_bytes": 141185926,
   "updated": "2027-01-02",
   "workflow": ".github/workflows/publish-dist.yml",
-  "workflow_run": "https://github.com/cn-wanmei/GeoSite-GeoIP-Rules/actions/runs/53215850801"
+  "workflow_run": "https://github.com/cn-wanmei/GeoSite-GeoIP-Rules/actions/runs/53220920761"
 }
