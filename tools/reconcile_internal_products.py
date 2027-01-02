@@ -24,7 +24,8 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from internal_snapshot import (  # noqa: E402
     CHINA_LIST_LABEL, CHINA_LIST_SOURCE_ID, DBIP_SOURCE_ID,
-    FELIXONMARS_LABEL_MATCHERS, load_internal_manifest)
+    FELIXONMARS_LABEL_MATCHERS, LOYAL_CATEGORIES, LOYAL_SOURCE_ID,
+    load_internal_manifest)
 
 
 def expected_sets(manifest: dict[str, Any], root: Path):
@@ -89,6 +90,27 @@ def expected_sets(manifest: dict[str, Any], root: Path):
                         raise ValueError(
                             "DB-IP record is not ip-geolocation-country: "
                             f"{semantics!r}")
+                    elif semantics == "service-prefix":
+                        # geoip-service (Loyalsoldier) recomputed
+                        # independently; source/category checked.
+                        if entry.get("source_id") != LOYAL_SOURCE_ID:
+                            raise ValueError(
+                                "service-prefix record from "
+                                "non-Loyalsoldier source "
+                                f"{entry.get('source_id')!r}")
+                        if record.get("category") not in LOYAL_CATEGORIES \
+                                or record.get("country_code") is not None:
+                            raise ValueError(
+                                "service-prefix record category/"
+                                f"country_code invalid: {record!r}")
+                        grouped[(f"geoip-service/{record['category']}",
+                                 f"ip_cidr{record['address_family']}")].add(
+                                     record["prefix"])
+                        continue
+                    elif entry.get("source_id") == LOYAL_SOURCE_ID:
+                        raise ValueError(
+                            "Loyalsoldier record is not "
+                            f"service-prefix: {semantics!r}")
                     elif semantics == "rir-delegated-country":
                         base = "rir-country"
                     elif semantics == "network-registration-country":
@@ -345,6 +367,9 @@ def reconcile(manifest_path: Path, internal_root: Path,
     geoip_country_values = sum(
         len(values) for (ns, _matcher), values in expected.items()
         if ns.startswith("geoip-country/"))
+    geoip_service_values = sum(
+        len(values) for (ns, _matcher), values in expected.items()
+        if ns.startswith("geoip-service/"))
     result: dict[str, Any] = {
         "input_records": total,
         "excluded": dict(excluded),
@@ -364,7 +389,11 @@ def reconcile(manifest_path: Path, internal_root: Path,
         "geoip_country": ({"source": DBIP_SOURCE_ID,
                            "license": "CC-BY-4.0",
                            "values": geoip_country_values}
-                          if geoip_country_values else None)}
+                          if geoip_country_values else None),
+        "geoip_service": ({"source": LOYAL_SOURCE_ID,
+                           "license": "CC-BY-SA-4.0 AND GPL-3.0-only",
+                           "values": geoip_service_values}
+                          if geoip_service_values else None)}
     checkers = (("mihomo", check_mihomo), ("sing-box", check_sing_box),
                 ("egern", check_egern),
                 ("surge", lambda d, e: check_list_client("surge", d, e)),
