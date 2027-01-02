@@ -1,0 +1,21 @@
+{
+  "rules": [
+    {
+      "domain": [
+        "copilot-telemetry-service.githubusercontent.com",
+        "copilot-telemetry.githubusercontent.com",
+        "dc.services.visualstudio.com",
+        "firebaselogging-pa.googleapis.com",
+        "firebaselogging.googleapis.com",
+        "rt.services.visualstudio.com",
+        "stats.wordpress.com",
+        "stats.wp.com"
+      ],
+      "domain_suffix": [
+        "cafe.github.com",
+        "collector.github.com"
+      ]
+    }
+  ],
+  "version": 1
+}

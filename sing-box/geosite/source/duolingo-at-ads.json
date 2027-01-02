@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "ads-api.duolingo.com"
+      ]
+    }
+  ],
+  "version": 1
+}

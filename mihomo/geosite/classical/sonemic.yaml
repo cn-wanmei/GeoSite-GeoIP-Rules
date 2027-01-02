@@ -1,0 +1,11 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - DOMAIN-SUFFIX,glitchwave.com
+  - DOMAIN-SUFFIX,rateyourmusic.com
+  - DOMAIN-SUFFIX,rym.fm
+  - DOMAIN-SUFFIX,snmc.io
+  - DOMAIN-SUFFIX,sonematic.net
+  - DOMAIN-SUFFIX,sonemic.com

@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "myfonts.com",
+        "myfonts.net"
+      ]
+    }
+  ],
+  "version": 1
+}

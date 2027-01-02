@@ -1,0 +1,10 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, cygames.co.jp, proxy
+host-suffix, cygames.com, proxy
+host-suffix, cygames.jp, proxy
+host-suffix, umamusume.akamaized.net, proxy
+host-suffix, worldflipper.akamaized.net, proxy
+host-suffix, worldflipper.jp, proxy

@@ -1,0 +1,14 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - DOMAIN-SUFFIX,stargazer-games.com
+  - DOMAIN-SUFFIX,stellasora.global
+  - DOMAIN-SUFFIX,stellasora.jp
+  - DOMAIN-SUFFIX,yo-star.com
+  - DOMAIN-SUFFIX,yostar-pictures.co.jp
+  - DOMAIN-SUFFIX,yostar.cn
+  - DOMAIN-SUFFIX,yostar.co.jp
+  - DOMAIN-SUFFIX,yostar.net
+  - DOMAIN-SUFFIX,yostarplat.com

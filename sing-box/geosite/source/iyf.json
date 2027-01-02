@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "iyf.tv",
+        "yfsp.tv"
+      ]
+    }
+  ],
+  "version": 1
+}

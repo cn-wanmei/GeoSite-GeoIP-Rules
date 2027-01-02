@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "collector.xhamster.com"
+      ]
+    }
+  ],
+  "version": 1
+}

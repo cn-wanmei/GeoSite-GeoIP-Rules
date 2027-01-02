@@ -1,0 +1,7 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, arcgis.com, proxy
+host-suffix, arcgisonline.com, proxy
+host-suffix, esri.com, proxy

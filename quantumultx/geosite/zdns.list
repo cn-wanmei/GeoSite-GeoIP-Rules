@@ -1,0 +1,16 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, zcmbc.com.cn, proxy
+host-suffix, zdns.cn, proxy
+host-suffix, zdns.net.cn, proxy
+host-suffix, zdns.org.cn, proxy
+host-suffix, zdnscloud.biz, proxy
+host-suffix, zdnscloud.cn, proxy
+host-suffix, zdnscloud.com, proxy
+host-suffix, zdnscloud.com.cn, proxy
+host-suffix, zdnscloud.info, proxy
+host-suffix, zdnscloud.net, proxy
+host-suffix, zdnscloud.net.cn, proxy
+host-suffix, zdnscloud.org.cn, proxy

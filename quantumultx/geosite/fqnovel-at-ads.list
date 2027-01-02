@@ -1,0 +1,11 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host, ads3-normal-hl.zijieapi.com, proxy
+host, ads3-normal.zijieapi.com, proxy
+host, ads5-normal-hl.zijieapi.com, proxy
+host, ads5-normal.zijieapi.com, proxy
+host, p3-ad-sign.byteimg.com, proxy
+host, p6-ad-sign.byteimg.com, proxy
+host, p9-ad-sign.byteimg.com, proxy

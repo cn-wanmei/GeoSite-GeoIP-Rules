@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "feedly.com"
+      ]
+    }
+  ],
+  "version": 1
+}

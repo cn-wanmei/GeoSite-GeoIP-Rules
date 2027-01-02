@@ -1,0 +1,30 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: ipverse/country-ip-blocks (CC0-1.0); RIR registration country, not IP geolocation
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - IP-CIDR,102.200.252.0/22,no-resolve
+  - IP-CIDR,102.202.11.0/24,no-resolve
+  - IP-CIDR,102.205.176.0/22,no-resolve
+  - IP-CIDR,102.205.52.0/22,no-resolve
+  - IP-CIDR,102.205.96.0/22,no-resolve
+  - IP-CIDR,102.206.224.0/22,no-resolve
+  - IP-CIDR,102.214.128.0/22,no-resolve
+  - IP-CIDR,102.214.208.0/22,no-resolve
+  - IP-CIDR,102.215.95.0/24,no-resolve
+  - IP-CIDR,102.216.216.0/22,no-resolve
+  - IP-CIDR,102.216.27.0/24,no-resolve
+  - IP-CIDR,102.219.207.0/24,no-resolve
+  - IP-CIDR,196.223.45.0/24,no-resolve
+  - IP-CIDR,196.49.18.0/24,no-resolve
+  - IP-CIDR,197.231.0.0/19,no-resolve
+  - IP-CIDR,41.138.128.0/19,no-resolve
+  - IP-CIDR,41.188.64.0/18,no-resolve
+  - IP-CIDR,41.223.96.0/22,no-resolve
+  - IP-CIDR,82.151.64.0/19,no-resolve
+  - IP-CIDR6,2c0f:2240::/32,no-resolve
+  - IP-CIDR6,2c0f:2540::/32,no-resolve
+  - IP-CIDR6,2c0f:2640::/32,no-resolve
+  - IP-CIDR6,2c0f:4e80::/32,no-resolve
+  - IP-CIDR6,2c0f:f998::/32,no-resolve
+  - IP-CIDR6,2c0f:fa0::/32,no-resolve

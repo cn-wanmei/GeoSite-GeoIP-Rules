@@ -1,0 +1,13 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "codeium.com",
+        "codeiumdata.com",
+        "windsurf.build",
+        "windsurf.com"
+      ]
+    }
+  ],
+  "version": 1
+}

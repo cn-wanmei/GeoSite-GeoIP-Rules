@@ -1,0 +1,14 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - DOMAIN-SUFFIX,arma3.com
+  - DOMAIN-SUFFIX,armaplatform.com
+  - DOMAIN-SUFFIX,bistudio.com
+  - DOMAIN-SUFFIX,bohemia.net
+  - DOMAIN-SUFFIX,dayz.com
+  - DOMAIN-SUFFIX,makearmanotwar.com
+  - DOMAIN-SUFFIX,silicagame.com
+  - DOMAIN-SUFFIX,vigorgame.com
+  - DOMAIN-SUFFIX,ylands.com

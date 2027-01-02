@@ -1,0 +1,15 @@
+{
+  "rules": [
+    {
+      "domain": [
+        "cn.download.nvidia.com"
+      ],
+      "domain_suffix": [
+        "geforce.cn",
+        "gputechconf.cn",
+        "nvidia.cn"
+      ]
+    }
+  ],
+  "version": 1
+}

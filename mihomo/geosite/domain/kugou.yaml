@@ -1,0 +1,24 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.ads.service.kugou.com"
+  - "+.adserviceretry.kglink.cn"
+  - "+.adserviceretry.kugou.com"
+  - "+.fanxingliveshow.com"
+  - "+.kgimg.com"
+  - "+.kglink.cn"
+  - "+.ktv.com"
+  - "+.kugoo.com"
+  - "+.kugou.com"
+  - "+.kugou.net"
+  - "+.kugouaudio.com"
+  - "+.kugouipv6.com"
+  - "+.kugoukid.com"
+  - "+.kugouliveshow.com"
+  - "+.kugouringtone.com"
+  - "+.kugousenior.com"
+  - "+.kugoustore.com"
+  - "+.kugouvoice.com"
+  - "+.kugouyouth.com"

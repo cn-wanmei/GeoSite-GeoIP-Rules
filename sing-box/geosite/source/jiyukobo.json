@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "jiyu-kobo.co.jp"
+      ]
+    }
+  ],
+  "version": 1
+}

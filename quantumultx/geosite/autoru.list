@@ -1,0 +1,9 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, apiauto.ru, proxy
+host-suffix, auto.ru, proxy
+host-suffix, autoru.me, proxy
+host-suffix, avto.ru, proxy
+host-suffix, cm.expert, proxy

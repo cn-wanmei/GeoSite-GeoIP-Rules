@@ -1,0 +1,14 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.nyt.com"
+  - "+.nyt.net"
+  - "+.nytchina.com"
+  - "+.nytcn.me"
+  - "+.nytco.com"
+  - "+.nyti.ms"
+  - "+.nytimes.com"
+  - "+.nytstyle.com"
+  - "+.timestalks.com"

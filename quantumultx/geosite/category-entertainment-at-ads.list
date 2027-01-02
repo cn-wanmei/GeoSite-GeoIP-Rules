@@ -1,0 +1,9 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host, adeventtracker.spotify.com, proxy
+host, adstudio-assets.scdn.co, proxy
+host, bloodhound.spotify.com, proxy
+host-suffix, ads-pixiv.net, proxy
+host-suffix, ads.youtube.com, proxy

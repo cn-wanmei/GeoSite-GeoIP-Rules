@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "928.plus",
+        "zind.cloud"
+      ]
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "boslife.biz",
+        "boslife.net"
+      ]
+    }
+  ],
+  "version": 1
+}

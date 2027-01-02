@@ -1,0 +1,13 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host, impala-media-production.s3.amazonaws.com, proxy
+host-suffix, sc-cdn.net, proxy
+host-suffix, sc-gw.com, proxy
+host-suffix, sc-static.net, proxy
+host-suffix, snap-dev.net, proxy
+host-suffix, snap.com, proxy
+host-suffix, snapads.com, proxy
+host-suffix, snapchat.com, proxy
+host-suffix, snapkit.co, proxy

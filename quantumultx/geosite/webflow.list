@@ -1,0 +1,8 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, webflow-ext.com, proxy
+host-suffix, webflow.com, proxy
+host-suffix, webflow.io, proxy
+host-suffix, website-files.com, proxy

@@ -1,0 +1,11 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, wfm.com, proxy
+host-suffix, wholecitiesfoundation.org, proxy
+host-suffix, wholefoods.com, proxy
+host-suffix, wholefoodsmarket.co.uk, proxy
+host-suffix, wholefoodsmarket.com, proxy
+host-suffix, wholekidsfoundation.org, proxy
+host-suffix, wholeplanetfoundation.org, proxy

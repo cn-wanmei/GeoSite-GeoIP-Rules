@@ -1,0 +1,15 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, atl-paas.net, proxy
+host-suffix, atlassian-dev.net, proxy
+host-suffix, atlassian.com, proxy
+host-suffix, atlassian.net, proxy
+host-suffix, bitbucket.io, proxy
+host-suffix, bitbucket.org, proxy
+host-suffix, jira.com, proxy
+host-suffix, ss-inf.net, proxy
+host-suffix, statuspage.io, proxy
+host-suffix, trello.com, proxy
+host-suffix, trellocdn.com, proxy

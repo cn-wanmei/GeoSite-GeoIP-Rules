@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "mox.moe",
+        "vol.moe"
+      ]
+    }
+  ],
+  "version": 1
+}

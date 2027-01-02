@@ -1,0 +1,10 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host, drivers.amd.com, proxy
+host-suffix, amd.com, proxy
+host-suffix, amd.com.cn, proxy
+host-suffix, amdfanstore.com, proxy
+host-suffix, amdgaming.com, proxy
+host-suffix, radeon.com, proxy

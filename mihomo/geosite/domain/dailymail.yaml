@@ -1,0 +1,22 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.anm.co.uk"
+  - "+.dailym.ai"
+  - "+.dailymail.co.uk"
+  - "+.dailymail.com"
+  - "+.dailymail.com.au"
+  - "+.dailymail.dk"
+  - "+.dailymailonline.com"
+  - "+.dmgmediaprivacy.co.uk"
+  - "+.mailhealth.com"
+  - "+.mailonline.co.uk"
+  - "+.mailonline.com"
+  - "+.mailonsunday.co.uk"
+  - "+.mailonsunday.ie"
+  - "+.metro.co.uk"
+  - "+.mol.im"
+  - "+.thisismoney.co.uk"
+  - "+.thismon.ee"

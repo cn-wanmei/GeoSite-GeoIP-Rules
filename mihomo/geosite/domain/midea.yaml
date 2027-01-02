@@ -1,0 +1,18 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.hualingdq.com.cn"
+  - "+.irsnp.com"
+  - "+.littleswan.com"
+  - "+.mdcdn.cn"
+  - "+.meizgd.com"
+  - "+.midea.cn"
+  - "+.midea.com"
+  - "+.midea.com.cn"
+  - "+.mideaepayuat.com"
+  - "+.msmartlife.cn"
+  - "+.msmartlife.com"
+  - "+.smartmidea.net"
+  - "+.xiaomaigui.com"

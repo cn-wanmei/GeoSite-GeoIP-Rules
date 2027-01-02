@@ -1,0 +1,14 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, machigoto.jp, proxy
+host-suffix, mainichi-athletepartners.jp, proxy
+host-suffix, mainichi.jp, proxy
+host-suffix, mainichibooks.com, proxy
+host-suffix, meijinsen.jp, proxy
+host-suffix, mirailab.tech, proxy
+host-suffix, mottainai.info, proxy
+host-suffix, newsgawakaru.com, proxy
+host-suffix, sponichi.co.jp, proxy
+host-suffix, weekly-economist.com, proxy

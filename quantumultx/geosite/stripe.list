@@ -1,0 +1,12 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, link.com, proxy
+host-suffix, stripe-terminal-local-reader.net, proxy
+host-suffix, stripe.com, proxy
+host-suffix, stripe.dev, proxy
+host-suffix, stripe.events, proxy
+host-suffix, stripe.global, proxy
+host-suffix, stripe.network, proxy
+host-suffix, stripecdn.com, proxy

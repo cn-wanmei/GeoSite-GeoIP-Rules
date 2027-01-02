@@ -1,0 +1,12 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, hihonor.cn, proxy
+host-suffix, hihonor.com, proxy
+host-suffix, hihonorcdn.com, proxy
+host-suffix, hihonorcloud.com, proxy
+host-suffix, honor.cn, proxy
+host-suffix, honor.com, proxy
+host-suffix, honor.com.cn, proxy
+host-suffix, honorfile.com, proxy

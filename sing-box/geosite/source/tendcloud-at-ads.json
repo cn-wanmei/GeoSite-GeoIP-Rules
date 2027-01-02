@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "tdsdk.cpatrk.net"
+      ]
+    }
+  ],
+  "version": 1
+}

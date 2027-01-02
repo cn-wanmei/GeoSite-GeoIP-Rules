@@ -1,0 +1,17 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, a.market.xiaomi.com, proxy
+host-suffix, ad.intl.xiaomi.com, proxy
+host-suffix, ad.mi.com, proxy
+host-suffix, ad.xiaomi.com, proxy
+host-suffix, ad1.xiaomi.com, proxy
+host-suffix, admob.xiaomi.com, proxy
+host-suffix, adv.sec.intl.miui.com, proxy
+host-suffix, adv.sec.miui.com, proxy
+host-suffix, misc.in.duokanbox.com, proxy
+host-suffix, tjqonline.cn, proxy
+host-suffix, tracker.ai.xiaomi.com, proxy
+host-suffix, tracker.xiaomixiaoai.com, proxy
+host-suffix, tracking.miui.com, proxy

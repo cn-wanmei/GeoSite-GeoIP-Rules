@@ -1,0 +1,15 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, ad.api.3g.youku.com, proxy
+host-suffix, ad.api.mobile.youku.com, proxy
+host-suffix, ad.mobile.youku.com, proxy
+host-suffix, atm.youku.com, proxy
+host-suffix, ems.youku.com, proxy
+host-suffix, guanggaoad.youku.com, proxy
+host-suffix, mobilemsg.youku.com, proxy
+host-suffix, msg.youku.com, proxy
+host-suffix, pl.youku.com, proxy
+host-suffix, yk-ssp.ad.youku.com, proxy
+host-suffix, ykad-data.youku.com, proxy

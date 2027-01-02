@@ -1,0 +1,19 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "adblogger.vk.com"
+  - "adblogger.vk.ru"
+  - "ads.vk.com"
+  - "ads.vk.ru"
+  - "adv.vk.ru"
+  - "advk.vk.ru"
+  - "analytics.vk.ru"
+  - "target.vk.com"
+  - "+.adv.vk.com"
+  - "+.analytics.vk.com"
+  - "+.ms.vk.com"
+  - "+.ms.vk.ru"
+  - "+.target.vk.ru"
+  - "+.vk-analytics.ru"

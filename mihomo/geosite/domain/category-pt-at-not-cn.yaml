@@ -1,0 +1,16 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.dmhy.best"
+  - "+.dmhy.org"
+  - "+.m-team.cc"
+  - "+.m-team.io"
+  - "+.mt.cc"
+  - "+.myanonamouse.net"
+  - "+.nebulance.io"
+  - "+.skyey2.com"
+  - "+.skyeysnow.com"
+  - "+.torrentleech.cc"
+  - "+.torrentleech.org"

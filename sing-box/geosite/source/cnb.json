@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "cnb.cool",
+        "cnb.space"
+      ]
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "sokolov.io",
+        "sokolov.ru"
+      ]
+    }
+  ],
+  "version": 1
+}

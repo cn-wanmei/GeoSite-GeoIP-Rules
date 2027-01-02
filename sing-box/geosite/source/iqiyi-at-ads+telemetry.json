@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "ifacelog.iqiyi.com",
+        "mbdlog.iqiyi.com"
+      ]
+    }
+  ],
+  "version": 1
+}

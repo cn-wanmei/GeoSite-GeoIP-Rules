@@ -1,0 +1,12 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, ad.m.iqiyi.com, proxy
+host-suffix, afp.iqiyi.com, proxy
+host-suffix, c.uaa.iqiyi.com, proxy
+host-suffix, cloudpush.iqiyi.com, proxy
+host-suffix, cupid.iqiyi.com, proxy
+host-suffix, msg.video.qiyi.com, proxy
+host-suffix, msg2.video.qiyi.com, proxy
+host-suffix, policy.video.iqiyi.com, proxy

@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "acer.com.cn"
+      ]
+    }
+  ],
+  "version": 1
+}

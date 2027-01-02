@@ -1,0 +1,13 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, maintracker.org, proxy
+host-suffix, rutracker.cc, proxy
+host-suffix, rutracker.cr, proxy
+host-suffix, rutracker.me, proxy
+host-suffix, rutracker.net, proxy
+host-suffix, rutracker.nl, proxy
+host-suffix, rutracker.org, proxy
+host-suffix, rutracker.wiki, proxy
+host-suffix, rutrk.org, proxy

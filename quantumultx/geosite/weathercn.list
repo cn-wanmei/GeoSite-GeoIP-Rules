@@ -1,0 +1,9 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, hf-aw.cn, proxy
+host-suffix, hf-aw.com, proxy
+host-suffix, huafeng-accuweather.cn, proxy
+host-suffix, huafengaw.com, proxy
+host-suffix, weathercn.com, proxy

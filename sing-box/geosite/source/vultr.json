@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "vultr.com"
+      ]
+    }
+  ],
+  "version": 1
+}

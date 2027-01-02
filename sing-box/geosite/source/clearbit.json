@@ -1,0 +1,12 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "clearbit.com",
+        "clearbitjs.com",
+        "clearbitscripts.com"
+      ]
+    }
+  ],
+  "version": 1
+}

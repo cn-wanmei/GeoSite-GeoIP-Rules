@@ -1,0 +1,15 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.chobit.cc"
+  - "+.ci-en.jp"
+  - "+.ci-en.net"
+  - "+.dlaf.jp"
+  - "+.dlsite.com"
+  - "+.dlsite.com.tw"
+  - "+.dlsite.jp"
+  - "+.dlsitestudio.com"
+  - "+.nijiyome.jp"
+  - "+.triokini.com"

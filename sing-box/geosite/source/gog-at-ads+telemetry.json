@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "insights-collector.gog.com"
+      ]
+    }
+  ],
+  "version": 1
+}

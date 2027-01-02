@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "digitalplayground.com",
+        "digitalplaygroundnetwork.com"
+      ]
+    }
+  ],
+  "version": 1
+}

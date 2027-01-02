@@ -1,0 +1,12 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "liepin.com",
+        "lietou-static.com",
+        "lietou.com"
+      ]
+    }
+  ],
+  "version": 1
+}

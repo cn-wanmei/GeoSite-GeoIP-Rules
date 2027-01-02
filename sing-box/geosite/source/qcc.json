@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "qcc.com",
+        "qichacha.com"
+      ]
+    }
+  ],
+  "version": 1
+}

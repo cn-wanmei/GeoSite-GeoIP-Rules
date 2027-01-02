@@ -1,0 +1,9 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, kfs.io, proxy
+host-suffix, kk.stream, proxy
+host-suffix, kkbox.com, proxy
+host-suffix, kkbox.com.tw, proxy
+host-suffix, kktix.com, proxy

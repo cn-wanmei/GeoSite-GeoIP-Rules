@@ -1,0 +1,14 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.6655.com"
+  - "+.cooldock.com"
+  - "+.ithome.com"
+  - "+.lapin365.com"
+  - "+.ruanmei.com"
+  - "+.saayaa.com"
+  - "+.win7china.com"
+  - "+.win8china.com"
+  - "+.zuihuimai.com"
