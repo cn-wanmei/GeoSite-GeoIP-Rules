@@ -510,3 +510,8 @@
 ### 后续安排
 1. 统一分发时走 publish-dist 新 tag：验证新增 100 类别各客户端条数、101 扩充类别、上一版比较无删除、Raw 回验抽样派生类别（如 acfun-at-ads）。
 2. 真机抽查仍待用户配合，不标 tested；sing 放行仍须单独决策。
+
+### 回填（2027-01-02，PR/CI/合并）
+- Rules PR #45（分支 `muse/sing-ac-variants-20270102`，提交 `3b1f6216f4494889d4d8f23fcc28ae8a0a40da78`，10 文件，基线 main `bd4fa29`）；PR CI Validate attribution outputs Run 53244956393 **success**；已合并 `0a42899237e433b8357330d48da2ca73fc51a9a9`。
+- 合并后以含 geoip.dat 的新 main 代码重跑本地全量构建：build_dist 门禁 **124 项全过**（17,565 文件，旧 snapshot 口径），派生证明与 geoip.dat 门禁共存无冲突。
+- Database PR #38 同步合并（派生摘要 + pending 30 收尾）。dist 未发布，仍 tag `rules-20270102-r7` / dist `6db49450`；新增 100 类别与 101 扩充类别等统一分发新 tag 生效。
