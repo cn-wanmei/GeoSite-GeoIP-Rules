@@ -1,0 +1,10 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, fandango.com, proxy
+host-suffix, mgo-images.com, proxy
+host-suffix, mgo.com, proxy
+host-suffix, ravm.tv, proxy
+host-suffix, roku.com, proxy
+host-suffix, rokutime.com, proxy

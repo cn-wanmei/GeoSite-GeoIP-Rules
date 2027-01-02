@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "neow.in",
+        "neowin.net"
+      ]
+    }
+  ],
+  "version": 1
+}

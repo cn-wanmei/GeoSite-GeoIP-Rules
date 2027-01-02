@@ -1,0 +1,20 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - DOMAIN-SUFFIX,a.mts.ru
+  - DOMAIN-SUFFIX,dbo-dengi.online
+  - DOMAIN-SUFFIX,kion.ru
+  - DOMAIN-SUFFIX,mgts.ru
+  - DOMAIN-SUFFIX,mts-link.ru
+  - DOMAIN-SUFFIX,mts-ws.net
+  - DOMAIN-SUFFIX,mts.ru
+  - DOMAIN-SUFFIX,mtsbank.ru
+  - DOMAIN-SUFFIX,mtsdengi.ru
+  - DOMAIN-SUFFIX,mtsmedia.ru
+  - DOMAIN-SUFFIX,mymts.ru
+  - DOMAIN-SUFFIX,obs.mts.ru
+  - DOMAIN-SUFFIX,on-media.ru
+  - DOMAIN-SUFFIX,spd-mgts.ru
+  - DOMAIN-SUFFIX,tvoyodbo.online

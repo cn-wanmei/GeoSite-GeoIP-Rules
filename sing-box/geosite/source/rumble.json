@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "rmbl.ws",
+        "rumble.com"
+      ]
+    }
+  ],
+  "version": 1
+}

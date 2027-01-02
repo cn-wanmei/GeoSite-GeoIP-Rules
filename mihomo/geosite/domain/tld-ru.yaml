@@ -1,0 +1,16 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.moscow"
+  - "+.ru"
+  - "+.su"
+  - "+.tatar"
+  - "+.xn--80adxhks"
+  - "+.xn--80asehdb"
+  - "+.xn--80aswg"
+  - "+.xn--c1avg"
+  - "+.xn--d1acj3b"
+  - "+.xn--p1acf"
+  - "+.xn--p1ai"

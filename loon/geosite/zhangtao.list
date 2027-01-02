@@ -1,0 +1,12 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+DOMAIN-SUFFIX,accuratead.cn
+DOMAIN-SUFFIX,dutils.com
+DOMAIN-SUFFIX,hiaiabc.com
+DOMAIN-SUFFIX,mob.com
+DOMAIN-SUFFIX,mobsdks.com
+DOMAIN-SUFFIX,sharesdk.cn
+DOMAIN-SUFFIX,tec73.com
+DOMAIN-SUFFIX,yksdks.com

@@ -1,0 +1,2 @@
+domain_set:
+  - "impala-media-production.s3.amazonaws.com"

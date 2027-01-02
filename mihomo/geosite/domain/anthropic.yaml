@@ -1,0 +1,26 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "http-intake.logs.us5.datadoghq.com"
+  - "o1158394.ingest.us.sentry.io"
+  - "servd-anthropic-website.b-cdn.net"
+  - "+.ant.dev"
+  - "+.anthropic.com"
+  - "+.anthropic.team"
+  - "+.antspace.dev"
+  - "+.chatbotclaude.com"
+  - "+.clau.de"
+  - "+.claude.ai"
+  - "+.claude.app"
+  - "+.claude.com"
+  - "+.claude.dev"
+  - "+.claude.new"
+  - "+.claude.site"
+  - "+.claudeacademy.com"
+  - "+.claudemcpclient.com"
+  - "+.claudemcpcontent.com"
+  - "+.claudepages.dev"
+  - "+.claudestudio.com"
+  - "+.claudeusercontent.com"

@@ -1,0 +1,11 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - DOMAIN-SUFFIX,vfsco.com.cn
+  - DOMAIN-SUFFIX,volvo.cn
+  - DOMAIN-SUFFIX,volvo.com.cn
+  - DOMAIN-SUFFIX,volvogroup.cn
+  - DOMAIN-SUFFIX,volvogroup.com.cn
+  - DOMAIN-SUFFIX,volvotrucks.com.cn

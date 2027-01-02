@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "log-upload.mihoyo.com"
+      ]
+    }
+  ],
+  "version": 1
+}

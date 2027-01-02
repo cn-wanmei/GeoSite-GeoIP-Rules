@@ -1,0 +1,29 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.bestsrv.de"
+  - "+.customercontrolpanel.de"
+  - "+.dnsserver1.de"
+  - "+.dnsserver2.de"
+  - "+.goodsrv.de"
+  - "+.happysrv.de"
+  - "+.hotsrv.de"
+  - "+.luckysrv.de"
+  - "+.megasrv.de"
+  - "+.netcup-news.de"
+  - "+.netcup-sonderangebote.de"
+  - "+.netcup-wiki.de"
+  - "+.netcup.cafe"
+  - "+.netcup.com"
+  - "+.netcup.de"
+  - "+.netcup.eu"
+  - "+.netcup.net"
+  - "+.nicesrv.de"
+  - "+.powersrv.de"
+  - "+.quicksrv.de"
+  - "+.servercontrolpanel.de"
+  - "+.supersrv.de"
+  - "+.ultrasrv.de"
+  - "+.yourvserver.net"

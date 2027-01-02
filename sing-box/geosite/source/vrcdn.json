@@ -1,0 +1,12 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "vrcdn.cloud",
+        "vrcdn.live",
+        "vrcdn.video"
+      ]
+    }
+  ],
+  "version": 1
+}

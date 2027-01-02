@@ -1,0 +1,14 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, biggggg.com, proxy
+host-suffix, mudvod.tv, proxy
+host-suffix, nbys.tv, proxy
+host-suffix, nbys1.tv, proxy
+host-suffix, nbyy.tv, proxy
+host-suffix, newpppp.com, proxy
+host-suffix, nivod.tv, proxy
+host-suffix, nivodi.tv, proxy
+host-suffix, nivodz.com, proxy
+host-suffix, vod360.net, proxy

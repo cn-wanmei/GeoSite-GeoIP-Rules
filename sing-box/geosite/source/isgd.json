@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "is.gd",
+        "v.gd"
+      ]
+    }
+  ],
+  "version": 1
+}

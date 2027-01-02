@@ -1,0 +1,19 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.cell.com"
+  - "+.clinicalkey.com"
+  - "+.els-cdn.com"
+  - "+.elsevier-ae.com"
+  - "+.elsevier.com"
+  - "+.elsevier.io"
+  - "+.engineeringvillage.com"
+  - "+.evise.com"
+  - "+.fundinginstitutional.com"
+  - "+.knovel.com"
+  - "+.mendeley.com"
+  - "+.reaxys.com"
+  - "+.scival.com"
+  - "+.scopus.com"

@@ -1,0 +1,12 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "win-line.ru",
+        "winline.ru",
+        "winlinebet.ru"
+      ]
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,13 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, alibabacloud.co.in, proxy
+host-suffix, alibabacloud.com, proxy
+host-suffix, alibabacloud.com.au, proxy
+host-suffix, alibabacloud.com.hk, proxy
+host-suffix, alibabacloud.com.my, proxy
+host-suffix, alibabacloud.com.sg, proxy
+host-suffix, alibabacloud.com.tw, proxy
+host-suffix, alibabacloudsso.com, proxy
+host-suffix, alicloud.com, proxy

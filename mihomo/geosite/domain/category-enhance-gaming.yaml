@@ -1,0 +1,23 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.battleye.com"
+  - "+.bluestacks.com"
+  - "+.fflogs.com"
+  - "+.heavenlywind.cc"
+  - "+.ldmnq.com"
+  - "+.lsplayer.com"
+  - "+.maa.plus"
+  - "+.playcover.io"
+  - "+.playcover.workers.dev"
+  - "+.poi.moe"
+  - "+.prts.plus"
+  - "+.rpglogs.cn"
+  - "+.rpglogs.com"
+  - "+.steampp.net"
+  - "+.thetrackernetwork.com"
+  - "+.tracker.gg"
+  - "+.tracker.network"
+  - "+.yeshen.com"

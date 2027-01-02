@@ -1,0 +1,17 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.v.ps"
+  - "+.vps.hosting"
+  - "+.xtom.au"
+  - "+.xtom.com"
+  - "+.xtom.de"
+  - "+.xtom.ee"
+  - "+.xtom.hk"
+  - "+.xtom.jp"
+  - "+.xtom.nl"
+  - "+.xtom.sg"
+  - "+.xtom.social"
+  - "+.xtom.us"

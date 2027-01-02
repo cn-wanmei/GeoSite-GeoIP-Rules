@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "clickstream.sberbank.ru"
+      ]
+    }
+  ],
+  "version": 1
+}

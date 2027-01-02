@@ -1,0 +1,12 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "deppon.com",
+        "deppon.com.cn",
+        "dpma.cc"
+      ]
+    }
+  ],
+  "version": 1
+}

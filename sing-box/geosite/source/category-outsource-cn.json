@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "mihuashi.com"
+      ]
+    }
+  ],
+  "version": 1
+}

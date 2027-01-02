@@ -1,0 +1,24 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - DOMAIN-SUFFIX,alborzinsurance.ir
+  - DOMAIN-SUFFIX,bimeh.com
+  - DOMAIN-SUFFIX,bimehasia.com
+  - DOMAIN-SUFFIX,bimeonline.com
+  - DOMAIN-SUFFIX,dana-insurance.com
+  - DOMAIN-SUFFIX,dayins.com
+  - DOMAIN-SUFFIX,hafezinsurance.ir
+  - DOMAIN-SUFFIX,ihio.gov.ir
+  - DOMAIN-SUFFIX,iraninsurance.ir
+  - DOMAIN-SUFFIX,karafarin-insurance.ir
+  - DOMAIN-SUFFIX,mellatinsurance.com
+  - DOMAIN-SUFFIX,novininsurance.com
+  - DOMAIN-SUFFIX,omid-insurance.ir
+  - DOMAIN-SUFFIX,parsianinsurance.ir
+  - DOMAIN-SUFFIX,razi-insurance.ir
+  - DOMAIN-SUFFIX,risc.ir
+  - DOMAIN-SUFFIX,sinainsurance.com
+  - DOMAIN-SUFFIX,tamin.ir
+  - DOMAIN-SUFFIX,tins.ir

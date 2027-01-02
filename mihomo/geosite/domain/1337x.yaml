@@ -1,0 +1,15 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.1337x.gd"
+  - "+.1337x.is"
+  - "+.1337x.st"
+  - "+.1337x.to"
+  - "+.1337x.tw"
+  - "+.1337xto.to"
+  - "+.1337xx.to"
+  - "+.x1337x.eu"
+  - "+.x1337x.se"
+  - "+.x1337x.ws"

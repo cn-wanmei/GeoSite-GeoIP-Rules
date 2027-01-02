@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "modrinth.com"
+      ]
+    }
+  ],
+  "version": 1
+}

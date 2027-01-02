@@ -1,0 +1,20 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, ak-p.tripcdn.com, proxy
+host-suffix, ak-s-cw.tripcdn.com, proxy
+host-suffix, ak-s.tripcdn.com, proxy
+host-suffix, akatest.tripcdn.com, proxy
+host-suffix, aw-d.tripcdn.com, proxy
+host-suffix, aw-p.tripcdn.com, proxy
+host-suffix, aw-s.tripcdn.com, proxy
+host-suffix, ctrip.co.id, proxy
+host-suffix, ctrip.co.kr, proxy
+host-suffix, ctrip.co.th, proxy
+host-suffix, ctrip.com.hk, proxy
+host-suffix, ctrip.my, proxy
+host-suffix, ctrip.sg, proxy
+host-suffix, ctripbuy.hk, proxy
+host-suffix, hhtravel.com.tw, proxy
+host-suffix, trip.com, proxy

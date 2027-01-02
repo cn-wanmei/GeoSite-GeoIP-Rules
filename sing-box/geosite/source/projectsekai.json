@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "pjsekai.sega.jp",
+        "sekai.colorfulpalette.org"
+      ]
+    }
+  ],
+  "version": 1
+}

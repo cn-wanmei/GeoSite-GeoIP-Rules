@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "manus.im",
+        "manuscdn.com"
+      ]
+    }
+  ],
+  "version": 1
+}

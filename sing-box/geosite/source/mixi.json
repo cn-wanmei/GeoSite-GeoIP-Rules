@@ -1,0 +1,12 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "mixi.co.jp",
+        "mixi.jp",
+        "mixi.net"
+      ]
+    }
+  ],
+  "version": 1
+}

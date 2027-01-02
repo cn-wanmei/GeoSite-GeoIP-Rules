@@ -1,0 +1,11 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, alibaba.ir, proxy
+host-suffix, flightio.com, proxy
+host-suffix, mrbilit.com, proxy
+host-suffix, tap30.services, proxy
+host-suffix, tap33.me, proxy
+host-suffix, tapsi.cab, proxy
+host-suffix, tapsi.ir, proxy

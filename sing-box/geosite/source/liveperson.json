@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "liveperson.net",
+        "lpsnmedia.net"
+      ]
+    }
+  ],
+  "version": 1
+}

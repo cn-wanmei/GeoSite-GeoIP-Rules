@@ -1,0 +1,12 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "booking.cn",
+        "booking.com",
+        "bstatic.com"
+      ]
+    }
+  ],
+  "version": 1
+}

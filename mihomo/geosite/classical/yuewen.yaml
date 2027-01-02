@@ -1,0 +1,27 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - DOMAIN-SUFFIX,aireads.cn
+  - DOMAIN-SUFFIX,chatdrama.cn
+  - DOMAIN-SUFFIX,chatdrama.net
+  - DOMAIN-SUFFIX,chatqidian.cn
+  - DOMAIN-SUFFIX,chatqidian.net
+  - DOMAIN-SUFFIX,chattext.cn
+  - DOMAIN-SUFFIX,chatwrite.net
+  - DOMAIN-SUFFIX,chatxiaoxiang.com
+  - DOMAIN-SUFFIX,chatyuewen.cn
+  - DOMAIN-SUFFIX,dishu3.com
+  - DOMAIN-SUFFIX,hongxiu.com
+  - DOMAIN-SUFFIX,qdmm.com
+  - DOMAIN-SUFFIX,qidian.com
+  - DOMAIN-SUFFIX,readnovel.com
+  - DOMAIN-SUFFIX,rongshuxia.com
+  - DOMAIN-SUFFIX,tingbook.com
+  - DOMAIN-SUFFIX,webnovel.com
+  - DOMAIN-SUFFIX,xs.cn
+  - DOMAIN-SUFFIX,xs8.cn
+  - DOMAIN-SUFFIX,xxsy.net
+  - DOMAIN-SUFFIX,xxsypro.com
+  - DOMAIN-SUFFIX,yuewen.com

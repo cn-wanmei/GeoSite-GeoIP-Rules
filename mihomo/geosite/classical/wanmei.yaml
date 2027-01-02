@@ -1,0 +1,19 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - DOMAIN-SUFFIX,111.com
+  - DOMAIN-SUFFIX,88.com
+  - DOMAIN-SUFFIX,88y.cn
+  - DOMAIN-SUFFIX,allhistory.com
+  - DOMAIN-SUFFIX,chengjiaxiangqin.cn
+  - DOMAIN-SUFFIX,email.cn
+  - DOMAIN-SUFFIX,laohu.com
+  - DOMAIN-SUFFIX,perfectlingo.com
+  - DOMAIN-SUFFIX,pwcinema.com
+  - DOMAIN-SUFFIX,pwesports.cn
+  - DOMAIN-SUFFIX,pwrd.com
+  - DOMAIN-SUFFIX,wanmei.com
+  - DOMAIN-SUFFIX,wmsj.cn
+  - DOMAIN-SUFFIX,wmupd.com

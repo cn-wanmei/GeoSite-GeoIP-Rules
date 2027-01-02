@@ -1,0 +1,11 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, cici.com, proxy
+host-suffix, ciciai.com, proxy
+host-suffix, ciciaicdn.com, proxy
+host-suffix, coze.com, proxy
+host-suffix, dola.com, proxy
+host-suffix, marscode.com, proxy
+host-suffix, trae.ai, proxy

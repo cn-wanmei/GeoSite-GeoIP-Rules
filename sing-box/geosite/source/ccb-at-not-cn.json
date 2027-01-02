@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "ccbintl.com.hk",
+        "ccbseoul.com"
+      ]
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,11 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host, o4504926511693824.ingest.sentry.io, proxy
+host-suffix, mypikpak.com, proxy
+host-suffix, mypikpak.net, proxy
+host-suffix, pickpackapp.com, proxy
+host-suffix, pikpak.io, proxy
+host-suffix, pikpak.me, proxy
+host-suffix, pikpakdrive.com, proxy

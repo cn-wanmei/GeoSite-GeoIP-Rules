@@ -1,0 +1,11 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, cdpred.services, proxy
+host-suffix, cdprojekt.com, proxy
+host-suffix, cdprojekt.red, proxy
+host-suffix, cdprojektred.com, proxy
+host-suffix, cyberpunk.net, proxy
+host-suffix, playgwent.com, proxy
+host-suffix, thewitcher.com, proxy

@@ -1,0 +1,13 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, ads.uc.cn, proxy
+host-suffix, adslot.uc.cn, proxy
+host-suffix, open-uc.cn, proxy
+host-suffix, uc-engine.cn, proxy
+host-suffix, uc.cn, proxy
+host-suffix, uc123.com, proxy
+host-suffix, ucfly.com, proxy
+host-suffix, ucweb.com, proxy
+host-suffix, uczzd.cn, proxy

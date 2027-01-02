@@ -1,0 +1,12 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host, certs-lb.apple.com.akadns.net, proxy
+host, certs.apple.com, proxy
+host, crl-lb.apple.com.akadns.net, proxy
+host, crl.apple.com, proxy
+host, ocsp.apple.com, proxy
+host, ocsp2.apple.com, proxy
+host, valid.apple.com, proxy
+host, valid.origin-apple.com.akadns.net, proxy

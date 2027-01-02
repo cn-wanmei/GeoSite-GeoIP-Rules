@@ -1,0 +1,12 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "internetdownloadmanager.com",
+        "registeridm.com",
+        "tonec.com"
+      ]
+    }
+  ],
+  "version": 1
+}

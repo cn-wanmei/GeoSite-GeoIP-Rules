@@ -1,0 +1,13 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.inte.sogou.com"
+  - "+.inte.sogoucdn.com"
+  - "+.lu.sogou.com"
+  - "+.lu.sogoucdn.com"
+  - "+.pb.i.sogou.com"
+  - "+.theta.sogoucdn.com"
+  - "+.uranus.sogou.com"
+  - "+.wuliao.epro.sogou.com"

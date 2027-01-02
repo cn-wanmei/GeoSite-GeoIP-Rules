@@ -1,0 +1,15 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, analytics.cloud.unity3d.com, proxy
+host-suffix, cdp.cloud.unity3d.com, proxy
+host-suffix, config.uca.cloud.unity3d.com, proxy
+host-suffix, iads.unity3d.com, proxy
+host-suffix, perf-events.cloud.unity3d.com, proxy
+host-suffix, perf.cloud.unity3d.com, proxy
+host-suffix, prd-lender.cdp.internal.unity3d.com, proxy
+host-suffix, unity.com, proxy
+host-suffix, unity3d.com, proxy
+host-suffix, unityads.unity3d.com, proxy
+host-suffix, vivox.com, proxy

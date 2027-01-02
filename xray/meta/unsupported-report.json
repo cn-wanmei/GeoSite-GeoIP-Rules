@@ -1,0 +1,15 @@
+{
+  "build_id": "20270102-a44bb2a0cd79d8a3",
+  "client": "xray",
+  "public_export": true,
+  "note": "Matchers/values not representable in this client's distributed formats; scoped to distributed namespaces (geosite, rir-country, asn). domain_regex entries are per distributed category file (base and attribute-variant files counted separately), so rendered + unsupported = canonical category count for every category. Entries with derived_scope describe a derived format only; the main product still carries those values losslessly.",
+  "entries": [
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "asn",
+      "namespace": "asn-registration",
+      "reason": "core routing has no ASN matcher field (official routing docs, 2027-01-01)",
+      "record_count": 126896
+    }
+  ]
+}

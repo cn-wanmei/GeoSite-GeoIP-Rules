@@ -1,0 +1,24 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.aibank.com"
+  - "+.cfc108.com"
+  - "+.chinaamc.com"
+  - "+.citic"
+  - "+.citic-prudential.com.cn"
+  - "+.citicaibank.cn"
+  - "+.citicbank.com"
+  - "+.citiccapital.com"
+  - "+.citiciam.com"
+  - "+.citicifh.com"
+  - "+.citicprufunds.com.cn"
+  - "+.citics.com.hk"
+  - "+.citicsf.com"
+  - "+.clsa.com"
+  - "+.cncbinternational.com"
+  - "+.csc108.com"
+  - "+.csci.hk"
+  - "+.ecitic.com"
+  - "+.xn--fiq64b"

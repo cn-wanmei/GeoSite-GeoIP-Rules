@@ -1,0 +1,18 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.amplifi.com"
+  - "+.amplifi.com.cn"
+  - "+.frontrow.com"
+  - "+.frontrow.com.cn"
+  - "+.ubncloud.com"
+  - "+.ubnt.com"
+  - "+.ubnt.com.cn"
+  - "+.ui.com"
+  - "+.ui.com.cn"
+  - "+.uisp.com"
+  - "+.uum.com.cn"
+  - "+.uwn.com"
+  - "+.wifiman.com"

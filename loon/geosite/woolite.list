@@ -1,0 +1,11 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+DOMAIN-SUFFIX,woolite.ca
+DOMAIN-SUFFIX,woolite.cn
+DOMAIN-SUFFIX,woolite.com
+DOMAIN-SUFFIX,woolite.com.cn
+DOMAIN-SUFFIX,woolite.pl
+DOMAIN-SUFFIX,woolite.us
+DOMAIN-SUFFIX,woolitecarpet.com

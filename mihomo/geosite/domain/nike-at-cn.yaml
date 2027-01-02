@@ -1,0 +1,25 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.just-do-it.cn"
+  - "+.nike-shox.cn"
+  - "+.nike.cn"
+  - "+.nikebetterworld.cn"
+  - "+.nikebetterworld.com.cn"
+  - "+.nikechina.cn"
+  - "+.nikegolf.cn"
+  - "+.nikeid.cn"
+  - "+.nikeid.com.cn"
+  - "+.nikeinc.com.cn"
+  - "+.nikelab.cn"
+  - "+.nikelab.com.cn"
+  - "+.nikeliuxiang.cn"
+  - "+.nikeliuxiang.com.cn"
+  - "+.nikemall.cn"
+  - "+.nikemall.com.cn"
+  - "+.nikerunclub.cn"
+  - "+.nikerunclub.com.cn"
+  - "+.nikerunning.com.cn"
+  - "+.nikestore.cn"

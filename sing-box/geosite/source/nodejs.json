@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "nodejs.org"
+      ]
+    }
+  ],
+  "version": 1
+}

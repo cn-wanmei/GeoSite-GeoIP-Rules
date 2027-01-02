@@ -1,0 +1,26 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.browser.events.data.msn.cn"
+  - "+.browser.events.data.msn.com"
+  - "+.microsoftnews.cc"
+  - "+.microsoftnews.cn"
+  - "+.microsoftnews.com"
+  - "+.microsoftnews.net"
+  - "+.microsoftnews.org"
+  - "+.microsoftnewsforkids.com"
+  - "+.microsoftnewsforkids.net"
+  - "+.microsoftnewsforkids.org"
+  - "+.microsoftnewskids.com"
+  - "+.microsoftnewskids.net"
+  - "+.microsoftnewskids.org"
+  - "+.microsoftstart.com"
+  - "+.msn.cn"
+  - "+.msn.com"
+  - "+.msnewskids.com"
+  - "+.msnewskids.net"
+  - "+.msnewskids.org"
+  - "+.msnkids.com"
+  - "+.start.com"

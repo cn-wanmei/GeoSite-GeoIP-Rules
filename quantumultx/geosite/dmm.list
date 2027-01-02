@@ -1,0 +1,22 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host, api-p.videomarket.jp, proxy
+host-suffix, ad.games.dmm.com, proxy
+host-suffix, bluekai.com, proxy
+host-suffix, dmm-extension.com, proxy
+host-suffix, dmm.co.jp, proxy
+host-suffix, dmm.com, proxy
+host-suffix, dmmapis.com, proxy
+host-suffix, dmmrex.com, proxy
+host-suffix, fanza.jp, proxy
+host-suffix, fout.jp, proxy
+host-suffix, gmossp-sp.jp, proxy
+host-suffix, i-mobile.co.jp, proxy
+host-suffix, im-apps.net, proxy
+host-suffix, impact-ad.jp, proxy
+host-suffix, ladsp.com, proxy
+host-suffix, microad.co.jp, proxy
+host-suffix, microad.jp, proxy
+host-suffix, socdm.com, proxy

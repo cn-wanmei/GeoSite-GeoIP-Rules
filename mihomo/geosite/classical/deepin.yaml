@@ -1,0 +1,20 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - DOMAIN-SUFFIX,51changxie.com
+  - DOMAIN-SUFFIX,51jianxie.cn
+  - DOMAIN-SUFFIX,91changxie.com
+  - DOMAIN-SUFFIX,changxie.com
+  - DOMAIN-SUFFIX,chinauos.com
+  - DOMAIN-SUFFIX,deepin.cn
+  - DOMAIN-SUFFIX,deepin.com
+  - DOMAIN-SUFFIX,deepin.io
+  - DOMAIN-SUFFIX,deepin.org
+  - DOMAIN-SUFFIX,deepin.org.cn
+  - DOMAIN-SUFFIX,linglong.space
+  - DOMAIN-SUFFIX,linyaps.org.cn
+  - DOMAIN-SUFFIX,sndu.cn
+  - DOMAIN-SUFFIX,uniontech.cn
+  - DOMAIN-SUFFIX,uniontech.com

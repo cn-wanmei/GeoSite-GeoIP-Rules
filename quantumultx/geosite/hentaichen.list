@@ -1,0 +1,10 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, h-chan.me, proxy
+host-suffix, hentai-chan.com, proxy
+host-suffix, hentai-chan.live, proxy
+host-suffix, hentaichan.live, proxy
+host-suffix, hentaichan.me, proxy
+host-suffix, imgschan.xyz, proxy

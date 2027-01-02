@@ -1,0 +1,10 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - DOMAIN-SUFFIX,ads.unitychina.cn
+  - DOMAIN-SUFFIX,splash-ads.cdn.unity.cn
+  - DOMAIN-SUFFIX,splash-ads.unitychina.cn
+  - DOMAIN-SUFFIX,unityads.unity.cn
+  - DOMAIN-SUFFIX,unityads.unitychina.cn

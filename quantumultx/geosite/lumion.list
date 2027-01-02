@@ -1,0 +1,10 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, lumion-la.com, proxy
+host-suffix, lumion.com, proxy
+host-suffix, lumion3d.com.my, proxy
+host-suffix, lumion3d.net, proxy
+host-suffix, lumiontech.net, proxy
+host-suffix, mylumion.com, proxy

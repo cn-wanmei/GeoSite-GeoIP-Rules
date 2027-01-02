@@ -1,0 +1,10 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, 36dianping.com, proxy
+host-suffix, 36kr.com, proxy
+host-suffix, 36krcdn.com, proxy
+host-suffix, 36krcnd.com, proxy
+host-suffix, 36linkr.com, proxy
+host-suffix, adx.36kr.com, proxy

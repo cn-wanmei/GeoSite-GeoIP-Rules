@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "ad.cctv.com"
+      ]
+    }
+  ],
+  "version": 1
+}

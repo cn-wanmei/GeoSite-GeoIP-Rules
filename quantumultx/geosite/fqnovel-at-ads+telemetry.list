@@ -1,0 +1,12 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host, log3-applog-hl.fqnovel.com, proxy
+host, log3-applog.fqnovel.com, proxy
+host, log5-applog-hl.fqnovel.com, proxy
+host, log5-applog.fqnovel.com, proxy
+host, rtlog3-applog-hl.fqnovel.com, proxy
+host, rtlog3-applog.fqnovel.com, proxy
+host, rtlog5-applog-hl.fqnovel.com, proxy
+host, rtlog5-applog.fqnovel.com, proxy

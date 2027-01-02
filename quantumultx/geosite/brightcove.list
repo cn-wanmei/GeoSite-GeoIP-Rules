@@ -1,0 +1,18 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host, bcovlive-a.akamaihd.net, proxy
+host, bcsecure01-a.akamaihd.net, proxy
+host, brightcove.imgix.net, proxy
+host-suffix, bcove.video, proxy
+host-suffix, bcovlive.io, proxy
+host-suffix, bcvp0rtal.com, proxy
+host-suffix, boltdns.net, proxy
+host-suffix, brightcove.com, proxy
+host-suffix, brightcove.net, proxy
+host-suffix, brightcove.services, proxy
+host-suffix, brightcovecdn.com, proxy
+host-suffix, videojs.com, proxy
+host-suffix, zencdn.net, proxy
+host-suffix, zencoder.com, proxy

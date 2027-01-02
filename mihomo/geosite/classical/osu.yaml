@@ -1,0 +1,14 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - DOMAIN,a.ppy.sh
+  - DOMAIN,assets.ppy.sh
+  - DOMAIN,c.ppy.sh
+  - DOMAIN,lazer.ppy.sh
+  - DOMAIN,m1.ppy.sh
+  - DOMAIN,notify.ppy.sh
+  - DOMAIN,osu.ppy.sh
+  - DOMAIN,sentry.ppy.sh
+  - DOMAIN,spectator.ppy.sh

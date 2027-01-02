@@ -1,0 +1,10 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, caiyunai.com, proxy
+host-suffix, caiyunapp.com, proxy
+host-suffix, caiyuncdn.com, proxy
+host-suffix, colorfulclouds.com, proxy
+host-suffix, colorfulclouds.net, proxy
+host-suffix, xiaomengai.com, proxy

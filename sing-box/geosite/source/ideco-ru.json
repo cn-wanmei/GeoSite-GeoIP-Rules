@@ -1,0 +1,12 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "ideco.dev",
+        "ideco.ru",
+        "idecosoftware.ru"
+      ]
+    }
+  ],
+  "version": 1
+}

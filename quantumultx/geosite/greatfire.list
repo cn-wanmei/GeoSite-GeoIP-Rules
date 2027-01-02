@@ -1,0 +1,16 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, applecensorship.com, proxy
+host-suffix, freebrowser.org, proxy
+host-suffix, freewechat.com, proxy
+host-suffix, freeweibo.com, proxy
+host-suffix, freezhihu.org, proxy
+host-suffix, googlecensorship.org, proxy
+host-suffix, googleplaycensorship.com, proxy
+host-suffix, greatfire.org, proxy
+host-suffix, greatfirevpn.com, proxy
+host-suffix, manyvoices.news, proxy
+host-suffix, pao-pao.net, proxy
+host-suffix, wikiunblocked.org, proxy

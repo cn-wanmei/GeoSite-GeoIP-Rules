@@ -1,0 +1,20 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "app.moegirl.org.cn"
+  - "storage.moegirl.org.cn"
+  - "+.allhistory.com"
+  - "+.chaz.fun"
+  - "+.fgo.wiki"
+  - "+.huijistatic.com"
+  - "+.huijiwiki.com"
+  - "+.mbalib.com"
+  - "+.mcmod.cn"
+  - "+.pwsannong.com"
+  - "+.qiuwen.wiki"
+  - "+.qiuwenbaike.cn"
+  - "+.sec-wiki.com"
+  - "+.shidianbaike.com"
+  - "+.zdic.net"

@@ -1,0 +1,11 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, keepmovingwithmovefree.com, proxy
+host-suffix, move-free.net, proxy
+host-suffix, movefree.cn, proxy
+host-suffix, movefreeoffers.com, proxy
+host-suffix, movefreerewards.com, proxy
+host-suffix, movefrees.com, proxy
+host-suffix, schiffvitamins.com, proxy

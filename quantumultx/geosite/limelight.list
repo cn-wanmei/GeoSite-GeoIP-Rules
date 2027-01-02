@@ -1,0 +1,12 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, delvenetworks.com, proxy
+host-suffix, limelight.com, proxy
+host-suffix, lldns.net, proxy
+host-suffix, llnw-trials.com, proxy
+host-suffix, llnw.com, proxy
+host-suffix, llnw.net, proxy
+host-suffix, llnwd.net, proxy
+host-suffix, llnwi.net, proxy

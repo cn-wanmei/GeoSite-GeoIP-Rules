@@ -1,0 +1,16 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - DOMAIN-SUFFIX,mortein.cn
+  - DOMAIN-SUFFIX,mortein.co.in
+  - DOMAIN-SUFFIX,mortein.co.nz
+  - DOMAIN-SUFFIX,mortein.co.za
+  - DOMAIN-SUFFIX,mortein.com
+  - DOMAIN-SUFFIX,mortein.com.au
+  - DOMAIN-SUFFIX,mortein.com.br
+  - DOMAIN-SUFFIX,mortein.com.ng
+  - DOMAIN-SUFFIX,mortein.com.pk
+  - DOMAIN-SUFFIX,morteincam.com
+  - DOMAIN-SUFFIX,pifpafarabia.com

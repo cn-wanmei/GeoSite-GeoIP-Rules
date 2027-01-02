@@ -1,0 +1,32 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.85b6b2.ws"
+  - "+.ashdi.vip"
+  - "+.bottod.pro"
+  - "+.cdn2cdn.com"
+  - "+.cdn2site.com"
+  - "+.cdnsqu.com"
+  - "+.cdntogo.net"
+  - "+.digital-cdn.net"
+  - "+.fotpro135alto.com"
+  - "+.interkh.com"
+  - "+.loadbox.ws"
+  - "+.rstprgapipt.com"
+  - "+.rtbcdn.cloud"
+  - "+.showvid.ws"
+  - "+.srvkp.com"
+  - "+.stream-balancer-allo-1.live"
+  - "+.stream-balancer-allo-1.site"
+  - "+.ukrtelcdn.net"
+  - "+.userplay.live"
+  - "+.videobase.biz"
+  - "+.vkvideo.cloud"
+  - "+.voidboost.one"
+  - "+.vokino.co"
+  - "+.vokino.org"
+  - "+.vokino.pro"
+  - "+.vokino.tv"
+  - "+.werkecdn.me"

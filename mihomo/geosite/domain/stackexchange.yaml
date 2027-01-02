@@ -1,0 +1,30 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.askubuntu.com"
+  - "+.blogoverflow.com"
+  - "+.codeforaliving.io"
+  - "+.mathoverflow.net"
+  - "+.serverfault.com"
+  - "+.sstatic.net"
+  - "+.stackapps.com"
+  - "+.stackauth.com"
+  - "+.stackexchange.com"
+  - "+.stackmod.blog"
+  - "+.stackoverflow.blog"
+  - "+.stackoverflow.co"
+  - "+.stackoverflow.com"
+  - "+.stackoverflow.email"
+  - "+.stackoverflow.help"
+  - "+.stackoverflow.net"
+  - "+.stackoverflowbusiness.com"
+  - "+.stackoverflowcareers.com"
+  - "+.stackoverflowjobs.com"
+  - "+.stackoverflowsolutions.com"
+  - "+.stackoverflowteams.com"
+  - "+.stacksnippets.net"
+  - "+.superuser.com"
+  - "+.tex-talk.net"
+  - "+.thesffblog.com"

@@ -1,0 +1,15 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.ad.tencentmusic.com"
+  - "+.adbehavior.ximalaya.com"
+  - "+.ads.service.kugou.com"
+  - "+.adse.wsa.ximalaya.com"
+  - "+.adse.ximalaya.com"
+  - "+.adserviceretry.kglink.cn"
+  - "+.adserviceretry.kugou.com"
+  - "+.adstats.tencentmusic.com"
+  - "+.tmead.y.qq.com"
+  - "+.tmeadcomm.y.qq.com"

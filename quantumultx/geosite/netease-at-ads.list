@@ -1,0 +1,13 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, a.youdao.com, proxy
+host-suffix, admusicpic.music.126.net, proxy
+host-suffix, ads.music.126.net, proxy
+host-suffix, g.163.com, proxy
+host-suffix, iadmat.nosdn.127.net, proxy
+host-suffix, iadmatapk.nosdn.127.net, proxy
+host-suffix, iadmusicmat.music.126.net, proxy
+host-suffix, iadmusicmatvideo.music.126.net, proxy
+host-suffix, youdaoads.com, proxy

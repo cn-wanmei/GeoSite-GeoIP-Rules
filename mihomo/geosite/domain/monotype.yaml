@@ -1,0 +1,19 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "fontshop-prod-responsive-images.s3.amazonaws.com"
+  - "+.bitstream.com"
+  - "+.fontbook.com"
+  - "+.fontexplorerx.com"
+  - "+.fonts.com"
+  - "+.fonts.net"
+  - "+.fontshop.com"
+  - "+.fstopimages.com"
+  - "+.itcfonts.com"
+  - "+.linotype.com"
+  - "+.monotype.com"
+  - "+.monotypeimaging.com"
+  - "+.myfonts.com"
+  - "+.myfonts.net"

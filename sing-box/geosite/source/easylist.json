@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "easylist.to",
+        "lanik.us"
+      ]
+    }
+  ],
+  "version": 1
+}

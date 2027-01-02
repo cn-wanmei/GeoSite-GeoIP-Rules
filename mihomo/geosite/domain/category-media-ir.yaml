@@ -1,0 +1,33 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.aparat.com"
+  - "+.aparatkids.com"
+  - "+.aparatsport.com"
+  - "+.cinematicket.org"
+  - "+.filimo.com"
+  - "+.filimo.school"
+  - "+.filmnet.ir"
+  - "+.irib.ir"
+  - "+.iribtv.ir"
+  - "+.irinn.ir"
+  - "+.jjtvn.ir"
+  - "+.melodify.app"
+  - "+.melodify.pw"
+  - "+.namava.ir"
+  - "+.qurantv.ir"
+  - "+.radio.ir"
+  - "+.radioiran.ir"
+  - "+.radiojavan.ir"
+  - "+.radiomaaref.ir"
+  - "+.radiopayam.ir"
+  - "+.radioquran.ir"
+  - "+.radiotehran.ir"
+  - "+.radiovarzesh.ir"
+  - "+.telewebion.net"
+  - "+.tmk.ir"
+  - "+.tv3.ir"
+  - "+.tv5.ir"
+  - "+.tv7.ir"

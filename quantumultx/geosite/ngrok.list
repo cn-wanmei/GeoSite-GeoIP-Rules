@@ -1,0 +1,15 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, equinox.io, proxy
+host-suffix, ngrok-agent.com, proxy
+host-suffix, ngrok-free.app, proxy
+host-suffix, ngrok-free.dev, proxy
+host-suffix, ngrok-free.pizza, proxy
+host-suffix, ngrok.app, proxy
+host-suffix, ngrok.com, proxy
+host-suffix, ngrok.dev, proxy
+host-suffix, ngrok.io, proxy
+host-suffix, ngrok.pizza, proxy
+host-suffix, ngrok.pro, proxy

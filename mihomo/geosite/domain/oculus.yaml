@@ -1,0 +1,22 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.binoculus.com"
+  - "+.buyoculus.com"
+  - "+.ocul.us"
+  - "+.oculus-china.com"
+  - "+.oculus.com"
+  - "+.oculus2014.com"
+  - "+.oculus3d.com"
+  - "+.oculusblog.com"
+  - "+.oculusbrand.com"
+  - "+.oculuscasino.net"
+  - "+.oculuscdn.com"
+  - "+.oculusconnect.com"
+  - "+.oculusdiving.com"
+  - "+.oculusforbusiness.com"
+  - "+.oculusrift.com"
+  - "+.oculusvr.com"
+  - "+.powersunitedvr.com"

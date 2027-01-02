@@ -1,0 +1,11 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, pddcdn.com, proxy
+host-suffix, pddim.com, proxy
+host-suffix, pddpic.com, proxy
+host-suffix, pddugc.com, proxy
+host-suffix, pinduoduo.com, proxy
+host-suffix, pinduoduo.net, proxy
+host-suffix, yangkeduo.com, proxy

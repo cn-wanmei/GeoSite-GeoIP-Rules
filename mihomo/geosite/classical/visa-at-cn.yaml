@@ -1,0 +1,14 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - DOMAIN-SUFFIX,financialsoccer.com.cn
+  - DOMAIN-SUFFIX,practicalmoneyskills.cn
+  - DOMAIN-SUFFIX,practicalmoneyskills.com.cn
+  - DOMAIN-SUFFIX,visa.cn
+  - DOMAIN-SUFFIX,visa.com.cn
+  - DOMAIN-SUFFIX,visainfinite.cn
+  - DOMAIN-SUFFIX,visapay.cn
+  - DOMAIN-SUFFIX,visaplatinum.cn
+  - DOMAIN-SUFFIX,visaplatinum.com.cn

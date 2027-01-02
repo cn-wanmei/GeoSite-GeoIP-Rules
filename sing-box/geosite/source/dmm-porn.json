@@ -1,0 +1,12 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "dmm.co.jp",
+        "dmmrex.com",
+        "fanza.jp"
+      ]
+    }
+  ],
+  "version": 1
+}

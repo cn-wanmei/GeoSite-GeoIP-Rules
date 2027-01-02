@@ -1,0 +1,15 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, 1c-bitrix.ru, proxy
+host-suffix, bitrix.info, proxy
+host-suffix, bitrix24.com, proxy
+host-suffix, bitrix24.net, proxy
+host-suffix, bitrix24.ru, proxy
+host-suffix, bitrix24.tech, proxy
+host-suffix, bitrix24public.com, proxy
+host-suffix, bitrix24shop.ru, proxy
+host-suffix, bitrix24site.ru, proxy
+host-suffix, bitrixphone.com, proxy
+host-suffix, bitrixsoft.com, proxy

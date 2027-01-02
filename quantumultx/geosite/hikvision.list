@@ -1,0 +1,12 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, eziot.com, proxy
+host-suffix, ezviz.com, proxy
+host-suffix, hik-cloud.com, proxy
+host-suffix, hik-express.com, proxy
+host-suffix, hikiot.com, proxy
+host-suffix, hikmall.com, proxy
+host-suffix, hikvision.com, proxy
+host-suffix, ys7.com, proxy

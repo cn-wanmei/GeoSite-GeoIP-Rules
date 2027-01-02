@@ -1,0 +1,18 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-a44bb2a0cd79d8a3 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, appconsent.io, proxy
+host-suffix, axept.io, proxy
+host-suffix, cdn-cookieyes.com, proxy
+host-suffix, consentmanager.net, proxy
+host-suffix, consentpro.com, proxy
+host-suffix, cookiebot.com, proxy
+host-suffix, cookielaw.org, proxy
+host-suffix, cookiepro.com, proxy
+host-suffix, cookieyes.com, proxy
+host-suffix, onetrust.com, proxy
+host-suffix, osano.com, proxy
+host-suffix, termly.io, proxy
+host-suffix, trustarc.com, proxy
+host-suffix, usercentrics.eu, proxy

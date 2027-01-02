@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "msi.cn",
+        "msi.com"
+      ]
+    }
+  ],
+  "version": 1
+}
