@@ -33,6 +33,14 @@ class PublishDistWorkflowTest(unittest.TestCase):
         # ipverse Git tree is not sparse-checked-out (Release only)
         self.assertNotIn("            sources/geoip/ipverse\n", WF)
 
+    def test_quantumultx_rendered_shadowrocket_not(self):
+        # 2027-01-02: QX official-sample verified, dist dir
+        # quantumultx/; Shadowrocket research, never rendered
+        # for dist.
+        self.assertIn("--client quantumult-x", WF)
+        self.assertIn("Render 8 clients", WF)
+        self.assertNotIn("--client shadowrocket", WF)
+
     def test_china_list_hard_asserts(self):
         self.assertIn('manifest["schema_version"] == "1.1.0"', WF)
         self.assertIn('china["canonical_records"] == 107645', WF)
