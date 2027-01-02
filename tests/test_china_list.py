@@ -29,7 +29,7 @@ CHINA_DOMAINS = ["example.cn", "example.com.cn", "cdn.example.net"]
 GOOGLE_CN_DOMAINS = ["www.gstatic.com", "265.com"]
 APPLE_CN_DOMAINS = ["apps.apple.com", "a1.mzstatic.com"]
 CLIENTS = ["mihomo", "sing-box", "egern", "surge", "loon",
-           "quantumult-x", "v2ray", "xray"]
+           "quantumult-x", "shadowrocket", "v2ray", "xray"]
 
 
 def china_record(value, label="china-list", **overrides):
@@ -162,15 +162,18 @@ class ChinaListInternalTest(unittest.TestCase):
                     "surge/geosite/rule-set/china-list.list",
                     "loon/geosite/china-list.list",
                     "quantumultx/geosite/china-list.list",
+                    "shadowrocket/geosite/china-list.list",
                     "mihomo/geosite/classical/google-cn.yaml",
                     "sing-box/geosite/source/google-cn.json",
                     "egern/geosite/domain-set/google-cn.yaml",
                     "surge/geosite/rule-set/google-cn.list",
                     "loon/geosite/google-cn.list",
                     "quantumultx/geosite/google-cn.list",
+                    "shadowrocket/geosite/google-cn.list",
                     "mihomo/geosite/classical/apple-cn.yaml",
                     "egern/geosite/domain-set/apple-cn.yaml",
                     "quantumultx/geosite/apple-cn.list",
+                    "shadowrocket/geosite/apple-cn.list",
                     "licenses/felixonmars-WTFPL-LICENSE"):
             self.assertTrue((dist / rel).is_file(), rel)
         # QX exact form is host, never host-suffix.
