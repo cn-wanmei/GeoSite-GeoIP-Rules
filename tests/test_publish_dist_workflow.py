@@ -117,6 +117,23 @@ class PublishHardeningTest(unittest.TestCase):
         self.assertIn("sha256sum -c -", WF)
         self.assertIn("status --porcelain --untracked-files=no", WF)
 
+    def test_geoip_dat_real_parse_and_release_assets(self):
+        # Task 5: full-size dat real-parse before publish, pinned
+        # V2Ray/Xray cores, geoip.dat Release assets x3.
+        self.assertIn("check_dat_real_parse.py", WF)
+        self.assertIn('V2RAY_VERSION: "v5.57.2"', WF)
+        self.assertIn('XRAY_VERSION: "v26.12.31"', WF)
+        self.assertIn(
+            "b53cf6eb5d8f8876a66e5ffd3d42f156ff75ccd896dcf9d8040194e425dccbe6",
+            WF)
+        self.assertIn(
+            "0bbcb82064445b3bac014f36769a5edb0450572648663980b37348c4ecd2b6dd",
+            WF)
+        for asset in ("mihomo-geoip.dat", "v2ray-geoip.dat",
+                      "xray-geoip.dat", "geoip.dat.sha256sum"):
+            self.assertIn(asset, WF)
+        self.assertNotIn("no geoip.dat", WF)
+
     def test_rollback_and_upstream_workflows(self):
         rollback = (ROOT / ".github/workflows/rollback-dist.yml").read_text()
         self.assertIn("force-with-lease", rollback)
