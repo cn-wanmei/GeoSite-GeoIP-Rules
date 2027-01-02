@@ -15,10 +15,10 @@ WF = (ROOT / ".github/workflows/publish-dist.yml").read_text(
 class PublishDistWorkflowTest(unittest.TestCase):
     def test_pins(self):
         self.assertIn(
-            'SOURCE_COMMIT: "4fb47f3f393bc2fccea5e230401e6191475eb4a8"',
+            'SOURCE_COMMIT: "5d3643bc28021cb61406f6f9ba4d239c7c8c44db"',
             WF)
         self.assertIn(
-            'DATABASE_COMMIT: "686be673e11269c39a18840f36fda5664deb2436"',
+            'DATABASE_COMMIT: "fc09f6a1405b58b720d38de17da6ac917dcc11dc"',
             WF)
 
     def test_ipverse_release_assets_step(self):
@@ -44,7 +44,7 @@ class PublishDistWorkflowTest(unittest.TestCase):
     def test_china_list_hard_asserts(self):
         # Relative thresholds, not hard-coded counts (Claude review
         # 2027-01-02): upstream growth must not break weekly publish.
-        self.assertIn(">= (1, 3, 0)", WF)
+        self.assertIn(">= (1, 4, 0)", WF)
         self.assertIn('50000 <= china["canonical_records"]', WF)
         self.assertIn('10 <= google_cn["canonical_records"]', WF)
         self.assertIn('10 <= apple_cn["canonical_records"]', WF)
@@ -63,6 +63,19 @@ class PublishDistWorkflowTest(unittest.TestCase):
         self.assertIn('"geoip.dbip.lite": "CC-BY-4.0"', WF)
         self.assertIn(
             "IP Geolocation by DB-IP — https://db-ip.com", WF)
+
+    def test_loyalsoldier_geoip_service_hard_asserts(self):
+        # GEOIP service sets can never silently drop out of a
+        # publish, and CC-BY-SA/GPL + MaxMind attribution is
+        # asserted with relative thresholds only.
+        self.assertIn('1000 <= loyal["canonical_records"]', WF)
+        self.assertIn('1000 <= loyal["google_records"]', WF)
+        self.assertNotIn('== 6887', WF)
+        self.assertIn(
+            "sources/geoip/loyalsoldier/service/202612310016", WF)
+        self.assertIn('"geoip.loyalsoldier.geoip":', WF)
+        self.assertIn("CC-BY-SA-4.0 AND GPL-3.0-only", WF)
+        self.assertIn("GeoLite2 data created by MaxMind", WF)
 
 
 if __name__ == "__main__":

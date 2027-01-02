@@ -119,6 +119,20 @@ def classify(record: dict[str, Any], mode: str = "public") -> tuple[str, str, st
             if family not in {4, 6}:
                 raise ValueError("GeoIP prefix has unsupported address_family")
             return ("ip_cidr_set" if family == 4 else "ip_cidr6_set"), prefix, f"geoip-prefix/{record.get('country_code','unknown')}"
+        if semantics == "service-prefix":
+            # Loyalsoldier/geoip GEOIP service sets (user-approved
+            # 2027-01-02, CC-BY-SA-4.0/GPL-3.0 + MaxMind
+            # attribution): explicit CIDR sets under
+            # geoip-service/<service>, never geoip_set and never
+            # merged into geoip-country/rir-country.
+            if family not in {4, 6}:
+                raise ValueError("GEOIP service prefix has unsupported address_family")
+            category = record.get("category")
+            if category not in {"google", "netflix", "telegram", "twitter"}:
+                raise ValueError(
+                    "service-prefix record requires category in "
+                    "google/netflix/telegram/twitter")
+            return ("ip_cidr_set" if family == 4 else "ip_cidr6_set"), prefix, f"geoip-service/{category}"
         if semantics == "asn-origin-prefix":
             asn = record.get("asn")
             if not isinstance(asn, int):

@@ -7,17 +7,22 @@ name: Publish dist (Raw + Release)
 #
 # Scope and bottom lines (do not weaken without a reviewed PR + user
 # decision):
-# - MIT/CC0/WTFPL/CC-BY-4.0 only: v2fly geosite + ipverse
-#   country-ip-blocks + as-metadata + felixonmars dnsmasq-china-list
-#   (standalone china-list/google-cn/apple-cn; google-cn/apple-cn
-#   domain/full exact, MetaCubeX-equivalent) + DB-IP Country Lite
-#   geoip-country IP-geolocation category, CC BY 4.0 with attribution
-#   end to end; both user-approved 2027-01-02). The snapshot assert
-#   below requires exactly the seven approved sources at schema
-#   1.3.0, so china-list/google-cn/apple-cn/geoip-country can never
-#   silently drop out.
+# - MIT/CC0/WTFPL/CC-BY-4.0/CC-BY-SA-4.0+GPL-3.0 only: v2fly
+#   geosite + ipverse country-ip-blocks + as-metadata + felixonmars
+#   dnsmasq-china-list (standalone china-list/google-cn/apple-cn;
+#   google-cn/apple-cn domain/full exact, MetaCubeX-equivalent) +
+#   DB-IP Country Lite geoip-country IP-geolocation category, CC BY
+#   4.0 with attribution end to end + Loyalsoldier/geoip GEOIP
+#   service sets geoip-service/google/netflix/telegram/twitter,
+#   CC-BY-SA-4.0/GPL-3.0 with MaxMind attribution, latest version
+#   only (superseded destroyed within 30 days); all user-approved
+#   2027-01-02). The snapshot assert below requires exactly the
+#   eight approved sources at schema 1.4.0, so
+#   china-list/google-cn/apple-cn/geoip-country/geoip-service can
+#   never silently drop out.
 #   Source is sparse-checked-out (v2fly + ipverse manifests +
-#   felixonmars + DB-IP trees only; sing/review data is never
+#   felixonmars + DB-IP + Loyalsoldier trees only; sing/review data
+#   is never
 #   fetched into this job), the snapshot builder asserts stage-1
 #   counts, the renderer allowlist rejects non-approved sources, and
 #   tools/build_dist.py re-asserts the public-export allowlist
@@ -28,9 +33,11 @@ name: Publish dist (Raw + Release)
 #   docs), not rendered for dist.
 #   network-registration-country and asn-origin-* are not
 #   distributed; rir-country is RIR registration country, never IP
-#   geolocation, while geoip-country is DB-IP geolocation country --
+#   geolocation, while geoip-country is DB-IP geolocation country
+#   and geoip-service is Loyalsoldier service prefix sets --
 #   strictly separate namespaces. No geoip.dat is generated (V2Ray/
-#   Xray get explicit geoip-country ip fragments). Surge DOMAIN-SET is
+#   Xray get explicit geoip-country/geoip-service ip fragments).
+#   Surge DOMAIN-SET is
 #   not distributed in this build (stated in surge/README.md).
 # - Gate before publish: build_dist.py runs its full gate (reverse
 #   scan, manifest/sha256sums, catalog subset, per-client
@@ -86,14 +93,18 @@ concurrency:
   queue: max
 
 env:
-  # Upgraded together 2027-01-02 (google-cn/apple-cn补齐, on top of
-  # DB-IP geoip-country full chain): Source pin carries felixonmars
-  # china-list 107,645 + google-cn 112 + apple-cn 165 and DB-IP
-  # Country Lite 2027-01 (664,531 ranges, CC BY 4.0); Database main
-  # builds the schema 1.3.0 seven-source snapshot with those counts
-  # and geoip-country canonical 1,318,583 CIDRs.
-  SOURCE_COMMIT: "4fb47f3f393bc2fccea5e230401e6191475eb4a8"
-  DATABASE_COMMIT: "686be673e11269c39a18840f36fda5664deb2436"
+  # Upgraded together 2027-01-02 (GEOIP service full chain, on top
+  # of google-cn/apple-cn + DB-IP geoip-country): Source pin
+  # (PR #29) carries felixonmars china-list 107,645 + google-cn 112
+  # + apple-cn 165, DB-IP Country Lite 2027-01 (664,531 ranges,
+  # CC BY 4.0) and Loyalsoldier/geoip 202612310016 geoip-service
+  # google 6,733/netflix 122/telegram 12/twitter 20 (6,887,
+  # CC-BY-SA-4.0/GPL-3.0 + MaxMind attribution, latest only);
+  # Database main (PR #36) builds the schema 1.4.0 eight-source
+  # snapshot with those counts and geoip-country canonical
+  # 1,318,583 CIDRs.
+  SOURCE_COMMIT: "5d3643bc28021cb61406f6f9ba4d239c7c8c44db"
+  DATABASE_COMMIT: "fc09f6a1405b58b720d38de17da6ac917dcc11dc"
   MIHOMO_VERSION: "v1.19.36"
   MIHOMO_ASSET: "mihomo-linux-amd64-v1.19.36.gz"
   MIHOMO_ASSET_SHA256: "05b3d60ccfd828ce62f5b70e1e24f15b8e4cda312e4795d82775ed3ce0c0ffcf"
@@ -197,7 +208,7 @@ jobs:
       # assets (storage policy, mirroring Database
       # build-internal-snapshot.yml); no other Source dataset
       # (sing included) is fetched.
-      - name: Checkout pinned Source archive (sparse, v2fly + felixonmars + DB-IP + ipverse manifests)
+      - name: Checkout pinned Source archive (sparse, v2fly + felixonmars + DB-IP + Loyalsoldier + ipverse manifests)
         if: steps.freeze.outputs.skip != 'true'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -210,6 +221,7 @@ jobs:
             sources/geosite/v2fly/domain-list-community
             sources/geosite/felixonmars/dnsmasq-china-list
             sources/geoip/dbip/country-lite/2027-01
+            sources/geoip/loyalsoldier/service/202612310016
           sparse-checkout-cone-mode: true
 
       # ipverse pinned data (incl. manifest .jsonl) lives in
@@ -268,7 +280,7 @@ jobs:
           test -n "${build_id}"
           echo "build_id=${build_id}" >> "$GITHUB_OUTPUT"
           echo "Built internal snapshot ${build_id}"
-      - name: Validate snapshot and assert MIT/CC0/WTFPL/CC-BY-4.0 allowlist
+      - name: Validate snapshot and assert MIT/CC0/WTFPL/CC-BY-4.0/CC-BY-SA+GPL allowlist
         if: steps.freeze.outputs.skip != 'true'
         env:
           BUILD_ID: ${{ steps.snapshot.outputs.build_id }}
@@ -297,8 +309,10 @@ jobs:
               "geoip.ipverse.country-ip-blocks": "CC0-1.0",
               "geoip.ipverse.geo-ip-blocks": "CC0-1.0",
               "geoip.dbip.lite": "CC-BY-4.0",
+              "geoip.loyalsoldier.geoip":
+                  "CC-BY-SA-4.0 AND GPL-3.0-only",
           }
-          assert tuple(int(x) for x in manifest["schema_version"].split(".")) >= (1, 3, 0), manifest["schema_version"]
+          assert tuple(int(x) for x in manifest["schema_version"].split(".")) >= (1, 4, 0), manifest["schema_version"]
           assert {s["source_id"] for s in manifest["sources"]} == set(allowed), \
               [s["source_id"] for s in manifest["sources"]]
           for s in manifest["sources"]:
@@ -322,9 +336,27 @@ jobs:
           assert __import__("re").fullmatch(r"\d{4}-\d{2}", src["upstream_release"]), src
           assert src["attribution_text"] == \
               "IP Geolocation by DB-IP — https://db-ip.com", src
-          print("MIT/CC0/WTFPL/CC-BY-4.0 ALLOWLIST OK (schema >=1.3.0, "
-                "seven sources, relative count thresholds):",
-                manifest["build_id"])
+          loyal = manifest["counts"]["loyalsoldier_geoip_service"]
+          assert 1000 <= loyal["canonical_records"] <= 50000, loyal
+          assert 1000 <= loyal["google_records"] <= 50000, loyal
+          assert 10 <= loyal["netflix_records"] <= 5000, loyal
+          assert 1 <= loyal["telegram_records"] <= 1000, loyal
+          assert 1 <= loyal["twitter_records"] <= 1000, loyal
+          assert loyal["canonical_records"] == (
+              loyal["google_records"] + loyal["netflix_records"]
+              + loyal["telegram_records"] + loyal["twitter_records"]), loyal
+          lsrc = next(s for s in manifest["sources"]
+                      if s["source_id"] == "geoip.loyalsoldier.geoip")
+          assert __import__("re").fullmatch(
+              r"\d{12}", lsrc["upstream_release"]), lsrc
+          assert lsrc["attribution_text"] == (
+              "GeoIP service prefix sets by Loyalsoldier/geoip "
+              "(CC-BY-SA-4.0 / GPL-3.0); This product includes "
+              "GeoLite2 data created by MaxMind, available from "
+              "https://www.maxmind.com."), lsrc
+          print("MIT/CC0/WTFPL/CC-BY-4.0/CC-BY-SA+GPL ALLOWLIST OK "
+                "(schema >=1.4.0, eight sources, relative count "
+                "thresholds):", manifest["build_id"])
           PY
       - name: Download pinned Mihomo and sing-box (official releases)
         if: steps.freeze.outputs.skip != 'true'
@@ -402,10 +434,13 @@ jobs:
               f"- build_id: `{summary['build_id']}`",
               f"- files: {summary['files']}, bytes: {summary['total_bytes']}",
               f"- gate checks passed: {summary['gate_checks_passed']}",
-              "- scope: MIT/CC0/WTFPL/CC-BY-4.0 (v2fly + ipverse + "
-              "felixonmars china-list 107,645 + google-cn 112 + "
-              "apple-cn 165 (full/exact) + DB-IP geoip-country "
-              "1,318,583, CC BY 4.0 attribution); "
+              "- scope: MIT/CC0/WTFPL/CC-BY-4.0/CC-BY-SA+GPL "
+              "(v2fly + ipverse + felixonmars china-list 107,645 + "
+              "google-cn 112 + apple-cn 165 (full/exact) + DB-IP "
+              "geoip-country 1,318,583, CC BY 4.0 attribution + "
+              "Loyalsoldier geoip-service google/netflix/telegram/"
+              "twitter 6,887, CC-BY-SA-4.0/GPL-3.0 + MaxMind "
+              "attribution, latest only); "
               "Shadowrocket (research, no official syntax docs), "
               "network-registration-country, "
               "asn-origin and Surge DOMAIN-SET not distributed",
@@ -561,17 +596,24 @@ jobs:
               f"- files: {summary['files']} "
               f"({summary['total_bytes']} bytes), "
               f"gate checks passed: {summary['gate_checks_passed']}",
-              "- scope: MIT/CC0/WTFPL/CC-BY-4.0 "
+              "- scope: MIT/CC0/WTFPL/CC-BY-4.0/CC-BY-SA+GPL "
               "(v2fly/domain-list-community, ipverse "
               "country-ip-blocks + as-metadata, felixonmars "
               "dnsmasq-china-list china-list/google-cn/apple-cn, "
-              "DB-IP Country Lite "
-              "geoip-country); see ATTRIBUTION.md / attribution.json "
-              "in the dist tree",
+              "DB-IP Country Lite geoip-country, Loyalsoldier/geoip "
+              "geoip-service google/netflix/telegram/twitter); see "
+              "ATTRIBUTION.md / attribution.json in the dist tree",
               "- rir-country is RIR registration country, not IP "
               "geolocation; geoip-country is DB-IP IP geolocation "
               "country (CC BY 4.0): IP Geolocation by DB-IP — "
-              "https://db-ip.com; no geoip.dat",
+              "https://db-ip.com; geoip-service is Loyalsoldier "
+              "service prefix sets (CC-BY-SA-4.0 / GPL-3.0): "
+              "GeoIP service prefix sets by Loyalsoldier/geoip "
+              "(CC-BY-SA-4.0 / GPL-3.0); This product includes "
+              "GeoLite2 data created by MaxMind, available from "
+              "https://www.maxmind.com. Latest version only; "
+              "superseded versions destroyed within 30 days; "
+              "no geoip.dat",
               "",
               "Subscribe via Raw (dist branch, or this tag for a fixed "
               "version), e.g.:",

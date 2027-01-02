@@ -444,3 +444,23 @@
 ### 后续安排
 1. PR CI 绿后合并；不 dispatch publish（等 GEOIP 统一分发），下次分发验证 canonical 门禁全量耗时与 artifact 传递。
 2. Source/Database description/topics 待各自线补；真机抽查仍待用户配合。
+
+## 2027-01-02：GEOIP 服务集全链纳入（Rules 全客户端渲染 + 重新分发）
+
+### 推进详情
+- 用户确认 Claude 修复并批准 GEOIP 按上游许可纳入后，Loyalsoldier/geoip Release `202612310016` 四服务集 google 6,733 / netflix 122 / telegram 12 / twitter 20（合计 6,887 CIDR）以独立命名空间 `geoip-service/{google,netflix,telegram,twitter}` 全客户端渲染：Mihomo classical+ipcidr（.yaml/.mrs）、sing-box source+binary（.json/.srs）、Egern ip-cidr-set/ip-cidr6-set、Surge RULE-SET、Loon/Quantumult X .list、V2Ray/Xray 显式 ip 路由片段 `geoip-service/<svc>.json`（不生成 geoip.dat）。与 `geoip-country`（DB-IP 地理位置）、`rir-country`（RIR 注册）严格分开，不冒充、不合并。
+- 渲染层：`internal_snapshot.py` allowlist 新增 `geoip.loyalsoldier.geoip`（`CC-BY-SA-4.0 AND GPL-3.0-only`），semantics `service-prefix` 双向门禁（仅 Loyalsoldier 产出、类别限四服务、`country_code=null`），能力矩阵/命名守卫/署名头同步；`build_internal_clients.py` Mihomo ipcidr 派生集、`generate_egern_rules.py` classify、`reconcile_internal_products.py` 独立重算同步。
+- 分发层：`build_dist.py` 新增 `catalog/geoip-service.json`、双许可证文件（`licenses/loyalsoldier-CC-BY-SA-4.0-LICENSE` + `loyalsoldier-GPL-3.0-LICENSE`）、文件头署名（含无头 Egern 格式）、ATTRIBUTION.md/attribution.json obligations、根 README 与各客户端 README/RULESETS/常用表/格式说明的 geoip-service 行与逐字署名（GeoIP service prefix sets by Loyalsoldier/geoip (CC-BY-SA-4.0 / GPL-3.0); This product includes GeoLite2 data created by MaxMind, available from https://www.maxmind.com.）；新增 `loyalsoldier_gate_checks` 专项对账（四类别齐全、各客户端计数一致、文件齐全、文件头/catalog/ATTRIBUTION/attribution.json/manifest/README 署名、无 geoip.dat；无源时无产物）。`dist_canonical_gate.py` 分发前缀/类别集合/Egern layer 同步，逐条对账覆盖 geoip-service。
+- 发布层：`publish-dist.yml` Source/Database pin 更新至 GEOIP 合并后 main，sparse checkout 新增 Loyalsoldier 归档，snapshot 断言升 schema>=1.4.0、恰八来源、loyalsoldier 许可证/署名/release 与四类别相对阈值计数，scope/summary/Release notes 加入 GEOIP 与最新版/30 天口径。
+- 保留口径：仅最新版分发；旧版停止分发并在 30 天内销毁（含新版发布后旧 dist tag；Git 历史/fork 无法抹除如实记录）；下游 share-alike/署名/30 天同等义务写入 ATTRIBUTION 与 README。放行仅限四类别固定发行，sing review/pending 与 MaxMind 镜像源仍不放行。
+- 测试：新增 `tests/test_loyalsoldier_geoip_service.py`（内部渲染+独立对账、dist 构建+专项门禁+canonical 逐条、无源旧 snapshot 仍构建、双向负例、署名缺失拒绝），`test_publish_dist_workflow.py` 同步 schema 1.4.0 与 loyalsoldier 硬断言；README 主页订阅说明/徽章/许可证/FAQ/分发入口同步 geoip-service。
+
+### 当前进度 / 是否成功
+- 变更经独立分支/PR 推进，以 PR CI 为准；本地未运行克隆仓库代码（执行风险检查限制，与此前 A/B 线口径一致），不预先宣称通过。合并后 dispatch publish-dist 新 tag（r7 或当日新 tag）走新门禁全量验证（逐条对账/类别集合/dat 解码/上一版比较），Raw 回验抽样 + GEOIP 四类别条数 + geosite.dat.sha256sum + latest 下载链接；失败保留 r6 不覆盖。PR 号、CI run、合并 SHA、新 tag/dist 提交/文件数、回验结果于回填节记录。
+
+### 失败与修复
+- 无（CI/分发若失败，原因与修复于回填节记录；失败保留上一版 dist/tag/Release，修复后以新 tag 重发，绝不覆盖）。
+
+### 后续安排
+1. PR 合并后重新分发并回填 dist-manifest.json/README 当前版本/GOAL；旧 tag 按 30 天口径安排删除（新版发布后 30 天内）。
+2. 上游新版时全链升级 pin 并重发；真机抽查仍待用户配合，不标 tested。

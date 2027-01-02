@@ -6,7 +6,8 @@ Single source of truth for: internal snapshot manifest validation
 allowlist = internal-production only -- merged/review snapshots are
 rejected), source allowlist (v2fly MIT + ipverse CC0-1.0 +
 felixonmars dnsmasq-china-list WTFPL + DB-IP Country Lite CC-BY-4.0
-with mandatory attribution, approved only; sing review
+with mandatory attribution + Loyalsoldier/geoip GEOIP service sets
+CC-BY-SA-4.0/GPL-3.0 with MaxMind attribution, approved only; sing review
 data is not allowlisted and cannot enter), data_file
 sha256/size/record_count verification, geoip source_file_id referential
 integrity, neutral grouped IR, per-client capability matrix and
@@ -59,9 +60,23 @@ ALLOWED_INTERNAL_SOURCES = {
     # geoip-country category (IP geolocation country) with the DB-IP
     # attribution carried end to end, never merged into rir-country.
     "geoip.dbip.lite": "CC-BY-4.0",
+    # User-approved 2027-01-02: Loyalsoldier/geoip GEOIP service
+    # sets google/netflix/telegram/twitter, CC-BY-SA-4.0 + GPL-3.0
+    # dual license (scope not divided upstream) with MaxMind
+    # GeoLite2 attribution/EULA obligations; distributed only as
+    # the geoip-service category, latest version only (superseded
+    # versions destroyed within 30 days), never merged into
+    # geoip-country or rir-country.
+    "geoip.loyalsoldier.geoip": "CC-BY-SA-4.0 AND GPL-3.0-only",
 }
 DBIP_SOURCE_ID = "geoip.dbip.lite"
 DBIP_ATTRIBUTION = "IP Geolocation by DB-IP — https://db-ip.com"
+LOYAL_SOURCE_ID = "geoip.loyalsoldier.geoip"
+LOYAL_ATTRIBUTION = (
+    "GeoIP service prefix sets by Loyalsoldier/geoip "
+    "(CC-BY-SA-4.0 / GPL-3.0); This product includes GeoLite2 data "
+    "created by MaxMind, available from https://www.maxmind.com.")
+LOYAL_CATEGORIES = ("google", "netflix", "telegram", "twitter")
 V2FLY_SOURCE_ID = "geosite.v2fly.domain-list-community"
 CHINA_LIST_SOURCE_ID = "geosite.felixonmars.dnsmasq-china-list"
 CHINA_LIST_LABEL = "china-list"
@@ -97,6 +112,7 @@ INTERNAL_GEOIP_SEMANTICS = {
     "network-registration-country-metadata",
     "asn-registration-metadata",
     "ip-geolocation-country",
+    "service-prefix",
 }
 COUNTRY_METADATA_SEMANTICS = {
     "rir-delegated-country-metadata",
@@ -254,6 +270,16 @@ def validate_internal_manifest(manifest: Any) -> dict[str, dict[str, Any]]:
         elif not isinstance(source.get("upstream_commit"), str) \
                 or not source["upstream_commit"]:
             raise ValueError(f"source {source_id} is missing upstream_commit")
+        if source_id == LOYAL_SOURCE_ID:
+            if not isinstance(source.get("upstream_release"), str) \
+                    or not source["upstream_release"]:
+                raise ValueError(
+                    "Loyalsoldier source is missing upstream_release pin")
+            if source.get("attribution_text") != LOYAL_ATTRIBUTION:
+                raise ValueError(
+                    "Loyalsoldier source attribution_text must be "
+                    f"{LOYAL_ATTRIBUTION!r} (CC-BY-SA/GPL + MaxMind "
+                    "obligation)")
         sources_by_id[source_id] = source
 
     data_files = manifest.get("data_files")
@@ -319,9 +345,10 @@ def classify_data_file(entry: dict[str, Any]) -> str:
             "felixonmars dnsmasq-china-list source")
     if kind in {"geoip-records", "geoip-source-files"} \
             and not (str(source_id).startswith("geoip.ipverse.")
-                     or source_id == DBIP_SOURCE_ID):
+                     or source_id in (DBIP_SOURCE_ID, LOYAL_SOURCE_ID)):
         raise ValueError(
-            f"{kind} data_file must come from an ipverse or DB-IP source")
+            f"{kind} data_file must come from an ipverse, DB-IP or "
+            "Loyalsoldier source")
     return kind
 
 
@@ -435,8 +462,29 @@ def require_internal_record(
             raise ValueError(
                 "DB-IP records must be ip-geolocation-country "
                 "(geoip-country) only")
+        # service-prefix (geoip-service) comes from Loyalsoldier
+        # only, and Loyalsoldier produces nothing else; the four
+        # service categories are pinned, country_code must be null
+        # (never geolocation/registration country semantics).
+        if semantics == "service-prefix":
+            if source_id is not None and source_id != LOYAL_SOURCE_ID:
+                raise ValueError(
+                    "service-prefix records must come from the "
+                    "Loyalsoldier source only")
+            if kind != "ip-prefix" \
+                    or record.get("category") not in LOYAL_CATEGORIES \
+                    or record.get("country_code") is not None:
+                raise ValueError(
+                    "service-prefix records must be ip-prefix with "
+                    "category in google/netflix/telegram/twitter "
+                    "and no country_code")
+        elif source_id == LOYAL_SOURCE_ID:
+            raise ValueError(
+                "Loyalsoldier records must be service-prefix "
+                "(geoip-service) only")
         elif source_id is not None \
-                and not source_id.startswith("geoip.ipverse."):
+                and not source_id.startswith("geoip.ipverse.") \
+                and source_id != DBIP_SOURCE_ID:
             raise ValueError("geoip records must come from an ipverse source")
     else:
         raise ValueError(f"unsupported internal record dataset_kind: {kind}")
@@ -475,6 +523,7 @@ CAPABILITY_MATRIX: dict[str, dict[str, str]] = {
         "label_attribute/logical/invert": "unsupported-reject",
         "registered-country-as-geoip": "unsupported-reject",
         "ip-geolocation-country": "native",
+        "service-prefix": "native",
     },
     "mihomo-derived-mrs": {
         "domain": "native", "domain_suffix": "native",
@@ -486,6 +535,7 @@ CAPABILITY_MATRIX: dict[str, dict[str, str]] = {
         "label_attribute/logical/invert": "unsupported-reject",
         "registered-country-as-geoip": "unsupported-reject",
         "ip-geolocation-country": "derived-lossy",
+        "service-prefix": "derived-lossy",
     },
     "mihomo-geosite-dat": {
         "domain": "native", "domain_suffix": "native",
@@ -497,6 +547,7 @@ CAPABILITY_MATRIX: dict[str, dict[str, str]] = {
         "label_attribute/logical/invert": "unsupported-reject",
         "registered-country-as-geoip": "unsupported-reject",
         "ip-geolocation-country": "derived-lossy",
+        "service-prefix": "derived-lossy",
     },
     "sing-box": {
         "domain": "native", "domain_suffix": "native",
@@ -508,6 +559,7 @@ CAPABILITY_MATRIX: dict[str, dict[str, str]] = {
         "label_attribute/logical/invert": "unsupported-reject",
         "registered-country-as-geoip": "unsupported-reject",
         "ip-geolocation-country": "native",
+        "service-prefix": "native",
     },
     "egern": {
         "domain": "research-native", "domain_suffix": "research-native",
@@ -520,6 +572,7 @@ CAPABILITY_MATRIX: dict[str, dict[str, str]] = {
         "label_attribute/logical/invert": "unsupported-reject",
         "registered-country-as-geoip": "unsupported-reject",
         "ip-geolocation-country": "research-native",
+        "service-prefix": "research-native",
     },
     # Stage 4 (official-docs review 2027-01-01; see
     # docs/STAGE4_INTERNAL_ADAPTERS.md). iOS clients have no desktop
@@ -541,6 +594,7 @@ CAPABILITY_MATRIX: dict[str, dict[str, str]] = {
         "label_attribute/logical/invert": "unsupported-reject",
         "registered-country-as-geoip": "unsupported-reject",
         "ip-geolocation-country": "research-native",
+        "service-prefix": "research-native",
     },
     # Surge DOMAIN-SET derived product (official-docs review
     # 2027-01-02; docs/IOS_ADAPTER_DEEPENING.md): plain hostname list,
@@ -561,6 +615,7 @@ CAPABILITY_MATRIX: dict[str, dict[str, str]] = {
         "label_attribute/logical/invert": "unsupported-reject",
         "registered-country-as-geoip": "unsupported-reject",
         "ip-geolocation-country": "derived-lossy",
+        "service-prefix": "derived-lossy",
     },
     "shadowrocket": {
         "domain": "research-native", "domain_suffix": "research-native",
@@ -573,6 +628,7 @@ CAPABILITY_MATRIX: dict[str, dict[str, str]] = {
         "label_attribute/logical/invert": "unsupported-reject",
         "registered-country-as-geoip": "unsupported-reject",
         "ip-geolocation-country": "research-native",
+        "service-prefix": "research-native",
     },
     "quantumult-x": {
         "domain": "research-native", "domain_suffix": "research-native",
@@ -585,6 +641,7 @@ CAPABILITY_MATRIX: dict[str, dict[str, str]] = {
         "label_attribute/logical/invert": "unsupported-reject",
         "registered-country-as-geoip": "unsupported-reject",
         "ip-geolocation-country": "research-native",
+        "service-prefix": "research-native",
     },
     "loon": {
         "domain": "research-native", "domain_suffix": "research-native",
@@ -597,6 +654,7 @@ CAPABILITY_MATRIX: dict[str, dict[str, str]] = {
         "label_attribute/logical/invert": "unsupported-reject",
         "registered-country-as-geoip": "unsupported-reject",
         "ip-geolocation-country": "research-native",
+        "service-prefix": "research-native",
     },
     # V2Ray/Xray routing JSON + geosite.dat; real-parse verified
     # against pinned cores (docs/STAGE4_INTERNAL_ADAPTERS.md).
@@ -611,6 +669,7 @@ CAPABILITY_MATRIX: dict[str, dict[str, str]] = {
         "label_attribute/logical/invert": "unsupported-reject",
         "registered-country-as-geoip": "unsupported-reject",
         "ip-geolocation-country": "native",
+        "service-prefix": "native",
     },
     "xray": {
         "domain": "native", "domain_suffix": "native",
@@ -622,6 +681,7 @@ CAPABILITY_MATRIX: dict[str, dict[str, str]] = {
         "label_attribute/logical/invert": "unsupported-reject",
         "registered-country-as-geoip": "unsupported-reject",
         "ip-geolocation-country": "native",
+        "service-prefix": "native",
     },
 }
 
@@ -723,6 +783,13 @@ def classify_ir(record: dict[str, Any]) -> tuple[str, str, str] | None:
                         "network-registration-country",
                     "ip-geolocation-country": "geoip-country"}[semantics]
             return f"{base}/{country}", f"ip_cidr{family}", prefix
+        if semantics == "service-prefix":
+            category = record.get("category")
+            if category not in LOYAL_CATEGORIES:
+                raise ValueError(
+                    "service-prefix record requires category in "
+                    "google/netflix/telegram/twitter")
+            return f"geoip-service/{category}", f"ip_cidr{family}", prefix
         raise ValueError(f"unsupported IP prefix semantics: {semantics}")
     if kind == "asn-metadata":
         asn = record.get("asn")
@@ -1000,6 +1067,9 @@ def attribution_documents(manifest: dict[str, Any]) -> tuple[str, dict[str, Any]
               "not IP geolocation.",
               "geoip-country/ sets are DB-IP IP geolocation country "
               "(CC BY 4.0): " + DBIP_ATTRIBUTION + ".",
+              "geoip-service/ sets are Loyalsoldier/geoip service "
+              "prefix sets (CC-BY-SA-4.0 / GPL-3.0): "
+              + LOYAL_ATTRIBUTION, 
               ""]
     document = {
         "schema_version": "1.0.0",
@@ -1024,6 +1094,8 @@ def attribution_header(manifest: dict[str, Any]) -> str:
         if source["source_id"] == DBIP_SOURCE_ID:
             lines.append(f"# attribution: {DBIP_ATTRIBUTION} "
                          "(CC BY 4.0)")
+        if source["source_id"] == LOYAL_SOURCE_ID:
+            lines.append(f"# attribution: {LOYAL_ATTRIBUTION}")
     return "\n".join(lines) + "\n"
 
 
@@ -1084,9 +1156,11 @@ def write_client_outputs(
         # only permitted geoip naming; geoip.dat / geoip_set / bare
         # geoip labels stay forbidden (registration data must never
         # be presented as geolocation).
-        if "geoip" in lowered and not lowered.startswith("geoip-country/"):
+        if "geoip" in lowered and not lowered.startswith(
+                ("geoip-country/", "geoip-service/")):
             raise ValueError(
-                f"geoip naming outside geoip-country/ is forbidden: {name}")
+                "geoip naming outside geoip-country/ and "
+                f"geoip-service/ is forbidden: {name}")
     attribution_md, attribution_json = attribution_documents(manifest)
     build_id = manifest["build_id"]
     sources = sorted(manifest["sources"], key=lambda s: s["source_id"])
@@ -1107,6 +1181,8 @@ def write_client_outputs(
         "not IP geolocation.",
         "geoip-country/ sets are DB-IP IP geolocation country "
         "(CC BY 4.0): " + DBIP_ATTRIBUTION + ".",
+        "geoip-service/ sets are Loyalsoldier/geoip service prefix "
+        "sets (CC-BY-SA-4.0 / GPL-3.0): " + LOYAL_ATTRIBUTION,
         "",
     ])
     file_entries = []

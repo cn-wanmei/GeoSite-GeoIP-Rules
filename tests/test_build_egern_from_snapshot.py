@@ -334,7 +334,7 @@ class InternalSnapshotAdapterTests(unittest.TestCase):
                     return
 
         mutate_manifest(self.manifest_path, nullify_records)
-        with self.assertRaisesRegex(ValueError, "source_id=null must be auxiliary|ipverse or DB-IP source"):
+        with self.assertRaisesRegex(ValueError, "source_id=null must be auxiliary|ipverse, DB-IP or Loyalsoldier source"):
             self.build()
 
     def test_record_count_mismatch_rejected(self):
