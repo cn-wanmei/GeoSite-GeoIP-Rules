@@ -135,14 +135,45 @@ class MappingTest(unittest.TestCase):
         self.assertIsNone(build_dist.map_path("mihomo", e))
         self.assertIsNone(build_dist.exclusion_reason("mihomo", e))
 
-    def test_shadowrocket_research_qx_distributed(self):
-        # 2027-01-02: QX official sample verified -> distributed
-        # under quantumultx/ (isomorphic to loon/); Shadowrocket
-        # has no official syntax docs -> stays research/internal.
-        self.assertNotIn("shadowrocket", build_dist.CLIENTS)
+    def test_shadowrocket_and_qx_distributed(self):
+        # 2027-01-02: QX official sample verified + user
+        # real-device check passed -> quantumultx/; Shadowrocket
+        # user real-device format sample -> shadowrocket/, both
+        # isomorphic to loon/ (path fixed once, no rename later).
+        self.assertIn("shadowrocket", build_dist.CLIENTS)
         self.assertIn("quantumult-x", build_dist.CLIENTS)
         self.assertEqual(build_dist.DIST_DIR["quantumult-x"],
                          "quantumultx")
+        self.assertEqual(build_dist.DIST_DIR["shadowrocket"],
+                         "shadowrocket")
+        for namespace, fmt, expected in (
+                ("geosite/google@cn", "shadowrocket-list-research",
+                 ("geosite", "google@cn",
+                  "shadowrocket/geosite/google-at-cn.list")),
+                ("geosite/geolocation-!cn",
+                 "shadowrocket-list-research",
+                 ("geosite", "geolocation-!cn",
+                  "shadowrocket/geosite/geolocation-not-cn.list")),
+                ("rir-country/CN", "shadowrocket-list-research",
+                 ("rir-country", "cn",
+                  "shadowrocket/rir-country/cn.list")),
+                ("geoip-country/CN", "shadowrocket-list-research",
+                 ("geoip-country", "cn",
+                  "shadowrocket/geoip-country/cn.list")),
+                ("geoip-service/google",
+                 "shadowrocket-list-research",
+                 ("geoip-service", "google",
+                  "shadowrocket/geoip-service/google.list")),
+                ("asn-registration", "shadowrocket-list-research",
+                 ("asn", "asn-registration",
+                  "shadowrocket/asn/asn-registration.list")),
+                ("geosite/china-list", "shadowrocket-list-research",
+                 ("geosite", "china-list",
+                  "shadowrocket/geosite/china-list.list"))):
+            self.assertEqual(
+                build_dist.map_path("shadowrocket",
+                                    entry(namespace, fmt)),
+                expected, namespace)
         e = entry("geosite/google@cn", "quantumult-x-list-research",
                   "geosite/google@cn.list")
         self.assertEqual(
