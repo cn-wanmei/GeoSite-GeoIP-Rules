@@ -1,0 +1,10 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, jwpcdn.com, proxy
+host-suffix, jwplatform.com, proxy
+host-suffix, jwplayer.com, proxy
+host-suffix, jwpltx.com, proxy
+host-suffix, jwpsrv.com, proxy
+host-suffix, longtailvideo.com, proxy

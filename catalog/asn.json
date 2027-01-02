@@ -1,0 +1,45 @@
+{
+ "catalog": "asn",
+ "updated": "2027-01-02",
+ "notice": "Index only - NOT a subscription file. Do not add this URL as a rule subscription; subscribe to the per-client rule files listed in each entry. 此文件仅为索引，不是订阅文件，请勿作为规则订阅添加。",
+ "note": "Only the aggregate ASN registration list is distributed; per-ASN prefix sets are not.",
+ "entry_count": 1,
+ "entries": [
+  {
+   "label": "asn-registration",
+   "filename_stem": "asn-registration",
+   "category": "general",
+   "attributes": [],
+   "semantics": "Aggregate list of registered ASNs (not per-ASN prefix sets)",
+   "source": "ipverse/as-metadata",
+   "license": "CC0-1.0",
+   "rule_count": 126896,
+   "updated": "2027-01-02",
+   "clients": {
+    "mihomo": [
+     "mihomo/asn/classical/asn-registration.yaml"
+    ],
+    "egern": [
+     "egern/asn/asn-set/asn-registration.yaml"
+    ],
+    "surge": [
+     "surge/asn/rule-set/asn-registration.list"
+    ],
+    "loon": [
+     "loon/asn/asn-registration.list"
+    ],
+    "quantumult-x": [
+     "quantumultx/asn/asn-registration.list"
+    ],
+    "shadowrocket": [
+     "shadowrocket/asn/asn-registration.list"
+    ]
+   },
+   "unsupported_clients": [
+    "sing-box",
+    "v2ray",
+    "xray"
+   ]
+  }
+ ]
+}

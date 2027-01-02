@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "nexo.com",
+        "nexo.io"
+      ]
+    }
+  ],
+  "version": 1
+}

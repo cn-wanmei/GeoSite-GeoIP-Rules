@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "glyphsapp.com"
+      ]
+    }
+  ],
+  "version": 1
+}

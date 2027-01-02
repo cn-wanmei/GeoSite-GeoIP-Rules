@@ -1,0 +1,9 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, aki-game.net, proxy
+host-suffix, aki-game2.net, proxy
+host-suffix, kurogame-service.com, proxy
+host-suffix, kurogame.net, proxy
+host-suffix, kurogames.net, proxy

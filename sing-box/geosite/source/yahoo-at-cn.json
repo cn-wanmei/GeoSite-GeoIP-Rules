@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "yahoo.cn",
+        "yahoo.com.cn"
+      ]
+    }
+  ],
+  "version": 1
+}

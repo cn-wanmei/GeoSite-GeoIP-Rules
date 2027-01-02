@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain": [
+        "apilog-web.acfun.cn"
+      ]
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,13 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, 10099.com.cn, proxy
+host-suffix, ahitv.com, proxy
+host-suffix, cbn.cn, proxy
+host-suffix, cqccn.com, proxy
+host-suffix, gcable.com.cn, proxy
+host-suffix, isxtv.com, proxy
+host-suffix, mnc015.mcc460.pub.3gppnetwork.org, proxy
+host-suffix, sc96655.com, proxy
+host-suffix, sdgdwljt.com, proxy

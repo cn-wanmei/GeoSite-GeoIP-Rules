@@ -1,0 +1,11 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, dell-alw.com, proxy
+host-suffix, dell-brand.com, proxy
+host-suffix, dell.com.cn, proxy
+host-suffix, dellemc.com.cn, proxy
+host-suffix, dellmobile.cn, proxy
+host-suffix, delltechnologies.com.cn, proxy
+host-suffix, platform.dell.com, proxy

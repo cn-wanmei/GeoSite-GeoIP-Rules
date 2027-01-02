@@ -1,0 +1,26 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.a.market.xiaomi.com"
+  - "+.ad.intl.xiaomi.com"
+  - "+.ad.mi.com"
+  - "+.ad.xiaomi.com"
+  - "+.ad1.xiaomi.com"
+  - "+.admob.xiaomi.com"
+  - "+.adv.sec.intl.miui.com"
+  - "+.adv.sec.miui.com"
+  - "+.data.mistat.india.xiaomi.com"
+  - "+.data.mistat.intl.xiaomi.com"
+  - "+.data.mistat.rus.xiaomi.com"
+  - "+.data.mistat.xiaomi.com"
+  - "+.logupdate.avlyun.sec.miui.com"
+  - "+.misc.in.duokanbox.com"
+  - "+.sentry.d.mi.com"
+  - "+.sentry.d.xiaomi.net"
+  - "+.stats.music.xiaomi.com"
+  - "+.tjqonline.cn"
+  - "+.tracker.ai.xiaomi.com"
+  - "+.tracker.xiaomixiaoai.com"
+  - "+.tracking.miui.com"

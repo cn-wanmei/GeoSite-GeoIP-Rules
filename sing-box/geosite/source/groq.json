@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "groq.com"
+      ]
+    }
+  ],
+  "version": 1
+}

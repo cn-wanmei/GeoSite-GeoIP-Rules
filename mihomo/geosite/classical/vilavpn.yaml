@@ -1,0 +1,14 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - DOMAIN-SUFFIX,vilavpn.com
+  - DOMAIN-SUFFIX,vilavpn.xyz
+  - DOMAIN-SUFFIX,vilavpn1.xyz
+  - DOMAIN-SUFFIX,vilavpn2.xyz
+  - DOMAIN-SUFFIX,vilavpn3.xyz
+  - DOMAIN-SUFFIX,vilavpn4.xyz
+  - DOMAIN-SUFFIX,vilavpn5.xyz
+  - DOMAIN-SUFFIX,vilavpn6.xyz
+  - DOMAIN-SUFFIX,vilavpn7.xyz

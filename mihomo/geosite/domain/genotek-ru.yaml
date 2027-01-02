@@ -1,0 +1,14 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.eligens.cl"
+  - "+.eligens.com.br"
+  - "+.eligens.io"
+  - "+.genetic-technologies.am"
+  - "+.genotek.am"
+  - "+.genotek.es"
+  - "+.genotek.eu"
+  - "+.genotek.health"
+  - "+.genotek.ru"

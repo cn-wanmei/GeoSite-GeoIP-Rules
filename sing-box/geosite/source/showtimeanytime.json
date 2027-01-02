@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "showtime.com",
+        "showtimeanytime.com"
+      ]
+    }
+  ],
+  "version": 1
+}

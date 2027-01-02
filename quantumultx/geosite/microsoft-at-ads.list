@@ -1,0 +1,11 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, bingads.com, proxy
+host-suffix, browser.events.data.msn.cn, proxy
+host-suffix, browser.events.data.msn.com, proxy
+host-suffix, clarity.ms, proxy
+host-suffix, microsoftads.com, proxy
+host-suffix, msads.net, proxy
+host-suffix, nelreports.net, proxy

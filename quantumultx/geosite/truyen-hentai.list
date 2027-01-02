@@ -1,0 +1,7 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, truyen-hentai.com, proxy
+host-suffix, truyen-hentai.fr, proxy
+host-suffix, truyen-hentai.ru, proxy

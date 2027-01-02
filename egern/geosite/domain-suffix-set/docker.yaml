@@ -1,0 +1,5 @@
+domain_suffix_set:
+  - "compose-spec.io"
+  - "docker.com"
+  - "docker.io"
+  - "dockerstatic.com"

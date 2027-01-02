@@ -1,0 +1,14 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "ctexcel.ca",
+        "ctexcel.com",
+        "ctexcel.com.hk",
+        "ctexcel.fr",
+        "ctexcel.us"
+      ]
+    }
+  ],
+  "version": 1
+}

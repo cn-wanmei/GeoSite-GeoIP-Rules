@@ -1,0 +1,12 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, inte.sogou.com, proxy
+host-suffix, inte.sogoucdn.com, proxy
+host-suffix, lu.sogou.com, proxy
+host-suffix, lu.sogoucdn.com, proxy
+host-suffix, pb.i.sogou.com, proxy
+host-suffix, theta.sogoucdn.com, proxy
+host-suffix, uranus.sogou.com, proxy
+host-suffix, wuliao.epro.sogou.com, proxy

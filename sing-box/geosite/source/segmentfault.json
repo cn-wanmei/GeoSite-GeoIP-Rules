@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "segmentfault.com",
+        "sifou.com"
+      ]
+    }
+  ],
+  "version": 1
+}

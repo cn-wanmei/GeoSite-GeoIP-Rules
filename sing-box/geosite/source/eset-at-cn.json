@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "cn.eset.com"
+      ]
+    }
+  ],
+  "version": 1
+}

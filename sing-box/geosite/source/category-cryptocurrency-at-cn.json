@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "oklink.com"
+      ]
+    }
+  ],
+  "version": 1
+}

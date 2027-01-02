@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "typography.com"
+      ]
+    }
+  ],
+  "version": 1
+}

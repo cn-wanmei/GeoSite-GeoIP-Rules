@@ -1,0 +1,26 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.activision.com"
+  - "+.callofduty.com"
+  - "+.callofdutyendowment.com"
+  - "+.callofdutyendowment.org"
+  - "+.callofdutyleague.com"
+  - "+.callofdutymobile.com"
+  - "+.crashbandicoot.com"
+  - "+.demonware.net"
+  - "+.highmoonstudios.com"
+  - "+.infinityward.com"
+  - "+.ravensoftware.com"
+  - "+.sekirothegame.com"
+  - "+.sierragames.com"
+  - "+.skylanders.com"
+  - "+.sledgehammergames.com"
+  - "+.solidstate.com"
+  - "+.spyrothedragon.com"
+  - "+.tonyhawk.com"
+  - "+.tonyhawkthegame.com"
+  - "+.treyarch.com"
+  - "+.worldseriesofwarzone.com"

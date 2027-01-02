@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "v6-adashx.ut.cainiao.com"
+      ]
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,15 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.hbabit.com"
+  - "+.hbfile.net"
+  - "+.htx.com"
+  - "+.huobi.com"
+  - "+.huobi.me"
+  - "+.huobi.pro"
+  - "+.huobi.sc"
+  - "+.huobiasia.vip"
+  - "+.huobigroup.com"
+  - "+.huobitoken.com"

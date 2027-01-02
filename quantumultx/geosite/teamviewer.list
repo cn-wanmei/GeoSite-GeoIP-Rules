@@ -1,0 +1,9 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host, client-teamviewer-com.trafficmanager.net, proxy
+host, teamviewer.com.cdn.cloudflare.net, proxy
+host-suffix, teamviewer.cn, proxy
+host-suffix, teamviewer.com, proxy
+host-suffix, teamviewer.us, proxy

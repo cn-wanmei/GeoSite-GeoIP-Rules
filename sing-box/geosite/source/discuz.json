@@ -1,0 +1,12 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "comsenz.com",
+        "discuz.net",
+        "discuz.org"
+      ]
+    }
+  ],
+  "version": 1
+}

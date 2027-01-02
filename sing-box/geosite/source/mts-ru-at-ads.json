@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "a.mts.ru",
+        "obs.mts.ru"
+      ]
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "aerogard.com.cn"
+      ]
+    }
+  ],
+  "version": 1
+}

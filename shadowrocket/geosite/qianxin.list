@@ -1,0 +1,11 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+DOMAIN-SUFFIX,95015.com
+DOMAIN-SUFFIX,ceati.org.cn
+DOMAIN-SUFFIX,datacon.org.cn
+DOMAIN-SUFFIX,qianxin.com
+DOMAIN-SUFFIX,qianxincdn.com
+DOMAIN-SUFFIX,seclab.online
+DOMAIN-SUFFIX,tianshucup.com

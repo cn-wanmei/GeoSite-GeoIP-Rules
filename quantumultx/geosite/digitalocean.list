@@ -1,0 +1,10 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, digitalocean-ui.com, proxy
+host-suffix, digitalocean.com, proxy
+host-suffix, digitaloceanspaces.com, proxy
+host-suffix, do.co, proxy
+host-suffix, nginxconfig.io, proxy
+host-suffix, ondigitalocean.com, proxy

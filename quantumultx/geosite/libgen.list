@@ -1,0 +1,12 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, gen.lib.rus.ec, proxy
+host-suffix, libgen.fun, proxy
+host-suffix, libgen.is, proxy
+host-suffix, libgen.life, proxy
+host-suffix, libgen.me, proxy
+host-suffix, libgen.rs, proxy
+host-suffix, libgen.st, proxy
+host-suffix, library.lol, proxy

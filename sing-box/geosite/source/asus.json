@@ -1,0 +1,13 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "asus.com",
+        "asus.com.cn",
+        "asuscloud.com",
+        "asuswebstorage.com"
+      ]
+    }
+  ],
+  "version": 1
+}

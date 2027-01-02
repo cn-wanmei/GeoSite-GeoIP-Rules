@@ -1,0 +1,8 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, nic.ru, proxy
+host-suffix, nichost.ru, proxy
+host-suffix, r01.ru, proxy
+host-suffix, sweb.ru, proxy

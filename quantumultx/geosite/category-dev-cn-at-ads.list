@@ -1,0 +1,10 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, ads.unitychina.cn, proxy
+host-suffix, badjs.weixinbridge.com, proxy
+host-suffix, splash-ads.cdn.unity.cn, proxy
+host-suffix, splash-ads.unitychina.cn, proxy
+host-suffix, unityads.unity.cn, proxy
+host-suffix, unityads.unitychina.cn, proxy

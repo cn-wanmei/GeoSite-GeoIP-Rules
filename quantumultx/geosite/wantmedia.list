@@ -1,0 +1,18 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, benliton.com, proxy
+host-suffix, chinatimes.com, proxy
+host-suffix, chinatimes.com.tw, proxy
+host-suffix, ctee.com.tw, proxy
+host-suffix, ctitv.com.tw, proxy
+host-suffix, ctv.com.tw, proxy
+host-suffix, ctwant.com, proxy
+host-suffix, infotimes.com.tw, proxy
+host-suffix, lecoin.cc, proxy
+host-suffix, loveparents.org, proxy
+host-suffix, superstation.com.tw, proxy
+host-suffix, want-media.com, proxy
+host-suffix, wantblogger.com, proxy
+host-suffix, zwtvusa.com, proxy

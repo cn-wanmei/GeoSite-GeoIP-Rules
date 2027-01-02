@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "temp-mail.org"
+      ]
+    }
+  ],
+  "version": 1
+}

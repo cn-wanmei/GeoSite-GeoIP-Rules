@@ -1,0 +1,9 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, beckyroom.com, proxy
+host-suffix, bkzhibo.com, proxy
+host-suffix, ke.com, proxy
+host-suffix, lianjia.com, proxy
+host-suffix, ljcdn.com, proxy

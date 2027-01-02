@@ -1,0 +1,3 @@
+domain_suffix_set:
+  - "analytics.vpc.duolingo.com"
+  - "metrics.duolingo.com"

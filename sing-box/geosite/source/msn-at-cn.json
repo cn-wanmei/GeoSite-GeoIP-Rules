@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "microsoftnews.cn",
+        "msn.cn"
+      ]
+    }
+  ],
+  "version": 1
+}

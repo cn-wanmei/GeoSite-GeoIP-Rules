@@ -1,0 +1,11 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, 2025copy.com, proxy
+host-suffix, copy-manga.com, proxy
+host-suffix, copy20.com, proxy
+host-suffix, copy2000.online, proxy
+host-suffix, mangacopy.com, proxy
+host-suffix, mangafuna.xyz, proxy
+host-suffix, mangafunb.fun, proxy

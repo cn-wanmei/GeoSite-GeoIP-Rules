@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "nutaku.com",
+        "nutaku.net"
+      ]
+    }
+  ],
+  "version": 1
+}

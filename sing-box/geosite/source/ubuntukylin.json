@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "openkylin.top",
+        "ubuntukylin.com"
+      ]
+    }
+  ],
+  "version": 1
+}

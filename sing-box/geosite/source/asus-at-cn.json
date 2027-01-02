@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "asus.com.cn"
+      ]
+    }
+  ],
+  "version": 1
+}

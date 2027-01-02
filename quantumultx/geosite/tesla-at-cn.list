@@ -1,0 +1,8 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, tesla.cn, proxy
+host-suffix, tesla.com.cn, proxy
+host-suffix, teslamotors.cn, proxy
+host-suffix, teslamotors.com.cn, proxy

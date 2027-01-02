@@ -1,0 +1,10 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, chef.io, proxy
+host-suffix, getfiddler.com, proxy
+host-suffix, kemptechnologies.com, proxy
+host-suffix, progress.com, proxy
+host-suffix, sharefile.com, proxy
+host-suffix, telerik.com, proxy

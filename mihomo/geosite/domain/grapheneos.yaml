@@ -1,0 +1,21 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.attestation.app"
+  - "+.grapheneos.app"
+  - "+.grapheneos.ca"
+  - "+.grapheneos.com"
+  - "+.grapheneos.dev"
+  - "+.grapheneos.foundation"
+  - "+.grapheneos.info"
+  - "+.grapheneos.net"
+  - "+.grapheneos.network"
+  - "+.grapheneos.online"
+  - "+.grapheneos.org"
+  - "+.grapheneos.ovh"
+  - "+.grapheneos.page"
+  - "+.grapheneos.social"
+  - "+.seamlessupdate.app"
+  - "+.vanadium.app"

@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "analytics-sg.tiktok.com",
+        "analytics.tiktok.com"
+      ]
+    }
+  ],
+  "version": 1
+}

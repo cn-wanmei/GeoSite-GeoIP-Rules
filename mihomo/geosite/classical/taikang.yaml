@@ -1,0 +1,9 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - DOMAIN-SUFFIX,taikang.com
+  - DOMAIN-SUFFIX,taikanglife.com
+  - DOMAIN-SUFFIX,taikangzhijia.com
+  - DOMAIN-SUFFIX,tkhealthcare.com

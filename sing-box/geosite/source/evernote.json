@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "evernote.com"
+      ]
+    }
+  ],
+  "version": 1
+}

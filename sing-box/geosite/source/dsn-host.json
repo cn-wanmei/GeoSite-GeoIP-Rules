@@ -1,0 +1,12 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "ds-servers.com",
+        "dsn.host",
+        "dsncdn.net"
+      ]
+    }
+  ],
+  "version": 1
+}

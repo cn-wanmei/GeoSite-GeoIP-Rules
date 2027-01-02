@@ -1,0 +1,9 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, pki.symantec.com, proxy
+host-suffix, symauth.com, proxy
+host-suffix, symcb.com, proxy
+host-suffix, symcd.com, proxy
+host-suffix, ws.symantec.com, proxy

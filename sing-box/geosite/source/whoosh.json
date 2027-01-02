@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "whoosh-bike.ru",
+        "whoosh.bike"
+      ]
+    }
+  ],
+  "version": 1
+}

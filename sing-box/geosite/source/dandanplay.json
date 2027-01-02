@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "dandanplay.com",
+        "dandanplay.net"
+      ]
+    }
+  ],
+  "version": 1
+}

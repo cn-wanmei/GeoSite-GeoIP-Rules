@@ -1,0 +1,13 @@
+{
+  "rules": [
+    {
+      "domain": [
+        "i.jeded.com"
+      ],
+      "domain_suffix": [
+        "subscene.com"
+      ]
+    }
+  ],
+  "version": 1
+}

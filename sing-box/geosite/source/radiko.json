@@ -1,0 +1,12 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "radiko-cf.com",
+        "radiko.jp",
+        "smartstream.ne.jp"
+      ]
+    }
+  ],
+  "version": 1
+}

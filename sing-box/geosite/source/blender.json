@@ -1,0 +1,12 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "bigbuckbunny.org",
+        "blender.org",
+        "elephantsdream.org"
+      ]
+    }
+  ],
+  "version": 1
+}

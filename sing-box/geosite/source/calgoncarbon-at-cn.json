@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "calgon.cn"
+      ]
+    }
+  ],
+  "version": 1
+}

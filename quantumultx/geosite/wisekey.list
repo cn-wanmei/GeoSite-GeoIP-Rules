@@ -1,0 +1,8 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, wisecoin.com, proxy
+host-suffix, wiseid.com, proxy
+host-suffix, wisekey.com, proxy
+host-suffix, wisekey.com.hk, proxy

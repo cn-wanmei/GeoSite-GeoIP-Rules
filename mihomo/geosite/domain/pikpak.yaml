@@ -1,0 +1,12 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "o4504926511693824.ingest.sentry.io"
+  - "+.mypikpak.com"
+  - "+.mypikpak.net"
+  - "+.pickpackapp.com"
+  - "+.pikpak.io"
+  - "+.pikpak.me"
+  - "+.pikpakdrive.com"

@@ -1,0 +1,12 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, farfetch-apps.com, proxy
+host-suffix, farfetch-contents.com, proxy
+host-suffix, farfetch.cn, proxy
+host-suffix, farfetch.com, proxy
+host-suffix, farfetch.com.cn, proxy
+host-suffix, farfetch.net, proxy
+host-suffix, farfetch.net.cn, proxy
+host-suffix, fflnk.net, proxy

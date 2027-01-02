@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "techpowerup.com",
+        "tpucdn.com"
+      ]
+    }
+  ],
+  "version": 1
+}
