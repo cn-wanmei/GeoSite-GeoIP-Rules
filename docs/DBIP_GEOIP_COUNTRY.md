@@ -6,9 +6,13 @@
   CIDR 集（semantics `ip-geolocation-country`），与 `rir-country/<cc>`
   的 RIR **注册**国家严格分开命名、目录与 catalog，互不合并、
   互不冒充。`zz` 为 DB-IP 未知/保留，原样保留不静默删除。
-- 不生成 `geoip.dat`；V2Ray/Xray 以显式 `geoip-country/<cc>.json`
-  `{"ip": [...]}` 路由片段分发。`geoip-country/` 是唯一允许的
-  geoip 命名，`geoip.dat`/`geoip_set`/裸 geoip 标签仍被门禁拒绝。
+- 任务 5（2027-01-02 用户批准）起生成 `geoip.dat` 正式版：
+  只含本类别 DB-IP 国家码，与 `geosite.dat` 并列分发于
+  mihomo/v2ray/xray（详见 `docs/GEOIP_DAT.md`）；V2Ray/Xray
+  同时保留显式 `geoip-country/<cc>.json` `{"ip": [...]}` 路由
+  片段。`geoip_set`/裸 geoip 标签仍被门禁拒绝，`geoip.dat`
+  仅三 dat 客户端 + DB-IP 来源声明时放行。当前 tag r7 不含
+  geoip.dat，下次统一分发后才有。
 - 数据版本：DB-IP Country Lite 2027-01，664,531 区间
   （IPv4 373,805 / IPv6 290,726）→ 最小 CIDR 1,318,583
   （IPv4 612,591 / IPv6 705,992），251 个国家/地区，CN 15,353 条。
@@ -31,8 +35,8 @@ DB-IP Country Lite 为 CC BY 4.0，必须署名。统一署名文本：
   （license/release/attribution_text/attribution_url）；
 - 许可证全文 `licenses/dbip-CC-BY-4.0-LICENSE`。
 - JSON/binary 格式（sing-box source/.srs、Mihomo .mrs、V2Ray/Xray
-  片段）无注释位，署名由上述 catalog/ATTRIBUTION/README/manifest
-  承载，gate 逐项核验。
+  片段、geoip.dat）无注释位，署名由上述
+  catalog/ATTRIBUTION/README/manifest 承载，gate 逐项核验。
 
 ## 客户端渲染与对账
 
@@ -50,8 +54,10 @@ geoip-country 期望集并与各客户端产物逐值比对；dist gate
 `dbip_gate_checks` 核验每 label 八客户端计数一致
 （rendered + unsupported = canonical，geoip 主产物 unsupported
 为 0）、catalog 计数和、cn 文件齐全、文件头/ATTRIBUTION/
-attribution.json/manifest/README 署名、无 geoip.dat；无 DB-IP
-来源的旧 snapshot 仍可构建且不得出现 geoip-country 产物。
+attribution.json/manifest/README 署名、geoip.dat 三件套齐全
+且全类别解码 = canonical；无 DB-IP
+来源的旧 snapshot 仍可构建且不得出现 geoip-country/geoip.dat
+产物。
 
 ## 分发
 
