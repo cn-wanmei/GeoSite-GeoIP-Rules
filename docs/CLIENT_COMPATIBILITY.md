@@ -9,8 +9,8 @@
 | V2Ray | routing JSON 片段 + geosite.dat 已实现并全量对账（internal，钉版 v5.57.2 配置测试真实解析） | 注册国家显式 CIDR `ip` 片段已实现；ASN 无 matcher unsupported-report；不生成 geoip 命名 | implemented（internal，未真机） | GUI 客户端真机抽查；公开分发未开启 |
 | Xray | routing JSON 片段 + geosite.dat（含 @attribute）已实现并全量对账（internal，钉版 v26.12.31 配置测试真实解析） | 注册国家显式 CIDR `ip` 片段已实现；ASN 无 matcher unsupported-report；不生成 geoip 命名 | implemented（internal，未真机） | GUI 客户端真机抽查；公开分发未开启 |
 | Surge | RULE-SET .list + DOMAIN-SET 派生已实现并全量对账（internal，官方手册检阅 2027-01-01、复核 2027-01-02）；domain_regex 无此规则类型 unsupported-report，派生集 keyword/regex/IP/ASN derived-lossy 登记 | 注册国家 IP-CIDR/6 no-resolve + IP-ASN 已实现（internal） | research | App 真机抽查（iOS 6.1.1/Mac 6.13.1）；公开分发未开启 |
-| Shadowrocket | .list 已实现并全量对账（internal）；官方无公开规则语法文档，格式为社区假设；regex/ASN unsupported-report | 注册国家 IP-CIDR/6 no-resolve 已实现（internal） | research | App 真机抽查（2.2.94，含 IP-ASN 证伪/证实）；公开分发未开启 |
-| Quantumult X | filter .list（host-*/ip6-cidr/ip-asn，占位 policy+force-policy）已实现并全量对账（internal，官方样本检阅）；regex unsupported-report | 注册国家 ip-cidr/ip6-cidr（无 no-resolve 形态）+ ip-asn 已实现（internal） | research | App 真机抽查（1.9.1）；公开分发未开启 |
+| Shadowrocket | .list 已实现并全量对账（internal）；官方无公开规则语法文档，格式为社区假设；regex/ASN unsupported-report | 注册国家 IP-CIDR/6 no-resolve 已实现（internal） | research | App 真机抽查（2.2.94，含 IP-ASN 证伪/证实）；无官方语法文档保持 research 不分发，路径预留 shadowrocket/（docs/SHADOWROCKET_QUANTUMULTX_EVIDENCE_20270102.md） |
+| Quantumult X | filter .list（host-*/ip6-cidr/ip-asn，占位 policy+force-policy）已实现并全量对账（internal，官方样本检阅）；regex unsupported-report | 注册国家 ip-cidr/ip6-cidr（无 no-resolve 形态）+ ip-asn 已实现（internal） | research | App 真机抽查（1.9.1）；官方样本证实 2027-01-02，已加入 dist（quantumultx/ 同构 loon/，行形态对齐官方样本空格+force-policy），不标 tested |
 | Loon | 规则订阅 .list 已实现并全量对账（internal，官方文档检阅 2027-01-01、复核 2027-01-02；引用模板按官方示例 `<url>,<policy>`，policy=/tag=/enabled= 未证实已移除，订阅行形态官方未完整记载）；regex unsupported-report | 注册国家 IP-CIDR/6 no-resolve + IP-ASN 已实现（internal） | research | App 真机抽查（3.5.5）；公开分发未开启 |
 | Egern | label/attribute 变体映射已实现并全量对账（internal） | CIDR / ASN 语义映射已实现并全量对账（internal） | research | App 真机实测未做；公开分发未开启 |
 | 通用 TXT / JSON / CSV | 待定义 | 待定义 | planned | 字段、编码、分隔符与 schema |
