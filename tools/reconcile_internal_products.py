@@ -77,6 +77,13 @@ def expected_sets(manifest: dict[str, Any], root: Path):
                     placements = [namespace]
                     if attrs:
                         placements.append(namespace + "@" + "+".join(attrs))
+                        # Single-attribute derived variants label@a,
+                        # recomputed independently (sing A+C
+                        # derivation; mirrors collect_ir semantics).
+                        for attr in attrs:
+                            derived = namespace + "@" + attr
+                            if derived not in placements:
+                                placements.append(derived)
                     for ns in placements:
                         grouped[(ns, record["matcher_type"])].add(
                             record["matcher_value"])
