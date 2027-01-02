@@ -419,7 +419,9 @@ QX_PLACEHOLDER_POLICY = "proxy"
 STAGE4_PINS = {
     "surge": "iOS 6.1.1 / Mac 6.13.1 (research, no desktop kernel)",
     "shadowrocket": "2.2.94 (research, no official syntax docs)",
-    "quantumult-x": "1.9.1 (research, no desktop kernel)",
+    "quantumult-x": "1.9.1 (official sample verified 2027-01-02; "
+                       "distributed as quantumultx/, real-device "
+                       "check pending, not tested)",
     "loon": "3.5.5 (research, no desktop kernel)",
     "v2ray": "v5.57.2 (real-parse verified, config test)",
     "xray": "v26.12.31 (real-parse verified, config test)",
@@ -560,7 +562,11 @@ def render_list_client(ir: dict[str, Any], client: str,
                     # Official sample has no no-resolve form; IP rules
                     # may trigger resolution (documented semantic
                     # difference, real-device check pending).
-                    lines.append(f"{rules[matcher]},{value},"
+                    # Spacing aligned to the official sample
+                    # (crossutility/Quantumult-X filter.snippet /
+                    # sample.conf v1.9.0 build 973, rechecked
+                    # 2027-01-02): "host-suffix, example.com, proxy".
+                    lines.append(f"{rules[matcher]}, {value}, "
                                  f"{QX_PLACEHOLDER_POLICY}")
                 elif matcher in ("ip_cidr4", "ip_cidr6"):
                     lines.append(f"{rules[matcher]},{value},no-resolve")

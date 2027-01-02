@@ -210,7 +210,7 @@ def check_list_client(client: str, client_dir: Path, expected) -> int:
         for line in path.read_text(encoding="utf-8").splitlines():
             if not line or line.startswith("#"):
                 continue
-            parts = line.split(",")
+            parts = [p.strip() for p in line.split(",")]
             rule = parts[0]
             if rule not in reverse:
                 raise ValueError(f"{client} unknown rule type: {line}")
