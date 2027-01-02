@@ -472,3 +472,21 @@
 - 分发规模：24,548 文件、502,621,234 字节（manifest files 合计）；客户端 rule_files/values：mihomo 7,696/5,808,994、sing-box 5,140/3,635,288、egern 3,444/1,944,540、surge/loon/quantumult-x 各 2,571/1,944,115、v2ray/xray 各 256/1,555,486。
 - Raw 回验（tag `rules-20270102-r7` 逐文件下载计数）：geoip-service google **6,733**、netflix **122**、telegram **12**、twitter **20** 在八客户端全部一致（mihomo classical+ipcidr、sing-box source、egern ip-cidr+ip-cidr6 拆分集、surge/loon/quantumultx list、v2ray/xray ip 片段）；catalog/geoip-service.json 4 条目、许可证 `CC-BY-SA-4.0 AND GPL-3.0-only`、MaxMind 署名逐字；ATTRIBUTION.md 署名+30 天口径、attribution.json obligations 含 DB-IP 与 Loyalsoldier、双许可证文件（20,137 B / 35,149 B）随分发、各客户端 README 含 geoip-service/Loyalsoldier/MaxMind；geosite.dat 三客户端同哈希 `4ac5f7b9…` 且 `.sha256sum` 校验通过；releases/latest/download 四资产 HEAD 200；抽样 google 1,159、china-list 107,645、geoip-country cn 15,353 不变。
 - `dist-manifest.json` 与 README 当前分发版本已同步 r7 真值。遗留：旧 dist tag（r6 及以前）按 geoip-service 30 天口径须在 2027-02-01 前删除（本次未删，待到期执行并记录）；真机抽查未做，不标 tested；上游新版时全链升级 pin 并重发、同步销毁旧版。
+
+## 2027-01-02 任务 5：geoip.dat 正式版（DB-IP 真实地理数据，用户批准）
+
+### 推进详情
+- 背景与底线：DB-IP Country Lite 已全链接入 `geoip-country`（251 类别、1,318,583 CIDR、CN 15,353，CC BY 4.0 署名全链，tag r7）；`rir-country` 注册国家与 `geoip-service` 服务集严格分开。此前明确不生成注册口径 geoip.dat；用户本次批准用 DB-IP 真实地理数据生成 geoip.dat 正式版。本 PR 不发布 dist，当前 tag `rules-20270102-r7` 不含 geoip.dat，下次统一分发后 Raw/Release 才有。
+- 官方文档检阅（2027-01-02，版本/链接/写法见 `docs/GEOIP_DAT.md`）：Mihomo v1.19.36（`geodata-mode: true` + `geox-url.geoip/geosite` + `GEOIP,CN,DIRECT,no-resolve`）、V2Ray v5.57.2（`geoip:cn`/`geoip:!cn`/`ext:geoip.dat:cn`/`ext-ip:`）、Xray v26.12.31（`geoip:cn`/`ext:geoip.dat:cn`）；protobuf 以 v2fly routercommon GeoIPList/GeoIP/CIDR schema 为准（类别大写 alpha-2、ip 4/16 字节、prefix 前缀长度）。
+- 实现：新增 `tools/geoip_dat.py` 确定性编解码（只收 `geoip-country/<CC>` 的 ip_cidr4/6，ZZ 保留，无 private/lan/服务集；非 canonical CIDR/主机位/地址族不符/非大写类别码构建失败；解码拒绝重复类别/CIDR、inverse_match、坏长度/越界前缀）。Mihomo/V2Ray/Xray 内部产物与 dist 均在 geosite.dat 旁并列 `geoip.dat` + `geoip.dat.sha256sum`（三份逐字节一致，约 21.7 MB，超 jsDelivr 20 MB 限额已在 README 明示用 Raw/Release）；无 DB-IP 来源旧 snapshot 不生成。命名门禁只放行三 dat 客户端顶层 geoip.dat 且须 DB-IP 来源声明 + 元数据正确，注册/服务数据无法借名。
+- 署名（CC BY 4.0，`IP Geolocation by DB-IP — https://db-ip.com`）：二进制无注释位，由 ATTRIBUTION.md geoip.dat 段、attribution.json obligation applies_to、catalog/geoip-country.json（note+条目+dat 链接）、根 README 与三客户端 README/RULESETS 生成器、manifest upstream、许可证全文承载，dbip gate 逐项核验。
+- 对账门禁：内部独立复算逐客户端解码全类别逐值 = canonical geoip-country；dist canonical gate 解码三份 dat 全类别逐值相等 + 逐字节一致 + 路径恰三条，无 DB-IP 时必须不存在；变异回归（改 CIDR、删 ZZ 类别、塞外来类别）全部拦截（`tests/test_geoip_dat.py`）。上一版比较适配新增文件：首个含 geoip.dat 的 dist 相对 r7 新增 6 路径允许并报告，三件套不完整失败，发布后删除仍失败。
+- 真实解析：新增 `tools/check_dat_real_parse.py`，validate CI 以合成 dat 跑钉版 Mihomo v1.19.36（`-t` + external-controller `/rules` API 核 GEOIP,CN）、V2Ray v5.57.2（`v2ray test`，`geoip:cn`/`ext:geoip.dat:us`）、Xray v26.12.31（`xray run -test`），三核心未知类别负例必须拒绝；publish-dist 发布前对全量 dist dat 跑同一脚本，失败不发布保留上一版。核心不暴露每类别 CIDR 计数，计数由独立解码打印并与 canonical 对账。Release 资产新增 `<client>-geoip.dat` 与 `.sha256sum`（release-only 对旧 tag 无 dat 时跳过）。
+
+### 当前进度 / 是否成功
+- 代码、门禁、测试、文档与 workflow 已完成待 PR CI 验证；类别 251、记录 1,318,583（CN 15,353）为 canonical 口径，dat 精确字节数以统一分发 summary 的 `geoip_country.geoip_dat` 为准（编码估算约 21.66 MB）。未发布 dist、未改 GOAL.md、sing review/pending 不入产物、注册国家不冒充地理位置底线不变。
+- 本地未运行仓库代码/测试（克隆内容触发执行风险检查，与此前任务一致改走纯文本编辑 + PAT API 推送 + CI 全量验证），以 PR CI 为准，不预先宣称通过。
+
+### 后续安排
+1. PR CI 全绿后合并；统一分发时核对 geoip.dat 类别/记录/字节、Raw 三路径与 Release 资产、上一版比较新增 6 路径放行、publish 全量真实解析日志。
+2. 用户侧注意：本 dat 无 private/lan/google 等类别，原 GEOIP 引用这些类别的配置切换前须改显式 CIDR/rule-provider 或保留原来源（README/GEOIP_DAT.md 已明示）。
