@@ -270,6 +270,34 @@ def canonical_gate_checks(snapshot_manifest, output_dir, records, files,
               f"missing={sorted(canonical_labels - catalog_labels)[:3]} "
               f"extra={sorted(catalog_labels - canonical_labels)[:3]})")
 
+    # Attribute-variant derivation proof (sing A+C, 2027-01-02):
+    # recompute every variant namespace directly from the canonical
+    # geosite entries (label -> {(matcher, value, attrs)}), independent
+    # of the grouped-IR placement code, and assert exact equality:
+    #   label@a   == {rules of label whose attrs contain a}
+    #   label@a+b == {rules of label whose attr set is exactly {a, b}}
+    # No sing data is read; derivation is v2fly-canonical only.
+    expected_variants: dict[str, set] = {}
+    for label, entries in geosite_entries(ir).items():
+        for matcher, value, attrs in entries:
+            if not attrs:
+                continue
+            expected_variants.setdefault(
+                f"geosite/{label}@" + "+".join(attrs), set()).add(
+                    (matcher, value))
+            for attr in attrs:
+                expected_variants.setdefault(
+                    f"geosite/{label}@{attr}", set()).add((matcher, value))
+    actual_variants = {ns: values for ns, values in canonical.items()
+                       if ns.startswith("geosite/") and "@" in ns}
+    variant_bad = [ns for ns in sorted(
+        set(expected_variants) | set(actual_variants))
+        if expected_variants.get(ns) != actual_variants.get(ns)]
+    check(not variant_bad,
+          f"attribute-variant derivation proof: {len(expected_variants)} "
+          f"variant namespaces == canonical attr-subset recomputation "
+          f"(bad={variant_bad[:3]})")
+
     # Per-client rendered + unsupported == canonical, per namespace.
     clients = sorted({r["client"] for r in records})
     for client in clients:
