@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "decrypt.day"
+      ]
+    }
+  ],
+  "version": 1
+}

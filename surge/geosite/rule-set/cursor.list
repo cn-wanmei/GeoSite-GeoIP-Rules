@@ -1,0 +1,9 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-fe77015a6059c658 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+DOMAIN-SUFFIX,cursor-cdn.com
+DOMAIN-SUFFIX,cursor.com
+DOMAIN-SUFFIX,cursor.sh
+DOMAIN-SUFFIX,cursorapi.com
+DOMAIN-SUFFIX,cursorvm.com

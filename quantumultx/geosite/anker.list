@@ -1,0 +1,16 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-fe77015a6059c658 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, anker-in.com, proxy
+host-suffix, anker.com, proxy
+host-suffix, anker.com.cn, proxy
+host-suffix, ankersolix.com, proxy
+host-suffix, ankerwork.cn, proxy
+host-suffix, eufy.com, proxy
+host-suffix, eufycn.com, proxy
+host-suffix, eufylife.com, proxy
+host-suffix, eufymake.com, proxy
+host-suffix, eufymake.com.cn, proxy
+host-suffix, soundcore.com, proxy
+host-suffix, soundcore.com.cn, proxy

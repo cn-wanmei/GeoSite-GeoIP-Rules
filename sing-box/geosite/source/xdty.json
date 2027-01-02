@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "xdty.org"
+      ]
+    }
+  ],
+  "version": 1
+}

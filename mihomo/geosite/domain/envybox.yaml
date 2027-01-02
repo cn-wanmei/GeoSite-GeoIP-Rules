@@ -1,0 +1,26 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-fe77015a6059c658 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.bananacall.ru"
+  - "+.beesbfl.ru"
+  - "+.beescrm.ru"
+  - "+.bimsaas.ru"
+  - "+.callbackkiller.com"
+  - "+.cbkiller.com"
+  - "+.envybox.company"
+  - "+.envybox.family"
+  - "+.envybox.io"
+  - "+.envybox.kg"
+  - "+.envybox.su"
+  - "+.envycdp.com"
+  - "+.envycdp.ru"
+  - "+.envycrm.com"
+  - "+.envyday.ru"
+  - "+.killercb.ru"
+  - "+.myenvy.ru"
+  - "+.quizlink.ru"
+  - "+.saas-support.com"
+  - "+.whitesaas.com"
+  - "+.xn--90absjljw3g.xn--p1ai"

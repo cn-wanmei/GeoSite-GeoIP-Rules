@@ -1,0 +1,14 @@
+{
+  "rules": [
+    {
+      "domain": [
+        "flightsimulator.azureedge.net"
+      ],
+      "domain_suffix": [
+        "asobostudio.com",
+        "flightsimulator.com"
+      ]
+    }
+  ],
+  "version": 1
+}

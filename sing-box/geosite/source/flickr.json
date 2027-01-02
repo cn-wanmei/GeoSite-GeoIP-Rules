@@ -1,0 +1,14 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "flic.kr",
+        "flickr",
+        "flickr.com",
+        "flickr.net",
+        "staticflickr.com"
+      ]
+    }
+  ],
+  "version": 1
+}

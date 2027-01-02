@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "flibusta.is",
+        "flisland.net"
+      ]
+    }
+  ],
+  "version": 1
+}

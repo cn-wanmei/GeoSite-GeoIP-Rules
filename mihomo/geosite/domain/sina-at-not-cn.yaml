@@ -1,0 +1,12 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-fe77015a6059c658 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.hk.weibo.com"
+  - "+.my.weibo.com"
+  - "+.overseas.weibo.com"
+  - "+.sg.weibo.com"
+  - "+.th.weibo.com"
+  - "+.tw.weibo.com"
+  - "+.us.weibo.com"

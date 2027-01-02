@@ -1,0 +1,11 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-fe77015a6059c658 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host, gigabyte2.azureedge.net, proxy
+host, sa78gs.wpc.edgecastcdn.net, proxy
+host, sni1dcb6gl.wpc.edgecastcdn.net, proxy
+host-suffix, aorus.com, proxy
+host-suffix, aoruszone.cn, proxy
+host-suffix, gigabyte.cn, proxy
+host-suffix, gigabyte.com, proxy

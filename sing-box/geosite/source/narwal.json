@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "narwal.com",
+        "narwaltech.com"
+      ]
+    }
+  ],
+  "version": 1
+}

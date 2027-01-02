@@ -1,0 +1,13 @@
+{
+  "rules": [
+    {
+      "domain": [
+        "ads-api.twitter.com"
+      ],
+      "domain_suffix": [
+        "ads-twitter.com"
+      ]
+    }
+  ],
+  "version": 1
+}

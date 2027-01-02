@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "ipip.net",
+        "myip.la"
+      ]
+    }
+  ],
+  "version": 1
+}

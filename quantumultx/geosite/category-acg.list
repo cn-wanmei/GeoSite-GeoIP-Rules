@@ -1,0 +1,13 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-fe77015a6059c658 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, bestdori.com, proxy
+host-suffix, bowlroll.net, proxy
+host-suffix, colorfulstage.com, proxy
+host-suffix, crypton.co.jp, proxy
+host-suffix, lapriere.jp, proxy
+host-suffix, magicalmirai.com, proxy
+host-suffix, mikuexpo.com, proxy
+host-suffix, piapro.net, proxy
+host-suffix, snowmiku.com, proxy

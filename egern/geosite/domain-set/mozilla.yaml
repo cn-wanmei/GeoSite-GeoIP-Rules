@@ -1,0 +1,8 @@
+domain_set:
+  - "ads-img.mozilla.org"
+  - "ads.mozilla.org"
+  - "incoming-telemetry.thunderbird.net"
+  - "incoming.telemetry.mozilla.org"
+  - "mdn.mozillademos.org"
+  - "mozilla-ohttp.fastly-edge.com"
+  - "mozilla.map.fastly.net"

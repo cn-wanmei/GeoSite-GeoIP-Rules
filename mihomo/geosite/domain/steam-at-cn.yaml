@@ -1,0 +1,22 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-fe77015a6059c658 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "alibaba.cdn.steampipe.steamcontent.com"
+  - "lv.queniujq.cn"
+  - "xz.pphimalayanrt.com"
+  - "+.client-update.queniuqe.com"
+  - "+.csgo.com.cn"
+  - "+.csgo.wmsj.cn"
+  - "+.dl.steam.clngaa.com"
+  - "+.dota2.com.cn"
+  - "+.dota2.wmsj.cn"
+  - "+.gstore.val.manlaxy.com"
+  - "+.st.dl.bscstorage.net"
+  - "+.st.dl.eccdnx.com"
+  - "+.st.dl.pinyuncloud.com"
+  - "+.steamchina.com"
+  - "+.steampowered.com.8686c.com"
+  - "+.steamstatic.com.8686c.com"
+  - "+.wmsjsteam.com"

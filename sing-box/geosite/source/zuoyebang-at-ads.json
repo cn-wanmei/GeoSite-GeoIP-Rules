@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "syh.zybang.com"
+      ]
+    }
+  ],
+  "version": 1
+}

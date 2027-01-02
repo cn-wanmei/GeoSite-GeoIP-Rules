@@ -1,0 +1,14 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-fe77015a6059c658 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, c.sayhi.360.cn, proxy
+host-suffix, fenxi.360.cn, proxy
+host-suffix, fenxi.com, proxy
+host-suffix, lianmeng.360.cn, proxy
+host-suffix, mediav.com, proxy
+host-suffix, mvad.com, proxy
+host-suffix, qhupdate.com, proxy
+host-suffix, s.360.cn, proxy
+host-suffix, s.so.360.cn, proxy
+host-suffix, s.union.360.cn, proxy

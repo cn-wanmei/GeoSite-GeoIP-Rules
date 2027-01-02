@@ -1,0 +1,16 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-fe77015a6059c658 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - DOMAIN-SUFFIX,51ssl.cn
+  - DOMAIN-SUFFIX,51ssl.com
+  - DOMAIN-SUFFIX,geossl.cn
+  - DOMAIN-SUFFIX,litessl.cn
+  - DOMAIN-SUFFIX,litessl.com
+  - DOMAIN-SUFFIX,myssl-uri.com
+  - DOMAIN-SUFFIX,myssl.com
+  - DOMAIN-SUFFIX,trustasia.cn
+  - DOMAIN-SUFFIX,trustasia.com
+  - DOMAIN-SUFFIX,trustasia.com.cn
+  - DOMAIN-SUFFIX,trustasia.net

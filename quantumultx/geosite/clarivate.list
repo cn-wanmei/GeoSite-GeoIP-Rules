@@ -1,0 +1,9 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-fe77015a6059c658 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, clarivate.com, proxy
+host-suffix, isiknowledge.com, proxy
+host-suffix, newisiknowledge.com, proxy
+host-suffix, webofknowledge.com, proxy
+host-suffix, webofscience.com, proxy

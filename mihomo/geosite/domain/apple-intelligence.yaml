@@ -1,0 +1,10 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-fe77015a6059c658 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "apple-relay.apple.com"
+  - "apple-relay.cloudflare.com"
+  - "apple-relay.fastly-edge.com"
+  - "apple-relay.mask.apple-dns.net"
+  - "gspe1-ssl.ls.apple.com"

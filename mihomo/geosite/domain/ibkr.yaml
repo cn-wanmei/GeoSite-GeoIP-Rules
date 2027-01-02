@@ -1,0 +1,26 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-fe77015a6059c658 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.ibkr.ca"
+  - "+.ibkr.co.in"
+  - "+.ibkr.co.uk"
+  - "+.ibkr.com"
+  - "+.ibkr.com.au"
+  - "+.ibkr.com.hk"
+  - "+.ibkr.com.sg"
+  - "+.ibkr.eu"
+  - "+.ibkr.ie"
+  - "+.ibkrguides.com"
+  - "+.ibllc.com"
+  - "+.interactivebrokers.ca"
+  - "+.interactivebrokers.co.in"
+  - "+.interactivebrokers.co.jp"
+  - "+.interactivebrokers.co.uk"
+  - "+.interactivebrokers.com"
+  - "+.interactivebrokers.com.au"
+  - "+.interactivebrokers.com.hk"
+  - "+.interactivebrokers.com.sg"
+  - "+.interactivebrokers.eu"
+  - "+.interactivebrokers.ie"

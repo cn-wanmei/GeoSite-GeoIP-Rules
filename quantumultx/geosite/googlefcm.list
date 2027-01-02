@@ -1,0 +1,16 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-fe77015a6059c658 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host, alt1-mtalk.google.com, proxy
+host, alt2-mtalk.google.com, proxy
+host, alt3-mtalk.google.com, proxy
+host, alt4-mtalk.google.com, proxy
+host, alt5-mtalk.google.com, proxy
+host, alt6-mtalk.google.com, proxy
+host, alt7-mtalk.google.com, proxy
+host, alt8-mtalk.google.com, proxy
+host, mtalk-dev.google.com, proxy
+host, mtalk-staging.google.com, proxy
+host, mtalk.google.com, proxy
+host, mtalk4.google.com, proxy

@@ -1,0 +1,11 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-fe77015a6059c658 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, lancdn.com, proxy
+host-suffix, landian.news, proxy
+host-suffix, landian.vip, proxy
+host-suffix, landian.xyz, proxy
+host-suffix, landiannews.com, proxy
+host-suffix, ourl.co, proxy
+host-suffix, wsoso.com, proxy

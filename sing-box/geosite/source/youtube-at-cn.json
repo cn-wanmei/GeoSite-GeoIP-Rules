@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "ggpht.cn"
+      ]
+    }
+  ],
+  "version": 1
+}

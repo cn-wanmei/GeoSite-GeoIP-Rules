@@ -1,0 +1,11 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-fe77015a6059c658 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, cam.ac.uk, proxy
+host-suffix, cambridge.org, proxy
+host-suffix, cambridgedigital.net, proxy
+host-suffix, cambridgemaths.org, proxy
+host-suffix, cambridgeschoolshakespeare.com, proxy
+host-suffix, ccdc.cam.ac.uk, proxy
+host-suffix, dlib.eastview.com, proxy

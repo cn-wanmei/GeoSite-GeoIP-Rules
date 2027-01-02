@@ -1,0 +1,9 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-fe77015a6059c658 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, att.tv, proxy
+host-suffix, atttvnow.com, proxy
+host-suffix, attwatchtv.com, proxy
+host-suffix, dtvce.com, proxy
+host-suffix, nettyinternet.com, proxy

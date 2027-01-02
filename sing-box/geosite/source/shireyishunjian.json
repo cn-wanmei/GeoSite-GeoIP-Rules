@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "shireyishunjian.com",
+        "yingpianqu.com"
+      ]
+    }
+  ],
+  "version": 1
+}

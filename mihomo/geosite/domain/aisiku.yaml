@@ -1,0 +1,19 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-fe77015a6059c658 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.1tyy.cn"
+  - "+.bbdc.cn"
+  - "+.beingfine.cn"
+  - "+.beingfine.com.cn"
+  - "+.bubei.com.cn"
+  - "+.coolab.top"
+  - "+.is-cool.cn"
+  - "+.is-cool.com.cn"
+  - "+.langeasy.cn"
+  - "+.langeasy.com.cn"
+  - "+.learnywhere.cn"
+  - "+.learnywhere.com.cn"
+  - "+.qlisten.cn"
+  - "+.qtyy.cn"

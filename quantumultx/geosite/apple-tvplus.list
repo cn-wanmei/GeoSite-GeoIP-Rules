@@ -1,0 +1,12 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-fe77015a6059c658 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host, apple-tv-plus-press.apple.com, proxy
+host, hls-amt.itunes.apple.com, proxy
+host, hls.itunes.apple.com, proxy
+host, np-edge.itunes.apple.com, proxy
+host, play-edge.itunes.apple.com, proxy
+host, tv.applemusic.com, proxy
+host, uts-api.itunes.apple.com, proxy
+host-suffix, tv.apple.com, proxy

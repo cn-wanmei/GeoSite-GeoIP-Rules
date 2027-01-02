@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "eneba.com",
+        "eneba.games"
+      ]
+    }
+  ],
+  "version": 1
+}

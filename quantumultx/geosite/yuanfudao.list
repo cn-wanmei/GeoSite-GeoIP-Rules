@@ -1,0 +1,16 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-fe77015a6059c658 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, banmaaike.com, proxy
+host-suffix, fbstatic.cn, proxy
+host-suffix, fenbi.com, proxy
+host-suffix, fenbike.cn, proxy
+host-suffix, fenbike.com, proxy
+host-suffix, fenbilantian.cn, proxy
+host-suffix, fenbilantian.com, proxy
+host-suffix, xiaoyuankousuan.com, proxy
+host-suffix, ybccode.com, proxy
+host-suffix, yuanfudao.com, proxy
+host-suffix, yuansouti.com, proxy
+host-suffix, yuantiku.com, proxy

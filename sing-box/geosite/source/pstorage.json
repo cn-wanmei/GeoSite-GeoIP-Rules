@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "pstorage.space"
+      ]
+    }
+  ],
+  "version": 1
+}

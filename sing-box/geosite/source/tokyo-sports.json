@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "tokyo-sports.co.jp",
+        "tospo-keiba.jp"
+      ]
+    }
+  ],
+  "version": 1
+}

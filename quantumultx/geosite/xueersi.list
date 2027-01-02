@@ -1,0 +1,19 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-fe77015a6059c658 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, 100tal.com, proxy
+host-suffix, aoshu.com, proxy
+host-suffix, eduu.com, proxy
+host-suffix, eduuu.com, proxy
+host-suffix, gaokao.com, proxy
+host-suffix, kmf.com, proxy
+host-suffix, muchong.com, proxy
+host-suffix, speiyou.com, proxy
+host-suffix, tal.com, proxy
+host-suffix, xesimg.com, proxy
+host-suffix, xmcimg.com, proxy
+host-suffix, xueersi.com, proxy
+host-suffix, youjiao.com, proxy
+host-suffix, zhongkao.com, proxy
+host-suffix, zuowen.com, proxy

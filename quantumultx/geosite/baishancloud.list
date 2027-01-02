@@ -1,0 +1,13 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-fe77015a6059c658 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, baishan.com, proxy
+host-suffix, baishancdnx.cn, proxy
+host-suffix, baishancloud.com, proxy
+host-suffix, bsclink.cn, proxy
+host-suffix, qingcdn.com, proxy
+host-suffix, saxyit.com, proxy
+host-suffix, trpcdn.com, proxy
+host-suffix, trpcdn.net, proxy
+host-suffix, yundun.com, proxy

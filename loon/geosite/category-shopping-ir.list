@@ -1,0 +1,19 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-fe77015a6059c658 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+DOMAIN-SUFFIX,digi-kala.com
+DOMAIN-SUFFIX,digikala.com
+DOMAIN-SUFFIX,digikalabusiness.com
+DOMAIN-SUFFIX,digikalajet.com
+DOMAIN-SUFFIX,digistyle.com
+DOMAIN-SUFFIX,divar.cloud
+DOMAIN-SUFFIX,divar.ir
+DOMAIN-SUFFIX,divarcdn.com
+DOMAIN-SUFFIX,emalls.ir
+DOMAIN-SUFFIX,esam.ir
+DOMAIN-SUFFIX,janebi.com
+DOMAIN-SUFFIX,janebi.ir
+DOMAIN-SUFFIX,sheypoor.com
+DOMAIN-SUFFIX,torob.com
+DOMAIN-SUFFIX,zanbil.ir

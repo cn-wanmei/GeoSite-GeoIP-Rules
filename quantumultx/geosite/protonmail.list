@@ -1,0 +1,13 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-fe77015a6059c658 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, pm.me, proxy
+host-suffix, proton.me, proxy
+host-suffix, protonmail.ch, proxy
+host-suffix, protonmail.com, proxy
+host-suffix, protonstatus.com, proxy
+host-suffix, protontech.ch, proxy
+host-suffix, protonvpn.ch, proxy
+host-suffix, protonvpn.com, proxy
+host-suffix, protonweb.com, proxy

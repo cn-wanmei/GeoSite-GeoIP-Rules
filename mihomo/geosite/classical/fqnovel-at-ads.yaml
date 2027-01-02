@@ -1,0 +1,12 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-fe77015a6059c658 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - DOMAIN,ads3-normal-hl.zijieapi.com
+  - DOMAIN,ads3-normal.zijieapi.com
+  - DOMAIN,ads5-normal-hl.zijieapi.com
+  - DOMAIN,ads5-normal.zijieapi.com
+  - DOMAIN,p3-ad-sign.byteimg.com
+  - DOMAIN,p6-ad-sign.byteimg.com
+  - DOMAIN,p9-ad-sign.byteimg.com

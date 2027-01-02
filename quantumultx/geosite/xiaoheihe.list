@@ -1,0 +1,12 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-fe77015a6059c658 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, 1xhh.cn, proxy
+host-suffix, accxiaoheihe.com, proxy
+host-suffix, chat.top, proxy
+host-suffix, debugmode.cn, proxy
+host-suffix, max-c.com, proxy
+host-suffix, maxadmin.cn, proxy
+host-suffix, maxjia.com, proxy
+host-suffix, xiaoheihe.cn, proxy

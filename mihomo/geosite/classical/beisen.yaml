@@ -1,0 +1,14 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-fe77015a6059c658 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - DOMAIN-SUFFIX,beisen.cn
+  - DOMAIN-SUFFIX,beisen.com
+  - DOMAIN-SUFFIX,beisenapp.com
+  - DOMAIN-SUFFIX,beisencloud.com
+  - DOMAIN-SUFFIX,beisenpaas.com
+  - DOMAIN-SUFFIX,bsurl.cc
+  - DOMAIN-SUFFIX,bsurl.cn
+  - DOMAIN-SUFFIX,italent.cn
+  - DOMAIN-SUFFIX,zhiye.com

@@ -1,0 +1,13 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-fe77015a6059c658 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - DOMAIN-SUFFIX,beastgames.com
+  - DOMAIN-SUFFIX,beastphilanthropy.org
+  - DOMAIN-SUFFIX,feastables.com
+  - DOMAIN-SUFFIX,lunchly.com
+  - DOMAIN-SUFFIX,mrbeast.store
+  - DOMAIN-SUFFIX,mrbeastburger.com
+  - DOMAIN-SUFFIX,mrbeastjobs.com
+  - DOMAIN-SUFFIX,themostdangerousgames.com

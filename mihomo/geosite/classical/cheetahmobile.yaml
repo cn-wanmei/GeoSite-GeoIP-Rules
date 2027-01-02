@@ -1,0 +1,16 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-fe77015a6059c658 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - DOMAIN-SUFFIX,cheetahfun.com
+  - DOMAIN-SUFFIX,cmcm.com
+  - DOMAIN-SUFFIX,cmcmcdn.com
+  - DOMAIN-SUFFIX,drivergenius.com
+  - DOMAIN-SUFFIX,duba.com
+  - DOMAIN-SUFFIX,duba.net
+  - DOMAIN-SUFFIX,ijinshan.com
+  - DOMAIN-SUFFIX,keniu.com
+  - DOMAIN-SUFFIX,liebao.cn
+  - DOMAIN-SUFFIX,yuanqidesk.com
+  - DOMAIN-SUFFIX,zhhainiao.com

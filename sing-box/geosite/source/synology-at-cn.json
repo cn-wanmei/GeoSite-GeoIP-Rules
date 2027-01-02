@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "quickconnect.cn",
+        "synology.cn"
+      ]
+    }
+  ],
+  "version": 1
+}

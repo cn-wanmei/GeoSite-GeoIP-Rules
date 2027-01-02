@@ -1,0 +1,13 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-fe77015a6059c658 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, agkn.com, proxy
+host-suffix, cohere.com, proxy
+host-suffix, inmobi.com, proxy
+host-suffix, ip-api.com, proxy
+host-suffix, kochava.com, proxy
+host-suffix, mobilefuse.com, proxy
+host-suffix, talkatone.com, proxy
+host-suffix, tktn.at, proxy
+host-suffix, tktn.be, proxy

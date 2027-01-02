@@ -1,0 +1,18 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-fe77015a6059c658 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, cell.com, proxy
+host-suffix, clinicalkey.com, proxy
+host-suffix, els-cdn.com, proxy
+host-suffix, elsevier-ae.com, proxy
+host-suffix, elsevier.com, proxy
+host-suffix, elsevier.io, proxy
+host-suffix, engineeringvillage.com, proxy
+host-suffix, evise.com, proxy
+host-suffix, fundinginstitutional.com, proxy
+host-suffix, knovel.com, proxy
+host-suffix, mendeley.com, proxy
+host-suffix, reaxys.com, proxy
+host-suffix, scival.com, proxy
+host-suffix, scopus.com, proxy

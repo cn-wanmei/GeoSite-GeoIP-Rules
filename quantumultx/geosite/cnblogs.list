@@ -1,0 +1,12 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-fe77015a6059c658 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, blogjava.net, proxy
+host-suffix, cnblogs.com, proxy
+host-suffix, cnblogs.vip, proxy
+host-suffix, cnitblog.com, proxy
+host-suffix, cnweblog.com, proxy
+host-suffix, cppblog.com, proxy
+host-suffix, phpweblog.net, proxy
+host-suffix, teachblog.net, proxy

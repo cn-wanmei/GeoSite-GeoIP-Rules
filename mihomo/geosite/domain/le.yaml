@@ -1,0 +1,18 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-fe77015a6059c658 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.apple.www.letv.com"
+  - "+.ark.letv.com"
+  - "+.dc.letv.com"
+  - "+.g3.letv.com"
+  - "+.le.com"
+  - "+.leautolink.com"
+  - "+.lecloud.com"
+  - "+.lecloudapi.com"
+  - "+.lemall.com"
+  - "+.leso.cn"
+  - "+.letv.com"
+  - "+.letvcdn.com"
+  - "+.letvimg.com"

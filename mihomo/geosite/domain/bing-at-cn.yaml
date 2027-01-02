@@ -1,0 +1,13 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-fe77015a6059c658 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "bj1.api.bing.com"
+  - "+.bing.com.cn"
+  - "+.cn.bing.com"
+  - "+.cn.bing.net"
+  - "+.cn.mm.bing.net"
+  - "+.ditu.live.com"
+  - "+.r.bing.com"
+  - "+.th.bing.com"

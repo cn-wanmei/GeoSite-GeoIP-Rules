@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "gucci.cn"
+      ]
+    }
+  ],
+  "version": 1
+}

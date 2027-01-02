@@ -1,0 +1,20 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-fe77015a6059c658 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, benghuai.com, proxy
+host-suffix, bh3.com, proxy
+host-suffix, bhsr.com, proxy
+host-suffix, juequling.com, proxy
+host-suffix, log-upload.mihoyo.com, proxy
+host-suffix, mhystatic.com, proxy
+host-suffix, mhyurl.cn, proxy
+host-suffix, mihayo.com, proxy
+host-suffix, mihayou.com, proxy
+host-suffix, mihoyo.com, proxy
+host-suffix, mihoyocg.com, proxy
+host-suffix, mihoyogift.com, proxy
+host-suffix, mihoyomall.com, proxy
+host-suffix, miyoushe.com, proxy
+host-suffix, themisweeps.com, proxy
+host-suffix, yuanshen.com, proxy

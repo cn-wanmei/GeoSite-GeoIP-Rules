@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain": [
+        "sentry.ppy.sh"
+      ]
+    }
+  ],
+  "version": 1
+}

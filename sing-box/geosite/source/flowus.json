@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "allflow.cn",
+        "flowus.cn"
+      ]
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "entermediadb.net",
+        "entermediadb.org"
+      ]
+    }
+  ],
+  "version": 1
+}

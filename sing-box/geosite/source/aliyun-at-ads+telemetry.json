@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "adash-emas.cn-hangzhou.aliyuncs.com",
+        "adash.man.aliyuncs.com"
+      ]
+    }
+  ],
+  "version": 1
+}

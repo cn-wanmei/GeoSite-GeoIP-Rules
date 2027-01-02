@@ -1,0 +1,10 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-fe77015a6059c658 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, sci-hub.ee, proxy
+host-suffix, sci-hub.it.nf, proxy
+host-suffix, sci-hub.mksa.top, proxy
+host-suffix, sci-hub.se, proxy
+host-suffix, sci-hub.st, proxy
+host-suffix, sci.hubg.org, proxy

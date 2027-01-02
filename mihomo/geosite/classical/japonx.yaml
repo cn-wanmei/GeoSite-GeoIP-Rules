@@ -1,0 +1,9 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-fe77015a6059c658 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - DOMAIN-SUFFIX,x18r.co
+  - DOMAIN-SUFFIX,x18r.com
+  - DOMAIN-SUFFIX,z18r.co
+  - DOMAIN-SUFFIX,z18r.com

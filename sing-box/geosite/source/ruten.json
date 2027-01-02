@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "rimg.com.tw",
+        "ruten.com.tw"
+      ]
+    }
+  ],
+  "version": 1
+}

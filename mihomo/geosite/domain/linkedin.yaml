@@ -1,0 +1,17 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-fe77015a6059c658 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "e122475.dscg.akamaiedge.net"
+  - "licdn.cn.cdn20.com"
+  - "linkedin.sc.omtrdc.net"
+  - "+.bizographics.com"
+  - "+.l-0005.dc-msedge.net"
+  - "+.l-0005.l-msedge.net"
+  - "+.licdn.cn"
+  - "+.licdn.com"
+  - "+.linkedin.at"
+  - "+.linkedin.cn"
+  - "+.linkedin.com"
+  - "+.lnkd.in"

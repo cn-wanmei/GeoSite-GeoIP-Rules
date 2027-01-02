@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "manoto1.tv",
+        "manototv.com"
+      ]
+    }
+  ],
+  "version": 1
+}

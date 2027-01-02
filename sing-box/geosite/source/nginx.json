@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "nginx.com",
+        "nginx.org"
+      ]
+    }
+  ],
+  "version": 1
+}

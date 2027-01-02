@@ -1,0 +1,14 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-fe77015a6059c658 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - DOMAIN-SUFFIX,ixbt.com
+  - DOMAIN-SUFFIX,ixbt.games
+  - DOMAIN-SUFFIX,ixbt.market
+  - DOMAIN-SUFFIX,ixbt.media
+  - DOMAIN-SUFFIX,ixbt.pro
+  - DOMAIN-SUFFIX,ixbt.ru
+  - DOMAIN-SUFFIX,ixbt.shop
+  - DOMAIN-SUFFIX,ixbt.site
+  - DOMAIN-SUFFIX,ixbt.video

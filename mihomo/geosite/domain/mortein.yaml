@@ -1,0 +1,16 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-fe77015a6059c658 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.mortein.cn"
+  - "+.mortein.co.in"
+  - "+.mortein.co.nz"
+  - "+.mortein.co.za"
+  - "+.mortein.com"
+  - "+.mortein.com.au"
+  - "+.mortein.com.br"
+  - "+.mortein.com.ng"
+  - "+.mortein.com.pk"
+  - "+.morteincam.com"
+  - "+.pifpafarabia.com"

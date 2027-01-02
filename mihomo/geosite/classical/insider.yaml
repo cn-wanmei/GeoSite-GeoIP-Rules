@@ -1,0 +1,21 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-fe77015a6059c658 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - DOMAIN-SUFFIX,businessinsider.co.za
+  - DOMAIN-SUFFIX,businessinsider.com
+  - DOMAIN-SUFFIX,businessinsider.com.au
+  - DOMAIN-SUFFIX,businessinsider.com.pl
+  - DOMAIN-SUFFIX,businessinsider.de
+  - DOMAIN-SUFFIX,businessinsider.es
+  - DOMAIN-SUFFIX,businessinsider.fr
+  - DOMAIN-SUFFIX,businessinsider.in
+  - DOMAIN-SUFFIX,businessinsider.jp
+  - DOMAIN-SUFFIX,businessinsider.mx
+  - DOMAIN-SUFFIX,businessinsider.my
+  - DOMAIN-SUFFIX,businessinsider.nl
+  - DOMAIN-SUFFIX,businessinsider.sg
+  - DOMAIN-SUFFIX,insider-intelligence.com
+  - DOMAIN-SUFFIX,insider.com
+  - DOMAIN-SUFFIX,insiderintelligence.com

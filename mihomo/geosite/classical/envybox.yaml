@@ -1,0 +1,26 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-fe77015a6059c658 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - DOMAIN-SUFFIX,bananacall.ru
+  - DOMAIN-SUFFIX,beesbfl.ru
+  - DOMAIN-SUFFIX,beescrm.ru
+  - DOMAIN-SUFFIX,bimsaas.ru
+  - DOMAIN-SUFFIX,callbackkiller.com
+  - DOMAIN-SUFFIX,cbkiller.com
+  - DOMAIN-SUFFIX,envybox.company
+  - DOMAIN-SUFFIX,envybox.family
+  - DOMAIN-SUFFIX,envybox.io
+  - DOMAIN-SUFFIX,envybox.kg
+  - DOMAIN-SUFFIX,envybox.su
+  - DOMAIN-SUFFIX,envycdp.com
+  - DOMAIN-SUFFIX,envycdp.ru
+  - DOMAIN-SUFFIX,envycrm.com
+  - DOMAIN-SUFFIX,envyday.ru
+  - DOMAIN-SUFFIX,killercb.ru
+  - DOMAIN-SUFFIX,myenvy.ru
+  - DOMAIN-SUFFIX,quizlink.ru
+  - DOMAIN-SUFFIX,saas-support.com
+  - DOMAIN-SUFFIX,whitesaas.com
+  - DOMAIN-SUFFIX,xn--90absjljw3g.xn--p1ai

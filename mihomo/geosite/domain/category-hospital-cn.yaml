@@ -1,0 +1,16 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-fe77015a6059c658 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "hospital.pku.edu.cn"
+  - "ss.bjmu.edu.cn"
+  - "+.ba-hospital.com"
+  - "+.cd120.com"
+  - "+.cd120.info"
+  - "+.fuwai.com"
+  - "+.hnxzctec.com"
+  - "+.pkuh6.cn"
+  - "+.puh3.net.cn"
+  - "+.smuszh.com"
+  - "+.yctdyy.com"

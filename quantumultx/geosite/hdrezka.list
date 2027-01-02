@@ -1,0 +1,20 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-fe77015a6059c658 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, hdrezka-home.tv, proxy
+host-suffix, hdrezka.ac, proxy
+host-suffix, hdrezka.ag, proxy
+host-suffix, hdrezka.cm, proxy
+host-suffix, hdrezka.co, proxy
+host-suffix, hdrezka.me, proxy
+host-suffix, hdrezka.org, proxy
+host-suffix, hdrezka.site, proxy
+host-suffix, hdrzk.org, proxy
+host-suffix, rezka.ag, proxy
+host-suffix, rezka.fi, proxy
+host-suffix, static.voidboost.com, proxy
+host-suffix, statichdrezka.ac, proxy
+host-suffix, stream.voidboost.cc, proxy
+host-suffix, stream.voidboost.one, proxy
+host-suffix, voidslam.org, proxy

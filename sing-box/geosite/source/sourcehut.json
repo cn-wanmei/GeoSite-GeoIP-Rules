@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "sourcehut.org",
+        "sr.ht"
+      ]
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "samsungadhub.com",
+        "samsungads.com"
+      ]
+    }
+  ],
+  "version": 1
+}

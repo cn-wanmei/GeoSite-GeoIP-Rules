@@ -1,0 +1,13 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-fe77015a6059c658 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, gaytube.com, proxy
+host-suffix, phncdn.com, proxy
+host-suffix, phprcdn.com, proxy
+host-suffix, porngub.com, proxy
+host-suffix, pornhub-deutsch.net, proxy
+host-suffix, pornhub.com, proxy
+host-suffix, pornhub.org, proxy
+host-suffix, pornhubapparel.com, proxy
+host-suffix, pornhubpremium.com, proxy

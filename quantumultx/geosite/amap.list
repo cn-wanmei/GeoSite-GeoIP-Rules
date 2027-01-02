@@ -1,0 +1,20 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-fe77015a6059c658 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, a-map.cn, proxy
+host-suffix, a-map.co, proxy
+host-suffix, a-map.link, proxy
+host-suffix, a-map.vip, proxy
+host-suffix, acloudrender.com, proxy
+host-suffix, adashx.ut.amap.com, proxy
+host-suffix, amap.com, proxy
+host-suffix, amap.net, proxy
+host-suffix, amapauto.com, proxy
+host-suffix, anav.com, proxy
+host-suffix, autonavi.com, proxy
+host-suffix, dualstack-logs.amap.com, proxy
+host-suffix, gaode.com, proxy
+host-suffix, logs.amap.com, proxy
+host-suffix, optimus-ads.amap.com, proxy
+host-suffix, v6-adashx.ut.amap.com, proxy

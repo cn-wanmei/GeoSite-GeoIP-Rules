@@ -1,0 +1,10 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-fe77015a6059c658 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host, docker-images-prod.6aa30f8b08e16409b46e0173d6de2f56.r2.cloudflarestorage.com, proxy
+host, docker-pinata-support.s3.amazonaws.com, proxy
+host-suffix, compose-spec.io, proxy
+host-suffix, docker.com, proxy
+host-suffix, docker.io, proxy
+host-suffix, dockerstatic.com, proxy

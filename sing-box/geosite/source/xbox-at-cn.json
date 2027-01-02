@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "xboxlive.cn"
+      ]
+    }
+  ],
+  "version": 1
+}

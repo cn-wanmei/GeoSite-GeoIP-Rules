@@ -1,0 +1,13 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-fe77015a6059c658 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, financialsoccer.com.cn, proxy
+host-suffix, practicalmoneyskills.cn, proxy
+host-suffix, practicalmoneyskills.com.cn, proxy
+host-suffix, visa.cn, proxy
+host-suffix, visa.com.cn, proxy
+host-suffix, visainfinite.cn, proxy
+host-suffix, visapay.cn, proxy
+host-suffix, visaplatinum.cn, proxy
+host-suffix, visaplatinum.com.cn, proxy

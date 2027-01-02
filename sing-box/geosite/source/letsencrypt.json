@@ -1,0 +1,12 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "lencr.org",
+        "letsencrypt.com",
+        "letsencrypt.org"
+      ]
+    }
+  ],
+  "version": 1
+}

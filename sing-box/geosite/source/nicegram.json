@@ -1,0 +1,12 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "adsgram.ai",
+        "nicegram.app",
+        "nicegram.cloud"
+      ]
+    }
+  ],
+  "version": 1
+}

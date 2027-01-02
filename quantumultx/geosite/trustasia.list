@@ -1,0 +1,15 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-fe77015a6059c658 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, 51ssl.cn, proxy
+host-suffix, 51ssl.com, proxy
+host-suffix, geossl.cn, proxy
+host-suffix, litessl.cn, proxy
+host-suffix, litessl.com, proxy
+host-suffix, myssl-uri.com, proxy
+host-suffix, myssl.com, proxy
+host-suffix, trustasia.cn, proxy
+host-suffix, trustasia.com, proxy
+host-suffix, trustasia.com.cn, proxy
+host-suffix, trustasia.net, proxy

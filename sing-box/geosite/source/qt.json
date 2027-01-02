@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "qt-project.org",
+        "qt.io"
+      ]
+    }
+  ],
+  "version": 1
+}

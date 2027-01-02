@@ -1,0 +1,13 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "bingads.com",
+        "clarity.ms",
+        "microsoftads.com",
+        "msads.net"
+      ]
+    }
+  ],
+  "version": 1
+}

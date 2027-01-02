@@ -1,0 +1,18 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-fe77015a6059c658 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "ecapi-pchome.cdn.hinet.net"
+  - "pchomeonline.com.tw"
+  - "+.ecimg.tw"
+  - "+.pchome.com.tw"
+  - "+.pchomeec.tw"
+  - "+.pchomeonline.com.tw"
+  - "+.pchomepay.com.tw"
+  - "+.pcloud.tw"
+  - "+.pcstore.com.tw"
+  - "+.piapp.com.tw"
+  - "+.rakuya.com.tw"
+  - "+.tagapie.com.tw"
+  - "+.toget.com.tw"

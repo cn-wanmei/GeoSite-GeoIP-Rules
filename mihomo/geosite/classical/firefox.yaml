@@ -1,0 +1,13 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-fe77015a6059c658 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - DOMAIN,mozilla-ohttp.fastly-edge.com
+  - DOMAIN,mozilla.map.fastly.net
+  - DOMAIN-SUFFIX,extendfirefox.com
+  - DOMAIN-SUFFIX,firefox-portal-detection.com
+  - DOMAIN-SUFFIX,firefox.com
+  - DOMAIN-SUFFIX,firefox.hu
+  - DOMAIN-SUFFIX,firefoxtweetmachine.com
+  - DOMAIN-SUFFIX,firefoxusercontent.com

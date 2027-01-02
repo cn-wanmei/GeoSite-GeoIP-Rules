@@ -1,0 +1,23 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-fe77015a6059c658 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.cf-china.info"
+  - "+.cf-ns.com"
+  - "+.cf-ns.net"
+  - "+.cf-ns.site"
+  - "+.cf-ns.tech"
+  - "+.cftest5.cn"
+  - "+.cftest6.cn"
+  - "+.cftest7.com"
+  - "+.cftest8.com"
+  - "+.cloudflare-cn.com"
+  - "+.cloudflareanycast.net"
+  - "+.cloudflarechina.cn"
+  - "+.cloudflarecn.net"
+  - "+.cloudflareglobal.net"
+  - "+.cloudflareperf.com"
+  - "+.cloudflareprod.com"
+  - "+.cloudflarestaging.com"
+  - "+.cloudflarestoragegw.com"

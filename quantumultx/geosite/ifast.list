@@ -1,0 +1,18 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-fe77015a6059c658 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, fsmone.com, proxy
+host-suffix, fsmone.com.hk, proxy
+host-suffix, fsmone.com.my, proxy
+host-suffix, fundsupermart.com, proxy
+host-suffix, ifastcapital.com.my, proxy
+host-suffix, ifastcorp.com, proxy
+host-suffix, ifastfinancial.co.in, proxy
+host-suffix, ifastfinancial.com.hk, proxy
+host-suffix, ifastgb.com, proxy
+host-suffix, ifastgp.com, proxy
+host-suffix, ifastgp.com.hk, proxy
+host-suffix, ifastnetwork.com, proxy
+host-suffix, ifastps.com.cn, proxy
+host-suffix, ifasttv.com, proxy

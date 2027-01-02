@@ -1,0 +1,17 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-fe77015a6059c658 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.drweb-av.de"
+  - "+.drweb-av.es"
+  - "+.drweb-av.it"
+  - "+.drweb-av.pl"
+  - "+.drweb.by"
+  - "+.drweb.cn"
+  - "+.drweb.co.jp"
+  - "+.drweb.com"
+  - "+.drweb.fr"
+  - "+.drweb.kz"
+  - "+.drweb.ru"
+  - "+.drweb.uz"

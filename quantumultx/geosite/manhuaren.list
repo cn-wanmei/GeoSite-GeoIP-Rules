@@ -1,0 +1,14 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-fe77015a6059c658 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, 1kkk.com, proxy
+host-suffix, cdndm5.com, proxy
+host-suffix, dm5.cn, proxy
+host-suffix, dm5.com, proxy
+host-suffix, dm9.com, proxy
+host-suffix, gmanhua.com, proxy
+host-suffix, hkmanga.com, proxy
+host-suffix, manben.com, proxy
+host-suffix, manbenapi.com, proxy
+host-suffix, manhuaren.com, proxy

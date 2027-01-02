@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "staticfile.net",
+        "staticfile.org"
+      ]
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,16 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-fe77015a6059c658 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, wenshushu.cn, proxy
+host-suffix, wenshushu.com, proxy
+host-suffix, wenxiaozhan.cn, proxy
+host-suffix, wenxiaozhan.com, proxy
+host-suffix, wenxiaozhan.net, proxy
+host-suffix, wss.cc, proxy
+host-suffix, wss.email, proxy
+host-suffix, wss.ink, proxy
+host-suffix, wss.pet, proxy
+host-suffix, wss.show, proxy
+host-suffix, wss.zone, proxy
+host-suffix, wss1.cn, proxy
