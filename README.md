@@ -8,7 +8,7 @@
 
 **导航**：[快速订阅链接](#快速订阅链接) · [一键配置示例](#一键配置示例复制即用) · [dist 分支说明](#dist-分支说明) · [jsDelivr 镜像](#jsdelivr-镜像可选) · [FAQ](#faq) · [当前状态](#当前状态2027-01-02单一事实源) · [开发日志](DEVELOPMENT_LOG.md)
 
-当前分发版本 tag `rules-20270102-r5`（含 DB-IP `geoip-country` 1,318,583 条，CC BY 4.0）；日常订阅用滚动分支 `dist`（周更），固定版本把链接中的 `dist` 换成 tag。
+当前分发版本 tag `rules-20270102-r6`（含 DB-IP `geoip-country` 1,318,583 条 CC BY 4.0，及 felixonmars `google-cn` 112 条/`apple-cn` 165 条 full/精确 WTFPL）；日常订阅用滚动分支 `dist`（周更），固定版本把链接中的 `dist` 换成 tag。
 
 ## 快速订阅链接
 
@@ -78,7 +78,7 @@ Raw 基础地址：`https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Ru
 
 ## 一键配置示例（复制即用）
 
-以下片段可直接复制到现有配置中合并使用（不是完整订阅/完整配置）。`PROXY` / `Proxy` / `proxy` 与 `DIRECT` / `direct` 是策略名占位符，请替换为你配置中已有的策略组或出站 tag；规则顺序即匹配顺序，请按需调整。示例统一用 `google`（走代理）+ 国内直连集演示；把文件名换成 `<client>/RULESETS.md` 中的任一类别即可订阅其他规则集。当前分发版本 tag `rules-20270102-r5`（build `20270102-f51ce76c8ce48f69`）；`dist` 为滚动最新版，固定版本把 URL 中的 `dist` 换成 tag。
+以下片段可直接复制到现有配置中合并使用（不是完整订阅/完整配置）。`PROXY` / `Proxy` / `proxy` 与 `DIRECT` / `direct` 是策略名占位符，请替换为你配置中已有的策略组或出站 tag；规则顺序即匹配顺序，请按需调整。示例统一用 `google`（走代理）+ 国内直连集演示；把文件名换成 `<client>/RULESETS.md` 中的任一类别即可订阅其他规则集。当前分发版本 tag `rules-20270102-r6`（build `20270102-fe77015a6059c658`）；`dist` 为滚动最新版，固定版本把 URL 中的 `dist` 换成 tag。
 
 ### Mihomo
 
