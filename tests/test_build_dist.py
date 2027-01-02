@@ -135,9 +135,32 @@ class MappingTest(unittest.TestCase):
         self.assertIsNone(build_dist.map_path("mihomo", e))
         self.assertIsNone(build_dist.exclusion_reason("mihomo", e))
 
-    def test_no_shadowrocket_or_qx(self):
+    def test_shadowrocket_research_qx_distributed(self):
+        # 2027-01-02: QX official sample verified -> distributed
+        # under quantumultx/ (isomorphic to loon/); Shadowrocket
+        # has no official syntax docs -> stays research/internal.
         self.assertNotIn("shadowrocket", build_dist.CLIENTS)
-        self.assertNotIn("quantumult-x", build_dist.CLIENTS)
+        self.assertIn("quantumult-x", build_dist.CLIENTS)
+        self.assertEqual(build_dist.DIST_DIR["quantumult-x"],
+                         "quantumultx")
+        e = entry("geosite/google@cn", "quantumult-x-list-research",
+                  "geosite/google@cn.list")
+        self.assertEqual(
+            build_dist.map_path("quantumult-x", e),
+            ("geosite", "google@cn",
+             "quantumultx/geosite/google-at-cn.list"))
+        e = entry("rir-country/CN", "quantumult-x-list-research",
+                  "rir-country/CN.list")
+        self.assertEqual(build_dist.map_path("quantumult-x", e)[2],
+                         "quantumultx/rir-country/cn.list")
+        e = entry("asn-registration", "quantumult-x-list-research",
+                  "asn-registration.list")
+        self.assertEqual(build_dist.map_path("quantumult-x", e)[2],
+                         "quantumultx/asn/asn-registration.list")
+        e = entry("geosite/china-list", "quantumult-x-list-research",
+                  "geosite/china-list.list")
+        self.assertEqual(build_dist.map_path("quantumult-x", e)[2],
+                         "quantumultx/geosite/china-list.list")
 
 
 class HeaderTest(unittest.TestCase):
