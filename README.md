@@ -93,7 +93,7 @@ Raw 基础地址：`https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Ru
 
 - 每客户端快速使用与常用表：dist 内 `<client>/README.md`；全量清单 `<client>/RULESETS.md`。
 - 机器可读索引 `catalog/geosite.json`、`catalog/rir-country.json`、`catalog/geoip-country.json`、`catalog/geoip-service.json`、`catalog/asn.json` 仅为索引、**不是订阅文件**，请勿作为规则订阅添加；文件哈希见 dist 内 `manifest.json` / `sha256sums.txt`，当前分发摘要见本仓 `dist-manifest.json`。
-- 属性变体文件名 `@` -> `-at-`、`!` -> `not-`（如 `google@cn` -> `google-at-cn`、`geolocation-!cn` -> `geolocation-not-cn`）；canonical label 见 catalog。
+- 属性变体文件名 `@` -> `-at-`、`!` -> `not-`（如 `google@cn` -> `google-at-cn`、`geolocation-!cn` -> `geolocation-not-cn`）；canonical label 见 catalog。变体语义：`label@a` 为 label 中属性含 `a` 的全部规则（与 geosite.dat 属性过滤一致，由 v2fly MIT 数据派生；sing 数据不放行），`label@a+b` 为属性集恰为 {a, b} 的既有精确集合变体；派生补齐（新增 100 类别）随下次统一分发生效，当前 tag `rules-20270102-r7` 仍为派生前类别集。
 - 完整示例：`https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/mihomo/geosite/classical/google.yaml`
 
 ## 一键配置示例（复制即用）
