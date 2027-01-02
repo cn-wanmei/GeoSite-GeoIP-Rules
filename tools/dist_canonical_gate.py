@@ -29,7 +29,8 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from geosite_dat import decode_geosite_dat, geosite_entries  # noqa: E402
 from internal_snapshot import load_snapshot_ir  # noqa: E402
 
-DISTRIBUTED_PREFIXES = ("geosite/", "rir-country/", "geoip-country/")
+DISTRIBUTED_PREFIXES = ("geosite/", "rir-country/", "geoip-country/",
+                        "geoip-service/")
 LIST_MATCHERS = {
     "DOMAIN": "domain", "DOMAIN-SUFFIX": "domain_suffix",
     "DOMAIN-KEYWORD": "domain_keyword", "DOMAIN-REGEX": "domain_regex",
@@ -65,6 +66,9 @@ def record_namespace(record: dict) -> str:
         return f"geosite/{record['label']}"
     if record["type"] in ("rir-country", "geoip-country"):
         return f"{record['type']}/{record['label'].upper()}"
+    if record["type"] == "geoip-service":
+        # Service labels stay lower-case (google/netflix/...).
+        return f"geoip-service/{record['label']}"
     return "asn-registration"
 
 
@@ -183,7 +187,8 @@ def parse_record(output_dir: pathlib.Path, record: dict):
         return _parse_sing(path.read_text(encoding="utf-8"), rel)
     if client == "egern" and fmt == "egern-yaml-research":
         layer = rel.split("/")[2] if "/geosite/" in rel or \
-            "/rir-country/" in rel or "/geoip-country/" in rel else "asn-set"
+            "/rir-country/" in rel or "/geoip-country/" in rel or \
+            "/geoip-service/" in rel else "asn-set"
         return _parse_egern(path.read_text(encoding="utf-8"), rel,
                             EGERN_LAYERS[layer])
     if client in ("surge", "loon", "quantumult-x") \
@@ -219,7 +224,8 @@ def canonical_gate_checks(snapshot_manifest, output_dir, records, files,
     # Category-set equality: catalog vs canonical.
     for name, prefix in (("geosite", "geosite/"),
                          ("rir-country", "rir-country/"),
-                         ("geoip-country", "geoip-country/")):
+                         ("geoip-country", "geoip-country/"),
+                         ("geoip-service", "geoip-service/")):
         try:
             doc = json.loads(
                 (output_dir / f"catalog/{name}.json").read_text())
