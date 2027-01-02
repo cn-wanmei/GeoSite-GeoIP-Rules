@@ -12,20 +12,25 @@ for every distributed namespace
 
     rendered + unsupported == canonical        (exact (matcher, value) sets)
 
-plus category-set equality (catalog + geosite.dat vs canonical) and
-that unsupported-report regex entries carry the actual regex values.
+plus category-set equality (catalog + geosite.dat vs canonical),
+geoip.dat full-category decode vs canonical geoip-country (DB-IP
+only; absent exactly when the snapshot has no DB-IP categories),
+and that unsupported-report regex entries carry the actual regex
+values.
 Binary .mrs/.srs are compiled by pinned tools from the text products
 checked here; the gate asserts their presence is paired 1:1 with the
 checked text source.
 """
 from __future__ import annotations
 
+import hashlib
 import ipaddress
 import json
 import pathlib
 import sys
 
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
+from geoip_dat import decode_geoip_dat, geoip_entries  # noqa: E402
 from geosite_dat import decode_geosite_dat, geosite_entries  # noqa: E402
 from internal_snapshot import load_snapshot_ir  # noqa: E402
 
@@ -349,6 +354,51 @@ def canonical_gate_checks(snapshot_manifest, output_dir, records, files,
         check(not bad,
               f"{rel} all {len(expected_dat)} categories == canonical "
               f"(bad={bad[:3]}{detail})")
+
+    # geoip.dat: full category decode vs canonical geoip-country,
+    # all three dat clients, byte-identical.  Without DB-IP
+    # categories no geoip.dat may exist anywhere in the tree.
+    expected_geoip = geoip_entries(ir)
+    geoip_paths = sorted(f for f in files
+                         if f.endswith("/geoip.dat")
+                         or f == "geoip.dat")
+    if not expected_geoip:
+        check(not geoip_paths,
+              f"no geoip.dat without DB-IP geoip-country "
+              f"(found={geoip_paths})")
+    else:
+        check(geoip_paths == ["mihomo/geoip.dat", "v2ray/geoip.dat",
+                              "xray/geoip.dat"],
+              f"geoip.dat exactly at mihomo/v2ray/xray "
+              f"(found={geoip_paths})")
+        dat_hashes = set()
+        for client in ("mihomo", "v2ray", "xray"):
+            rel = f"{client}/geoip.dat"
+            try:
+                raw = (output_dir / rel).read_bytes()
+                dat_hashes.add(hashlib.sha256(raw).hexdigest())
+                actual_geoip = decode_geoip_dat(raw)
+            except Exception as exc:
+                check(False, f"{rel} decode failed: {exc}")
+                continue
+            bad = [label for label in sorted(
+                set(expected_geoip) | set(actual_geoip))
+                if expected_geoip.get(label)
+                != actual_geoip.get(label)]
+            detail = ""
+            if bad:
+                label = bad[0]
+                detail = (f"; first {label}: "
+                          + _diff_summary(
+                              expected_geoip.get(label, set()),
+                              actual_geoip.get(label, set())))
+            check(not bad,
+                  f"{rel} all {len(expected_geoip)} DB-IP "
+                  f"categories == canonical geoip-country "
+                  f"({sum(len(v) for v in expected_geoip.values())} "
+                  f"CIDRs; bad={bad[:3]}{detail})")
+        check(len(dat_hashes) == 1,
+              "geoip.dat byte-identical across mihomo/v2ray/xray")
 
     # Unsupported reports: regex entries carry actual values, and the
     # reported set equals the canonical regex set per namespace.
