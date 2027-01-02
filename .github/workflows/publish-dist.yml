@@ -9,11 +9,13 @@ name: Publish dist (Raw + Release)
 # decision):
 # - MIT/CC0/WTFPL/CC-BY-4.0 only: v2fly geosite + ipverse
 #   country-ip-blocks + as-metadata + felixonmars dnsmasq-china-list
-#   (standalone china-list) + DB-IP Country Lite (standalone
+#   (standalone china-list/google-cn/apple-cn; google-cn/apple-cn
+#   domain/full exact, MetaCubeX-equivalent) + DB-IP Country Lite
 #   geoip-country IP-geolocation category, CC BY 4.0 with attribution
 #   end to end; both user-approved 2027-01-02). The snapshot assert
 #   below requires exactly the seven approved sources at schema
-#   1.2.0, so china-list/geoip-country can never silently drop out.
+#   1.3.0, so china-list/google-cn/apple-cn/geoip-country can never
+#   silently drop out.
 #   Source is sparse-checked-out (v2fly + ipverse manifests +
 #   felixonmars + DB-IP trees only; sing/review data is never
 #   fetched into this job), the snapshot builder asserts stage-1
@@ -66,13 +68,14 @@ concurrency:
   queue: max
 
 env:
-  # Upgraded together 2027-01-02 (DB-IP geoip-country full chain):
-  # Source main carries felixonmars china-list 107,645 and DB-IP
+  # Upgraded together 2027-01-02 (google-cn/apple-cn补齐, on top of
+  # DB-IP geoip-country full chain): Source pin carries felixonmars
+  # china-list 107,645 + google-cn 112 + apple-cn 165 and DB-IP
   # Country Lite 2027-01 (664,531 ranges, CC BY 4.0); Database main
-  # builds the schema 1.2.0 seven-source snapshot with china-list
-  # canonical 107,645 and geoip-country canonical 1,318,583 CIDRs.
+  # builds the schema 1.3.0 seven-source snapshot with those counts
+  # and geoip-country canonical 1,318,583 CIDRs.
   SOURCE_COMMIT: "4fb47f3f393bc2fccea5e230401e6191475eb4a8"
-  DATABASE_COMMIT: "5bb0e061aaee27f921c3cd850608cd82b21a13f5"
+  DATABASE_COMMIT: "686be673e11269c39a18840f36fda5664deb2436"
   MIHOMO_VERSION: "v1.19.36"
   MIHOMO_ASSET: "mihomo-linux-amd64-v1.19.36.gz"
   MIHOMO_ASSET_SHA256: "05b3d60ccfd828ce62f5b70e1e24f15b8e4cda312e4795d82775ed3ce0c0ffcf"
@@ -238,7 +241,7 @@ jobs:
               "geoip.ipverse.geo-ip-blocks": "CC0-1.0",
               "geoip.dbip.lite": "CC-BY-4.0",
           }
-          assert manifest["schema_version"] == "1.2.0", manifest["schema_version"]
+          assert manifest["schema_version"] == "1.3.0", manifest["schema_version"]
           assert {s["source_id"] for s in manifest["sources"]} == set(allowed), \
               [s["source_id"] for s in manifest["sources"]]
           for s in manifest["sources"]:
@@ -247,6 +250,12 @@ jobs:
           china = manifest["counts"]["china_list"]
           assert china["canonical_records"] == 107645, china
           assert china["unique_domains"] == 107645, china
+          google_cn = manifest["counts"]["google_cn"]
+          assert google_cn["canonical_records"] == 112, google_cn
+          assert google_cn["unique_domains"] == 112, google_cn
+          apple_cn = manifest["counts"]["apple_cn"]
+          assert apple_cn["canonical_records"] == 165, apple_cn
+          assert apple_cn["unique_domains"] == 165, apple_cn
           dbip = manifest["counts"]["dbip_country_lite"]
           assert dbip["canonical_records"] == 1318583, dbip
           assert dbip["range_records"] == 664531, dbip
@@ -256,9 +265,10 @@ jobs:
           assert src["upstream_release"] == "2027-01", src
           assert src["attribution_text"] == \
               "IP Geolocation by DB-IP — https://db-ip.com", src
-          print("MIT/CC0/WTFPL/CC-BY-4.0 ALLOWLIST OK (schema 1.2.0, "
-                "seven sources, china-list 107645, geoip-country "
-                "1318583):", manifest["build_id"])
+          print("MIT/CC0/WTFPL/CC-BY-4.0 ALLOWLIST OK (schema 1.3.0, "
+                "seven sources, china-list 107645, google-cn 112, "
+                "apple-cn 165, geoip-country 1318583):",
+                manifest["build_id"])
           PY
 
       - name: Download pinned Mihomo and sing-box (official releases)
@@ -335,7 +345,8 @@ jobs:
               f"- files: {summary['files']}, bytes: {summary['total_bytes']}",
               f"- gate checks passed: {summary['gate_checks_passed']}",
               "- scope: MIT/CC0/WTFPL/CC-BY-4.0 (v2fly + ipverse + "
-              "felixonmars china-list 107,645 + DB-IP geoip-country "
+              "felixonmars china-list 107,645 + google-cn 112 + "
+              "apple-cn 165 (full/exact) + DB-IP geoip-country "
               "1,318,583, CC BY 4.0 attribution); "
               "Shadowrocket (research, no official syntax docs), "
               "network-registration-country, "
@@ -421,7 +432,8 @@ jobs:
               "- scope: MIT/CC0/WTFPL/CC-BY-4.0 "
               "(v2fly/domain-list-community, ipverse "
               "country-ip-blocks + as-metadata, felixonmars "
-              "dnsmasq-china-list china-list, DB-IP Country Lite "
+              "dnsmasq-china-list china-list/google-cn/apple-cn, "
+              "DB-IP Country Lite "
               "geoip-country); see ATTRIBUTION.md / attribution.json "
               "in the dist tree",
               "- rir-country is RIR registration country, not IP "

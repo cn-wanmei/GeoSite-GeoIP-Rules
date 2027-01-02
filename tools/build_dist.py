@@ -6,14 +6,19 @@ tools/build_internal_clients.py from the approved internal-production
 snapshot (v2fly MIT + ipverse CC0-1.0 + felixonmars
 dnsmasq-china-list WTFPL + DB-IP Country Lite CC BY 4.0). This tool
 is the public export boundary approved by the user on 2027-01-02
-(china-list stage C; DB-IP geoip-country task 4, same day):
+(china-list stage C; DB-IP geoip-country task 4; google-cn/apple-cn
+补齐, same day):
 
 - Only MIT/CC0/WTFPL/CC-BY-4.0 allowlisted sources may be
-  distributed. The china-list category is standalone felixonmars
-  data, never merged into cn/geolocation-cn, and is optional:
-  snapshots predating it (old Source/Database pins) still build, but
-  a china-list file without the declared WTFPL source fails the
-  gate. Likewise geoip-country is standalone DB-IP IP-geolocation
+  distributed. The china-list (domain_suffix) and google-cn /
+  apple-cn (domain/full exact, MetaCubeX meta-rules-dat equivalent)
+  categories are standalone felixonmars data, never merged into
+  cn/geolocation-cn or google/apple, and are optional: snapshots
+  predating them (old Source/Database pins) still build, but a
+  felixonmars-category file without the declared WTFPL source fails
+  the gate. When the source is declared, all three categories must
+  be present with per-client identical counts and exact value sets
+  (gate decodes geosite.dat and compares every text client). Likewise geoip-country is standalone DB-IP IP-geolocation
   data, optional for old pins, and every distributed format carries
   the CC BY 4.0 attribution (file headers where the format allows
   comments; catalog/ATTRIBUTION.md/attribution.json/README/manifest
@@ -89,6 +94,12 @@ DBIP_SOURCE_ID = "geoip.dbip.lite"
 DBIP_ATTRIBUTION = "IP Geolocation by DB-IP — https://db-ip.com"
 CHINA_LIST_SOURCE_ID = "geosite.felixonmars.dnsmasq-china-list"
 CHINA_LIST_LABEL = "china-list"
+# felixonmars label -> pinned matcher (google-cn/apple-cn exact/full).
+FELIXONMARS_LABEL_MATCHERS = {
+    "china-list": "domain_suffix",
+    "google-cn": "domain",
+    "apple-cn": "domain",
+}
 # Sources whose data actually appears in the dist tree. The WTFPL
 # china-list source is distributed when present but not required, so
 # builds from pins predating it keep working until the pin upgrade.
@@ -101,15 +112,15 @@ OPTIONAL_DISTRIBUTED_SOURCES = (CHINA_LIST_SOURCE_ID, DBIP_SOURCE_ID)
 PUBLIC_EXPORT_SCOPE = (
     "MIT/CC0/WTFPL/CC-BY-4.0: v2fly geosite + ipverse "
     "country-ip-blocks + ipverse as-metadata + felixonmars "
-    "dnsmasq-china-list (china-list) + DB-IP Country Lite "
-    "(geoip-country, CC BY 4.0 attribution)"
+    "dnsmasq-china-list (china-list/google-cn/apple-cn) + DB-IP "
+    "Country Lite (geoip-country, CC BY 4.0 attribution)"
 )
 
 HEADER_SRC = {
     "geosite": "# source: v2fly/domain-list-community (MIT)",
     "china-list": "# source: felixonmars/dnsmasq-china-list (WTFPL); "
-                  "standalone china-list category, not merged into "
-                  "cn/geolocation-cn",
+                  "standalone china-list/google-cn/apple-cn categories, "
+                  "not merged into cn/geolocation-cn or google/apple",
     "geosite-dat": "# source: v2fly/domain-list-community (MIT)",
     "rir-country": "# source: ipverse/country-ip-blocks (CC0-1.0); "
                    "RIR registration country, not IP geolocation",
@@ -309,8 +320,8 @@ def assert_public_export_allowlist(snapshot: dict) -> dict:
 def transform_text(data: bytes, typ: str, build_id: str,
                    updated: str, label: str | None = None) -> bytes:
     """Replace the internal-only header block with a public header.
-    china-list files carry the felixonmars/WTFPL source line, never
-    the v2fly/MIT one."""
+    felixonmars-category files carry the felixonmars/WTFPL source
+    line, never the v2fly/MIT one."""
     text = data.decode("utf-8")
     lines = text.split("\n")
     if lines and "INTERNAL ONLY" in lines[0]:
@@ -318,7 +329,8 @@ def transform_text(data: bytes, typ: str, build_id: str,
         while i < len(lines) and lines[i].startswith("#"):
             i += 1
         header_src = (HEADER_SRC["china-list"]
-                      if label == CHINA_LIST_LABEL else HEADER_SRC[typ])
+                      if label in FELIXONMARS_LABEL_MATCHERS
+                      else HEADER_SRC[typ])
         header = ["# GeoSite-GeoIP-Rules",
                   f"# build_id={build_id} updated={updated}",
                   header_src,
@@ -345,7 +357,7 @@ def category(base: str) -> str:
     if base.startswith("category-"):
         return "categories"
     if base.startswith(("geolocation-", "tld-")) \
-            or base in ("cn", CHINA_LIST_LABEL):
+            or base in ("cn", *FELIXONMARS_LABEL_MATCHERS):
         return "regions"
     if base in GENERAL:
         return "general"
@@ -619,9 +631,10 @@ def build(internal_dir: pathlib.Path, snapshot_manifest: pathlib.Path,
             "category": category(base),
             "attributes": attrs.split("+") if attrs else [],
             "source": ("felixonmars/dnsmasq-china-list"
-                       if label == CHINA_LIST_LABEL
+                       if label in FELIXONMARS_LABEL_MATCHERS
                        else "v2fly/domain-list-community"),
-            "license": "WTFPL" if label == CHINA_LIST_LABEL else "MIT",
+            "license": ("WTFPL" if label in FELIXONMARS_LABEL_MATCHERS
+                        else "MIT"),
             "rule_count": vals.get(("geosite", label, "sing-box"), 0),
             "client_rule_counts": {
                 c: vals[("geosite", label, c)] for c in CLIENTS
@@ -689,11 +702,13 @@ def build(internal_dir: pathlib.Path, snapshot_manifest: pathlib.Path,
             "(@ -> -at-, ! -> not-). geolocation-!cn is distributed as "
             "geolocation-not-cn. category is a heuristic grouping for "
             "browsing only (category-* -> categories; "
-            "geolocation-*/tld-*/cn/china-list -> regions; a small "
-            "general set; else services). china-list, when present, "
-            "is felixonmars/dnsmasq-china-list (WTFPL), standalone "
-            "and not merged into cn/geolocation-cn; all other labels "
-            "are v2fly (MIT). rule_count is the sing-box source count; "
+            "geolocation-*/tld-*/cn/china-list/google-cn/apple-cn "
+            "-> regions; a small general set; else services). "
+            "china-list/google-cn/apple-cn, when present, are "
+            "felixonmars/dnsmasq-china-list (WTFPL), standalone and "
+            "not merged into cn/geolocation-cn or google/apple "
+            "(google-cn/apple-cn are domain/full exact, "
+            "MetaCubeX-equivalent); all other labels are v2fly (MIT). rule_count is the sing-box source count; "
             "surge/loon/quantumultx omit domain_regex values (see "
             "meta/unsupported-report.json). mihomo/v2ray/xray "
             "geosite.dat contains all categories."),
@@ -770,7 +785,7 @@ def build(internal_dir: pathlib.Path, snapshot_manifest: pathlib.Path,
                 f"@ {pin}, license {s['license']}")
 
     china_attribution = (
-        f"{src_line(CHINA_LIST_SOURCE_ID)} (china-list category only; "
+        f"{src_line(CHINA_LIST_SOURCE_ID)} (china-list/google-cn/apple-cn categories only; "
         f"updated {updated})\n" if has_china_list else "")
     china_license_line = (
         ", `licenses/felixonmars-WTFPL-LICENSE` (WTFPL)"
@@ -790,11 +805,15 @@ def build(internal_dir: pathlib.Path, snapshot_manifest: pathlib.Path,
         "V2Ray/Xray use explicit `ip` routing fragments.\n"
         if has_geoip_country else "")
     china_semantics = (
-        "- `china-list` is the standalone felixonmars/"
-        "dnsmasq-china-list category (WTFPL, domain_suffix semantics "
-        "from dnsmasq `server=/domain/` entries; accelerated-domains "
-        "+ google + apple conf files). It is not merged into `cn` or "
-        "`geolocation-cn`, which remain v2fly-only.\n"
+        "- `china-list` / `google-cn` / `apple-cn` are standalone "
+        "felixonmars/dnsmasq-china-list categories (WTFPL): "
+        "china-list is domain_suffix (accelerated-domains.conf); "
+        "google-cn (google.china.conf) and apple-cn "
+        "(apple.china.conf) are domain/full exact, equivalent to "
+        "MetaCubeX meta-rules-dat `full:` compilation and "
+        "deliberately narrower than dnsmasq suffix semantics. "
+        "None is merged into `cn`/`geolocation-cn` or "
+        "`google`/`apple`, which remain v2fly-only.\n"
         if has_china_list else "")
     (output_dir / "ATTRIBUTION.md").write_text(f"""# Attribution
 
@@ -856,10 +875,12 @@ License texts: `licenses/v2fly-LICENSE` (MIT), `licenses/ipverse-CC0-LICENSE` (C
         f"`rir-country` registration. {DBIP_ATTRIBUTION}."
         if has_geoip_country else "")
     china_readme = (
-        f" `china-list` category: felixonmars/dnsmasq-china-list "
-        f"(WTFPL) @ {sources[CHINA_LIST_SOURCE_ID]['upstream_commit']}, "
-        f"updated {updated}; standalone, not merged into "
-        f"`cn`/`geolocation-cn`."
+        f" `china-list`/`google-cn`/`apple-cn` categories: "
+        f"felixonmars/dnsmasq-china-list (WTFPL) @ "
+        f"{sources[CHINA_LIST_SOURCE_ID]['upstream_commit']}, "
+        f"updated {updated}; standalone (google-cn/apple-cn "
+        f"domain/full exact, MetaCubeX-equivalent), not merged into "
+        f"`cn`/`geolocation-cn` or `google`/`apple`."
         if has_china_list else "")
     (output_dir / "README.md").write_text(f"""# GeoSite-GeoIP-Rules — dist
 
@@ -1066,7 +1087,8 @@ in the catalog.
     }
     common_geo = ["google", "youtube", "github", "openai", "telegram",
                   "netflix", "category-ads-all", "geolocation-cn",
-                  "geolocation-!cn", "china-list"]
+                  "geolocation-!cn", "china-list", "google-cn",
+                  "apple-cn"]
     common_rir = ["cn", "us", "jp", "hk", "tw", "sg"]
     geo_by_label = {e["label"]: e for e in geo_entries}
     rir_by_label = {e["label"]: e for e in rir_entries}
@@ -1150,7 +1172,7 @@ Build `{build_id}`，更新 {updated}。来源与许可证见 [`../ATTRIBUTION.m
 
 - 本客户端分发规则文件 {client_counts[client]} 个，值合计 {client_values[client]}（多格式文件重复计数）。
 - geosite 类别（含属性变体）{len(geo_entries)} 个；rir-country {len(rir_entries)} 个国家/地区；geoip-country {len(geoip_entries)} 个国家/地区。
-{f"- `china-list` 为 felixonmars/dnsmasq-china-list（WTFPL）独立类别，更新 {updated}，未并入 `cn`/`geolocation-cn`。" if has_china_list else "- 本构建未包含 `china-list` 类别（snapshot 未含 felixonmars WTFPL 来源）。"}
+{f"- `china-list`/`google-cn`/`apple-cn` 为 felixonmars/dnsmasq-china-list（WTFPL）独立类别，更新 {updated}，未并入 `cn`/`geolocation-cn` 或 `google`/`apple`；google-cn/apple-cn 为 domain/full 精确匹配（与 MetaCubeX 等量），china-list 为 domain_suffix。" if has_china_list else "- 本构建未包含 `china-list`/`google-cn`/`apple-cn` 类别（snapshot 未含 felixonmars WTFPL 来源）。"}
 - 属性变体文件名：`@` -> `-at-`，`!` -> `not-`（如 `google@cn` -> `google-at-cn`，
   `geolocation-!cn` -> `geolocation-not-cn`）；canonical label 见 `../catalog/geosite.json`。
 - `rir-country` 为 RIR 注册国家 CIDR 集，不是 IP 地理位置；`geoip-country` 为 DB-IP
@@ -1181,7 +1203,7 @@ Build `{build_id}`，更新 {updated}。来源与许可证见 [`../ATTRIBUTION.m
                 f"注册国家严格分开。{DBIP_ATTRIBUTION}。")
         if has_china_list:
             lines.append(
-                f"`china-list` 来源 felixonmars/dnsmasq-china-list"
+                f"`china-list`/`google-cn`/`apple-cn` 来源 felixonmars/dnsmasq-china-list"
                 f"（WTFPL）@ "
                 f"{sources[CHINA_LIST_SOURCE_ID]['upstream_commit']}，"
                 f"更新 {updated}；独立类别，未并入 "
@@ -1322,94 +1344,244 @@ Build `{build_id}`，更新 {updated}。来源与许可证见 [`../ATTRIBUTION.m
                  "cn_rule_count": vals.get(
                      ("geoip-country", "cn", "sing-box"), 0)}
                 if has_geoip_country else None),
-            "china_list": (
-                {"source": CHINA_LIST_SOURCE_ID, "license": "WTFPL",
-                 "upstream_commit":
-                     sources[CHINA_LIST_SOURCE_ID]["upstream_commit"],
-                 "updated": updated,
-                 "rule_count": vals.get(
-                     ("geosite", CHINA_LIST_LABEL, "sing-box"), 0)}
-                if has_china_list else None)}
+            **{
+                label.replace("-", "_"): (
+                    {"source": CHINA_LIST_SOURCE_ID, "license": "WTFPL",
+                     "upstream_commit":
+                         sources[CHINA_LIST_SOURCE_ID]["upstream_commit"],
+                     "updated": updated,
+                     "matcher": FELIXONMARS_LABEL_MATCHERS[label],
+                     "rule_count": vals.get(
+                         ("geosite", label, "sing-box"), 0)}
+                    if has_china_list else None)
+                for label in FELIXONMARS_LABEL_MATCHERS
+            }}
+
+
+def _felixonmars_value_sets(output_dir, label, matcher):
+    """Exact value set per distributed text format for one felixonmars
+    category, parsed back from the dist files (逐条对账). Returns
+    {client_format: set(values)}; raises on any malformed/widened line
+    (e.g. DOMAIN-SUFFIX/host-suffix/+./domain_suffix where exact
+    domain is pinned, or vice versa)."""
+    sets = {}
+    sing = json.loads((output_dir
+                       / f"sing-box/geosite/source/{label}.json")
+                      .read_text())
+    sing_values = set()
+    for rule in sing.get("rules", []):
+        for key, values in rule.items():
+            if key != matcher:
+                raise ValueError(
+                    f"sing-box {label} matcher {key} != {matcher}")
+            sing_values.update(values)
+    sets["sing-box"] = sing_values
+
+    classical_prefix = ("DOMAIN," if matcher == "domain"
+                        else "DOMAIN-SUFFIX,")
+    classical = set()
+    for line in (output_dir
+                 / f"mihomo/geosite/classical/{label}.yaml"
+                 ).read_text().splitlines():
+        line = line.strip()
+        if line.startswith("- "):
+            item = line[2:].strip().strip('"')
+            if not item.startswith(classical_prefix):
+                raise ValueError(
+                    f"mihomo classical {label} widened/malformed: {item}")
+            classical.add(item[len(classical_prefix):])
+    sets["mihomo-classical"] = classical
+
+    domain_yaml = set()
+    for line in (output_dir
+                 / f"mihomo/geosite/domain/{label}.yaml"
+                 ).read_text().splitlines():
+        line = line.strip()
+        if line.startswith("- "):
+            item = json.loads(line[2:].strip())
+            if matcher == "domain":
+                if item.startswith("+."):
+                    raise ValueError(
+                        f"mihomo domain {label} widened to suffix: {item}")
+                domain_yaml.add(item)
+            else:
+                if not item.startswith("+."):
+                    raise ValueError(
+                        f"mihomo domain {label} lost suffix: {item}")
+                domain_yaml.add(item[2:])
+    sets["mihomo-domain"] = domain_yaml
+
+    egern_layer = "domain-set" if matcher == "domain" else "domain-suffix-set"
+    egern = set()
+    for line in (output_dir / f"egern/geosite/{egern_layer}/{label}.yaml"
+                 ).read_text().splitlines():
+        line = line.strip()
+        if line.startswith("- "):
+            egern.add(json.loads(line[2:].strip()))
+    sets["egern"] = egern
+
+    for client, rel in (("surge", f"surge/geosite/rule-set/{label}.list"),
+                        ("loon", f"loon/geosite/{label}.list")):
+        values = set()
+        for line in (output_dir / rel).read_text().splitlines():
+            line = line.strip()
+            if not line or line.startswith("#"):
+                continue
+            if not line.startswith(classical_prefix):
+                raise ValueError(
+                    f"{client} {label} widened/malformed: {line}")
+            values.add(line[len(classical_prefix):])
+        sets[client] = values
+
+    qx_prefix = "host," if matcher == "domain" else "host-suffix,"
+    qx = set()
+    for line in (output_dir / f"quantumultx/geosite/{label}.list"
+                 ).read_text().splitlines():
+        line = line.strip()
+        if not line or line.startswith("#"):
+            continue
+        # host, example.com, proxy  (placeholder policy field)
+        parts = [part.strip() for part in line.split(",")]
+        if len(parts) != 3 or parts[0] + "," != qx_prefix:
+            raise ValueError(
+                f"quantumult-x {label} widened/malformed: {line}")
+        qx.add(parts[1])
+    sets["quantumult-x"] = qx
+    return sets
 
 
 def china_list_gate_checks(records, files, by_label, manifest,
                            output_dir, has_china_list):
-    """china-list专项对账 as (passed, message) pairs for gate().
+    """felixonmars专项对账 as (passed, message) pairs for gate().
 
     With the WTFPL source declared, every distributed client must
-    carry the category with one identical rule count and felixonmars
-    attribution; without it, no china-list artifact may exist
-    (orphan WTFPL data fail-closed).
+    carry china-list/google-cn/apple-cn with one identical rule
+    count, exact identical value sets in every text format, the
+    pinned matcher (china-list suffix; google-cn/apple-cn exact),
+    geosite.dat entries of the same matcher/values, and felixonmars
+    attribution; without it, no felixonmars-category artifact may
+    exist (orphan WTFPL data fail-closed).
     """
     results = []
 
     def check(cond, msg):
         results.append((bool(cond), msg))
 
-    china_records = [r for r in records
-                     if r["type"] == "geosite"
-                     and r["label"] == CHINA_LIST_LABEL]
-    china_files = [f for f in files if "china-list" in f]
+    labels = list(FELIXONMARS_LABEL_MATCHERS)
+    felix_records = [r for r in records
+                     if r["type"] == "geosite" and r["label"] in labels]
+    felix_files = [f for f in files
+                   if any(label in f for label in labels)]
     if has_china_list:
-        entry = by_label.get(CHINA_LIST_LABEL, {})
-        check(entry.get("source") == "felixonmars/dnsmasq-china-list"
-              and entry.get("license") == "WTFPL"
-              and entry.get("category") == "regions",
-              "catalog china-list source/license/category is "
-              "felixonmars/WTFPL/regions")
         vals = aggregate_client_values(records)
-        counts = {c: vals.get(("geosite", CHINA_LIST_LABEL, c))
-                  for c in ("mihomo", "sing-box", "egern", "surge",
-                            "loon", "quantumult-x")}
-        check(all(counts.values())
-              and len(set(counts.values())) == 1,
-              f"china-list per-client rule counts identical {counts}")
-        check(entry.get("rule_count") == counts.get("sing-box"),
-              "catalog china-list rule_count == sing-box count")
-        expected_paths = {
-            "mihomo/geosite/classical/china-list.yaml",
-            "mihomo/geosite/domain/china-list.yaml",
-            "sing-box/geosite/source/china-list.json",
-            "egern/geosite/domain-suffix-set/china-list.yaml",
-            "surge/geosite/rule-set/china-list.list",
-            "loon/geosite/china-list.list",
-            "quantumultx/geosite/china-list.list",
-            "licenses/felixonmars-WTFPL-LICENSE",
-        }
-        # Binary products exist only when the pinned client tools
-        # ran; require them then, not in synthetic text-only builds.
-        if any(r["path"].endswith(".mrs") for r in records):
-            expected_paths.add("mihomo/geosite/domain/china-list.mrs")
-        if any(r["path"].endswith(".srs") for r in records):
-            expected_paths.add(
-                "sing-box/geosite/binary/china-list.srs")
-        check(expected_paths <= set(files),
-              "china-list files present for all distributed clients "
-              f"(missing={sorted(expected_paths - set(files))})")
-        header = (output_dir
-                  / "mihomo/geosite/classical/china-list.yaml"
-                  ).read_text().splitlines()[:6]
-        check(any("felixonmars/dnsmasq-china-list (WTFPL)" in line
-                  for line in header)
-              and not any("v2fly" in line for line in header),
-              "china-list header credits felixonmars/WTFPL, not v2fly")
+        for label, matcher in FELIXONMARS_LABEL_MATCHERS.items():
+            entry = by_label.get(label, {})
+            check(entry.get("source") == "felixonmars/dnsmasq-china-list"
+                  and entry.get("license") == "WTFPL"
+                  and entry.get("category") == "regions",
+                  f"catalog {label} source/license/category is "
+                  "felixonmars/WTFPL/regions")
+            counts = {c: vals.get(("geosite", label, c))
+                      for c in ("mihomo", "sing-box", "egern", "surge",
+                                "loon", "quantumult-x")}
+            check(all(counts.values())
+                  and len(set(counts.values())) == 1,
+                  f"{label} per-client rule counts identical {counts}")
+            check(entry.get("rule_count") == counts.get("sing-box"),
+                  f"catalog {label} rule_count == sing-box count")
+            egern_layer = ("domain-set" if matcher == "domain"
+                           else "domain-suffix-set")
+            expected_paths = {
+                f"mihomo/geosite/classical/{label}.yaml",
+                f"mihomo/geosite/domain/{label}.yaml",
+                f"sing-box/geosite/source/{label}.json",
+                f"egern/geosite/{egern_layer}/{label}.yaml",
+                f"surge/geosite/rule-set/{label}.list",
+                f"loon/geosite/{label}.list",
+                f"quantumultx/geosite/{label}.list",
+                "licenses/felixonmars-WTFPL-LICENSE",
+            }
+            # Binary products exist only when the pinned client tools
+            # ran; require them then, not in synthetic text-only builds.
+            if any(r["path"].endswith(".mrs") for r in records):
+                expected_paths.add(f"mihomo/geosite/domain/{label}.mrs")
+            if any(r["path"].endswith(".srs") for r in records):
+                expected_paths.add(
+                    f"sing-box/geosite/binary/{label}.srs")
+            check(expected_paths <= set(files),
+                  f"{label} files present for all distributed clients "
+                  f"(missing={sorted(expected_paths - set(files))})")
+            if not expected_paths <= set(files):
+                continue
+            header = (output_dir
+                      / f"mihomo/geosite/classical/{label}.yaml"
+                      ).read_text().splitlines()[:6]
+            check(any("felixonmars/dnsmasq-china-list (WTFPL)" in line
+                      for line in header)
+                  and not any("v2fly" in line for line in header),
+                  f"{label} header credits felixonmars/WTFPL, not v2fly")
+            # 逐条: every text format carries exactly the sing-box set,
+            # with the pinned matcher form (no suffix widening).
+            try:
+                sets = _felixonmars_value_sets(output_dir, label, matcher)
+                reference = sets["sing-box"]
+                mismatched = {name: (len(values), len(reference))
+                              for name, values in sets.items()
+                              if values != reference}
+                check(not mismatched and len(reference)
+                      == counts.get("sing-box"),
+                      f"{label} exact value sets identical across "
+                      f"mihomo/sing-box/egern/surge/loon/quantumult-x "
+                      f"({matcher}, {len(reference)} values; "
+                      f"mismatched={mismatched})")
+            except (OSError, ValueError, KeyError) as exc:
+                check(False, f"{label} exact value-set parse failed: {exc}")
+                reference = set()
+            # geosite.dat (mihomo/v2ray/xray) must contain the category
+            # with the same matcher (Full for google/apple-cn, Domain
+            # for china-list) and the same values.
+            try:
+                sys.path.insert(0, str(pathlib.Path(__file__).parent))
+                from geosite_dat import decode_geosite_dat
+                dat_ok = True
+                dat_detail = []
+                for client in ("mihomo", "v2ray", "xray"):
+                    dat = decode_geosite_dat(
+                        (output_dir / client / "geosite.dat").read_bytes())
+                    entries = dat.get(label, set())
+                    dat_values = {value for m, value, _attrs in entries
+                                  if m == matcher}
+                    if dat_values != reference or len(entries) != len(reference):
+                        dat_ok = False
+                        dat_detail.append(
+                            (client, len(entries), len(dat_values)))
+                check(dat_ok,
+                      f"{label} geosite.dat (mihomo/v2ray/xray) "
+                      f"{matcher} values == canonical "
+                      f"({len(reference)}; bad={dat_detail})")
+            except (OSError, ValueError, KeyError, ImportError) as exc:
+                check(False, f"{label} geosite.dat check failed: {exc}")
         attribution = (output_dir / "ATTRIBUTION.md").read_text()
         check("felixonmars" in attribution and "WTFPL" in attribution
+              and "google-cn" in attribution
+              and "apple-cn" in attribution
               and manifest.get("updated", "") in attribution,
-              "ATTRIBUTION.md carries china-list source/license/date")
+              "ATTRIBUTION.md carries felixonmars categories/"
+              "license/date")
         check(manifest.get("upstream", {}).get(
             CHINA_LIST_SOURCE_ID, {}).get("license") == "WTFPL",
-            "manifest upstream china-list license is WTFPL")
+            "manifest upstream felixonmars license is WTFPL")
         for rel in ("README.md", "mihomo/README.md",
                     "mihomo/RULESETS.md", "v2ray/RULESETS.md"):
-            check("china-list" in (output_dir / rel).read_text(),
-                  f"{rel} mentions china-list")
+            text = (output_dir / rel).read_text()
+            check(all(label in text for label in labels),
+                  f"{rel} mentions china-list/google-cn/apple-cn")
     else:
-        check(not china_records and not china_files
-              and CHINA_LIST_LABEL not in by_label,
-              "no china-list artifacts without the declared WTFPL "
-              f"source (records={len(china_records)} "
-              f"files={china_files[:5]})")
+        check(not felix_records and not felix_files
+              and not any(label in by_label for label in labels),
+              "no china-list/google-cn/apple-cn artifacts without the "
+              f"declared WTFPL source (records={len(felix_records)} "
+              f"files={felix_files[:5]})")
     return results
 
 

@@ -44,9 +44,11 @@ DOMAIN_FIELDS = {
 # approved-with-obligations, wrong license) is rejected fail-closed.
 ALLOWED_INTERNAL_SOURCES = {
     "geosite.v2fly.domain-list-community": "MIT",
-    # User-approved 2027-01-02 (stage C): felixonmars
-    # dnsmasq-china-list, WTFPL, distributed only as the standalone
-    # china-list category (never merged into cn/geolocation-cn).
+    # User-approved 2027-01-02 (stage C + google/apple-cn补齐):
+    # felixonmars dnsmasq-china-list, WTFPL, distributed only as the
+    # standalone china-list (domain_suffix) and google-cn/apple-cn
+    # (domain/full exact, MetaCubeX-equivalent) categories (never
+    # merged into cn/geolocation-cn or google/apple).
     "geosite.felixonmars.dnsmasq-china-list": "WTFPL",
     "geoip.ipverse.as-ip-blocks": "CC0-1.0",
     "geoip.ipverse.as-metadata": "CC0-1.0",
@@ -63,6 +65,14 @@ DBIP_ATTRIBUTION = "IP Geolocation by DB-IP — https://db-ip.com"
 V2FLY_SOURCE_ID = "geosite.v2fly.domain-list-community"
 CHINA_LIST_SOURCE_ID = "geosite.felixonmars.dnsmasq-china-list"
 CHINA_LIST_LABEL = "china-list"
+# felixonmars label -> the only matcher it may carry. google-cn /
+# apple-cn are exact (domain/full) to stay equivalent to MetaCubeX
+# meta-rules-dat; widening them to domain_suffix is rejected.
+FELIXONMARS_LABEL_MATCHERS = {
+    "china-list": "domain_suffix",
+    "google-cn": "domain",
+    "apple-cn": "domain",
+}
 GEOSITE_SOURCE_IDS = {V2FLY_SOURCE_ID, CHINA_LIST_SOURCE_ID}
 ALLOWED_GEOSITE_SOURCE_FAMILIES = {
     "v2fly",
@@ -342,37 +352,39 @@ def require_internal_record(
             raise ValueError(
                 "geosite canonical records must come from the v2fly or "
                 "felixonmars dnsmasq-china-list source")
-        # china-list is reserved for felixonmars WTFPL data, and that
-        # source may produce china-list only (fail-closed both ways:
-        # WTFPL data must never leak into v2fly categories, and the
-        # china-list label must never be filled from another source).
+        # felixonmars labels are reserved for WTFPL data, and that
+        # source may produce only those labels with their pinned
+        # matchers (fail-closed both ways: WTFPL data must never leak
+        # into v2fly categories, and china-list/google-cn/apple-cn
+        # must never be filled from another source or widened).
         is_china_list = source_id == CHINA_LIST_SOURCE_ID or (
             source_id is None
-            and record.get("target_label") == CHINA_LIST_LABEL)
+            and record.get("target_label") in FELIXONMARS_LABEL_MATCHERS)
         if is_china_list:
-            if record.get("target_label") != CHINA_LIST_LABEL:
+            label = record.get("target_label")
+            if label not in FELIXONMARS_LABEL_MATCHERS:
                 raise ValueError(
                     "felixonmars dnsmasq-china-list records must have "
-                    f"target_label={CHINA_LIST_LABEL!r}, got "
-                    f"{record.get('target_label')!r}")
-            # dnsmasq server=/domain/ semantics are domain_suffix;
-            # any other matcher would misrepresent the upstream.
-            if record.get("matcher_type") != "domain_suffix":
+                    f"target_label in {sorted(FELIXONMARS_LABEL_MATCHERS)}, "
+                    f"got {label!r}")
+            expected_matcher = FELIXONMARS_LABEL_MATCHERS[label]
+            if record.get("matcher_type") != expected_matcher:
                 raise ValueError(
-                    "china-list records must be domain_suffix, got "
-                    f"{record.get('matcher_type')!r}")
+                    f"{label} records must be {expected_matcher}, got "
+                    f"{record.get('matcher_type')!r} (google-cn/apple-cn "
+                    "are exact/full, china-list is suffix)")
             if record.get("rule_attributes"):
                 raise ValueError(
-                    "china-list records must not carry rule_attributes")
+                    f"{label} records must not carry rule_attributes")
             expected_family = ALLOWED_CHINA_LIST_SOURCE_FAMILIES
             family_token = ("felixonmars", "dnsmasq-china-list")
             expected_license = "WTFPL"
             source_name = "felixonmars dnsmasq-china-list"
         else:
-            if record.get("target_label") == CHINA_LIST_LABEL:
+            if record.get("target_label") in FELIXONMARS_LABEL_MATCHERS:
                 raise ValueError(
-                    "target_label china-list is reserved for the "
-                    "felixonmars dnsmasq-china-list source")
+                    f"target_label {record.get('target_label')} is "
+                    "reserved for the felixonmars dnsmasq-china-list source")
             expected_family = ALLOWED_GEOSITE_SOURCE_FAMILIES
             family_token = ("v2fly",)
             expected_license = "MIT"

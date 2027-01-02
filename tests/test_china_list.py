@@ -1,10 +1,12 @@
-"""Stage C china-list tests (felixonmars dnsmasq-china-list, WTFPL).
+"""Stage C felixonmars tests (dnsmasq-china-list, WTFPL).
 
-Synthetic fixture only: the category is standalone (never merged
-into cn/geolocation-cn), optional in snapshots predating it, and
-fail-closed in both directions -- felixonmars records may only be
-plain china-list domain_suffix, china-list may only come from
-felixonmars, and sing/review data stays rejected.
+Synthetic fixture only: china-list (domain_suffix) and google-cn /
+apple-cn (domain/full exact, MetaCubeX-equivalent) are standalone
+(never merged into cn/geolocation-cn or google/apple), optional in
+snapshots predating them, and fail-closed in both directions --
+felixonmars records may only be those labels with their pinned
+matchers, those labels may only come from felixonmars, and
+sing/review data stays rejected.
 """
 import hashlib
 import json
@@ -24,12 +26,16 @@ from reconcile_internal_products import reconcile  # noqa: E402
 from test_build_egern_from_snapshot import build_snapshot, geosite_record
 
 CHINA_DOMAINS = ["example.cn", "example.com.cn", "cdn.example.net"]
+GOOGLE_CN_DOMAINS = ["www.gstatic.com", "265.com"]
+APPLE_CN_DOMAINS = ["apps.apple.com", "a1.mzstatic.com"]
 CLIENTS = ["mihomo", "sing-box", "egern", "surge", "loon",
            "quantumult-x", "v2ray", "xray"]
 
 
-def china_record(value, **overrides):
-    record = geosite_record("china-list", value)
+def china_record(value, label="china-list", **overrides):
+    record = geosite_record(label, value)
+    if label in ("google-cn", "apple-cn"):
+        record["matcher_type"] = "domain"
     record["source_family"] = "felixonmars"
     record["source_snapshots"] = [{
         "source_id": CHINA_LIST_SOURCE_ID,
@@ -43,8 +49,10 @@ def china_record(value, **overrides):
 def add_china_source(snapshot_root: Path, manifest_path: Path,
                      records=None, status="approved",
                      license_name="WTFPL") -> Path:
-    records = records if records is not None else [
-        china_record(v) for v in CHINA_DOMAINS]
+    records = records if records is not None else (
+        [china_record(v) for v in CHINA_DOMAINS]
+        + [china_record(v, "google-cn") for v in GOOGLE_CN_DOMAINS]
+        + [china_record(v, "apple-cn") for v in APPLE_CN_DOMAINS])
     rel = "geosite/felixonmars-canonical.jsonl"
     path = snapshot_root / rel
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -105,11 +113,29 @@ class ChinaListInternalTest(unittest.TestCase):
         result = reconcile(self.manifest, internal)
         self.assertEqual(result["china_list"]["values"],
                          len(CHINA_DOMAINS))
+        self.assertEqual(result["google_cn"]["values"],
+                         len(GOOGLE_CN_DOMAINS))
+        self.assertEqual(result["apple_cn"]["values"],
+                         len(APPLE_CN_DOMAINS))
         self.assertEqual(result["china_list"]["license"], "WTFPL")
+        self.assertEqual(
+            ir["grouped"][("geosite/google-cn", "domain")],
+            set(GOOGLE_CN_DOMAINS))
+        self.assertEqual(
+            ir["grouped"][("geosite/apple-cn", "domain")],
+            set(APPLE_CN_DOMAINS))
         classical = (internal
                      / "mihomo/geosite/china-list.yaml").read_text()
         for domain in CHINA_DOMAINS:
             self.assertIn(f"DOMAIN-SUFFIX,{domain}", classical)
+        for label, domains in (("google-cn", GOOGLE_CN_DOMAINS),
+                               ("apple-cn", APPLE_CN_DOMAINS)):
+            text = (internal
+                    / f"mihomo/geosite/{label}.yaml").read_text()
+            for domain in domains:
+                # Exact/full only, never suffix widening.
+                self.assertIn(f"DOMAIN,{domain}", text)
+                self.assertNotIn(f"DOMAIN-SUFFIX,{domain}", text)
         dat_entries = (internal / "v2ray/mirror"
                        / "geosite-plain.txt")
         if dat_entries.exists():
@@ -124,14 +150,42 @@ class ChinaListInternalTest(unittest.TestCase):
             rules_commit="d" * 40, updated="2027-01-02", tag=None)
         self.assertEqual(summary["china_list"]["rule_count"],
                          len(CHINA_DOMAINS))
+        self.assertEqual(summary["google_cn"]["rule_count"],
+                         len(GOOGLE_CN_DOMAINS))
+        self.assertEqual(summary["google_cn"]["matcher"], "domain")
+        self.assertEqual(summary["apple_cn"]["rule_count"],
+                         len(APPLE_CN_DOMAINS))
         self.assertEqual(summary["china_list"]["license"], "WTFPL")
         for rel in ("mihomo/geosite/classical/china-list.yaml",
                     "sing-box/geosite/source/china-list.json",
                     "egern/geosite/domain-suffix-set/china-list.yaml",
                     "surge/geosite/rule-set/china-list.list",
                     "loon/geosite/china-list.list",
+                    "quantumultx/geosite/china-list.list",
+                    "mihomo/geosite/classical/google-cn.yaml",
+                    "sing-box/geosite/source/google-cn.json",
+                    "egern/geosite/domain-set/google-cn.yaml",
+                    "surge/geosite/rule-set/google-cn.list",
+                    "loon/geosite/google-cn.list",
+                    "quantumultx/geosite/google-cn.list",
+                    "mihomo/geosite/classical/apple-cn.yaml",
+                    "egern/geosite/domain-set/apple-cn.yaml",
+                    "quantumultx/geosite/apple-cn.list",
                     "licenses/felixonmars-WTFPL-LICENSE"):
             self.assertTrue((dist / rel).is_file(), rel)
+        # QX exact form is host, never host-suffix.
+        qx = (dist / "quantumultx/geosite/google-cn.list").read_text()
+        self.assertIn("host, www.gstatic.com, proxy", qx)
+        self.assertNotIn("host-suffix", qx)
+        # geosite.dat carries google-cn/apple-cn as Full (domain).
+        from geosite_dat import decode_geosite_dat
+        dat = decode_geosite_dat((dist / "v2ray/geosite.dat").read_bytes())
+        self.assertEqual(
+            {v for m, v, _a in dat["google-cn"] if m == "domain"},
+            set(GOOGLE_CN_DOMAINS))
+        self.assertEqual(
+            {v for m, v, _a in dat["apple-cn"] if m == "domain"},
+            set(APPLE_CN_DOMAINS))
         catalog = json.loads(
             (dist / "catalog/geosite.json").read_text())
         by_label = {e["label"]: e for e in catalog["entries"]}
@@ -139,6 +193,11 @@ class ChinaListInternalTest(unittest.TestCase):
         self.assertEqual(entry["source"],
                          "felixonmars/dnsmasq-china-list")
         self.assertEqual(entry["license"], "WTFPL")
+        for label in ("google-cn", "apple-cn"):
+            self.assertEqual(by_label[label]["source"],
+                             "felixonmars/dnsmasq-china-list")
+            self.assertEqual(by_label[label]["license"], "WTFPL")
+            self.assertEqual(by_label[label]["category"], "regions")
         self.assertEqual(entry["updated"], "2027-01-02")
         # v2fly labels keep MIT attribution; china-list not merged.
         self.assertEqual(by_label["google"]["license"], "MIT")
@@ -161,6 +220,9 @@ class ChinaListInternalTest(unittest.TestCase):
         checks = build_dist.china_list_gate_checks(
             records, files, by_label, manifest, dist, True)
         self.assertTrue(all(ok for ok, _ in checks), checks)
+        # (Full gate() needs geolocation-!cn etc. from the real
+        # snapshot; china_list_gate_checks above covers the exact
+        # value-set + geosite.dat reconciliation for these labels.)
 
     def test_dist_without_china_source_still_builds(self):
         # Optional source: old-pin snapshots (no felixonmars) build,
@@ -175,7 +237,10 @@ class ChinaListInternalTest(unittest.TestCase):
             out / "internal", manifest, snapshot, dist,
             rules_commit="d" * 40, updated="2027-01-02", tag=None)
         self.assertIsNone(summary["china_list"])
-        self.assertFalse(any("china-list" in p.name
+        self.assertIsNone(summary["google_cn"])
+        self.assertIsNone(summary["apple_cn"])
+        self.assertFalse(any(label in p.name for label in
+                             ("china-list", "google-cn", "apple-cn")
                              for p in dist.rglob("*")))
         checks = build_dist.china_list_gate_checks(
             [], [], {}, {}, dist, False)
@@ -198,6 +263,25 @@ class ChinaListNegativeTest(unittest.TestCase):
             require_internal_record(
                 china_record("example.cn", matcher_type="domain"),
                 source_id=CHINA_LIST_SOURCE_ID)
+        # google-cn/apple-cn exact: domain ok, suffix widening rejected,
+        # v2fly filling the reserved labels rejected.
+        require_internal_record(
+            china_record("www.gstatic.com", "google-cn"),
+            source_id=CHINA_LIST_SOURCE_ID)
+        require_internal_record(
+            china_record("apps.apple.com", "apple-cn"),
+            source_id=CHINA_LIST_SOURCE_ID)
+        for label in ("google-cn", "apple-cn"):
+            with self.assertRaises(ValueError):
+                require_internal_record(
+                    china_record("x.example", label,
+                                 matcher_type="domain_suffix"),
+                    source_id=CHINA_LIST_SOURCE_ID)
+            with self.assertRaises(ValueError):
+                require_internal_record(
+                    geosite_record(label, "x.example",
+                                   matcher_type="domain"),
+                    source_id="geosite.v2fly.domain-list-community")
         with self.assertRaises(ValueError):  # attributes
             require_internal_record(
                 china_record("example.cn", rule_attributes=["cn"]),
@@ -268,6 +352,13 @@ class ChinaListNegativeTest(unittest.TestCase):
         self.assertIn("felixonmars/dnsmasq-china-list (WTFPL)", out)
         self.assertNotIn("v2fly", out)
         self.assertEqual(build_dist.category("china-list"), "regions")
+        self.assertEqual(build_dist.category("google-cn"), "regions")
+        self.assertEqual(build_dist.category("apple-cn"), "regions")
+        out = build_dist.transform_text(
+            data, "geosite", "b1", "2027-01-02",
+            label="google-cn").decode()
+        self.assertIn("felixonmars/dnsmasq-china-list (WTFPL)", out)
+        self.assertNotIn("v2fly", out)
 
 
 if __name__ == "__main__":

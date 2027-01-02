@@ -18,7 +18,7 @@ class PublishDistWorkflowTest(unittest.TestCase):
             'SOURCE_COMMIT: "4fb47f3f393bc2fccea5e230401e6191475eb4a8"',
             WF)
         self.assertIn(
-            'DATABASE_COMMIT: "5bb0e061aaee27f921c3cd850608cd82b21a13f5"',
+            'DATABASE_COMMIT: "686be673e11269c39a18840f36fda5664deb2436"',
             WF)
 
     def test_ipverse_release_assets_step(self):
@@ -42,8 +42,10 @@ class PublishDistWorkflowTest(unittest.TestCase):
         self.assertNotIn("--client shadowrocket", WF)
 
     def test_china_list_hard_asserts(self):
-        self.assertIn('manifest["schema_version"] == "1.2.0"', WF)
+        self.assertIn('manifest["schema_version"] == "1.3.0"', WF)
         self.assertIn('china["canonical_records"] == 107645', WF)
+        self.assertIn('google_cn["canonical_records"] == 112', WF)
+        self.assertIn('apple_cn["canonical_records"] == 165', WF)
         self.assertIn(
             "sources/geosite/felixonmars/dnsmasq-china-list", WF)
 

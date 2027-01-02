@@ -395,3 +395,18 @@
 - PR #36 已合并（合并提交 `d05be11b883ab2d0800c67185493d3f3f45d91d3`；PR CI Run 53222894610 success，main push Run 53223074817 success）。
 - 首次 dispatch publish-dist `rules-20270102-r5` Run 53223091100 **failure**：snapshot 构建成功，但校验断言步 `KeyError: 'cn_canonical_records'`——Database counts 实际字段为 `cn_cidrs`（15,353），workflow 断言字段名写错。失败发生在渲染/推送前，dist 分支（r4 `9aa0ebf`）/tag/Release 未动，r5 tag 仍空闲。
 - 修复：workflow 与守卫测试断言字段名改为 `cn_cidrs`；合并后重新 dispatch r5。
+## 2027-01-02：google-cn / apple-cn 全链补齐（Rules 阶段，full/精确渲染）
+
+### 推进详情
+- 背景：用户现用 MetaCubeX/meta-rules-dat 的 google-cn/apple-cn（felixonmars google.china.conf 117 行/112 条、apple.china.conf 165 条，Meta 按 `full:` 精确编译）；Database 已另设独立类别（matcher=`domain`，刻意窄于 dnsmasq 后缀原义，与 Meta 等量），snapshot schema 1.3.0、counts.google_cn=112/apple_cn=165。本批 Rules 全客户端渲染补齐，不回退并行合入的 DB-IP geoip-country 与 Quantumult X（r4）；Shadowrocket 维持现状不分发。
+- 门禁：internal_snapshot/reconcile/build_dist 三处钉死 label↔matcher（china-list=domain_suffix、google-cn/apple-cn=domain），保留名双向 fail-closed（v2fly 不得填充三标签，felixonmars 不得产出其他标签/扩大 matcher）。
+- 渲染形态（精确）：Mihomo classical `DOMAIN,`、domain yaml 裸域名（无 `+.`）、sing-box `domain` 字段、Egern `domain-set/`、Surge/Loon `DOMAIN,`、Quantumult X `host,`（非 host-suffix）、geosite.dat Full 类型；china-list 保持 suffix 形态不变。
+- 逐条对账门禁：build_dist gate 对三类别逐客户端核对条数一致，并把 mihomo classical/domain、sing-box source、egern、surge、loon、quantumult-x 的值集合逐条解析回读与 sing-box 集合比对（扩大行形态即失败），且解码 mihomo/v2ray/xray geosite.dat 核对类别 matcher 与值集合。catalog source/license=felixonmars/WTFPL、category=regions，文件头/ATTRIBUTION/README/RULESETS 同步三类别语义（修正旧文案把 google/apple 表误述为 china-list 内容）。
+- publish-dist：Database pin 升级至本批合并提交 `686be673e11269c39a18840f36fda5664deb2436`（Database PR #34，CI Validate 53223343580 + Canonical 53223343606 + Snapshot 53223343631 均 success；Source PR #27 日志已合并 `1ba91ede`）、snapshot 断言 schema 1.3.0 + china-list 107645/google-cn 112/apple-cn 165/geoip-country 1318583 硬断言，任一类别静默消失即发布失败、dist 保持上一版。
+
+### 当前进度 / 是否成功
+- 本地：全量 127 tests OK（test_china_list 含 google/apple 精确形态、QX host、geosite.dat Full、gate 逐条集合）；真实条数以 publish-dist CI + Raw 回验为准（google-cn 112、apple-cn 165 各客户端），回填本节。
+- 失败保留上一版 dist；tag 按 dispatch 时现有最大 rN 递增（DB-IP r5 首次 dispatch 因断言字段名 cn_canonical_records 失败、已修复为 cn_cidrs，r5 仍空闲；本批与 DB-IP 同 tag 发布或顺延以当时 tag 列表为准）。
+
+### 后续安排
+1. PR CI 绿后合并，dispatch publish-dist 新 tag，Raw 回验各客户端 google-cn/apple-cn 条数与 geosite.dat 类别，更新 dist-manifest.json 回填。
