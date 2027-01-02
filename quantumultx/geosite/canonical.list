@@ -1,0 +1,16 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-f51ce76c8ce48f69 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, canonical.com, proxy
+host-suffix, launchpad.net, proxy
+host-suffix, launchpadcontent.net, proxy
+host-suffix, launchpadlibrarian.com, proxy
+host-suffix, launchpadlibrarian.net, proxy
+host-suffix, launchpadlibrarian.org, proxy
+host-suffix, snapcraft.io, proxy
+host-suffix, snapstore.io, proxy
+host-suffix, ubuntu-touch.io, proxy
+host-suffix, ubuntu.com, proxy
+host-suffix, ubuntu.net, proxy
+host-suffix, ubuntuforums.org, proxy

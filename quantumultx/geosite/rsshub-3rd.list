@@ -1,0 +1,23 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-f51ce76c8ce48f69 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host, holoxx.f5.si, proxy
+host, hub.slarker.me, proxy
+host, rss.4040940.xyz, proxy
+host, rss.datuan.dev, proxy
+host, rss.littlebaby.life, proxy
+host, rss.owo.nz, proxy
+host, rss.wudifeixue.com, proxy
+host, rsshub.asailor.org, proxy
+host, rsshub.email-once.com, proxy
+host, rsshub.henry.wang, proxy
+host, rsshub.isrss.com, proxy
+host, rsshub.ktachibana.party, proxy
+host, rsshub.pseudoyu.com, proxy
+host, rsshub.rss.tips, proxy
+host, rsshub.rssforever.com, proxy
+host, rsshub.umzzz.com, proxy
+host, rsshub.woodland.cafe, proxy
+host, rsshub2.asailor.org, proxy
+host, yangzhi.app, proxy

@@ -1,0 +1,10 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-f51ce76c8ce48f69 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host, crl.microsoft.com, proxy
+host, mscrl.microsoft.com, proxy
+host, ocsp.microsoft.com, proxy
+host, oneocsp.microsoft.com, proxy
+host, www.microsoft.com, proxy
+host-suffix, msocsp.com, proxy

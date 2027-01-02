@@ -1,0 +1,27 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-f51ce76c8ce48f69 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host, adfstat.yandex.ru, proxy
+host, ads.yandex.com, proxy
+host, ads.yango.com, proxy
+host, adsdk.yandex.ru, proxy
+host, amc.yandex.ru, proxy
+host, clck.yandex.com, proxy
+host, clck.yandex.net, proxy
+host, clck.yango.com, proxy
+host, informer.yandex.ru, proxy
+host, pixel.yandex.com, proxy
+host, report.ap.yandex-net.ru, proxy
+host-suffix, adfox.ru, proxy
+host-suffix, adfox.yandex.ru, proxy
+host-suffix, admetrica.ru, proxy
+host-suffix, ads.yandex, proxy
+host-suffix, ads.yandex.ru, proxy
+host-suffix, adv.yandex.com, proxy
+host-suffix, adv.yandex.ru, proxy
+host-suffix, an.yandex.ru, proxy
+host-suffix, bs.yandex.ru, proxy
+host-suffix, clck.yandex.ru, proxy
+host-suffix, yads.tech, proxy
+host-suffix, yango-ads.com, proxy

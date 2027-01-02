@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain": [
+        "stats.vk-portal.net"
+      ]
+    }
+  ],
+  "version": 1
+}

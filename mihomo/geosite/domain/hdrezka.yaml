@@ -1,0 +1,21 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-f51ce76c8ce48f69 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.hdrezka-home.tv"
+  - "+.hdrezka.ac"
+  - "+.hdrezka.ag"
+  - "+.hdrezka.cm"
+  - "+.hdrezka.co"
+  - "+.hdrezka.me"
+  - "+.hdrezka.org"
+  - "+.hdrezka.site"
+  - "+.hdrzk.org"
+  - "+.rezka.ag"
+  - "+.rezka.fi"
+  - "+.static.voidboost.com"
+  - "+.statichdrezka.ac"
+  - "+.stream.voidboost.cc"
+  - "+.stream.voidboost.one"
+  - "+.voidslam.org"

@@ -1,0 +1,23 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-f51ce76c8ce48f69 updated=2027-01-02
+# source: ipverse/country-ip-blocks (CC0-1.0); RIR registration country, not IP geolocation
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+ip-cidr, 138.185.208.0/22, proxy
+ip-cidr, 143.0.32.0/22, proxy
+ip-cidr, 161.0.80.0/20, proxy
+ip-cidr, 186.159.96.0/20, proxy
+ip-cidr, 190.107.248.0/21, proxy
+ip-cidr, 190.123.16.0/22, proxy
+ip-cidr, 190.2.176.0/22, proxy
+ip-cidr, 190.4.64.0/20, proxy
+ip-cidr, 190.97.112.0/21, proxy
+ip-cidr, 193.17.35.0/24, proxy
+ip-cidr, 200.107.84.0/22, proxy
+ip-cidr, 200.6.144.0/21, proxy
+ip-cidr, 200.71.248.0/21, proxy
+ip6-cidr, 2800:b00::/32, proxy
+ip6-cidr, 2803:1600::/32, proxy
+ip6-cidr, 2803:4900::/32, proxy
+ip6-cidr, 2803:a000::/32, proxy
+ip6-cidr, 2803:f640::/32, proxy
+ip6-cidr, 2a10:cdc0::/29, proxy

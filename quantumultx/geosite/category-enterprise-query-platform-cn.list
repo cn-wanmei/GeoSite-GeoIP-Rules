@@ -1,0 +1,19 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-f51ce76c8ce48f69 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, aiqicha.baidu.com, proxy
+host-suffix, aiqicha.cn, proxy
+host-suffix, aiqicha.com, proxy
+host-suffix, jindidata.com, proxy
+host-suffix, qcc.com, proxy
+host-suffix, qichacha.com, proxy
+host-suffix, qichamao.com, proxy
+host-suffix, qixin.com, proxy
+host-suffix, qizhidao.com, proxy
+host-suffix, qyyjt.cn, proxy
+host-suffix, shuidi.cn, proxy
+host-suffix, tianyancha.com, proxy
+host-suffix, x315.com, proxy
+host-suffix, xcc.cn, proxy
+host-suffix, xinchacha.com, proxy

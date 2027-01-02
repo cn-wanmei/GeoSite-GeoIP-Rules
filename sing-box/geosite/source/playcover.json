@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "playcover.io",
+        "playcover.workers.dev"
+      ]
+    }
+  ],
+  "version": 1
+}

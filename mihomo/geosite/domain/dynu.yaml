@@ -1,0 +1,26 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-f51ce76c8ce48f69 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.1cooldns.com"
+  - "+.4cloud.click"
+  - "+.accesscam.org"
+  - "+.bumbleshrimp.com"
+  - "+.camdvr.org"
+  - "+.casacam.net"
+  - "+.ddnsfree.com"
+  - "+.ddnsgeek.com"
+  - "+.ddnsguru.com"
+  - "+.dynuddns.com"
+  - "+.dynuddns.net"
+  - "+.freeddns.org"
+  - "+.giize.com"
+  - "+.gleeze.com"
+  - "+.kozow.com"
+  - "+.loseyourip.com"
+  - "+.mysynology.net"
+  - "+.mywire.org"
+  - "+.ooguy.com"
+  - "+.theworkpc.com"
+  - "+.webredirect.org"

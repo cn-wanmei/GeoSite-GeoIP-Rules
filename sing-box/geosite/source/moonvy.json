@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "moonvy.com",
+        "moonvy.cool"
+      ]
+    }
+  ],
+  "version": 1
+}

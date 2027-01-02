@@ -1,0 +1,12 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "kktv.com.tw",
+        "kktv.me",
+        "theater-kktv.cdn.hinet.net"
+      ]
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain": [
+        "metrika.kontur.ru",
+        "sentry.kontur.host"
+      ]
+    }
+  ],
+  "version": 1
+}

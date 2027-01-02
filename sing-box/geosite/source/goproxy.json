@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "goproxy.cn",
+        "goproxy.io"
+      ]
+    }
+  ],
+  "version": 1
+}

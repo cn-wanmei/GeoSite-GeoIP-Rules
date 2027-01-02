@@ -1,0 +1,14 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-f51ce76c8ce48f69 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host, copilot-telemetry-service.githubusercontent.com, proxy
+host, copilot-telemetry.githubusercontent.com, proxy
+host, dc.services.visualstudio.com, proxy
+host, firebaselogging-pa.googleapis.com, proxy
+host, firebaselogging.googleapis.com, proxy
+host, rt.services.visualstudio.com, proxy
+host, stats.wordpress.com, proxy
+host, stats.wp.com, proxy
+host-suffix, cafe.github.com, proxy
+host-suffix, collector.github.com, proxy

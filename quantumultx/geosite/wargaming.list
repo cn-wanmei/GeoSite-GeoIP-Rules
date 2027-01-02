@@ -1,0 +1,16 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-f51ce76c8ce48f69 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, masteroforion.com, proxy
+host-suffix, wargaming.com, proxy
+host-suffix, wargaming.net, proxy
+host-suffix, wgcdn.co, proxy
+host-suffix, wgcrowd.io, proxy
+host-suffix, worldoftanks.com, proxy
+host-suffix, worldoftanks.eu, proxy
+host-suffix, worldofwarplanes.com, proxy
+host-suffix, worldofwarships.asia, proxy
+host-suffix, worldofwarships.com, proxy
+host-suffix, wotblitz.com, proxy
+host-suffix, wowsblitz.com, proxy

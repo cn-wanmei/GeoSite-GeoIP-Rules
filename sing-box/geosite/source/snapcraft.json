@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "snapcraft.io",
+        "snapstore.io"
+      ]
+    }
+  ],
+  "version": 1
+}

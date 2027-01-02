@@ -1,0 +1,21 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-f51ce76c8ce48f69 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.es-visiontimes.com"
+  - "+.kannewyork.com"
+  - "+.kanzhongguo.com"
+  - "+.kanzhongguo.eu"
+  - "+.secretchina.com"
+  - "+.trithucvn.net"
+  - "+.trithucvn.org"
+  - "+.vct.news"
+  - "+.visiontimes.com"
+  - "+.visiontimes.de"
+  - "+.visiontimes.fr"
+  - "+.visiontimes.it"
+  - "+.visiontimes.net"
+  - "+.visiontimesjp.com"
+  - "+.vtvan.com"
+  - "+.watchinese.com"

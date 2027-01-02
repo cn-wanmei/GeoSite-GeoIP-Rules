@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "chinaso.com",
+        "pg0.cn"
+      ]
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,13 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-f51ce76c8ce48f69 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, 100.me, proxy
+host-suffix, ddcorp.net, proxy
+host-suffix, ddfresh.net, proxy
+host-suffix, ddimg.mobi, proxy
+host-suffix, ddmaicai.net, proxy
+host-suffix, ddmc.mobi, proxy
+host-suffix, dduser.mobi, proxy
+host-suffix, ddxq.mobi, proxy
+host-suffix, imaicai.mobi, proxy

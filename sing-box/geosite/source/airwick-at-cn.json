@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "airwick.com.cn"
+      ]
+    }
+  ],
+  "version": 1
+}

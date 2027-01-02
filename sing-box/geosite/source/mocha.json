@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "mochajs.org"
+      ]
+    }
+  ],
+  "version": 1
+}

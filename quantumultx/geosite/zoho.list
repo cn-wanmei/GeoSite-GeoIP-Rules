@@ -1,0 +1,17 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-f51ce76c8ce48f69 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, zoho.com, proxy
+host-suffix, zoho.com.au, proxy
+host-suffix, zoho.eu, proxy
+host-suffix, zoho.in, proxy
+host-suffix, zohocdn.com, proxy
+host-suffix, zohomeetups.com, proxy
+host-suffix, zohomerchandise.com, proxy
+host-suffix, zohopublic.com, proxy
+host-suffix, zohoschools.com, proxy
+host-suffix, zohostatic.com, proxy
+host-suffix, zohostatic.in, proxy
+host-suffix, zohouniversity.com, proxy
+host-suffix, zohowebstatic.com, proxy

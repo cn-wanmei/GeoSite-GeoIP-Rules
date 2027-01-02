@@ -1,0 +1,18 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-f51ce76c8ce48f69 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - DOMAIN-SUFFIX,zoho.com
+  - DOMAIN-SUFFIX,zoho.com.au
+  - DOMAIN-SUFFIX,zoho.eu
+  - DOMAIN-SUFFIX,zoho.in
+  - DOMAIN-SUFFIX,zohocdn.com
+  - DOMAIN-SUFFIX,zohomeetups.com
+  - DOMAIN-SUFFIX,zohomerchandise.com
+  - DOMAIN-SUFFIX,zohopublic.com
+  - DOMAIN-SUFFIX,zohoschools.com
+  - DOMAIN-SUFFIX,zohostatic.com
+  - DOMAIN-SUFFIX,zohostatic.in
+  - DOMAIN-SUFFIX,zohouniversity.com
+  - DOMAIN-SUFFIX,zohowebstatic.com

@@ -1,0 +1,13 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-f51ce76c8ce48f69 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host, mdn.mozillademos.org, proxy
+host-suffix, developer.allizom.org, proxy
+host-suffix, developer.mozilla.org, proxy
+host-suffix, mdn.allizom.net, proxy
+host-suffix, mdn.dev, proxy
+host-suffix, mdn.mozilla.net, proxy
+host-suffix, mdn.mozit.cloud, proxy
+host-suffix, mdnplay.dev, proxy
+host-suffix, mdnyalp.dev, proxy

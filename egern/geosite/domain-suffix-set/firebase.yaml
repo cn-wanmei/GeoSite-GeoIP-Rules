@@ -1,0 +1,8 @@
+domain_suffix_set:
+  - "crashlytics.com"
+  - "firebase.com"
+  - "firebase.dev"
+  - "firebase.google.com"
+  - "firebase.io"
+  - "firebaseapp.com"
+  - "firebaseio.com"

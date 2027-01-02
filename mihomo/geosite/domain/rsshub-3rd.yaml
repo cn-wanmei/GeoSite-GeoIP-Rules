@@ -1,0 +1,24 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-f51ce76c8ce48f69 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "holoxx.f5.si"
+  - "hub.slarker.me"
+  - "rss.4040940.xyz"
+  - "rss.datuan.dev"
+  - "rss.littlebaby.life"
+  - "rss.owo.nz"
+  - "rss.wudifeixue.com"
+  - "rsshub.asailor.org"
+  - "rsshub.email-once.com"
+  - "rsshub.henry.wang"
+  - "rsshub.isrss.com"
+  - "rsshub.ktachibana.party"
+  - "rsshub.pseudoyu.com"
+  - "rsshub.rss.tips"
+  - "rsshub.rssforever.com"
+  - "rsshub.umzzz.com"
+  - "rsshub.woodland.cafe"
+  - "rsshub2.asailor.org"
+  - "yangzhi.app"

@@ -1,0 +1,14 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-f51ce76c8ce48f69 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, hbabit.com, proxy
+host-suffix, hbfile.net, proxy
+host-suffix, htx.com, proxy
+host-suffix, huobi.com, proxy
+host-suffix, huobi.me, proxy
+host-suffix, huobi.pro, proxy
+host-suffix, huobi.sc, proxy
+host-suffix, huobiasia.vip, proxy
+host-suffix, huobigroup.com, proxy
+host-suffix, huobitoken.com, proxy

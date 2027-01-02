@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "he.net"
+      ]
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,62 @@
+{
+ "build_id": "20270102-f51ce76c8ce48f69",
+ "updated": "2027-01-02",
+ "notice": "Machine-readable attribution for every distributed source. Index only - NOT a subscription file.",
+ "sources": [
+  {
+   "source_id": "geosite.v2fly.domain-list-community",
+   "repository": "v2fly/domain-list-community",
+   "commit": "6b562c47662274fd1c274e0ff6add469d31e3d14",
+   "release": null,
+   "license": "MIT",
+   "attribution_text": "Domain List Community by v2fly contributors (MIT)",
+   "attribution_url": null
+  },
+  {
+   "source_id": "geoip.ipverse.as-metadata",
+   "repository": "ipverse/as-metadata",
+   "commit": "9559136c58f952ffdb49409b60df0b61d646746a",
+   "release": null,
+   "license": "CC0-1.0",
+   "attribution_text": "ipverse/as-metadata (CC0-1.0)",
+   "attribution_url": null
+  },
+  {
+   "source_id": "geoip.ipverse.country-ip-blocks",
+   "repository": "ipverse/country-ip-blocks",
+   "commit": "fb7e0ec0b31775074eb1c5c6e663561a657ce99c",
+   "release": null,
+   "license": "CC0-1.0",
+   "attribution_text": "ipverse/country-ip-blocks (CC0-1.0)",
+   "attribution_url": null
+  },
+  {
+   "source_id": "geosite.felixonmars.dnsmasq-china-list",
+   "repository": "felixonmars/dnsmasq-china-list",
+   "commit": "1353593db277f38fc4fad54ead95b9671183c342",
+   "release": null,
+   "license": "WTFPL",
+   "attribution_text": "dnsmasq-china-list by Felix Yan and contributors (WTFPL)",
+   "attribution_url": null
+  },
+  {
+   "source_id": "geoip.dbip.lite",
+   "repository": "DB-IP official download portal",
+   "commit": null,
+   "release": "2027-01",
+   "license": "CC-BY-4.0",
+   "attribution_text": "IP Geolocation by DB-IP — https://db-ip.com",
+   "attribution_url": "https://db-ip.com"
+  }
+ ],
+ "obligations": [
+  {
+   "source_id": "geoip.dbip.lite",
+   "license": "CC-BY-4.0",
+   "attribution": "IP Geolocation by DB-IP — https://db-ip.com",
+   "attribution_url": "https://db-ip.com",
+   "applies_to": "geoip-country/",
+   "license_file": "licenses/dbip-CC-BY-4.0-LICENSE"
+  }
+ ]
+}

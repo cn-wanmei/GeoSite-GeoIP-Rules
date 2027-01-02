@@ -1,0 +1,11 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-f51ce76c8ce48f69 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, aufit-air.com, proxy
+host-suffix, aux-global.com, proxy
+host-suffix, auxair.com, proxy
+host-suffix, auxcac.cn, proxy
+host-suffix, auxsmart.com, proxy
+host-suffix, sanxingelectric.com, proxy
+host-suffix, shinflow.com, proxy

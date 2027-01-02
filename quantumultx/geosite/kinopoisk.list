@@ -1,0 +1,9 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-f51ce76c8ce48f69 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host, kp-config-smart-tv.akamaized.net, proxy
+host, kp-configs-smart-tv.s3.eu-central-1.amazonaws.com, proxy
+host-suffix, kinopoisk-ru.clstorage.net, proxy
+host-suffix, kinopoisk.ru, proxy
+host-suffix, kp.yandex.net, proxy

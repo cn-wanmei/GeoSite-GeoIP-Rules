@@ -1,0 +1,11 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-f51ce76c8ce48f69 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, 6park.com, proxy
+host-suffix, 6parkbbs.com, proxy
+host-suffix, 6parknews.com, proxy
+host-suffix, cool18.com, proxy
+host-suffix, parkvv.com, proxy
+host-suffix, popo8.com, proxy
+host-suffix, xwbo.com, proxy

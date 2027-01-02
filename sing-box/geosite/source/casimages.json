@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "casimages.com"
+      ]
+    }
+  ],
+  "version": 1
+}

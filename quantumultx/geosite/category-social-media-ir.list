@@ -1,0 +1,15 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-f51ce76c8ce48f69 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, bale.ai, proxy
+host-suffix, eitaa.com, proxy
+host-suffix, eitaa.ir, proxy
+host-suffix, gap.im, proxy
+host-suffix, gaplication.com, proxy
+host-suffix, mizito.ir, proxy
+host-suffix, niniban.com, proxy
+host-suffix, ninisite.com, proxy
+host-suffix, rubika.ir, proxy
+host-suffix, splus.ir, proxy
+host-suffix, virasty.com, proxy

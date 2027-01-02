@@ -1,0 +1,13 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-f51ce76c8ce48f69 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+DOMAIN-SUFFIX,47gyosei.jp
+DOMAIN-SUFFIX,47news.jp
+DOMAIN-SUFFIX,kyodo-d.info
+DOMAIN-SUFFIX,kyodo-d.jp
+DOMAIN-SUFFIX,kyodoimages.jp
+DOMAIN-SUFFIX,kyodonews.jp
+DOMAIN-SUFFIX,kyodonews.net
+DOMAIN-SUFFIX,newsmart.jp
+DOMAIN-SUFFIX,nna.jp

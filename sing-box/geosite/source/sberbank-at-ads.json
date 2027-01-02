@@ -1,0 +1,13 @@
+{
+  "rules": [
+    {
+      "domain": [
+        "visor.sberbank.ru"
+      ],
+      "domain_suffix": [
+        "ads.sber.ru"
+      ]
+    }
+  ],
+  "version": 1
+}

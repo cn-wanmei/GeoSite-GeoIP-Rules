@@ -1,0 +1,14 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-f51ce76c8ce48f69 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host, www.entrust.cn, proxy
+host-suffix, affirmtrust.com, proxy
+host-suffix, atos.net, proxy
+host-suffix, certificat2.com, proxy
+host-suffix, entrust.cn, proxy
+host-suffix, entrust.com, proxy
+host-suffix, entrust.net, proxy
+host-suffix, entrustdatacard.com, proxy
+host-suffix, myatos.net, proxy
+host-suffix, trendmicro.com, proxy

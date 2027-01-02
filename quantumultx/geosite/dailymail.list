@@ -1,0 +1,21 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-f51ce76c8ce48f69 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, anm.co.uk, proxy
+host-suffix, dailym.ai, proxy
+host-suffix, dailymail.co.uk, proxy
+host-suffix, dailymail.com, proxy
+host-suffix, dailymail.com.au, proxy
+host-suffix, dailymail.dk, proxy
+host-suffix, dailymailonline.com, proxy
+host-suffix, dmgmediaprivacy.co.uk, proxy
+host-suffix, mailhealth.com, proxy
+host-suffix, mailonline.co.uk, proxy
+host-suffix, mailonline.com, proxy
+host-suffix, mailonsunday.co.uk, proxy
+host-suffix, mailonsunday.ie, proxy
+host-suffix, metro.co.uk, proxy
+host-suffix, mol.im, proxy
+host-suffix, thisismoney.co.uk, proxy
+host-suffix, thismon.ee, proxy

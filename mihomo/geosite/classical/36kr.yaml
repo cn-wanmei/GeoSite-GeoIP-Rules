@@ -1,0 +1,11 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-f51ce76c8ce48f69 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - DOMAIN-SUFFIX,36dianping.com
+  - DOMAIN-SUFFIX,36kr.com
+  - DOMAIN-SUFFIX,36krcdn.com
+  - DOMAIN-SUFFIX,36krcnd.com
+  - DOMAIN-SUFFIX,36linkr.com
+  - DOMAIN-SUFFIX,adx.36kr.com

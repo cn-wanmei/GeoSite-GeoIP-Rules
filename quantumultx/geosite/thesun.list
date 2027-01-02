@@ -1,0 +1,11 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-f51ce76c8ce48f69 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, dreamteamfc.com, proxy
+host-suffix, page3.com, proxy
+host-suffix, sunbingo.co.uk, proxy
+host-suffix, talksport.com, proxy
+host-suffix, thescottishsun.co.uk, proxy
+host-suffix, thesun.co.uk, proxy
+host-suffix, thesun.ie, proxy

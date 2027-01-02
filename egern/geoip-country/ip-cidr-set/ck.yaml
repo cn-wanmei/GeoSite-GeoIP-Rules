@@ -1,0 +1,22 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-f51ce76c8ce48f69 updated=2027-01-02
+# source: DB-IP Country Lite (CC BY 4.0); IP geolocation country, not RIR registration
+# attribution: IP Geolocation by DB-IP — https://db-ip.com
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+ip_cidr_set:
+  - "103.186.244.0/23"
+  - "116.199.200.0/23"
+  - "14.137.40.0/23"
+  - "146.75.152.128/25"
+  - "146.75.152.16/28"
+  - "146.75.152.2/31"
+  - "146.75.152.32/27"
+  - "146.75.152.4/30"
+  - "146.75.152.64/26"
+  - "146.75.152.8/29"
+  - "179.65.134.0/23"
+  - "202.65.32.0/21"
+  - "202.65.40.0/22"
+  - "202.65.44.0/23"
+  - "202.65.47.0/24"
+  - "202.65.48.0/20"

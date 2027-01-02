@@ -1,0 +1,18 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-f51ce76c8ce48f69 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+DOMAIN-SUFFIX,aiesa.ru
+DOMAIN-SUFFIX,alice.yandex.net
+DOMAIN-SUFFIX,alice.yandex.ru
+DOMAIN-SUFFIX,alicepro.yandex.ru
+DOMAIN-SUFFIX,copymonkey.app
+DOMAIN-SUFFIX,devmachine.ai
+DOMAIN-SUFFIX,gerwin.io
+DOMAIN-SUFFIX,giga.chat
+DOMAIN-SUFFIX,gptunnel.ru
+DOMAIN-SUFFIX,kvantora.ai
+DOMAIN-SUFFIX,polza.ai
+DOMAIN-SUFFIX,robotext.io
+DOMAIN-SUFFIX,rugpt.io
+DOMAIN-SUFFIX,tokenator.top

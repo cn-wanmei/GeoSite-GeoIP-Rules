@@ -1,0 +1,14 @@
+{
+  "rules": [
+    {
+      "domain": [
+        "mvideo.edna.io"
+      ],
+      "domain_suffix": [
+        "acmvid.com",
+        "mvideo.ru"
+      ]
+    }
+  ],
+  "version": 1
+}

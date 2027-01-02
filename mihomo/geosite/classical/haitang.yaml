@@ -1,0 +1,22 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-f51ce76c8ce48f69 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - DOMAIN-SUFFIX,haitangbook.com
+  - DOMAIN-SUFFIX,haitbook.com
+  - DOMAIN-SUFFIX,htlvbooks.com
+  - DOMAIN-SUFFIX,htnewbooks.com
+  - DOMAIN-SUFFIX,htwhbook.com
+  - DOMAIN-SUFFIX,lmbooks.com
+  - DOMAIN-SUFFIX,lmebooks.com
+  - DOMAIN-SUFFIX,longmabook.com
+  - DOMAIN-SUFFIX,longmabookcn.com
+  - DOMAIN-SUFFIX,lovehtbooks.com
+  - DOMAIN-SUFFIX,lvhtebook.com
+  - DOMAIN-SUFFIX,mybookinlm.com
+  - DOMAIN-SUFFIX,myhtebook.com
+  - DOMAIN-SUFFIX,myhtebooks.com
+  - DOMAIN-SUFFIX,myhtlmebook.com
+  - DOMAIN-SUFFIX,newhtbook.com
+  - DOMAIN-SUFFIX,urhtbooks.com

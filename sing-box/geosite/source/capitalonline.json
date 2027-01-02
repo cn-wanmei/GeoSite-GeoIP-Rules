@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "capitalonline.net",
+        "mirrors.yun-idc.com"
+      ]
+    }
+  ],
+  "version": 1
+}

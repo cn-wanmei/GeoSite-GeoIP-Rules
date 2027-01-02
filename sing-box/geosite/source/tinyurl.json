@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "tinyurl.com"
+      ]
+    }
+  ],
+  "version": 1
+}

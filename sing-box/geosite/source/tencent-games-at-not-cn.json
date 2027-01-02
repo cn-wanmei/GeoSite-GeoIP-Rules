@@ -1,0 +1,12 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "levelinfinite.com",
+        "nikke-en.com",
+        "tencentgames.com"
+      ]
+    }
+  ],
+  "version": 1
+}

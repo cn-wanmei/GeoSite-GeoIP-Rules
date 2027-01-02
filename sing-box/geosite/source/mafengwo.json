@@ -1,0 +1,12 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "mafengwo.cn",
+        "mafengwo.com",
+        "mafengwo.net"
+      ]
+    }
+  ],
+  "version": 1
+}

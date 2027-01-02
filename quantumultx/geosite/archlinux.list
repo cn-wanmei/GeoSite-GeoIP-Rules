@@ -1,0 +1,10 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-f51ce76c8ce48f69 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, archlinux.de, proxy
+host-suffix, archlinux.org, proxy
+host-suffix, archlinux.page, proxy
+host-suffix, archlinuxarm.org, proxy
+host-suffix, archlinuxcn.org, proxy
+host-suffix, pkgbuild.com, proxy

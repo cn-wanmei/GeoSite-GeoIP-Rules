@@ -1,0 +1,12 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "da-files.com",
+        "deviantart.com",
+        "deviantart.net"
+      ]
+    }
+  ],
+  "version": 1
+}

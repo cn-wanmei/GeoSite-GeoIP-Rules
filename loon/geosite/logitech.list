@@ -1,0 +1,17 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-f51ce76c8ce48f69 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+DOMAIN-SUFFIX,logi.com
+DOMAIN-SUFFIX,logicool.co.jp
+DOMAIN-SUFFIX,logicoolg.com
+DOMAIN-SUFFIX,logitech.biz
+DOMAIN-SUFFIX,logitech.com
+DOMAIN-SUFFIX,logitech.com.cn
+DOMAIN-SUFFIX,logitech.fr
+DOMAIN-SUFFIX,logitech.io
+DOMAIN-SUFFIX,logitechg.com
+DOMAIN-SUFFIX,logitechg.com.cn
+DOMAIN-SUFFIX,logitechg.fr
+DOMAIN-SUFFIX,logitechio.com.cn
+DOMAIN-SUFFIX,worldsfastestgamer.net

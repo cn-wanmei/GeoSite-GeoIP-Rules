@@ -1,0 +1,18 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-f51ce76c8ce48f69 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, acadn.cn, proxy
+host-suffix, acadn.com, proxy
+host-suffix, bbbcdns.com, proxy
+host-suffix, dlgslb.cn, proxy
+host-suffix, dlgslb.net, proxy
+host-suffix, dwion.com, proxy
+host-suffix, fastcdn.com, proxy
+host-suffix, fastcdn.com.cn, proxy
+host-suffix, flxdns.cn, proxy
+host-suffix, flxdns.com, proxy
+host-suffix, globalcdn.cn, proxy
+host-suffix, mcadn.cn, proxy
+host-suffix, tlgslb.cn, proxy
+host-suffix, tlgslb.com, proxy

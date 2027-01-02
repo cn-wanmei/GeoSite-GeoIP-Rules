@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "nyaa.net",
+        "nyaa.si"
+      ]
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,11 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-f51ce76c8ce48f69 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, 95015.com, proxy
+host-suffix, ceati.org.cn, proxy
+host-suffix, datacon.org.cn, proxy
+host-suffix, qianxin.com, proxy
+host-suffix, qianxincdn.com, proxy
+host-suffix, seclab.online, proxy
+host-suffix, tianshucup.com, proxy

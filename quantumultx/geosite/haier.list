@@ -1,0 +1,11 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-f51ce76c8ce48f69 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, casarte.com, proxy
+host-suffix, ehaier.com, proxy
+host-suffix, haier.com, proxy
+host-suffix, haier.net, proxy
+host-suffix, haiercash.com, proxy
+host-suffix, haiersmarthomes.com, proxy
+host-suffix, leader.com.cn, proxy

@@ -1,0 +1,12 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "bisq.io",
+        "bisq.network",
+        "bitsquare.io"
+      ]
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,10 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-f51ce76c8ce48f69 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, star.api.edge.bamgrid.com, proxy
+host-suffix, star.connections.edge.bamgrid.com, proxy
+host-suffix, star.content.edge.bamgrid.com, proxy
+host-suffix, star.playback.edge.bamgrid.com, proxy
+host-suffix, starott.com, proxy
+host-suffix, starplus.com, proxy

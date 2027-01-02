@@ -1,0 +1,14 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-f51ce76c8ce48f69 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - DOMAIN-SUFFIX,alog.umeng.com
+  - DOMAIN-SUFFIX,alog.umengcloud.com
+  - DOMAIN-SUFFIX,alogs.umeng.com
+  - DOMAIN-SUFFIX,alogus.umeng.com
+  - DOMAIN-SUFFIX,cnlogs.umeng.com
+  - DOMAIN-SUFFIX,cnlogs.umengcloud.com
+  - DOMAIN-SUFFIX,plbslog.umeng.com
+  - DOMAIN-SUFFIX,ulogs.umeng.com
+  - DOMAIN-SUFFIX,ulogs.umengcloud.com

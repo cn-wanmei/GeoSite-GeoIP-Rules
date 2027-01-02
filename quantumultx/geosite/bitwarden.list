@@ -1,0 +1,9 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-f51ce76c8ce48f69 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, bitwarden.com, proxy
+host-suffix, bitwarden.eu, proxy
+host-suffix, bitwarden.net, proxy
+host-suffix, btwrdn.co, proxy
+host-suffix, btwrdn.com, proxy

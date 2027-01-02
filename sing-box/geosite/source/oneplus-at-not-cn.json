@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain": [
+        "community.oneplus.com"
+      ]
+    }
+  ],
+  "version": 1
+}

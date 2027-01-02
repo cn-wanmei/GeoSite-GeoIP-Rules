@@ -1,0 +1,18 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-f51ce76c8ce48f69 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host, fontshop-prod-responsive-images.s3.amazonaws.com, proxy
+host-suffix, bitstream.com, proxy
+host-suffix, fontbook.com, proxy
+host-suffix, fontexplorerx.com, proxy
+host-suffix, fonts.com, proxy
+host-suffix, fonts.net, proxy
+host-suffix, fontshop.com, proxy
+host-suffix, fstopimages.com, proxy
+host-suffix, itcfonts.com, proxy
+host-suffix, linotype.com, proxy
+host-suffix, monotype.com, proxy
+host-suffix, monotypeimaging.com, proxy
+host-suffix, myfonts.com, proxy
+host-suffix, myfonts.net, proxy

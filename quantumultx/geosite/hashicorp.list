@@ -1,0 +1,12 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-f51ce76c8ce48f69 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, consul.io, proxy
+host-suffix, hashicorp.com, proxy
+host-suffix, nomadproject.io, proxy
+host-suffix, packer.io, proxy
+host-suffix, terraform.io, proxy
+host-suffix, vagrantcloud.com, proxy
+host-suffix, vagrantup.com, proxy
+host-suffix, vaultproject.io, proxy

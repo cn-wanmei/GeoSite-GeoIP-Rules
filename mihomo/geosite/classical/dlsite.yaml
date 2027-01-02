@@ -1,0 +1,15 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-f51ce76c8ce48f69 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - DOMAIN-SUFFIX,chobit.cc
+  - DOMAIN-SUFFIX,ci-en.jp
+  - DOMAIN-SUFFIX,ci-en.net
+  - DOMAIN-SUFFIX,dlaf.jp
+  - DOMAIN-SUFFIX,dlsite.com
+  - DOMAIN-SUFFIX,dlsite.com.tw
+  - DOMAIN-SUFFIX,dlsite.jp
+  - DOMAIN-SUFFIX,dlsitestudio.com
+  - DOMAIN-SUFFIX,nijiyome.jp
+  - DOMAIN-SUFFIX,triokini.com

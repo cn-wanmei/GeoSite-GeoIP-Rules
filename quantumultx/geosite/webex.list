@@ -1,0 +1,20 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-f51ce76c8ce48f69 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, webex.ca, proxy
+host-suffix, webex.co.in, proxy
+host-suffix, webex.co.it, proxy
+host-suffix, webex.co.jp, proxy
+host-suffix, webex.co.kr, proxy
+host-suffix, webex.co.nz, proxy
+host-suffix, webex.co.uk, proxy
+host-suffix, webex.com, proxy
+host-suffix, webex.com.au, proxy
+host-suffix, webex.com.br, proxy
+host-suffix, webex.com.cn, proxy
+host-suffix, webex.com.hk, proxy
+host-suffix, webex.com.mx, proxy
+host-suffix, webex.de, proxy
+host-suffix, webex.es, proxy
+host-suffix, webex.fr, proxy

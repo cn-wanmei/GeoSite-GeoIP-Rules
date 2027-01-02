@@ -1,0 +1,11 @@
+domain_suffix_set:
+  - "azurecr.cn"
+  - "cdn.jetbrains.com"
+  - "jetbrains.com.cn"
+  - "microsoftreactor.cn"
+  - "microsoftreactor.com.cn"
+  - "reactorms.com.cn"
+  - "researchkit.cn"
+  - "researchkit.com.cn"
+  - "swiftui.cn"
+  - "swiftui.com.cn"

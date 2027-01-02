@@ -1,0 +1,14 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "awempire.com",
+        "dditsadn.com",
+        "dditscdn.com",
+        "docleradn.com",
+        "doclercdn.com"
+      ]
+    }
+  ],
+  "version": 1
+}

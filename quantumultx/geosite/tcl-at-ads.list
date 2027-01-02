@@ -1,0 +1,14 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-f51ce76c8ce48f69 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, ads-api-o.api.leiniao.com, proxy
+host-suffix, ads-api-t.my7v.com, proxy
+host-suffix, ads-o.res.leiniao.com, proxy
+host-suffix, ads-uo.api.leiniao.com, proxy
+host-suffix, ads-ut.api.leiniao.com, proxy
+host-suffix, ads.api.my7v.com, proxy
+host-suffix, euads-o.api.leiniao.com, proxy
+host-suffix, hwads-t.api.my7v.com, proxy
+host-suffix, isms-o.api.my7v.com, proxy
+host-suffix, testads.api.my7v.com, proxy

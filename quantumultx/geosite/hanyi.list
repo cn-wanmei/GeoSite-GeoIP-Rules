@@ -1,0 +1,11 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-f51ce76c8ce48f69 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host, hellofontpreview.oss-cn-beijing.aliyuncs.com, proxy
+host, hellowebfonts.oss-cn-beijing.aliyuncs.com, proxy
+host-suffix, fontstar.com.cn, proxy
+host-suffix, hanyi.com, proxy
+host-suffix, hanyi.com.cn, proxy
+host-suffix, hellofont.cn, proxy
+host-suffix, hellowebfont.com, proxy

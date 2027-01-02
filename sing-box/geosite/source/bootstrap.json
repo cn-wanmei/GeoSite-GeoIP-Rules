@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "bootstrapcdn.com",
+        "getbootstrap.com"
+      ]
+    }
+  ],
+  "version": 1
+}

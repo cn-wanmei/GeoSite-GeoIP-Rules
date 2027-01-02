@@ -1,0 +1,484 @@
+{
+  "build_id": "20270102-f51ce76c8ce48f69",
+  "client": "loon",
+  "public_export": true,
+  "note": "Matchers/values not representable in this client's distributed formats; scoped to distributed namespaces (geosite, rir-country, geoip-country, asn). domain_regex entries are per distributed category file (base and attribute-variant files counted separately), so rendered + unsupported = canonical category count for every category. Entries with derived_scope describe a derived format only; the main product still carries those values losslessly.",
+  "entries": [
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/alphabet",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 2
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/alphabet-at-cn",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 2
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/amazon",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 3
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/amazon-at-cn",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 2
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/aws",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 3
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/aws-cn",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 2
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/aws-cn-at-cn",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 2
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/aws-at-cn",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 2
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/bilibili2",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 1
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/category-ads",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 1
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/category-ads-all",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 1
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/category-ads-all-at-ads",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 1
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/category-ads-and-telemetry",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 1
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/category-ads-and-telemetry-at-ads",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 1
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/category-ads-at-ads",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 1
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/category-ai-not-cn",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 1
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/category-ai-chat-not-cn",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 1
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/category-companies",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 7
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/category-companies-at-cn",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 4
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/category-container",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 1
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/category-dev",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 2
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/category-entertainment",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 10
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/category-entertainment-cn",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 1
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/category-entertainment-cn-at-cn",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 1
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/category-entertainment-at-cn",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 2
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/category-games",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 4
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/category-games-not-cn",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 3
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/category-games-not-cn-at-cn",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 2
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/category-games-cn",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 1
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/category-games-cn-at-cn",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 1
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/category-games-at-cn",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 3
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/category-number-verification-cn",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 1
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/category-porn",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 140
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/category-speedtest",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 1
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/category-speedtest-at-ads",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 1
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/cavporn",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 1
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/cn",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 3
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/cn-at-cn",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 3
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/disney",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 1
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/epicgames",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 3
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/epicgames-at-cn",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 2
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/geolocation-not-cn",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 158
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/geolocation-not-cn-at-cn",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 6
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/geolocation-cn",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 3
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/geolocation-cn-at-cn",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 3
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/github",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 1
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/google",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 2
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/google-play",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 2
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/google-play-at-cn",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 2
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/google-at-cn",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 2
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/hotstar",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 1
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/javdb",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 1
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/kinopub",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 1
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/microsoft",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 1
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/mihoyo",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 1
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/mihoyo-cn",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 1
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/mihoyo-cn-at-cn",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 1
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/mihoyo-at-cn",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 1
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/netflix",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 4
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/ookla-speedtest",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 1
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/ookla-speedtest-at-ads",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 1
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/openai",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 1
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/pccw",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 1
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/private",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 1
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/speedtest",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 1
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/speedtest-at-ads",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 1
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/vimeo",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 1
+    },
+    {
+      "capability_status": "unsupported-report",
+      "matcher": "domain_regex",
+      "namespace": "geosite/viu",
+      "reason": "client documents no domain-regex rule type (official docs, 2027-01-01); counted in unsupported-report, never silently dropped",
+      "record_count": 1
+    }
+  ]
+}

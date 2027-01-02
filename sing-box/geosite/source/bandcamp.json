@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "bandcamp.com",
+        "bcbits.com"
+      ]
+    }
+  ],
+  "version": 1
+}

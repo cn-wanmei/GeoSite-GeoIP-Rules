@@ -1,0 +1,13 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-f51ce76c8ce48f69 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, blacked.com, proxy
+host-suffix, blackedraw.com, proxy
+host-suffix, deeper.com, proxy
+host-suffix, milfy.com, proxy
+host-suffix, slayed.com, proxy
+host-suffix, tushy.com, proxy
+host-suffix, tushyraw.com, proxy
+host-suffix, vixen.com, proxy
+host-suffix, vixengroup.com, proxy

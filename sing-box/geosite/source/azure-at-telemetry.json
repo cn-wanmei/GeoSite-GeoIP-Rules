@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "applicationinsights.azure.com"
+      ]
+    }
+  ],
+  "version": 1
+}

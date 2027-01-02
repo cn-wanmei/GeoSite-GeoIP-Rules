@@ -1,0 +1,15 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-f51ce76c8ce48f69 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host, ntdfreemobile-tgc.cdn.hinet.net, proxy
+host, ntdfreepc-tgc.cdn.hinet.net, proxy
+host, ntdfreetv-tgc.cdn.hinet.net, proxy
+host, ntdfreevcpc-tgc.cdn.hinet.net, proxy
+host, ntdofifreemobile-tgc.cdn.hinet.net, proxy
+host, ntdofifreepc-tgc.cdn.hinet.net, proxy
+host, ntdofifreetv-tgc.cdn.hinet.net, proxy
+host, ntdofifreevcpc-tgc.cdn.hinet.net, proxy
+host-suffix, litv.tv, proxy
+host-suffix, litvfreepc.akamaized.net, proxy
+host-suffix, ofiii.com, proxy

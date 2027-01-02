@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "cloudflareinsights-cn.com"
+      ]
+    }
+  ],
+  "version": 1
+}

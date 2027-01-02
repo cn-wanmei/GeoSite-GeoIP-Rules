@@ -1,0 +1,22 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-f51ce76c8ce48f69 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.inplat.ru"
+  - "+.megafon.cloud"
+  - "+.megafon.com"
+  - "+.megafon.ru"
+  - "+.megafonpro.ru"
+  - "+.megapbx.ru"
+  - "+.megatech-it.ru"
+  - "+.mgfn.ru"
+  - "+.mobileid.ru"
+  - "+.multifon.ru"
+  - "+.report-megafon.ru"
+  - "+.scartel.ru"
+  - "+.xn--80a9a4b.xn--p1ai"
+  - "+.xn--80aj3b.xn--p1ai"
+  - "+.xn--80arpq.xn--p1ai"
+  - "+.yota.ru"
+  - "+.yotagamer.ru"

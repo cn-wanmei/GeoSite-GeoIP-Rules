@@ -1,0 +1,19 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-f51ce76c8ce48f69 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - DOMAIN-SUFFIX,acadn.cn
+  - DOMAIN-SUFFIX,acadn.com
+  - DOMAIN-SUFFIX,bbbcdns.com
+  - DOMAIN-SUFFIX,dlgslb.cn
+  - DOMAIN-SUFFIX,dlgslb.net
+  - DOMAIN-SUFFIX,dwion.com
+  - DOMAIN-SUFFIX,fastcdn.com
+  - DOMAIN-SUFFIX,fastcdn.com.cn
+  - DOMAIN-SUFFIX,flxdns.cn
+  - DOMAIN-SUFFIX,flxdns.com
+  - DOMAIN-SUFFIX,globalcdn.cn
+  - DOMAIN-SUFFIX,mcadn.cn
+  - DOMAIN-SUFFIX,tlgslb.cn
+  - DOMAIN-SUFFIX,tlgslb.com

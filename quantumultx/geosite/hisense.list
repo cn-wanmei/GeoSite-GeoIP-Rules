@@ -1,0 +1,12 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-f51ce76c8ce48f69 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, hisense-home.com, proxy
+host-suffix, hisense.com, proxy
+host-suffix, hisensehitachi.com, proxy
+host-suffix, hisensekf.com, proxy
+host-suffix, hismarttv.com, proxy
+host-suffix, juhaokan.org, proxy
+host-suffix, ronshen.com.cn, proxy
+host-suffix, vidda.tv, proxy

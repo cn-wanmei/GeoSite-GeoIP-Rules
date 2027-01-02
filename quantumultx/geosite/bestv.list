@@ -1,0 +1,11 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-f51ce76c8ce48f69 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, bbtv.cn, proxy
+host-suffix, bestv.com.cn, proxy
+host-suffix, bestvcdn.cn, proxy
+host-suffix, bestvcdn.com, proxy
+host-suffix, bestvcdn.com.cn, proxy
+host-suffix, bestvcdn.net, proxy
+host-suffix, smgbb.cn, proxy

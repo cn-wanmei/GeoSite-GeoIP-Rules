@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "wynd.network",
+        "wyndlabs.ai"
+      ]
+    }
+  ],
+  "version": 1
+}

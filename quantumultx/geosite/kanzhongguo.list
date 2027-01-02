@@ -1,0 +1,20 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-f51ce76c8ce48f69 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, es-visiontimes.com, proxy
+host-suffix, kannewyork.com, proxy
+host-suffix, kanzhongguo.com, proxy
+host-suffix, kanzhongguo.eu, proxy
+host-suffix, secretchina.com, proxy
+host-suffix, trithucvn.net, proxy
+host-suffix, trithucvn.org, proxy
+host-suffix, vct.news, proxy
+host-suffix, visiontimes.com, proxy
+host-suffix, visiontimes.de, proxy
+host-suffix, visiontimes.fr, proxy
+host-suffix, visiontimes.it, proxy
+host-suffix, visiontimes.net, proxy
+host-suffix, visiontimesjp.com, proxy
+host-suffix, vtvan.com, proxy
+host-suffix, watchinese.com, proxy

@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "woolite.cn",
+        "woolite.com.cn"
+      ]
+    }
+  ],
+  "version": 1
+}

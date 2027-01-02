@@ -1,0 +1,14 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-f51ce76c8ce48f69 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.a.youdao.com"
+  - "+.admusicpic.music.126.net"
+  - "+.ads.music.126.net"
+  - "+.g.163.com"
+  - "+.iadmat.nosdn.127.net"
+  - "+.iadmatapk.nosdn.127.net"
+  - "+.iadmusicmat.music.126.net"
+  - "+.iadmusicmatvideo.music.126.net"
+  - "+.youdaoads.com"

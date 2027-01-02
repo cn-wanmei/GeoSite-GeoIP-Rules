@@ -1,0 +1,10 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-f51ce76c8ce48f69 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, nexon.co.jp, proxy
+host-suffix, nexon.com, proxy
+host-suffix, nexon.io, proxy
+host-suffix, nexon.net, proxy
+host-suffix, nexoncdn.co.kr, proxy
+host-suffix, nexongames.co.kr, proxy

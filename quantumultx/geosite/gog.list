@@ -1,0 +1,12 @@
+# GeoSite-GeoIP-Rules
+# build_id=20270102-f51ce76c8ce48f69 updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host, gog-cdn-lumen.secure2.footprint.net, proxy
+host, gog-cdn.akamaized.net, proxy
+host, gog.qtlglb.com, proxy
+host-suffix, gog-services.com, proxy
+host-suffix, gog-statics.com, proxy
+host-suffix, gog.com, proxy
+host-suffix, gogalaxy.com, proxy
+host-suffix, insights-collector.gog.com, proxy
