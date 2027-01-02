@@ -170,7 +170,8 @@ class HeaderTest(unittest.TestCase):
         out = build_dist.transform_text(data, "geosite", "b1",
                                         "2027-01-02").decode()
         self.assertNotIn("INTERNAL", out)
-        self.assertIn("# build_id=b1 updated=2027-01-02", out)
+        self.assertIn("# updated=2027-01-02", out)
+        self.assertNotIn("build_id", out)
         self.assertIn("v2fly/domain-list-community (MIT)", out)
         self.assertTrue(out.endswith("  - DOMAIN,example.com\n"))
 

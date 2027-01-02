@@ -56,11 +56,29 @@ on:
         required: false
         type: string
         default: ""
+      mode:
+        description: "publish = build+push+Release; release-only = only (re)create the Release for an existing tag from its dist tree"
+        required: false
+        type: choice
+        options: [publish, release-only]
+        default: publish
+      allow_path_deletions:
+        description: "Allow paths to disappear vs previous dist (default: fail)"
+        required: false
+        type: boolean
+        default: false
+      ignore_freeze:
+        description: "Manual publish even if .github/dist-freeze.json is frozen"
+        required: false
+        type: boolean
+        default: false
   schedule:
     - cron: "17 3 * * 1"
 
+# Permission split (Claude review 2027-01-02): build job is read-only;
+# only the publish / release-only jobs hold contents: write.
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
   group: publish-dist
@@ -85,10 +103,22 @@ env:
   SING_BOX_ASSET_SHA256: "330664c1c5e10594ca2800a92365459afff3edaf1fae23d8231704f9c136bdb6"
   SING_BOX_BIN_SHA256: "c6b9612fd7c51d0933604ed0d02c063bba9fa98e6cac665a82f64d5424b26751"
 
+# Freeze switch: .github/dist-freeze.json {"frozen": true, ...} makes
+# scheduled runs skip (rollback workflow sets it); manual dispatch
+# needs ignore_freeze=true to publish while frozen.
+
 jobs:
-  publish:
+  build:
+    if: github.event_name == 'schedule' || inputs.mode == 'publish'
     runs-on: ubuntu-latest
     timeout-minutes: 180
+    permissions:
+      contents: read
+    outputs:
+      tag: ${{ steps.tag.outputs.tag }}
+      updated: ${{ steps.tag.outputs.updated }}
+      build_id: ${{ steps.snapshot.outputs.build_id }}
+      skip: ${{ steps.freeze.outputs.skip }}
     steps:
       - name: Resolve and validate tag
         id: tag
@@ -108,7 +138,6 @@ jobs:
           echo "tag=${tag}" >> "$GITHUB_OUTPUT"
           echo "updated=${updated}" >> "$GITHUB_OUTPUT"
           echo "Publishing ${tag} (updated ${updated})"
-
       - name: Checkout Rules
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -118,7 +147,24 @@ jobs:
       # Fail before the long build if this version was already
       # published: tags and Releases are immutable anchors, never
       # overwritten by a rerun.
+      - name: Freeze switch check
+        id: freeze
+        env:
+          EVENT: ${{ github.event_name }}
+          IGNORE_FREEZE: ${{ inputs.ignore_freeze }}
+        run: |
+          set -euo pipefail
+          frozen="$(python3 -c "import json;print(str(json.load(open('rules/.github/dist-freeze.json')).get('frozen', False)).lower())" 2>/dev/null || echo false)"
+          if [ "${frozen}" = "true" ] && [ "${IGNORE_FREEZE}" != "true" ]; then
+            echo "dist frozen (.github/dist-freeze.json); skipping publish"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            echo "## Dist frozen; publish skipped" >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
       - name: Assert tag and Release do not exist yet
+        if: steps.freeze.outputs.skip != 'true'
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.tag.outputs.tag }}
@@ -135,8 +181,8 @@ jobs:
             exit 1
           fi
           echo "tag/release ${TAG} are free"
-
       - name: Checkout Database (pinned)
+        if: steps.freeze.outputs.skip != 'true'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: cn-wanmei/GeoSite-GeoIP-Database
@@ -152,6 +198,7 @@ jobs:
       # build-internal-snapshot.yml); no other Source dataset
       # (sing included) is fetched.
       - name: Checkout pinned Source archive (sparse, v2fly + felixonmars + DB-IP + ipverse manifests)
+        if: steps.freeze.outputs.skip != 'true'
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: cn-wanmei/GeoSite-GeoIP-Source
@@ -169,16 +216,26 @@ jobs:
       # immutable Source Release assets r2, not in Git; extract
       # over the sparse tree exactly as Database CI does.
       - name: Download pinned ipverse Release assets (r2)
+        if: steps.freeze.outputs.skip != 'true'
         run: |
           set -euo pipefail
-          for spec in "as-ip-blocks 40ffa5748c259b53601693136b2c0c2edeab875e" "as-metadata 9559136c58f952ffdb49409b60df0b61d646746a" "country-ip-blocks fb7e0ec0b31775074eb1c5c6e663561a657ce99c" "geo-ip-blocks 30183ebfa7696511c2cb0f0516def6d171176695"; do
+          # Pinned SHA-256 per asset (GitHub Release digest, verified
+          # 2027-01-02); a replaced asset fails before extraction.
+          for spec in "as-ip-blocks 40ffa5748c259b53601693136b2c0c2edeab875e 8fdf7843ce13d00a1ca7a860496e2efd299f6f925e578ef5665a2941c930e9ad" "as-metadata 9559136c58f952ffdb49409b60df0b61d646746a ec2af0f2b53e542ca73727b40e4ed488d90adac50e863506230be61715f18b70" "country-ip-blocks fb7e0ec0b31775074eb1c5c6e663561a657ce99c acd0f52ad98f4aa2c5e1e8e8a4457953c3c241dae2b8a6050035899c5c01ada6" "geo-ip-blocks 30183ebfa7696511c2cb0f0516def6d171176695 ee3182c0aa374e75fb16fafe946cd7831738ac5fbcd92df92192bae645e9c39e"; do
             set -- $spec
             curl -fsSL --retry 3 -o "/tmp/$1-$2.tar.gz" "https://github.com/cn-wanmei/GeoSite-GeoIP-Source/releases/download/geoip-ipverse-$1-$2-r2/$1-$2.tar.gz"
+            echo "$3  /tmp/$1-$2.tar.gz" | sha256sum -c -
             tar -xzf "/tmp/$1-$2.tar.gz" -C source
           done
+          # Extraction must not modify any tracked Source file.
+          test -z "$(git -C source status --porcelain --untracked-files=no)" || {
+            echo "ipverse extraction modified tracked files:" >&2
+            git -C source status --porcelain --untracked-files=no >&2
+            exit 1
+          }
           df -h .
-
       - name: Verify pinned commits
+        if: steps.freeze.outputs.skip != 'true'
         run: |
           set -euo pipefail
           test "$(git -C database rev-parse HEAD)" = "${DATABASE_COMMIT}"
@@ -187,16 +244,16 @@ jobs:
           echo "Database HEAD: ${DATABASE_COMMIT}"
           echo "Source HEAD:   ${SOURCE_COMMIT}"
           df -h .
-
       - name: Set up Python
+        if: steps.freeze.outputs.skip != 'true'
         uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: "3.12"
-
       - name: Install Database validation dependencies
+        if: steps.freeze.outputs.skip != 'true'
         run: python -m pip install -r database/requirements-dev.txt
-
       - name: Build internal snapshot (stage-1 counts asserted)
+        if: steps.freeze.outputs.skip != 'true'
         id: snapshot
         run: |
           set -euo pipefail
@@ -211,8 +268,8 @@ jobs:
           test -n "${build_id}"
           echo "build_id=${build_id}" >> "$GITHUB_OUTPUT"
           echo "Built internal snapshot ${build_id}"
-
       - name: Validate snapshot and assert MIT/CC0/WTFPL/CC-BY-4.0 allowlist
+        if: steps.freeze.outputs.skip != 'true'
         env:
           BUILD_ID: ${{ steps.snapshot.outputs.build_id }}
         run: |
@@ -241,37 +298,36 @@ jobs:
               "geoip.ipverse.geo-ip-blocks": "CC0-1.0",
               "geoip.dbip.lite": "CC-BY-4.0",
           }
-          assert manifest["schema_version"] == "1.3.0", manifest["schema_version"]
+          assert tuple(int(x) for x in manifest["schema_version"].split(".")) >= (1, 3, 0), manifest["schema_version"]
           assert {s["source_id"] for s in manifest["sources"]} == set(allowed), \
               [s["source_id"] for s in manifest["sources"]]
           for s in manifest["sources"]:
               assert allowed.get(s["source_id"]) == s["license"], s
               assert s["license_status"] == "approved", s
           china = manifest["counts"]["china_list"]
-          assert china["canonical_records"] == 107645, china
-          assert china["unique_domains"] == 107645, china
+          assert 50000 <= china["canonical_records"] <= 200000, china
+          assert china["unique_domains"] == china["canonical_records"], china
           google_cn = manifest["counts"]["google_cn"]
-          assert google_cn["canonical_records"] == 112, google_cn
-          assert google_cn["unique_domains"] == 112, google_cn
+          assert 10 <= google_cn["canonical_records"] <= 1000, google_cn
+          assert google_cn["unique_domains"] == google_cn["canonical_records"], google_cn
           apple_cn = manifest["counts"]["apple_cn"]
-          assert apple_cn["canonical_records"] == 165, apple_cn
-          assert apple_cn["unique_domains"] == 165, apple_cn
+          assert 10 <= apple_cn["canonical_records"] <= 1000, apple_cn
+          assert apple_cn["unique_domains"] == apple_cn["canonical_records"], apple_cn
           dbip = manifest["counts"]["dbip_country_lite"]
-          assert dbip["canonical_records"] == 1318583, dbip
-          assert dbip["range_records"] == 664531, dbip
-          assert dbip["cn_cidrs"] == 15353, dbip
+          assert 500000 <= dbip["canonical_records"] <= 3000000, dbip
+          assert 100000 <= dbip["range_records"] <= 2000000, dbip
+          assert 5000 <= dbip["cn_cidrs"] <= 50000, dbip
           src = next(s for s in manifest["sources"]
                      if s["source_id"] == "geoip.dbip.lite")
-          assert src["upstream_release"] == "2027-01", src
+          assert __import__("re").fullmatch(r"\d{4}-\d{2}", src["upstream_release"]), src
           assert src["attribution_text"] == \
               "IP Geolocation by DB-IP — https://db-ip.com", src
-          print("MIT/CC0/WTFPL/CC-BY-4.0 ALLOWLIST OK (schema 1.3.0, "
-                "seven sources, china-list 107645, google-cn 112, "
-                "apple-cn 165, geoip-country 1318583):",
+          print("MIT/CC0/WTFPL/CC-BY-4.0 ALLOWLIST OK (schema >=1.3.0, "
+                "seven sources, relative count thresholds):",
                 manifest["build_id"])
           PY
-
       - name: Download pinned Mihomo and sing-box (official releases)
+        if: steps.freeze.outputs.skip != 'true'
         run: |
           set -euo pipefail
           mkdir -p build/toolchain
@@ -298,6 +354,7 @@ jobs:
       # Renderer refuses mismatched tool versions; output stays
       # internal-only under build/internal-products/internal/<client>.
       - name: Render 8 clients (internal products)
+        if: steps.freeze.outputs.skip != 'true'
         env:
           BUILD_ID: ${{ steps.snapshot.outputs.build_id }}
         run: |
@@ -314,6 +371,7 @@ jobs:
 
       # Assembly + full gate; a gate failure aborts before publish.
       - name: Build dist tree and run gate
+        if: steps.freeze.outputs.skip != 'true'
         env:
           BUILD_ID: ${{ steps.snapshot.outputs.build_id }}
           TAG: ${{ steps.tag.outputs.tag }}
@@ -330,8 +388,8 @@ jobs:
             --summary-out build/dist-summary.json \
             --gate-report-out build/dist-gate-report.json
           cat build/dist-summary.json
-
       - name: Publish summary
+        if: steps.freeze.outputs.skip != 'true'
         env:
           TAG: ${{ steps.tag.outputs.tag }}
         run: |
@@ -364,12 +422,72 @@ jobs:
 
       # Orphan single commit -> force-push dist branch; tag is pushed
       # without force and was asserted free above (re-asserted here).
+      - name: Compare against previous dist (deletions/shrinkage gate)
+        if: steps.freeze.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          ALLOW_DELETIONS: ${{ inputs.allow_path_deletions }}
+        run: |
+          set -euo pipefail
+          if gh api -H "Accept: application/vnd.github.raw+json" \
+              "repos/${GITHUB_REPOSITORY}/contents/manifest.json?ref=dist" \
+              > build/previous-manifest.json 2>/dev/null; then
+            extra=""
+            if [ "${ALLOW_DELETIONS}" = "true" ]; then
+              extra="--allow-path-deletions"
+            fi
+            python rules/tools/compare_dist.py \
+              --previous-manifest build/previous-manifest.json \
+              --candidate-manifest build/dist-tree/manifest.json \
+              --max-drop-pct 5 ${extra}
+          else
+            echo "no previous dist manifest; comparison skipped (first publish)"
+          fi
+
+      - name: Pack dist tree for publish job
+        if: steps.freeze.outputs.skip != 'true'
+        run: |
+          set -euo pipefail
+          tar -czf build/dist-tree.tar.gz -C build dist-tree dist-summary.json
+          sha256sum build/dist-tree.tar.gz
+
+      - name: Upload dist tree artifact
+        if: steps.freeze.outputs.skip != 'true'
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: dist-tree
+          path: build/dist-tree.tar.gz
+          retention-days: 3
+          if-no-files-found: error
+
+  publish:
+    needs: build
+    if: needs.build.outputs.skip != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+    steps:
+      - name: Download dist tree artifact
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: dist-tree
+          path: build
+
+      - name: Unpack dist tree
+        run: |
+          set -euo pipefail
+          mkdir -p build
+          tar -xzf build/dist-tree.tar.gz -C build
+          test -f build/dist-tree/manifest.json
+          test -f build/dist-summary.json
+
       - name: Push orphan dist branch and tag
         id: push
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ steps.tag.outputs.tag }}
-          BUILD_ID: ${{ steps.snapshot.outputs.build_id }}
+          TAG: ${{ needs.build.outputs.tag }}
+          BUILD_ID: ${{ needs.build.outputs.build_id }}
         run: |
           set -euo pipefail
           if gh api "repos/${GITHUB_REPOSITORY}/git/ref/tags/${TAG}" \
@@ -394,15 +512,23 @@ jobs:
           echo "dist commit: ${dist_commit}"
           git remote add origin \
             "https://github.com/${GITHUB_REPOSITORY}.git"
-          git push --force origin HEAD:refs/heads/dist
-          git push origin "refs/tags/${TAG}"
-          echo "pushed dist branch and tag ${TAG}"
-
+          # Atomic: dist branch (force-with-lease on the previous
+          # head) and the new tag move together or not at all; the
+          # tag ref is never forced.
+          prev_dist="$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/heads/dist" --jq .object.sha 2>/dev/null || echo "")"
+          if [ -n "${prev_dist}" ]; then
+            git push --atomic \
+              --force-with-lease="refs/heads/dist:${prev_dist}" \
+              origin HEAD:refs/heads/dist "refs/tags/${TAG}"
+          else
+            git push --atomic origin HEAD:refs/heads/dist "refs/tags/${TAG}"
+          fi
+          echo "pushed dist branch and tag ${TAG} atomically"
       - name: Create Release with geosite.dat x3, manifest, sha256sums
         env:
           GH_TOKEN: ${{ github.token }}
-          TAG: ${{ steps.tag.outputs.tag }}
-          BUILD_ID: ${{ steps.snapshot.outputs.build_id }}
+          TAG: ${{ needs.build.outputs.tag }}
+          BUILD_ID: ${{ needs.build.outputs.build_id }}
           DIST_COMMIT: ${{ steps.push.outputs.dist_commit }}
         run: |
           set -euo pipefail
@@ -415,6 +541,12 @@ jobs:
             build/release-assets/xray-geosite.dat
           cp build/dist-tree/manifest.json build/release-assets/
           cp build/dist-tree/sha256sums.txt build/release-assets/
+          cp build/dist-tree/mihomo/geosite.dat.sha256sum \
+            build/release-assets/mihomo-geosite.dat.sha256sum
+          cp build/dist-tree/v2ray/geosite.dat.sha256sum \
+            build/release-assets/v2ray-geosite.dat.sha256sum
+          cp build/dist-tree/xray/geosite.dat.sha256sum \
+            build/release-assets/xray-geosite.dat.sha256sum
           python - <<'PY'
           import json, os
           summary = json.load(open("build/dist-summary.json"))
@@ -465,11 +597,13 @@ jobs:
             build/release-assets/v2ray-geosite.dat \
             build/release-assets/xray-geosite.dat \
             build/release-assets/manifest.json \
-            build/release-assets/sha256sums.txt
+            build/release-assets/sha256sums.txt \
+            build/release-assets/mihomo-geosite.dat.sha256sum \
+            build/release-assets/v2ray-geosite.dat.sha256sum \
+            build/release-assets/xray-geosite.dat.sha256sum
           gh release view "${TAG}" --repo "${GITHUB_REPOSITORY}" \
             --json url,tagName,assets \
             --jq '{url, tagName, assets: [.assets[].name]}'
-
       - name: Note failure retention (previous dist untouched)
         if: failure()
         run: |
@@ -480,3 +614,56 @@ jobs:
             echo "  branch, existing tags and Releases are untouched."
             echo "- A gate failure never publishes."
           } >> "$GITHUB_STEP_SUMMARY"
+
+  release-only:
+    if: github.event_name == 'workflow_dispatch' && inputs.mode == 'release-only'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - name: Resolve and validate tag
+        id: tag
+        env:
+          INPUT_TAG: ${{ inputs.tag }}
+        run: |
+          set -euo pipefail
+          tag="${INPUT_TAG}"
+          if ! printf '%s' "${tag}" | grep -Eq '^rules-[0-9]{8}(-r[0-9]+)?$'; then
+            echo "release-only needs an explicit existing tag" >&2
+            exit 1
+          fi
+          echo "tag=${tag}" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout dist tree at tag
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ steps.tag.outputs.tag }}
+          path: dist-tree
+          fetch-depth: 1
+
+      - name: Create Release only (dist/tag untouched)
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.tag.outputs.tag }}
+        run: |
+          set -euo pipefail
+          if gh release view "${TAG}" --repo "${GITHUB_REPOSITORY}" >/dev/null 2>&1; then
+            echo "release ${TAG} already exists; nothing to do" >&2
+            exit 1
+          fi
+          mkdir -p release-assets
+          cp dist-tree/mihomo/geosite.dat release-assets/mihomo-geosite.dat
+          cp dist-tree/v2ray/geosite.dat release-assets/v2ray-geosite.dat
+          cp dist-tree/xray/geosite.dat release-assets/xray-geosite.dat
+          cp dist-tree/manifest.json dist-tree/sha256sums.txt release-assets/
+          for client in mihomo v2ray xray; do
+            if [ -f "dist-tree/${client}/geosite.dat.sha256sum" ]; then
+              cp "dist-tree/${client}/geosite.dat.sha256sum" \
+                "release-assets/${client}-geosite.dat.sha256sum"
+            fi
+          done
+          gh release create "${TAG}" --repo "${GITHUB_REPOSITORY}" \
+            --verify-tag --title "GeoSite-GeoIP-Rules ${TAG}" \
+            --notes "Release recreated from existing tag ${TAG} (release-only mode); dist branch and tag unchanged. Verify with manifest.json / sha256sums.txt." \
+            release-assets/*

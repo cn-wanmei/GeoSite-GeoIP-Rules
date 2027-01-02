@@ -422,3 +422,25 @@
 - 分发规模：24,494 文件；客户端 rule_files/values：mihomo 7,684/5,788,333、sing-box 5,132/3,621,514、egern 3,436/1,937,653、surge/loon/quantumult-x 各 2,567/1,937,228、v2ray/xray 各 252/1,548,599。
 - Raw 回验（tag `rules-20270102-r6` 逐文件计数）：google-cn **112**、apple-cn **165** 在 mihomo classical `DOMAIN,`/domain 裸域名、sing-box `domain`、egern `domain-set/`、surge/loon `DOMAIN,`、quantumultx `host,` 全部一致，`.mrs`/`.srs` 存在；china-list 107,645 suffix 形态不变；catalog 三条目 source=felixonmars/dnsmasq-china-list、license=WTFPL、rule_count/client_rule_counts 一致；geosite.dat（4,496,589 B）1,575 类别，google-cn 112 domain/Full、apple-cn 165 domain/Full、china-list 107,645 domain_suffix（沙箱解码 mihomo dat；v2ray/xray dat 由 publish gate 同法核对）；ATTRIBUTION 含三类别语义与 pin；geoip-country catalog 仍在、Shadowrocket 仍不在分发树。
 - `dist-manifest.json` 已同步 r6 真值（含 google_cn/apple_cn 节）。全链完成：Source PR #27（日志）、Database PR #34（解析/schema 1.3.0）、Rules PR #39 + r6 发布。后续：周更断言防三类别静默消失；QX/Egern/Surge/Loon 真机抽查未做，保持 research 不标 tested。
+
+## 2027-01-02：Claude 审查修复 B 线（Rules 发布门禁/周更/README，用户已确认）
+
+### 核实结论（先核实后修，基线远端 main 70b4597，旧本地克隆未动）
+- P0 属实：旧 gate 只查 manifest/sha256 自洽、计数与 felixonmars/DB-IP 专项，通用类别无 canonical 逐值对账；渲染层变异若同步更新 product-manifest 可漏过。unsupported 报告只有计数、无实际正则值。
+- P1 属实：周更 schedule 只重发写死 pin（同数据新 tag），snapshot 断言写死 schema/条数；dist+tag 两次 push 非原子、无回滚/冻结、无上一版比较；ipverse 资产无 SHA256 校验、解压后未断言已跟踪文件未变；单 job contents:write。
+- P2 属实：build_id 进每文件头（周更全文件 churn）；README QX「随下一次生效」过期（r4 已分发）、类别 1,573（实 1,575）、镜像/Release 指 r3、徽章/FAQ 缺 DB-IP CC BY、「保留最近 3 tag」与实存 6 tag 不符；三仓 description/topics 均为空（只读核实 Source/Database，本线只改 Rules）。
+
+### 修复
+- P0：新增 tools/dist_canonical_gate.py，publish 前从 snapshot 独立加载 canonical IR，解析最终 dist 树逐客户端断言 rendered+unsupported=canonical 逐值（mihomo classical/derived、sing-box source、egern 拆分集、surge/loon/QX list、v2ray/xray geoip 片段）、类别集合相等（catalog 三类 + geosite.dat 全类别解码比对 mihomo/v2ray/xray）、二进制 .mrs/.srs 与文本源配对。unsupported 报告按实际正则值逐条生成（values 字段，mihomo derived 拆 keyword/regex），gate 断言缺失集合=正则集合。
+- P1：check-upstream 周检 Source/Database main，落后自动开/更新 pin 升级 PR（人工合并才生效）；snapshot 断言改相对阈值（schema>=1.3.0、条数区间、unique==canonical）；发布原子化（push --atomic + dist force-with-lease，tag 永不 force）、release-only 只补 Release 模式、rollback-dist 工作流（dist 重置到 tag + 冻结开关 .github/dist-freeze.json 防周更覆盖，解冻显式 dispatch）；与上一版 dist manifest 比较（tools/compare_dist.py：路径删除默认失败、条数/文件数跌幅 >5% 失败，allow_path_deletions 显式覆盖）；ipverse 四资产固定 SHA256（Release digest 核实）+ 解压后断言已跟踪文件未变。
+- P2：build_id 只放 manifest.json（文件头/catalog/报告/README 全移除，gate 反扫）；发布权限拆分 build read / publish+release-only write（artifact 传递 dist 树）；README 主页重构（定位→徽章含 DB-IP CC BY→三步快速开始→catalog 生成订阅表 tools/generate_readme_table.py→校验回滚→许可证）并修正 QX 已分发/1,575/latest 链接/tag 保留实话，补 QX 一键配置；geosite.dat 加 .sha256sum（dist 三客户端 + Release 资产）；releases/latest/download 直达链接；Rules description/topics 已设置（另两仓只读报告：均为空，待各自线处理）。
+- 底线不变：Raw 路径不改、失败保留上一版、sing review/pending 不分发；本线只改代码/文档，不执行 dist 重新分发（等 GEOIP 纳入后统一分发），dist 仍 r6 7be225cf。
+
+### 测试结果
+- Claude 8 变异回归 tests/test_dist_canonical_gate.py 全部被门禁拦截：Loon 丢规则、Loon 整类缺失、sing-box 假域名、Surge 外来域名、QX host→host-suffix 放宽、Loon IP 改 0.0.0.0/0、三客户端缺 github、geosite.dat 改域名；干净树全过，unsupported 实际值/build_id 唯一性/dat sidecar 一并断言。
+- 本地全量 146 tests OK；三 workflow YAML 解析通过。CI 以 PR checks 为准，合并后回填 SHA/Run。
+- 失败与修复：mihomo 内部 derived 条目与新生成条目重复致报告值被覆盖，构建时过滤内部副本后修复；订阅表生成器 f-string 语法错误修复。
+
+### 后续安排
+1. PR CI 绿后合并；不 dispatch publish（等 GEOIP 统一分发），下次分发验证 canonical 门禁全量耗时与 artifact 传递。
+2. Source/Database description/topics 待各自线补；真机抽查仍待用户配合。
