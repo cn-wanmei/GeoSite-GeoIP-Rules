@@ -1,0 +1,82 @@
+name: Check upstream pins (auto upgrade PR)
+
+# Weekly true-update check (Claude review 2027-01-02): the scheduled
+# publish only republishes pinned Source/Database commits, so without
+# this job "weekly update" never picks up new upstream data.  When
+# Source or Database main moves past the pins in publish-dist.yml,
+# open (or update) a pin-upgrade PR for human review; merging it is
+# what makes the next scheduled publish carry new data.  Pins are
+# never bumped silently and this job never publishes dist.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "47 2 * * 1"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: check-upstream
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - name: Checkout Rules main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Compare pins with upstream main, open upgrade PR
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          wf=.github/workflows/publish-dist.yml
+          pin_source="$(grep -oP 'SOURCE_COMMIT: "\K[0-9a-f]{40}' "${wf}")"
+          pin_database="$(grep -oP 'DATABASE_COMMIT: "\K[0-9a-f]{40}' "${wf}")"
+          head_source="$(gh api repos/cn-wanmei/GeoSite-GeoIP-Source/commits/main --jq .sha)"
+          head_database="$(gh api repos/cn-wanmei/GeoSite-GeoIP-Database/commits/main --jq .sha)"
+          echo "Source   pin=${pin_source} head=${head_source}"
+          echo "Database pin=${pin_database} head=${head_database}"
+          if [ "${pin_source}" = "${head_source}" ] && \
+             [ "${pin_database}" = "${head_database}" ]; then
+            echo "pins current; no upgrade PR needed" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          branch="automation/upstream-pin-upgrade"
+          git config user.name "github-actions[bot]"
+          git config user.email \
+            "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "${branch}"
+          sed -i "s/SOURCE_COMMIT: \"${pin_source}\"/SOURCE_COMMIT: \"${head_source}\"/" "${wf}"
+          sed -i "s/DATABASE_COMMIT: \"${pin_database}\"/DATABASE_COMMIT: \"${head_database}\"/" "${wf}"
+          # Keep the pin guard test in sync.
+          sed -i "s/${pin_source}/${head_source}/g; s/${pin_database}/${head_database}/g" \
+            tests/test_publish_dist_workflow.py
+          git add "${wf}" tests/test_publish_dist_workflow.py
+          git commit -q -m "chore(dist): upstream pin upgrade Source ${head_source:0:8} Database ${head_database:0:8}"
+          git push --force origin "${branch}"
+          body="自动上游 pin 升级（周检）：
+
+          - Source: \`${pin_source}\` -> \`${head_source}\`
+          - Database: \`${pin_database}\` -> \`${head_database}\`
+
+          合并前必须人工核对：上游许可证/来源范围无变化、snapshot schema 与计数相对阈值、canonical 逐条对账门禁、与上一版 dist 比较（路径删除/条数跌幅）。合并后下一次周更 publish 才会携带新数据；本 PR 本身不发布 dist。"
+          if gh pr view "${branch}" --repo "${GITHUB_REPOSITORY}" >/dev/null 2>&1; then
+            gh pr edit "${branch}" --repo "${GITHUB_REPOSITORY}" --body "${body}"
+            echo "updated existing upgrade PR" >> "$GITHUB_STEP_SUMMARY"
+          else
+            gh pr create --repo "${GITHUB_REPOSITORY}" --base main \
+              --head "${branch}" \
+              --title "chore(dist): upstream pin upgrade (Source/Database main)" \
+              --body "${body}"
+            echo "opened upgrade PR" >> "$GITHUB_STEP_SUMMARY"
+          fi
