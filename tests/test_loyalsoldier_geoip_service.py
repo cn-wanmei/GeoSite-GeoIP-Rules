@@ -146,8 +146,13 @@ class LoyalsoldierGeoipServiceTest(unittest.TestCase):
             (internal / "v2ray/geoip-service/google.json").read_text())
         self.assertEqual(sorted(fragment["ip"]),
                          ["192.0.2.0/24", "2001:db8::/32"])
-        self.assertFalse(any(
-            p.name == "geoip.dat" for p in internal.rglob("*")))
+        # geoip.dat (task 5): exactly the three dat clients,
+        # DB-IP geoip-country categories only.
+        self.assertEqual(
+            sorted(p.relative_to(internal).as_posix()
+                   for p in internal.rglob("geoip.dat")),
+            ["mihomo/geoip.dat", "v2ray/geoip.dat",
+             "xray/geoip.dat"])
 
     def test_dist_build_and_loyal_gate(self):
         out = self.root / "out"
