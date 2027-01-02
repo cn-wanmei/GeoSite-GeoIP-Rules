@@ -23,7 +23,7 @@ from test_build_egern_from_snapshot import (  # noqa: E402
 from test_china_list import add_licenses  # noqa: E402
 
 CLIENTS = ["mihomo", "sing-box", "egern", "surge", "loon",
-           "quantumult-x", "v2ray", "xray"]
+           "quantumult-x", "shadowrocket", "v2ray", "xray"]
 
 
 class CanonicalGateMutationTest(unittest.TestCase):
@@ -91,7 +91,8 @@ class CanonicalGateMutationTest(unittest.TestCase):
             self.assertIn("  geosite.dat", sidecar.read_text())
 
     def test_unsupported_report_carries_actual_regex_values(self):
-        for client in ("surge", "loon", "quantumultx"):
+        for client in ("surge", "loon", "quantumultx",
+                       "shadowrocket"):
             report = json.loads((self.dist / client
                                  / "meta/unsupported-report.json")
                                 .read_text())
@@ -163,6 +164,102 @@ class CanonicalGateMutationTest(unittest.TestCase):
         for client in ("mihomo", "sing-box", "surge"):
             self.assertTrue(any(client in f for f in fails),
                             (client, fails))
+
+    def test_shadowrocket_dist_forms_and_catalog(self):
+        # shadowrocket/<namespace>/<category>.list, no policy
+        # field, IP-ASN/IP-CIDR/IP-CIDR6 exact no-resolve.
+        google = (self.dist / "shadowrocket/geosite/google.list"
+                  ).read_text()
+        self.assertIn("DOMAIN-SUFFIX,google.com", google)
+        self.assertIn("DOMAIN,exact.example.com", google)
+        self.assertIn("DOMAIN-KEYWORD,googlekw", google)
+        self.assertNotIn("regex", google.lower())
+        asn = (self.dist / "shadowrocket/asn/asn-registration.list"
+               ).read_text()
+        self.assertIn("IP-ASN,13335,no-resolve", asn)
+        readme = (self.dist / "shadowrocket/README.md").read_text()
+        self.assertIn("RULE-SET,", readme)
+        self.assertIn("shadowrocket/geosite/google.list", readme)
+        self.assertIn("真机格式样本", readme)
+        self.assertIn("IP-CIDR6", readme)
+        rulesets = (self.dist / "shadowrocket/RULESETS.md"
+                    ).read_text()
+        self.assertIn("shadowrocket/geosite/google.list", rulesets)
+        catalog = json.loads(
+            (self.dist / "catalog/geosite.json").read_text())
+        entry = next(e for e in catalog["entries"]
+                     if e["label"] == "google")
+        self.assertEqual(entry["clients"]["shadowrocket"],
+                         ["shadowrocket/geosite/google.list"])
+        self.assertEqual(
+            entry["client_rule_counts"]["shadowrocket"],
+            entry["client_rule_counts"]["loon"])
+        manifest = json.loads(
+            (self.dist / "manifest.json").read_text())
+        self.assertIn("shadowrocket", manifest["clients"])
+        self.assertGreater(
+            manifest["clients"]["shadowrocket"]["rule_files"], 0)
+
+    def test_mutation_shadowrocket_drops_rule(self):
+        def mutate(dist):
+            path = dist / "shadowrocket/geosite/google.list"
+            path.write_text(path.read_text().replace(
+                "DOMAIN-SUFFIX,google.com\n", ""))
+        fails = self.mutated(mutate)
+        self.assertTrue(any("shadowrocket" in f for f in fails),
+                        fails)
+
+    def test_mutation_shadowrocket_whole_category_missing(self):
+        def mutate(dist):
+            (dist / "shadowrocket/geosite/github.list").unlink()
+        fails = self.mutated(mutate)
+        self.assertTrue(any("shadowrocket" in f for f in fails),
+                        fails)
+
+    def test_mutation_shadowrocket_widening(self):
+        def mutate(dist):
+            path = dist / "shadowrocket/geosite/google.list"
+            text = path.read_text()
+            self.assertIn("DOMAIN,exact.example.com", text)
+            path.write_text(text.replace(
+                "DOMAIN,exact.example.com",
+                "DOMAIN-SUFFIX,exact.example.com"))
+        fails = self.mutated(mutate)
+        self.assertTrue(any("shadowrocket" in f for f in fails),
+                        fails)
+
+    def test_mutation_shadowrocket_policy_suffix(self):
+        def mutate(dist):
+            path = dist / "shadowrocket/geosite/google.list"
+            path.write_text(path.read_text().replace(
+                "DOMAIN-SUFFIX,google.com",
+                "DOMAIN-SUFFIX,google.com,PROXY"))
+        fails = self.mutated(mutate)
+        self.assertTrue(any("shadowrocket" in f for f in fails),
+                        fails)
+
+    def test_mutation_shadowrocket_asn_no_resolve_dropped(self):
+        def mutate(dist):
+            path = (dist
+                    / "shadowrocket/asn/asn-registration.list")
+            text = path.read_text()
+            self.assertIn("IP-ASN,13335,no-resolve", text)
+            path.write_text(text.replace(
+                "IP-ASN,13335,no-resolve", "IP-ASN,13335"))
+        fails = self.mutated(mutate)
+        self.assertTrue(any("shadowrocket" in f for f in fails),
+                        fails)
+
+    def test_mutation_shadowrocket_ip_widened(self):
+        def mutate(dist):
+            path = dist / "shadowrocket/rir-country/us.list"
+            text = path.read_text()
+            self.assertIn("IP-CIDR,192.0.2.0/24,no-resolve", text)
+            path.write_text(text.replace(
+                "192.0.2.0/24", "0.0.0.0/0"))
+        fails = self.mutated(mutate)
+        self.assertTrue(any("shadowrocket" in f for f in fails),
+                        fails)
 
     def test_mutation_dat_domain_changed(self):
         def mutate(dist):
