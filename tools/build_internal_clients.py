@@ -5,7 +5,13 @@ Stage 3: Mihomo / sing-box / Egern. Stage 4: Surge / Shadowrocket /
 Quantumult X / Loon (research, no desktop kernel; domain_regex
 unsupported-report) and V2Ray / Xray (routing JSON fragments +
 geosite.dat, real-parse verified against pinned cores; ASN
-unsupported-report). See docs/STAGE4_INTERNAL_ADAPTERS.md. iOS
+unsupported-report). See docs/STAGE4_INTERNAL_ADAPTERS.md.
+geoip.dat (task 5, user-approved 2027-01-02, docs/GEOIP_DAT.md):
+Mihomo/V2Ray/Xray additionally carry geoip.dat + .sha256sum beside
+geosite.dat, containing only DB-IP geoip-country categories
+(CC BY 4.0); rir-country registration and geoip-service sets are
+never written into it, and snapshots without the DB-IP source
+produce no geoip.dat at all. iOS
 deepening (2027-01-02, docs/IOS_ADAPTER_DEEPENING.md): Surge
 DOMAIN-SET derived product (lossy-registered, separate paths) and
 fail-closed .list line-shape validation; Loon reference template
@@ -40,6 +46,7 @@ from pathlib import Path
 from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from geoip_dat import compile_geoip_dat, geoip_entries  # noqa: E402
 from geosite_dat import compile_geosite_dat, geosite_entries, plain_mirror  # noqa: E402
 from internal_snapshot import (  # noqa: E402
     CAPABILITY_MATRIX,
@@ -81,6 +88,38 @@ def _accounting(ir, unsupported_records, rendered_records):
         "excluded": {k: int(ir["excluded"].get(k, 0))
                      for k in ("asn-origin-prefix", "country-metadata")},
     }
+
+
+def _add_geoip_dat(files: dict[str, bytes], meta: dict[str, Any],
+                   ir: dict[str, Any]) -> None:
+    """geoip.dat + sidecar from DB-IP geoip-country only.
+
+    No geoip-country namespace (snapshot predating DB-IP) means no
+    file: an empty/orphan geoip.dat must never ship.  The dat is a
+    duplicate-format product like geosite.dat, so it does not change
+    rendered/unsupported record accounting.
+    """
+    entries = geoip_entries(ir)
+    if not entries:
+        return
+    dat = compile_geoip_dat(ir)
+    files["geoip.dat"] = dat
+    meta["geoip.dat"] = {
+        "namespace": "geoip-country", "format": "geoip-dat",
+        "value_count": sum(len(v) for v in entries.values()),
+        "category_count": len(entries),
+        "lossy_derived": False, "attribution": "sidecar",
+        "source": "DB-IP Country Lite", "license": "CC-BY-4.0",
+        "attribution_text":
+            "IP Geolocation by DB-IP \u2014 https://db-ip.com",
+        "note": "DB-IP IP geolocation country only; no rir-country "
+                "registration, no geoip-service, no private/lan"}
+    files["geoip.dat.sha256sum"] = (
+        f"{hashlib.sha256(dat).hexdigest()}  geoip.dat\n").encode()
+    meta["geoip.dat.sha256sum"] = {
+        "namespace": "geoip-country", "format": "sha256sum",
+        "value_count": 0, "lossy_derived": False,
+        "attribution": "sidecar"}
 
 
 def _tool_info(binary: Path | None, pin: str, version_args: list[str],
@@ -223,6 +262,7 @@ def build_mihomo(ir, output_dir: Path, binary: Path | None) -> dict[str, Any]:
     meta["geosite.dat.sha256sum"] = {
         "namespace": "geosite", "format": "sha256sum", "value_count": 0,
         "lossy_derived": False, "attribution": "sidecar"}
+    _add_geoip_dat(files, meta, ir)
     files["mirror/geosite-plain.txt"] = plain_mirror(ir).encode()
     meta["mirror/geosite-plain.txt"] = {
         "namespace": "geosite", "format": "plain-mirror",
@@ -633,9 +673,12 @@ def build_list_client(ir, output_dir: Path, client: str) -> dict[str, Any]:
 # insert into routing.rules and add outboundTag; domain and ip never
 # share one rule object because fields are ANDed) + compiled
 # geosite.dat (same deterministic bytes as the Mihomo hybrid scheme,
-# referenced as geosite:<label>[@attrs] or ext:geosite.dat:<label>).
-# Registration-country CIDRs stay explicit ip fragments; no
-# geoip:<CC> naming is generated (see docs/ASN_GEOIP_DECISION.md).
+# referenced as geosite:<label>[@attrs] or ext:geosite.dat:<label>)
+# + geoip.dat (DB-IP geoip-country only, referenced as geoip:<cc> or
+# ext:geoip.dat:<cc>; docs/GEOIP_DAT.md).
+# Registration-country CIDRs stay explicit ip fragments and are
+# never written into geoip.dat; geoip-service likewise stays
+# explicit fragments only.
 # ASN metadata has no routing matcher: unsupported-report.
 # ---------------------------------------------------------------------------
 
@@ -691,6 +734,7 @@ def render_v2ray_xray(ir: dict[str, Any]) -> tuple[dict[str, bytes], dict]:
     meta["geosite.dat.sha256sum"] = {
         "namespace": "geosite", "format": "sha256sum", "value_count": 0,
         "lossy_derived": False, "attribution": "sidecar"}
+    _add_geoip_dat(files, meta, ir)
     return files, meta
 
 
@@ -702,7 +746,7 @@ def build_v2ray_xray(ir, output_dir: Path, client: str) -> dict[str, Any]:
         output_dir, client, files, meta, ir["manifest"], ir["manifest_raw"],
         entries, _accounting(ir, unsupported_records, rendered),
         tool_info={"binary": None, "pinned_version": STAGE4_PINS[client],
-                   "binary_products": "geosite.dat (deterministic encoder)"},
+                   "binary_products": "geosite.dat + geoip.dat (deterministic encoder)"},
         license_files=_license_files(ir))
     return {"client": client, "output_dir": str(target),
             "file_count": len(files),

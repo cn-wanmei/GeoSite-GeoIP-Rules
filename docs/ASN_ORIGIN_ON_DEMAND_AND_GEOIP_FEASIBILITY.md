@@ -1,5 +1,7 @@
 # asn-origin-prefix 按需生成设计 + geoip.dat 可行性深化（内部 only；§2 已实施，geoip.dat 未开启）
 
+> **更新（2027-01-02 任务 5）**：用户已批准用 DB-IP 真实地理数据生成 geoip.dat 正式版并已实施（只含 geoip-country 国家类别，注册/服务集不入 dat），见 `docs/GEOIP_DAT.md`；本文 geoip.dat 部分为历史决策分析，注册冒充地理位置的底线不变。
+
 > 状态：**§2 按需生成已按本设计实施为内部工具**（2027-01-02，见
 > `docs/ASN_ORIGIN_ON_DEMAND.md`；硬上限采纳建议初值 ASN ≤ 256、
 > 前缀 ≤ 100,000）；§3 geoip.dat 仍未实施、未授权探针。本文不开启任何公开生成、

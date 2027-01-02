@@ -45,3 +45,90 @@ jobs:
         run: test -s build/attribution/ATTRIBUTION.md && test -s build/attribution/attribution.json
       - name: Run unit tests
         run: python -m unittest discover -s tests -v
+
+  # Task 5 geoip.dat: real-parse a synthetic dat pair with the
+  # pinned cores (Mihomo v1.19.36 GEOIP,CN + API, V2Ray v5.57.2 /
+  # Xray v26.12.31 geoip:cn + ext:geoip.dat:us, unknown category
+  # rejected by all three).  publish-dist.yml runs the same script
+  # against the full-size dist dat files before publishing.
+  geoip-dat-real-parse:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      MIHOMO_VERSION: "v1.19.36"
+      MIHOMO_ASSET: "mihomo-linux-amd64-v1.19.36.gz"
+      MIHOMO_ASSET_SHA256: "05b3d60ccfd828ce62f5b70e1e24f15b8e4cda312e4795d82775ed3ce0c0ffcf"
+      V2RAY_VERSION: "v5.57.2"
+      V2RAY_ASSET: "v2ray-linux-64.zip"
+      V2RAY_ASSET_SHA256: "b53cf6eb5d8f8876a66e5ffd3d42f156ff75ccd896dcf9d8040194e425dccbe6"
+      XRAY_VERSION: "v26.12.31"
+      XRAY_ASSET: "Xray-linux-64.zip"
+      XRAY_ASSET_SHA256: "0bbcb82064445b3bac014f36769a5edb0450572648663980b37348c4ecd2b6dd"
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Set up Python
+        uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
+        with:
+          python-version: "3.12"
+      - name: Generate synthetic geosite.dat/geoip.dat
+        run: |
+          set -euo pipefail
+          mkdir -p build/assets
+          python3 - <<'PY'
+          import sys
+          from pathlib import Path
+          sys.path.insert(0, "tools")
+          from geoip_dat import compile_geoip_dat
+          from geosite_dat import compile_geosite_dat
+          geoip_ir = {"grouped": {
+              ("geoip-country/CN", "ip_cidr4"): {"203.0.113.0/24"},
+              ("geoip-country/CN", "ip_cidr6"): {"2001:db8:1::/48"},
+              ("geoip-country/US", "ip_cidr4"): {"198.51.100.0/24"},
+              ("geoip-country/ZZ", "ip_cidr4"): {"192.0.2.0/24"},
+              # Must not leak into the dat:
+              ("rir-country/CN", "ip_cidr4"): {"10.0.0.0/8"},
+              ("geoip-service/google", "ip_cidr4"): {"8.8.8.0/24"},
+          }}
+          geosite_ir = {"grouped": {
+              ("geosite/cn", "domain_suffix"): {"example.cn"},
+              ("geosite/google", "domain_suffix"): {"google.com"},
+          }, "geosite_entries": {}}
+          Path("build/assets/geoip.dat").write_bytes(
+              compile_geoip_dat(geoip_ir))
+          Path("build/assets/geosite.dat").write_bytes(
+              compile_geosite_dat(geosite_ir))
+          PY
+          ls -l build/assets/
+      - name: Download pinned Mihomo/V2Ray/Xray (official releases)
+        run: |
+          set -euo pipefail
+          mkdir -p build/toolchain/v2ray build/toolchain/xray
+          curl -fsSL --retry 3 -o "build/toolchain/${MIHOMO_ASSET}" \
+            "https://github.com/MetaCubeX/mihomo/releases/download/${MIHOMO_VERSION}/${MIHOMO_ASSET}"
+          echo "${MIHOMO_ASSET_SHA256}  build/toolchain/${MIHOMO_ASSET}" \
+            | sha256sum -c -
+          gzip -dc "build/toolchain/${MIHOMO_ASSET}" \
+            > build/toolchain/mihomo
+          curl -fsSL --retry 3 -o "build/toolchain/${V2RAY_ASSET}" \
+            "https://github.com/v2fly/v2ray-core/releases/download/${V2RAY_VERSION}/${V2RAY_ASSET}"
+          echo "${V2RAY_ASSET_SHA256}  build/toolchain/${V2RAY_ASSET}" \
+            | sha256sum -c -
+          curl -fsSL --retry 3 -o "build/toolchain/${XRAY_ASSET}" \
+            "https://github.com/XTLS/Xray-core/releases/download/${XRAY_VERSION}/${XRAY_ASSET}"
+          echo "${XRAY_ASSET_SHA256}  build/toolchain/${XRAY_ASSET}" \
+            | sha256sum -c -
+          unzip -q -o "build/toolchain/${V2RAY_ASSET}" \
+            -d build/toolchain/v2ray
+          unzip -q -o "build/toolchain/${XRAY_ASSET}" \
+            -d build/toolchain/xray
+          chmod +x build/toolchain/mihomo \
+            build/toolchain/v2ray/v2ray build/toolchain/xray/xray
+          build/toolchain/mihomo -v | head -1
+      - name: Real-parse synthetic dat files
+        run: |
+          python3 tools/check_dat_real_parse.py \
+            --assets build/assets \
+            --mihomo build/toolchain/mihomo \
+            --v2ray build/toolchain/v2ray/v2ray \
+            --xray build/toolchain/xray/xray

@@ -41,16 +41,20 @@ same day):
   distributed; rir-country keeps RIR *registration* semantics and is
   never presented as IP geolocation, while geoip-country is DB-IP
   *geolocation* country -- the two namespaces/directories/catalogs
-  are strictly separate. No geoip.dat is generated; V2Ray/Xray
-  distribute geoip-country as explicit ip routing fragments.
+  are strictly separate. geoip.dat (task 5, user-approved
+  2027-01-02, docs/GEOIP_DAT.md) ships beside geosite.dat for
+  mihomo/v2ray/xray and contains *only* DB-IP geoip-country
+  categories (uppercase alpha-2, ZZ kept, no private/lan/service);
+  V2Ray/Xray also keep the explicit geoip-country ip fragments.
 - geoip-service/{google,netflix,telegram,twitter} are standalone
   Loyalsoldier/geoip service prefix sets (CC-BY-SA-4.0 AND
   GPL-3.0-only, scope not divided upstream, plus MaxMind GeoLite2
   attribution/EULA obligations), optional for old pins, never
   merged into geoip-country/rir-country and never presented as
-  country data. Only the latest upstream version is distributed;
-  superseded versions are destroyed within 30 days (see
-  ATTRIBUTION.md); V2Ray/Xray use explicit ip fragments.
+  country data, and never written into geoip.dat. Only the latest
+  upstream version is distributed; superseded versions are
+  destroyed within 30 days (see ATTRIBUTION.md); V2Ray/Xray use
+  explicit ip fragments.
 - Surge DOMAIN-SET derived files are not distributed in this build
   (the surge README states this); only RULE-SET .list files ship.
 - Attribute variant filenames replace "@" with "-at-" and "!" with
@@ -133,7 +137,8 @@ PUBLIC_EXPORT_SCOPE = (
     "MIT/CC0/WTFPL/CC-BY-4.0/CC-BY-SA-4.0+GPL-3.0: v2fly geosite + "
     "ipverse country-ip-blocks + ipverse as-metadata + felixonmars "
     "dnsmasq-china-list (china-list/google-cn/apple-cn) + DB-IP "
-    "Country Lite (geoip-country, CC BY 4.0 attribution) + "
+    "Country Lite (geoip-country + geoip.dat, CC BY 4.0 "
+    "attribution) + "
     "Loyalsoldier/geoip GEOIP service sets "
     "(geoip-service/google/netflix/telegram/twitter, "
     "CC-BY-SA-4.0/GPL-3.0 + MaxMind attribution, latest only)"
@@ -205,6 +210,9 @@ def map_path(client: str, entry: dict):
     if client == "mihomo":
         if path == "geosite.dat":
             return ("geosite-dat", None, "mihomo/geosite.dat")
+        if path == "geoip.dat" and fmt == "geoip-dat" \
+                and ns == "geoip-country":
+            return ("geoip-dat", None, "mihomo/geoip.dat")
         if top == "asn-registration":
             return ("asn", "asn-registration",
                     "mihomo/asn/classical/asn-registration.yaml")
@@ -290,6 +298,9 @@ def map_path(client: str, entry: dict):
     if client in ("v2ray", "xray"):
         if path == "geosite.dat":
             return ("geosite-dat", None, f"{client}/geosite.dat")
+        if path == "geoip.dat" and fmt == "geoip-dat" \
+                and ns == "geoip-country":
+            return ("geoip-dat", None, f"{client}/geoip.dat")
         if top in ("geoip-country", "geoip-service") \
                 and fmt == "routing-rule-fragment-json":
             cc = ns.split("/", 1)[1].lower()
@@ -748,6 +759,10 @@ def build(internal_dir: pathlib.Path, snapshot_manifest: pathlib.Path,
     for (typ, cc), clients in sorted(by_key.items()):
         if typ != "geoip-country":
             continue
+        clients = {c: list(paths) for c, paths in clients.items()}
+        for client in ("mihomo", "v2ray", "xray"):
+            clients.setdefault(client, []).append(
+                f"{client}/geoip.dat")
         geoip_entries.append({
             "label": cc, "filename_stem": cc, "category": "regions",
             "attributes": [],
@@ -838,7 +853,13 @@ def build(internal_dir: pathlib.Path, snapshot_manifest: pathlib.Path,
             "rule_count is the sing-box source count; every "
             "distributed client renders the same canonical CIDRs "
             "(see meta/unsupported-report.json for derived-format "
-            "limits)."),
+            "limits). mihomo/v2ray/xray geoip.dat contains exactly "
+            "these DB-IP categories (uppercase alpha-2, ZZ = "
+            "unknown/reserved; no rir-country, no geoip-service, "
+            "no private/lan) with a .sha256sum sidecar; binary "
+            "format carries no comment header, so CC BY 4.0 "
+            "attribution rides this catalog, ATTRIBUTION.md, "
+            "attribution.json, README/RULESETS and manifest.json."),
         "geoip-service": catalog_doc(
             "geoip-service", service_entries,
             "Loyalsoldier/geoip GEOIP service prefix sets "
@@ -931,7 +952,8 @@ def build(internal_dir: pathlib.Path, snapshot_manifest: pathlib.Path,
         ", `licenses/felixonmars-WTFPL-LICENSE` (WTFPL)"
         if has_china_list else "")
     geoip_attribution = (
-        f"{src_line(DBIP_SOURCE_ID)} (geoip-country CIDR sets only; "
+        f"{src_line(DBIP_SOURCE_ID)} (geoip-country CIDR sets and "
+        f"geoip.dat only; "
         f"release {sources[DBIP_SOURCE_ID]['upstream_release']}, "
         f"updated {updated})\n" if has_geoip_country else "")
     geoip_license_line = (
@@ -941,8 +963,16 @@ def build(internal_dir: pathlib.Path, snapshot_manifest: pathlib.Path,
         "- `geoip-country` sets are DB-IP **IP geolocation** country "
         "CIDR sets (CC BY 4.0): " + DBIP_ATTRIBUTION + ". They are "
         "strictly separate from `rir-country` registration sets; "
-        "`zz` is DB-IP unknown/reserved. No geoip.dat is generated; "
-        "V2Ray/Xray use explicit `ip` routing fragments.\n"
+        "`zz` is DB-IP unknown/reserved. `mihomo/geoip.dat`, "
+        "`v2ray/geoip.dat` and `xray/geoip.dat` (identical bytes, "
+        "`.sha256sum` sidecars) contain exactly these DB-IP "
+        "categories and nothing else -- no registration country, "
+        "no geoip-service, no private/lan category; the binary "
+        "format has no comment header, so this file, "
+        "`attribution.json`, `catalog/geoip-country.json`, the "
+        "client README/RULESETS and `manifest.json` carry the "
+        "CC BY 4.0 attribution. V2Ray/Xray also keep explicit "
+        "`ip` routing fragments.\n"
         if has_geoip_country else "")
     service_attribution = (
         f"{src_line(LOYAL_SOURCE_ID)} (geoip-service "
@@ -969,8 +999,9 @@ def build(internal_dir: pathlib.Path, snapshot_manifest: pathlib.Path,
         "distributed; superseded versions stop being distributed "
         "and are destroyed within 30 days (MaxMind GeoLite EULA "
         "obligation); downstream redistribution carries the same "
-        "attribution/share-alike/30-day obligations. No geoip.dat "
-        "is generated; V2Ray/Xray use explicit `ip` routing "
+        "attribution/share-alike/30-day obligations. "
+        "geoip-service is never written into geoip.dat (DB-IP "
+        "categories only); V2Ray/Xray use explicit `ip` routing "
         "fragments.\n" if has_geoip_service else "")
     china_semantics = (
         "- `china-list` / `google-cn` / `apple-cn` are standalone "
@@ -1027,7 +1058,8 @@ License texts: `licenses/v2fly-LICENSE` (MIT), `licenses/ipverse-CC0-LICENSE` (C
             ([{"source_id": DBIP_SOURCE_ID, "license": "CC-BY-4.0",
                "attribution": DBIP_ATTRIBUTION,
                "attribution_url": "https://db-ip.com",
-               "applies_to": "geoip-country/",
+               "applies_to": "geoip-country/ + mihomo/geoip.dat + "
+                             "v2ray/geoip.dat + xray/geoip.dat",
                "license_file": "licenses/dbip-CC-BY-4.0-LICENSE"}]
              if has_geoip_country else [])
             + ([{"source_id": LOYAL_SOURCE_ID,
@@ -1051,7 +1083,9 @@ License texts: `licenses/v2fly-LICENSE` (MIT), `licenses/ipverse-CC0-LICENSE` (C
         f" `geoip-country` category: DB-IP Country Lite (CC BY 4.0) "
         f"release {sources[DBIP_SOURCE_ID]['upstream_release']}, "
         f"updated {updated}; IP geolocation country, separate from "
-        f"`rir-country` registration. {DBIP_ATTRIBUTION}."
+        f"`rir-country` registration; `mihomo/geoip.dat`, "
+        f"`v2ray/geoip.dat`, `xray/geoip.dat` contain exactly "
+        f"these DB-IP categories. {DBIP_ATTRIBUTION}."
         if has_geoip_country else "")
     service_readme = (
         f" `geoip-service` category: Loyalsoldier/geoip GEOIP "
@@ -1105,6 +1139,10 @@ in the catalog.
     # RULESETS.md (full table).
     dat_values = next(r["values"] for r in records
                       if r["path"] == "v2ray/geosite.dat")
+    geoip_dat_record = next(
+        (r for r in records if r["path"] == "v2ray/geoip.dat"), None)
+    geoip_dat_values = (geoip_dat_record["values"]
+                        if geoip_dat_record else 0)
     base_count = len({e["base_label"] for e in geo_entries})
     surge_regex = regex_unsupported.get("surge", 0)
     loon_regex = regex_unsupported.get("loon", 0)
@@ -1121,7 +1159,11 @@ in the catalog.
             "behavior（.mrs 为二进制）；`rir-country/ipcidr/*.yaml|*.mrs`、"
             "`geoip-country/ipcidr/*.yaml|*.mrs`、"
             "`geoip-service/ipcidr/*.yaml|*.mrs` "
-            "为 ipcidr behavior。`geosite.dat` 为 Mihomo geosite 数据文件。"
+            "为 ipcidr behavior。`geosite.dat` 为 Mihomo geosite 数据文件；"
+            "`geoip.dat` 为 DB-IP 地理位置国家数据文件（CC BY 4.0，"
+            "仅 geoip-country 类别、无 private/lan/服务集，"
+            "须 `geodata-mode: true` + `geox-url.geoip` + "
+            "`GEOIP,<CC>,<policy>` 引用，见快速使用注释）。"
             "domain/ipcidr 派生集不含 keyword/regex/ASN 等不可表示值，"
             "明细见 `meta/unsupported-report.json`。",
             "rule-providers:\n  google:\n    type: http\n"
@@ -1142,7 +1184,18 @@ in the catalog.
             "# geoip-country/cn（DB-IP 地理位置，CC BY 4.0）同理引用 "
             "mihomo/geoip-country/ipcidr/cn.mrs\n"
             "# geoip-service/google: mihomo/geoip-service/ipcidr/"
-            "google.mrs（Loyalsoldier，CC-BY-SA-4.0/GPL-3.0）"),
+            "google.mrs（Loyalsoldier，CC-BY-SA-4.0/GPL-3.0）\n"
+            "# geoip.dat（DB-IP 地理位置国家，CC BY 4.0；与 geosite.dat 并列，"
+            "二选一不要与同类别 RULE-SET 重复叠加）：\n"
+            "# geodata-mode: true\n"
+            "# geox-url:\n"
+            f"#   geoip: \"{RAW}/mihomo/geoip.dat\"\n"
+            f"#   geosite: \"{RAW}/mihomo/geosite.dat\"\n"
+            "# rules:\n"
+            "#   - GEOIP,CN,DIRECT,no-resolve\n"
+            "# 注意：本 geoip.dat 只有 DB-IP 国家类别（含 ZZ 未知），"
+            "无 private/lan/google 等类别；原配置若引用这些 GEOIP 类别，"
+            "切换前须改用显式 CIDR/rule-provider 或保留原来源。"),
         "sing-box": (
             "`geosite|rir-country|geoip-country|geoip-service/source/*.json` 为 rule-set source"
             "（version 1 JSON），`binary/*.srs` 为编译后的二进制 "
@@ -1263,19 +1316,24 @@ in the catalog.
             "google.list, tag=geoip-google, force-policy=proxy"
             "（Loyalsoldier，CC-BY-SA-4.0/GPL-3.0）"),
         "v2ray": (
-            f"仅分发 `geosite.dat`（含全部 {base_count:,} 个 canonical "
+            f"分发 `geosite.dat`（含全部 {base_count:,} 个 canonical "
             "类别，属性变体以 `geosite:<label>@<attr>` 形式引用，如 "
-            "`geosite:google@cn`、`geosite:geolocation-!cn`）。V2Ray "
+            "`geosite:google@cn`、`geosite:geolocation-!cn`）与 "
+            "`geoip.dat`（仅 DB-IP geoip-country 地理位置国家类别，"
+            "CC BY 4.0，以 `geoip:<cc>` 或 `ext:geoip.dat:<cc>` 引用；"
+            "无 private/服务集类别）。V2Ray "
             "核心路由无 ASN matcher，本构建不分发 rir-country/asn 集；"
             "`geoip-country/<cc>.json` 为显式 ip 路由片段（DB-IP "
             "地理位置国家，CC BY 4.0）；`geoip-service/<svc>.json` "
             "同为显式 ip 路由片段（Loyalsoldier GEOIP 服务集 "
             "google/netflix/telegram/twitter，CC-BY-SA-4.0/GPL-3.0，"
             "含 MaxMind 署名义务，见 ../ATTRIBUTION.md），"
-            "不生成 geoip.dat。",
-            f"# 1) 下载 geosite.dat 到核心资源目录（无远程自动更新，"
-            "更新时重新下载覆盖并重启）：\n"
+            "geoip-service 不写入 geoip.dat。",
+            f"# 1) 下载 geosite.dat 与 geoip.dat 到核心资源目录"
+            "（无远程自动更新，更新时重新下载覆盖并重启）：\n"
             f"#    curl -L -o geosite.dat {RAW}/v2ray/geosite.dat\n"
+            f"#    curl -L -o geoip.dat {RAW}/v2ray/geoip.dat"
+            "  # DB-IP 地理位置国家，CC BY 4.0\n"
             "# 2) routing 中引用类别（proxy/direct 替换为已有 outboundTag）：\n"
             "{\"routing\": {\"rules\": [\n"
             "  {\"type\": \"field\", \"domain\": [\"geosite:google\"], "
@@ -1283,25 +1341,33 @@ in the catalog.
             "  {\"type\": \"field\", "
             "\"domain\": [\"geosite:china-list\", \"geosite:cn\"], "
             "\"outboundTag\": \"direct\"},\n"
-            "# geoip-country/cn: 把 geoip-country/cn.json 的 ip 数组"
-            "并入 field 规则（DB-IP，CC BY 4.0）\n"
+            "  {\"type\": \"field\", \"ip\": [\"geoip:cn\"], "
+            "\"outboundTag\": \"direct\"}\n"
+            "# geoip:cn 读 geoip.dat 的 CN 类别（DB-IP，CC BY 4.0）；"
+            "也可写 ext:geoip.dat:cn。显式片段 geoip-country/cn.json "
+            "为同一数据的替代引用，二选一不要重复叠加。\n"
             "# geoip-service/google: 把 geoip-service/google.json 的 "
             "ip 数组并入 field 规则（Loyalsoldier，"
             "CC-BY-SA-4.0/GPL-3.0）\n]}}"),
         "xray": (
-            f"仅分发 `geosite.dat`（含全部 {base_count:,} 个 canonical "
+            f"分发 `geosite.dat`（含全部 {base_count:,} 个 canonical "
             "类别，属性变体以 `geosite:<label>@<attr>` 形式引用，如 "
-            "`geosite:google@cn`、`geosite:geolocation-!cn`）。Xray "
+            "`geosite:google@cn`、`geosite:geolocation-!cn`）与 "
+            "`geoip.dat`（仅 DB-IP geoip-country 地理位置国家类别，"
+            "CC BY 4.0，以 `geoip:<cc>` 或 `ext:geoip.dat:<cc>` 引用；"
+            "无 private/服务集类别）。Xray "
             "核心路由无 ASN matcher，本构建不分发 rir-country/asn 集；"
             "`geoip-country/<cc>.json` 为显式 ip 路由片段（DB-IP "
             "地理位置国家，CC BY 4.0）；`geoip-service/<svc>.json` "
             "同为显式 ip 路由片段（Loyalsoldier GEOIP 服务集 "
             "google/netflix/telegram/twitter，CC-BY-SA-4.0/GPL-3.0，"
             "含 MaxMind 署名义务，见 ../ATTRIBUTION.md），"
-            "不生成 geoip.dat。",
-            f"# 1) 下载 geosite.dat 到核心资源目录（无远程自动更新，"
-            "更新时重新下载覆盖并重启）：\n"
+            "geoip-service 不写入 geoip.dat。",
+            f"# 1) 下载 geosite.dat 与 geoip.dat 到核心资源目录"
+            "（无远程自动更新，更新时重新下载覆盖并重启）：\n"
             f"#    curl -L -o geosite.dat {RAW}/xray/geosite.dat\n"
+            f"#    curl -L -o geoip.dat {RAW}/xray/geoip.dat"
+            "  # DB-IP 地理位置国家，CC BY 4.0\n"
             "# 2) routing 中引用类别（proxy/direct 替换为已有 outboundTag）：\n"
             "{\"routing\": {\"rules\": [\n"
             "  {\"type\": \"field\", \"domain\": [\"geosite:google\"], "
@@ -1309,8 +1375,11 @@ in the catalog.
             "  {\"type\": \"field\", "
             "\"domain\": [\"geosite:china-list\", \"geosite:cn\"], "
             "\"outboundTag\": \"direct\"},\n"
-            "# geoip-country/cn: 把 geoip-country/cn.json 的 ip 数组"
-            "并入 field 规则（DB-IP，CC BY 4.0）\n"
+            "  {\"type\": \"field\", \"ip\": [\"geoip:cn\"], "
+            "\"outboundTag\": \"direct\"}\n"
+            "# geoip:cn 读 geoip.dat 的 CN 类别（DB-IP，CC BY 4.0）；"
+            "也可写 ext:geoip.dat:cn。显式片段 geoip-country/cn.json "
+            "为同一数据的替代引用，二选一不要重复叠加。\n"
             "# geoip-service/google: 把 geoip-service/google.json 的 "
             "ip 数组并入 field 规则（Loyalsoldier，"
             "CC-BY-SA-4.0/GPL-3.0）\n]}}"),
@@ -1335,6 +1404,11 @@ in the catalog.
         if client in ("v2ray", "xray"):
             rows.append(f"| geosite.dat（全部类别） | {dat_values} | "
                         f"`{RAW}/{client}/geosite.dat` |")
+            if geoip_dat_values:
+                rows.append(
+                    f"| geoip.dat（DB-IP 全部国家类别，CC BY 4.0） | "
+                    f"{geoip_dat_values} | "
+                    f"`{RAW}/{client}/geoip.dat` |")
             for cc in common_rir:
                 entry = geoip_by_label.get(cc)
                 if entry and client in entry["clients"]:
@@ -1472,7 +1546,12 @@ in the catalog.
         if client in ("v2ray", "xray"):
             bases = sorted({e["base_label"] for e in geo_entries})
             lines += [f"`geosite.dat` 含 {len(bases)} 个 canonical 类别"
-                      f"（值 {dat_values}），以 `geosite:<label>` 引用。",
+                      f"（值 {dat_values}），以 `geosite:<label>` 引用；"
+                      f"`geoip.dat` 含 DB-IP geoip-country 全部 "
+                      f"{len(geoip_entries)} 个国家类别（值 "
+                      f"{geoip_dat_values}，CC BY 4.0），以 "
+                      f"`geoip:<cc>` / `ext:geoip.dat:<cc>` 引用，"
+                      f"无 private/服务集类别。",
                       "", "| 类别 |", "|---|"]
             lines += [f"| {b} |" for b in bases]
             lines += ["", "## geoip-country（DB-IP 地理位置国家，"
@@ -1510,7 +1589,10 @@ in the catalog.
                     f"| {files} |")
             if client == "mihomo":
                 lines += ["", f"另有 `mihomo/geosite.dat`（全部类别，"
-                              f"值 {dat_values}）。"]
+                              f"值 {dat_values}）与 `mihomo/geoip.dat`"
+                              f"（DB-IP geoip-country 全部类别，"
+                              f"CC BY 4.0，值 {geoip_dat_values}；"
+                              f"GEOIP,<CC> 引用，无 private/lan）。"]
             lines += ["", "## rir-country（RIR 注册国家，非地理位置）", "",
                       "| label | 规则数 | 文件 |", "|---|---:|---|"]
             for entry in rir_entries:
@@ -1550,13 +1632,15 @@ in the catalog.
         (output_dir / DIST_DIR[client] / "RULESETS.md").write_text(
             "\n".join(lines) + "\n")
 
-    # geosite.dat.sha256sum sidecars (per client, next to the dat).
+    # geosite.dat/geoip.dat .sha256sum sidecars (per client).
     for client in ("mihomo", "v2ray", "xray"):
-        dat_rel = f"{client}/geosite.dat"
-        if (output_dir / dat_rel).is_file():
-            digest = sha256_bytes((output_dir / dat_rel).read_bytes())
-            (output_dir / f"{dat_rel}.sha256sum").write_text(
-                f"{digest}  geosite.dat\n")
+        for dat_name in ("geosite.dat", "geoip.dat"):
+            dat_rel = f"{client}/{dat_name}"
+            if (output_dir / dat_rel).is_file():
+                digest = sha256_bytes(
+                    (output_dir / dat_rel).read_bytes())
+                (output_dir / f"{dat_rel}.sha256sum").write_text(
+                    f"{digest}  {dat_name}\n")
 
     # Manifest + sha256sums (self-reference handled as documented).
     all_files = sorted(p.relative_to(output_dir).as_posix()
@@ -1643,7 +1727,19 @@ in the catalog.
                  "rule_count": sum(e["rule_count"]
                                    for e in geoip_entries),
                  "cn_rule_count": vals.get(
-                     ("geoip-country", "cn", "sing-box"), 0)}
+                     ("geoip-country", "cn", "sing-box"), 0),
+                 "geoip_dat": {
+                     "paths": [f"{c}/geoip.dat" for c in
+                               ("mihomo", "v2ray", "xray")],
+                     "categories": len(geoip_entries),
+                     "records": geoip_dat_values,
+                     "size_bytes": (
+                         (output_dir / "v2ray/geoip.dat").stat().st_size
+                         if geoip_dat_values else 0),
+                     "sha256": (
+                         sha256_bytes((output_dir
+                                       / "v2ray/geoip.dat").read_bytes())
+                         if geoip_dat_values else None)}}
                 if has_geoip_country else None),
             **{
                 label.replace("-", "_"): (
@@ -1949,6 +2045,12 @@ def dbip_gate_checks(records, files, manifest, output_dir,
             "quantumultx/geoip-country/cn.list",
             "v2ray/geoip-country/cn.json",
             "xray/geoip-country/cn.json",
+            "mihomo/geoip.dat",
+            "mihomo/geoip.dat.sha256sum",
+            "v2ray/geoip.dat",
+            "v2ray/geoip.dat.sha256sum",
+            "xray/geoip.dat",
+            "xray/geoip.dat.sha256sum",
             "catalog/geoip-country.json",
             "licenses/dbip-CC-BY-4.0-LICENSE",
             "attribution.json",
@@ -1987,16 +2089,53 @@ def dbip_gate_checks(records, files, manifest, output_dir,
               "manifest upstream DB-IP license/attribution/release")
         for rel in ("README.md", "mihomo/README.md",
                     "sing-box/README.md", "v2ray/README.md",
-                    "mihomo/RULESETS.md", "v2ray/RULESETS.md"):
+                    "xray/README.md",
+                    "mihomo/RULESETS.md", "v2ray/RULESETS.md",
+                    "xray/RULESETS.md"):
             check("geoip-country" in (output_dir / rel).read_text()
                   and "DB-IP" in (output_dir / rel).read_text(),
                   f"{rel} mentions geoip-country/DB-IP")
-        check(not any(f.endswith("geoip.dat") for f in files),
-              "no geoip.dat generated")
+        # geoip.dat: exactly the three dat clients, identical
+        # bytes, sidecars verify, catalog entries link it, and the
+        # attribution surfaces name it (binary has no header).
+        dat_paths = sorted(f for f in files
+                           if f.endswith("/geoip.dat"))
+        check(dat_paths == ["mihomo/geoip.dat", "v2ray/geoip.dat",
+                            "xray/geoip.dat"],
+              f"geoip.dat exactly at mihomo/v2ray/xray "
+              f"(found={dat_paths})")
+        dat_records = [r for r in records
+                       if r["type"] == "geoip-dat"]
+        check(sorted(r["path"] for r in dat_records) == dat_paths
+              and len({r["values"] for r in dat_records}) == 1
+              and dat_records[0]["values"] == sum(
+                  e["rule_count"] for e in entries),
+              "geoip.dat records == catalog geoip-country total "
+              f"({[r['values'] for r in dat_records]})")
+        check(all(
+            {f"{c}/geoip.dat" for c in ("mihomo", "v2ray", "xray")}
+            <= {path for paths in e["clients"].values()
+                for path in paths}
+            for e in entries),
+            "catalog geoip-country entries link geoip.dat x3")
+        for rel in ("ATTRIBUTION.md", "README.md",
+                    "mihomo/README.md", "v2ray/README.md",
+                    "xray/README.md"):
+            text = (output_dir / rel).read_text()
+            check("geoip.dat" in text and DBIP_ATTRIBUTION in text,
+                  f"{rel} names geoip.dat with DB-IP attribution")
+        check(any("geoip.dat" in str(o.get("applies_to", ""))
+                  for o in attr_doc.get("obligations", [])
+                  if o.get("source_id") == DBIP_SOURCE_ID),
+              "attribution.json DB-IP obligation applies to geoip.dat")
     else:
-        check(not geoip_records and not geoip_files,
-              "no geoip-country artifacts without the declared DB-IP "
-              f"source (records={len(geoip_records)} "
+        check(not geoip_records and not geoip_files
+              and not any(f.endswith("/geoip.dat")
+                          or f.endswith("/geoip.dat.sha256sum")
+                          for f in files),
+              "no geoip-country/geoip.dat artifacts without the "
+              "declared DB-IP source "
+              f"(records={len(geoip_records)} "
               f"files={geoip_files[:5]})")
     return results
 
@@ -2131,8 +2270,12 @@ def loyalsoldier_gate_checks(records, files, manifest, output_dir,
             check("geoip-service" in text and "Loyalsoldier" in text
                   and "MaxMind" in text,
                   f"{rel} mentions geoip-service/Loyalsoldier/MaxMind")
-        check(not any(f.endswith("geoip.dat") for f in files),
-              "no geoip.dat generated (geoip-service)")
+        check(sorted(f for f in files if f.endswith("/geoip.dat"))
+              in ([], ["mihomo/geoip.dat", "v2ray/geoip.dat",
+                       "xray/geoip.dat"]),
+              "geoip.dat only as DB-IP trio; geoip-service never "
+              "written into it (canonical gate decodes it against "
+              "geoip-country only)")
     else:
         check(not service_records and not service_files,
               "no geoip-service artifacts without the declared "
@@ -2294,11 +2437,17 @@ def gate(internal_dir: pathlib.Path, snapshot_manifest: pathlib.Path,
     check(not leaked,
           f"build_id only in manifest.json (leaked={leaked[:5]})")
     for client in ("mihomo", "v2ray", "xray"):
-        sidecar = output_dir / client / "geosite.dat.sha256sum"
-        dat = output_dir / client / "geosite.dat"
-        check(sidecar.is_file() and dat.is_file() and sidecar.read_text()
-              == f"{sha256_bytes(dat.read_bytes())}  geosite.dat\n",
-              f"{client}/geosite.dat.sha256sum verifies")
+        for dat_name in ("geosite.dat", "geoip.dat"):
+            sidecar = output_dir / client / f"{dat_name}.sha256sum"
+            dat = output_dir / client / dat_name
+            if dat_name == "geoip.dat" and not has_geoip_country:
+                check(not dat.is_file() and not sidecar.is_file(),
+                      f"{client}/geoip.dat absent without DB-IP")
+                continue
+            check(sidecar.is_file() and dat.is_file()
+                  and sidecar.read_text()
+                  == f"{sha256_bytes(dat.read_bytes())}  {dat_name}\n",
+                  f"{client}/{dat_name}.sha256sum verifies")
     for passed, msg in china_list_gate_checks(
             records, files, by_label, manifest, output_dir,
             has_china_list):
@@ -2323,7 +2472,8 @@ def gate(internal_dir: pathlib.Path, snapshot_manifest: pathlib.Path,
                    if f.startswith(DIST_DIR[client] + "/")
                    and not f.endswith(("README.md", "RULESETS.md",
                                         "meta/unsupported-report.json",
-                                        "geosite.dat.sha256sum"))]
+                                        "geosite.dat.sha256sum",
+                                        "geoip.dat.sha256sum"))]
         check(sorted(on_disk) == sorted(r["path"] for r in incl),
               f"{client} dist rule files on disk == included "
               f"({len(on_disk)} vs {len(incl)})")

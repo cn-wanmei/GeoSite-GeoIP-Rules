@@ -9,8 +9,10 @@ Shadowrocket/Quantumult X/Loon lists and V2Ray/Xray routing
 fragments), plus unsupported-report accounting. Binary products
 (.mrs/.srs) are verified by the pinned client tools separately
 (mihomo -t / sing-box decompile); geosite.dat is checked against its
-sha256sum sidecar and category count here and decoded against the
-canonical records in the stage 3/4 full-run records.
+sha256sum sidecar here; geoip.dat (DB-IP geoip-country only) is
+decoded in full and compared category-by-category against the
+independently recomputed geoip-country sets, and must be absent
+from every non-dat client and from snapshots without DB-IP data.
 """
 from __future__ import annotations
 import argparse
@@ -22,6 +24,7 @@ from pathlib import Path
 from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from geoip_dat import decode_geoip_dat  # noqa: E402
 from internal_snapshot import (  # noqa: E402
     CHINA_LIST_LABEL, CHINA_LIST_SOURCE_ID, DBIP_SOURCE_ID,
     FELIXONMARS_LABEL_MATCHERS, LOYAL_CATEGORIES, LOYAL_SOURCE_ID,
@@ -357,6 +360,43 @@ def check_v2ray_xray(client: str, client_dir: Path, expected) -> int:
     return checked
 
 
+def check_geoip_dat(client: str, client_dir: Path, expected) -> dict:
+    """geoip.dat == independently recomputed geoip-country sets."""
+    wanted: dict[str, set] = {}
+    for (namespace, matcher), values in expected.items():
+        if namespace.startswith("geoip-country/"):
+            cc = namespace[len("geoip-country/"):].lower()
+            wanted.setdefault(cc, set()).update(
+                (matcher, v) for v in values)
+    dat_path = client_dir / "geoip.dat"
+    if client not in ("mihomo", "v2ray", "xray"):
+        if dat_path.exists():
+            raise ValueError(f"{client} must not carry geoip.dat")
+        return {"present": False}
+    if not wanted:
+        if dat_path.exists():
+            raise ValueError(
+                f"{client} geoip.dat without DB-IP geoip-country data")
+        return {"present": False}
+    if not dat_path.is_file():
+        raise ValueError(f"{client} geoip.dat missing")
+    raw = dat_path.read_bytes()
+    checksum = (client_dir / "geoip.dat.sha256sum").read_text().split()[0]
+    if hashlib.sha256(raw).hexdigest() != checksum:
+        raise ValueError(f"{client} geoip.dat sha256sum mismatch")
+    actual = decode_geoip_dat(raw)
+    if actual != wanted:
+        bad = [cc for cc in sorted(set(actual) | set(wanted))
+               if actual.get(cc) != wanted.get(cc)]
+        raise ValueError(
+            f"{client} geoip.dat != canonical geoip-country "
+            f"(bad categories {bad[:3]})")
+    return {"present": True, "categories": len(actual),
+            "values": sum(len(v) for v in actual.values()),
+            "size_bytes": len(raw),
+            "sha256": hashlib.sha256(raw).hexdigest()}
+
+
 def reconcile(manifest_path: Path, internal_root: Path,
               snapshot_root: Path | None = None) -> dict[str, Any]:
     manifest, _sources, _raw = load_internal_manifest(manifest_path)
@@ -409,6 +449,8 @@ def reconcile(manifest_path: Path, internal_root: Path,
         if not client_dir.is_dir():
             continue
         result[client] = {"values_checked": checker(client_dir, expected)}
+        result[client]["geoip_dat"] = check_geoip_dat(
+            client, client_dir, expected)
         report = json.loads((client_dir / "unsupported-report.json")
                             .read_text(encoding="utf-8"))
         acc = report["accounting"]

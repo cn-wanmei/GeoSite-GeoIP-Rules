@@ -1,5 +1,7 @@
 # asn-origin-prefix 与 geoip.dat 决策分析（只分析，未开启）
 
+> **更新（2027-01-02 任务 5）**：用户已批准用 DB-IP 真实地理数据生成 geoip.dat 正式版并已实施（只含 geoip-country 国家类别，注册/服务集不入 dat），见 `docs/GEOIP_DAT.md`；本文 geoip.dat 部分为历史决策分析，注册冒充地理位置的底线不变。
+
 > 状态：**决策分析，未实施**（2027-01-01）。`asn-origin-prefix`
 > 继续 excluded、`geoip.dat` 不生成；两者开启均须用户单独决策 +
 > 独立 PR + 真实解析/真机证据。本文只给选项、量级与推荐，不改

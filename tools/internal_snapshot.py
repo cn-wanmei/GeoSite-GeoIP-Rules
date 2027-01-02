@@ -1065,8 +1065,9 @@ def attribution_documents(manifest: dict[str, Any]) -> tuple[str, dict[str, Any]
               "Registered-country CIDR sets (rir-country/, "
               "network-registration-country/) are registration semantics, "
               "not IP geolocation.",
-              "geoip-country/ sets are DB-IP IP geolocation country "
-              "(CC BY 4.0): " + DBIP_ATTRIBUTION + ".",
+              "geoip-country/ sets and geoip.dat (mihomo/v2ray/xray, "
+              "DB-IP categories only) are DB-IP IP geolocation "
+              "country (CC BY 4.0): " + DBIP_ATTRIBUTION + ".",
               "geoip-service/ sets are Loyalsoldier/geoip service "
               "prefix sets (CC-BY-SA-4.0 / GPL-3.0): "
               + LOYAL_ATTRIBUTION, 
@@ -1150,17 +1151,33 @@ def write_client_outputs(
     geoip naming.
     """
     target = resolve_client_output_dir(output_dir, client)
+    source_ids = {src.get("source_id")
+                  for src in manifest.get("sources", [])}
     for name in files:
         lowered = name.lower()
-        # geoip-country/ is the DB-IP geolocation category and the
-        # only permitted geoip naming; geoip.dat / geoip_set / bare
-        # geoip labels stay forbidden (registration data must never
-        # be presented as geolocation).
+        # geoip-country/ is the DB-IP geolocation category;
+        # geoip.dat (task 5, docs/GEOIP_DAT.md) is permitted only
+        # as the exact top-level file (+ sidecar) for the three
+        # dat clients, only when the DB-IP source is declared, and
+        # only with geoip-country/geoip-dat metadata -- so
+        # registration or service data can never ride the geoip
+        # name.  geoip_set / bare geoip labels stay forbidden.
+        if lowered in ("geoip.dat", "geoip.dat.sha256sum"):
+            meta = file_meta.get(name, {})
+            if client not in ("mihomo", "v2ray", "xray") \
+                    or DBIP_SOURCE_ID not in source_ids \
+                    or meta.get("namespace") != "geoip-country" \
+                    or meta.get("format") not in ("geoip-dat",
+                                                  "sha256sum"):
+                raise ValueError(
+                    "geoip.dat requires a dat client, the declared "
+                    f"DB-IP source and geoip-country metadata: {name}")
+            continue
         if "geoip" in lowered and not lowered.startswith(
                 ("geoip-country/", "geoip-service/")):
             raise ValueError(
-                "geoip naming outside geoip-country/ and "
-                f"geoip-service/ is forbidden: {name}")
+                "geoip naming outside geoip-country/, geoip-service/ "
+                f"and the gated geoip.dat is forbidden: {name}")
     attribution_md, attribution_json = attribution_documents(manifest)
     build_id = manifest["build_id"]
     sources = sorted(manifest["sources"], key=lambda s: s["source_id"])
@@ -1179,8 +1196,9 @@ def write_client_outputs(
         "Registered-country CIDR sets (rir-country/, "
         "network-registration-country/) are registration semantics, "
         "not IP geolocation.",
-        "geoip-country/ sets are DB-IP IP geolocation country "
-        "(CC BY 4.0): " + DBIP_ATTRIBUTION + ".",
+        "geoip-country/ sets and geoip.dat (DB-IP categories only) "
+        "are DB-IP IP geolocation country (CC BY 4.0): "
+        + DBIP_ATTRIBUTION + ".",
         "geoip-service/ sets are Loyalsoldier/geoip service prefix "
         "sets (CC-BY-SA-4.0 / GPL-3.0): " + LOYAL_ATTRIBUTION,
         "",

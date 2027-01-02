@@ -134,8 +134,13 @@ class DbipGeoipCountryTest(unittest.TestCase):
             (internal / "v2ray/geoip-country/CN.json").read_text())
         self.assertEqual(sorted(fragment["ip"]),
                          ["2001:db8:1::/48", "203.0.113.0/24"])
-        self.assertFalse(any(
-            p.name == "geoip.dat" for p in internal.rglob("*")))
+        # geoip.dat (task 5): exactly the three dat clients,
+        # DB-IP geoip-country categories only.
+        self.assertEqual(
+            sorted(p.relative_to(internal).as_posix()
+                   for p in internal.rglob("geoip.dat")),
+            ["mihomo/geoip.dat", "v2ray/geoip.dat",
+             "xray/geoip.dat"])
 
     def test_dist_build_and_dbip_gate(self):
         out = self.root / "out"
