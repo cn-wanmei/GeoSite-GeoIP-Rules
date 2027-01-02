@@ -410,3 +410,9 @@
 
 ### 后续安排
 1. PR CI 绿后合并，dispatch publish-dist 新 tag，Raw 回验各客户端 google-cn/apple-cn 条数与 geosite.dat 类别，更新 dist-manifest.json 回填。
+
+### 回填（2027-01-02，r5 发布成功 + Raw 回验，任务 4 收口）
+- 修复 PR #37 已合并（合并提交 `2263a009746e6bef06ab75000aa55fa657b20422`；PR CI Run 53223896240 success）。重新 dispatch publish-dist `rules-20270102-r5` Run 53224059428 **success**：dist 分支 `3379a802d860080f26bf90c6a038ed85295466b3`，annotated tag object `de981156e77080c9ce354327de3bd2c02a83e99d`，Release 已同步（published_at 2027-01-02T00:47:08Z）。build_id `20270102-f51ce76c8ce48f69`，snapshot schema 1.2.0 七来源，pins Source `4fb47f3f` / Database `5bb0e061` / Rules `2263a009`。
+- 分发规模：24,476 文件、501,046,544 字节（manifest files 合计）；客户端 rule_files/values：mihomo 7,678/5,787,225、sing-box 5,128/3,620,960、egern 3,434/1,937,376、surge/loon/quantumult-x 各 2,565/1,936,951、v2ray/xray 各 252/1,548,322。
+- Raw 回验（tag `rules-20270102-r5`，逐文件下载计数）：geoip-country cn 八客户端各 **15,353 条**（mihomo classical/ipcidr、sing-box source ip_cidr、egern v4 7,876 + v6 7,477、surge/loon/quantumultx list、v2ray/xray ip 片段）；catalog/geoip-country.json 251 条目、rule_count 合计 **1,318,583**、cn 八客户端计数一致；文件头（mihomo/egern/surge/loon/quantumultx）、ATTRIBUTION.md、attribution.json obligations、manifest upstream（CC-BY-4.0/release 2027-01/署名）、根 README 均含 `IP Geolocation by DB-IP — https://db-ip.com`；licenses/dbip-CC-BY-4.0-LICENSE 18,657 B 随分发。rir-country cn 7,549 条未混入 geoip-country；无 geoip.dat；shadowrocket 不在分发树；sha256sums 抽验（cn classical/catalog/manifest/attribution.json）一致。geosite.dat 不变（4,488,619 B、229,739 记录）。
+- `dist-manifest.json` 与 README 当前分发版本已同步 r5 真值。任务 4 三仓全链完成：Source PR #24（采集+许可证证据）、Database PR #32（解析 geoip-country）、Rules PR #36/#37（渲染+署名+对账+分发 r5）。后续：周更以新双 pin 继续发布（断言防 geoip-country/china-list 缺失）；Egern/Surge/Loon/Quantumult X 真机抽查未做，保持 research 不标 tested；DB-IP 月更时按 Source 采集工具更新 pin 并全链重发。
