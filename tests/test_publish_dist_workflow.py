@@ -42,18 +42,22 @@ class PublishDistWorkflowTest(unittest.TestCase):
         self.assertNotIn("--client shadowrocket", WF)
 
     def test_china_list_hard_asserts(self):
-        self.assertIn('manifest["schema_version"] == "1.3.0"', WF)
-        self.assertIn('china["canonical_records"] == 107645', WF)
-        self.assertIn('google_cn["canonical_records"] == 112', WF)
-        self.assertIn('apple_cn["canonical_records"] == 165', WF)
+        # Relative thresholds, not hard-coded counts (Claude review
+        # 2027-01-02): upstream growth must not break weekly publish.
+        self.assertIn(">= (1, 3, 0)", WF)
+        self.assertIn('50000 <= china["canonical_records"]', WF)
+        self.assertIn('10 <= google_cn["canonical_records"]', WF)
+        self.assertIn('10 <= apple_cn["canonical_records"]', WF)
+        self.assertNotIn('== 107645', WF)
         self.assertIn(
             "sources/geosite/felixonmars/dnsmasq-china-list", WF)
 
     def test_dbip_geoip_country_hard_asserts(self):
         # Task 4: DB-IP geoip-country can never silently drop out
         # of a publish, and its CC BY 4.0 attribution is asserted.
-        self.assertIn('dbip["canonical_records"] == 1318583', WF)
-        self.assertIn('dbip["cn_cidrs"] == 15353', WF)
+        self.assertIn('500000 <= dbip["canonical_records"]', WF)
+        self.assertIn('5000 <= dbip["cn_cidrs"]', WF)
+        self.assertNotIn('== 1318583', WF)
         self.assertIn(
             "sources/geoip/dbip/country-lite/2027-01", WF)
         self.assertIn('"geoip.dbip.lite": "CC-BY-4.0"', WF)
@@ -63,3 +67,49 @@ class PublishDistWorkflowTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class PublishHardeningTest(unittest.TestCase):
+    """Claude review 2027-01-02 P1/P2 workflow hardening."""
+
+    def test_permission_split(self):
+        self.assertIn("permissions:\n  contents: read", WF)
+        build = WF.split("\n  build:\n", 1)[1].split("\n  publish:\n", 1)[0]
+        self.assertIn("contents: read", build)
+        self.assertNotIn("contents: write", build)
+        publish = WF.split("\n  publish:\n", 1)[1]
+        self.assertIn("contents: write", publish)
+
+    def test_atomic_push_and_release_only(self):
+        self.assertIn("git push --atomic", WF)
+        self.assertIn("--force-with-lease", WF)
+        self.assertNotIn("git push --force origin HEAD:refs/heads/dist", WF)
+        self.assertIn("release-only", WF)
+        self.assertIn("geosite.dat.sha256sum", WF)
+
+    def test_freeze_and_previous_compare(self):
+        self.assertIn("dist-freeze.json", WF)
+        self.assertIn("compare_dist.py", WF)
+        self.assertIn("allow_path_deletions", WF)
+        freeze = (ROOT / ".github/dist-freeze.json").read_text()
+        self.assertIn('"frozen": false', freeze)
+
+    def test_ipverse_sha256_and_tracked_unchanged(self):
+        for digest in (
+                "8fdf7843ce13d00a1ca7a860496e2efd299f6f925e578ef5665a2941c930e9ad",
+                "ec2af0f2b53e542ca73727b40e4ed488d90adac50e863506230be61715f18b70",
+                "acd0f52ad98f4aa2c5e1e8e8a4457953c3c241dae2b8a6050035899c5c01ada6",
+                "ee3182c0aa374e75fb16fafe946cd7831738ac5fbcd92df92192bae645e9c39e"):
+            self.assertIn(digest, WF)
+        self.assertIn("sha256sum -c -", WF)
+        self.assertIn("status --porcelain --untracked-files=no", WF)
+
+    def test_rollback_and_upstream_workflows(self):
+        rollback = (ROOT / ".github/workflows/rollback-dist.yml").read_text()
+        self.assertIn("force-with-lease", rollback)
+        self.assertIn("dist-freeze.json", rollback)
+        self.assertIn("group: publish-dist", rollback)
+        upstream = (ROOT / ".github/workflows/check-upstream.yml").read_text()
+        self.assertIn("automation/upstream-pin-upgrade", upstream)
+        self.assertIn("gh pr create", upstream)
+        self.assertIn("schedule:", upstream)
