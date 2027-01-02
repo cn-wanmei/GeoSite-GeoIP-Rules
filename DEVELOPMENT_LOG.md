@@ -515,3 +515,28 @@
 - Rules PR #45（分支 `muse/sing-ac-variants-20270102`，提交 `3b1f6216f4494889d4d8f23fcc28ae8a0a40da78`，10 文件，基线 main `bd4fa29`）；PR CI Validate attribution outputs Run 53244956393 **success**；已合并 `0a42899237e433b8357330d48da2ca73fc51a9a9`。
 - 合并后以含 geoip.dat 的新 main 代码重跑本地全量构建：build_dist 门禁 **124 项全过**（17,565 文件，旧 snapshot 口径），派生证明与 geoip.dat 门禁共存无冲突。
 - Database PR #38 同步合并（派生摘要 + pending 30 收尾）。dist 未发布，仍 tag `rules-20270102-r7` / dist `6db49450`；新增 100 类别与 101 扩充类别等统一分发新 tag 生效。
+
+## 2027-01-02：Shadowrocket 全量加入（代码层，下次统一分发进 dist）
+
+### 推进详情
+- 背景与证据：用户真机验证 Quantumult X 通过；Shadowrocket 规则集 list 格式样本（用户提供，以此为准）`DOMAIN,xxx` / `DOMAIN-SUFFIX,xxx` / `DOMAIN-KEYWORD,xxx` / `IP-ASN,20473,no-resolve` / `IP-CIDR,x.x.x.x/32,no-resolve`（无 policy 后缀，policy 由 RULE-SET 引用行指定）。官方仍无公开规则语法文档（shadowrocket*「官方站」为第三方/仿冒风险，不作依据）。`IP-CIDR6,<cidr>,no-resolve` 核实为公开社区 Shadowrocket 规则集一致惯例（多仓 .list 样本 IPv6 均此形态、IP 行带 no-resolve、无 policy 列；个别生成器并入 IP-CIDR 为少数派不采），证据等级中（社区惯例）低于真机样本（高），待真机抽查 IPv6 类别，不标 tested。详见 docs/SHADOWROCKET_QUANTUMULTX_EVIDENCE_20270102.md §6。
+- 渲染层：`build_internal_clients.py` 移除 Shadowrocket ASN 跳过，`IP-ASN` 行渲染为 `IP-ASN,<asn>,no-resolve`（Surge/Loon 形态不变）；geosite DOMAIN/DOMAIN-SUFFIX/DOMAIN-KEYWORD、rir-country/geoip-country/geoip-service IP-CIDR/IP-CIDR6 + no-resolve、asn IP-ASN + no-resolve 全量渲染。`internal_snapshot.py` 能力矩阵 shadowrocket asn 由 unsupported-report 改 research-native，domain_regex 维持 unsupported-report 并改真机样本口径 reason；QX pin 记录真机通过。`reconcile_internal_products.py` 独立复算同步：SR IP 行须恰 `no-resolve` 且无 policy 字段。
+- 分发层（代码层，不发布 dist）：`build_dist.py` CLIENTS 加入 shadowrocket，路径一次定版 `shadowrocket/<namespace>/<category>.list`（geosite/rir-country/geoip-country/geoip-service/asn，与 loon/quantumultx 同构）；catalog（五类索引 clients/client_rule_counts/unsupported_clients）、manifest clients、per-client README 生成器（快速使用 RULE-SET 示例、格式说明、真机验证记录 QX 通过/SR 格式样本、IP-CIDR6 证据等级）、RULESETS 全量表、meta/unsupported-report（domain_regex 逐类别实际值，rendered + unsupported = canonical）全纳入；china-list/DB-IP/Loyalsoldier 专项门禁扩展 shadowrocket（计数一致、文件齐全、文件头署名、逐值集合）；dist 反向扫描移除 shadowrocket marker（其余 review/pending/internal marker 不变）。`generate_readme_table.py` 订阅表加入 Shadowrocket 行（下次分发后从新 catalog 生成）。`publish-dist.yml` 渲染 9 客户端（+`--client shadowrocket`），summary 同步；本次不 dispatch、不发布 dist，当前 r7 dist 与 `dist-manifest.json` 不变。
+- 对账门禁：`dist_canonical_gate.py` 扩展 shadowrocket（rendered + unsupported = canonical 逐 (matcher,value) 集合、类别集合、unsupported 实际正则值）；.list 行形态严格校验（域名行恰 TYPE,value，policy 后缀即失败；IP-CIDR/IP-CIDR6 恰 TYPE,value,no-resolve；SR IP-ASN 恰 no-resolve，Surge/Loon IP-ASN 恰两字段），丢 no-resolve/加 policy/放宽/丢规则/整类缺失均被拦截。
+- 文档：README（定位、当前版本说明、分发约束、分发入口、Shadowrocket 一键示例标注下次分发后生效、FAQ、当前状态）、docs/CLIENT_COMPATIBILITY.md 能力矩阵 SR/QX 行、证据文档 §6 追加（历史结论保留不改写）。
+
+### 当前进度 / 是否成功
+- 基于最新 main 推进：开工基线 e189810（r7 回填），期间 geoip.dat PR #44 合并（bd4fa29），已 rebase 并解决 publish-dist.yml/README 两处冲突（geoip.dat 与 Shadowrocket 语义并存），rebase 后全量测试通过。其后 sing A+C 属性变体 PR #45 合并（0a42899），本分支已合并最新 main（仅 DEVELOPMENT_LOG 追加冲突，保留两边条目；派生变体类别对 shadowrocket 同样全量渲染，逐条对账含派生证明）。
+- 合成全量构建核验（china-list+DB-IP+Loyalsoldier fixture）：shadowrocket 规则文件/值与 loon 逐数一致（同命名空间同渲染集，仅 IP-ASN 行形态差），catalog 五类均含 shadowrocket，manifest clients 含 shadowrocket，canonical 门禁 32/32 通过，unsupported 仅 domain_regex 实际值条目。shadowrocket 规则文件/值与 loon/quantumult-x 同口径（sing A+C 派生新增 100 变体类别后各客户端同步增加，r7 基线 2,571 文件/1,944,115 值已 superseded）；domain_regex unsupported 逐类别实际值（派生类别含在内）；以统一分发门禁实测为准。
+- 本次只改代码/文档，未发布 dist、未改 GOAL.md；sing review/pending/network-registration-country/asn-origin 不分发底线不变。
+
+### 失败与修复
+- rebase 冲突 2 文件（publish-dist summary、README 三处），逐处合并两边语义后解决；无其他失败。QX 格式说明首版编辑断句一处已修复并复核。
+
+### 测试结果
+- 本地 `python -m unittest discover -s tests`：rebase 前 159 tests OK（基线 152 + 新增 7：SR 真机样本形态/无 policy、dist 形态/catalog/manifest、6 项 SR 变异拦截含丢规则/整类缺失/放宽/policy 后缀/ASN 丢 no-resolve/IP 放宽）；rebase 到 bd4fa29（含 geoip.dat）后 169 tests OK；合并 sing A+C PR #45（0a42899）后 177 tests OK（派生测试 CLIENTS 同步加入 shadowrocket 并断言派生类别文件）。
+- PR #46（head 8b27c842，逐文件小步提交）CI Validate attribution outputs Run 53244994782 success；其后 main 被 sing A+C PR #45/#47 推进，#46 历史分叉致 DEVELOPMENT_LOG/派生测试合并冲突且无 force-push 通道，改以最新 main（6d83a99）为基线新分支重提替代 PR（内容树不变，#46 关闭）；合并 SHA 于合并后由父级回填核对。
+
+### 后续安排
+1. PR CI 绿后合并；不单独 dispatch publish，下次统一分发时 shadowrocket/ 随 dist 进入并回填 dist-manifest.json/README 订阅表（生成器从新 catalog 生成 SR 行）。
+2. 用户真机抽查 Shadowrocket IPv6 类别（IP-CIDR6 证据升级）与大文件（china-list/asn-registration）导入；完成前 research、不标 tested。
