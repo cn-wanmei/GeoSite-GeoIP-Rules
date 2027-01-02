@@ -15,10 +15,10 @@ WF = (ROOT / ".github/workflows/publish-dist.yml").read_text(
 class PublishDistWorkflowTest(unittest.TestCase):
     def test_pins(self):
         self.assertIn(
-            'SOURCE_COMMIT: "90980672b90a6634fca5db783527b674d1ad3431"',
+            'SOURCE_COMMIT: "4fb47f3f393bc2fccea5e230401e6191475eb4a8"',
             WF)
         self.assertIn(
-            'DATABASE_COMMIT: "2ddc558b2b9acd4887c9abab9fca85b5b5b04dc5"',
+            'DATABASE_COMMIT: "5bb0e061aaee27f921c3cd850608cd82b21a13f5"',
             WF)
 
     def test_ipverse_release_assets_step(self):
@@ -42,10 +42,21 @@ class PublishDistWorkflowTest(unittest.TestCase):
         self.assertNotIn("--client shadowrocket", WF)
 
     def test_china_list_hard_asserts(self):
-        self.assertIn('manifest["schema_version"] == "1.1.0"', WF)
+        self.assertIn('manifest["schema_version"] == "1.2.0"', WF)
         self.assertIn('china["canonical_records"] == 107645', WF)
         self.assertIn(
             "sources/geosite/felixonmars/dnsmasq-china-list", WF)
+
+    def test_dbip_geoip_country_hard_asserts(self):
+        # Task 4: DB-IP geoip-country can never silently drop out
+        # of a publish, and its CC BY 4.0 attribution is asserted.
+        self.assertIn('dbip["canonical_records"] == 1318583', WF)
+        self.assertIn('dbip["cn_canonical_records"] == 15353', WF)
+        self.assertIn(
+            "sources/geoip/dbip/country-lite/2027-01", WF)
+        self.assertIn('"geoip.dbip.lite": "CC-BY-4.0"', WF)
+        self.assertIn(
+            "IP Geolocation by DB-IP — https://db-ip.com", WF)
 
 
 if __name__ == "__main__":

@@ -339,7 +339,7 @@
 - 无构建失败。QX 无空格行形态与官方样本不一致已修正并加测试期望更新；china-list 合成测试客户端清单同步增加 quantumult-x。
 
 ### 后续安排
-1. 合并后 dispatch 新 tag，Raw 回验 quantumultx geosite/rir-country/asn/china-list 计数与 loon 一致、catalog/manifest 含 quantumult-x、shadowrocket 不在分发树。
+1. 本仓 PR 合并后 dispatch 新 tag，Raw 回验 quantumultx geosite/rir-country/asn/china-list 计数与 loon 一致、catalog/manifest 含 quantumult-x、shadowrocket 不在分发树。
 2. 用户真机样本包核对（QX force-policy/注释头/大文件；Shadowrocket 行形态/IP-ASN 证实门槛）。
 3. sing 放行与否按决策包待用户拍板；批准前不改 allowlist。
 
@@ -368,3 +368,25 @@
 - 分发规模：21,466 文件；quantumult-x 2,314 rule files/618,368 值，与 loon/surge 逐数一致；其余客户端计数与 r3 一致。
 - Raw 回验（dist 分支）：quantumultx/README 计数 2,314/618,368、china-list 107,645、regex unsupported 68 类别/425 条；google.list 1,157 行 `host, <value>, proxy` 形态；china-list.list 107,645 行唯一 `host-suffix, <value>, proxy`；rir-country/cn 7,549、asn-registration 126,896；manifest quantumultx 文件 2,317（含 README/RULESETS/meta）、shadowrocket 文件 0 且 `shadowrocket/README.md` 404；manifest sha256 `83108c7d…`。
 - Shadowrocket 维持 research 不分发；sing 继续 review 隔离，决策包待用户拍板；真机样本包待用户核对，QX 不标 tested。
+## 2027-01-02：DB-IP Country Lite geoip-country 全链接入（任务 4，Rules 阶段）
+
+### 推进详情
+- 背景：Source 已采集 DB-IP Country Lite 2027-01（664,531 区间，CC BY 4.0，PR #24 合并 `4fb47f3f`）；Database 已解析为 `geoip-country` 类别（最小 CIDR 1,318,583，CN 15,353，snapshot schema 1.2.0 七来源）。本阶段完成 Rules 渲染、署名全链、对账与分发准备。动手前已拉取并行任务（任务 5+6）后的 main 实施；期间并行任务又推进 main 至 `120afea`（Quantumult X 加入 dist、仓库清理/日志归档），已将本阶段改动重基到新 main 并解决 4 文件冲突，geoip-country 同步适配 Quantumult X 分发（`quantumultx/geoip-country/`，官方样本 ip-cidr/ip6-cidr 形态、force-policy 覆盖占位 policy，真机未抽查不标 tested），保留 jsDelivr 镜像、一键配置示例与 QX 证据结论。
+- 共享门禁（`tools/internal_snapshot.py`）：allowlist 新增 `geoip.dbip.lite: CC-BY-4.0`；DB-IP 来源必须带 `upstream_release` 且署名精确等于 `IP Geolocation by DB-IP — https://db-ip.com`；记录门禁双向 fail-closed（`ip-geolocation-country` 仅 DB-IP 来源、DB-IP 仅产该 semantics，注册 semantics 仍 ipverse 专属、不得改标地理位置）；命名空间 `geoip-country/CC` 与 `rir-country/CC` 严格分开；能力矩阵每客户端新增 `ip-geolocation-country`（Mihomo/sing-box/V2Ray/Xray native，Egern/Surge/Loon/Quantumult X/Shadowrocket research-native，派生格式 derived-lossy，`registered-country-as-geoip` 仍 unsupported-reject）；`geoip-country/` 为唯一允许的 geoip 命名，geoip.dat/geoip_set 仍拒绝。
+- 渲染（`tools/build_internal_clients.py`）：Mihomo derived ipcidr 命名空间新增 geoip-country；其余客户端沿用既有 ip_cidr 渲染（classical/ipcidr/.mrs、sing-box source/.srs、Egern ip-cidr set、Surge/Loon/Quantumult X .list、V2Ray/Xray 显式 ip 片段；Shadowrocket 内部渲染不分发）。不生成 geoip.dat。
+- 分发（`tools/build_dist.py`）：allowlist/optional/scope 新增 CC-BY-4.0；各客户端 geoip-country 路径与 rir-country 同构（V2Ray/Xray 分发 `geoip-country/<cc>.json` 片段，其余 fragment 仍排除）；文件头署名（Egern 无头 set 文件亦补署名头）；新增 `catalog/geoip-country.json`（source/license/attribution/semantics/计数/unsupported_clients）与根 `attribution.json`（obligations）；许可证 `licenses/dbip-CC-BY-4.0-LICENSE` 随分发；ATTRIBUTION.md、根 README、八客户端 README/RULESETS（常用表含 geoip-country cn/us/jp/hk/tw/sg、格式说明与示例）、manifest upstream（release+署名）全链署名。
+- 对账：`tools/reconcile_internal_products.py` 独立重算 geoip-country 期望集（来源/semantics 双检）逐客户端逐值比对；dist gate 新增 `dbip_gate_checks`（每 label 八客户端计数一致 rendered+unsupported=canonical、catalog 计数和、cn 文件齐全、文件头/ATTRIBUTION/attribution.json/manifest/README 署名、无 geoip.dat；无 DB-IP 来源时无产物，旧 pin 仍可构建）。
+- 分发 workflow：双 pin 升级（Source `4fb47f3f`；Database pin `5bb0e061`（PR #32 合并提交））、sparse checkout 增加 DB-IP 归档树、snapshot 断言 schema 1.2.0 七来源 + china-list 107,645 + geoip-country 1,318,583/CN 15,353 + 署名精确值、summary/Release notes scope 与署名文案更新。
+- 文档：新增 `docs/DBIP_GEOIP_COUNTRY.md`；README 分发范围/入口表/catalog/FAQ 更新（rir-country 与 geoip-country 口径区别）。
+
+### 当前进度 / 是否成功
+- 本地 fixture 测试：新增 `tests/test_dbip_geoip_country.py` 5 项（内部渲染+对账、dist 构建+专项 gate、旧 snapshot 无 DB-IP 仍构建、双向负例、署名缺失拒绝）OK；china-list 7 项 OK；重基后全量 127 项通过；Database PR #32 重基后 CI（Validate Run 53221817856 + Build internal snapshot Run 53221817762）success 并合并（`5bb0e061aaee27f921c3cd850608cd82b21a13f5`），publish-dist 双 pin 已填真值（Source `4fb47f3f` / Database `5bb0e061`）。全量数据渲染/分发以 CI 与 publish-dist 为准，不宣称本地全量通过（本地 /tmp 空间不足以承载全量 snapshot）。
+- 待办：Database PR 合并后填 pin 并同步 workflow 测试 → 本仓 PR CI → 合并 → dispatch publish-dist 新 tag → Raw 回验 → dist-manifest/README/日志回填 PR。
+
+### 失败与修复
+- 旧守卫测试两项因门禁语义升级失败（geoip_set 拒绝信息、null source 信息），已按新语义更新断言并保留双向负例；Egern set 文件无文件头导致署名缺失，transform_text 对 geoip-country 无头文本补署名头后修复。
+
+### 后续安排
+1. 合并后 dispatch 新 tag（同日修订号以远端最新 tag 为准），Raw 回验 geoip-country cn 各客户端 15,353 条、文件头署名、catalog/ATTRIBUTION/attribution.json/manifest、rir-country cn 不混入、sha256sums 抽验。
+2. 回填 dist-manifest.json、README 分发状态与本日志发布结果。
+3. Egern/Surge/Loon 真机矩阵继续收集证据，research 状态不标 tested。

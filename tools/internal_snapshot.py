@@ -5,7 +5,8 @@ Single source of truth for: internal snapshot manifest validation
 (public_export=false, publication_target=internal, snapshot_kind
 allowlist = internal-production only -- merged/review snapshots are
 rejected), source allowlist (v2fly MIT + ipverse CC0-1.0 +
-felixonmars dnsmasq-china-list WTFPL, approved only; sing review
+felixonmars dnsmasq-china-list WTFPL + DB-IP Country Lite CC-BY-4.0
+with mandatory attribution, approved only; sing review
 data is not allowlisted and cannot enter), data_file
 sha256/size/record_count verification, geoip source_file_id referential
 integrity, neutral grouped IR, per-client capability matrix and
@@ -51,7 +52,14 @@ ALLOWED_INTERNAL_SOURCES = {
     "geoip.ipverse.as-metadata": "CC0-1.0",
     "geoip.ipverse.country-ip-blocks": "CC0-1.0",
     "geoip.ipverse.geo-ip-blocks": "CC0-1.0",
+    # User-approved 2027-01-02 (task 4): DB-IP Country Lite, CC BY 4.0
+    # approved-with-obligations upstream; distributed only as the
+    # geoip-country category (IP geolocation country) with the DB-IP
+    # attribution carried end to end, never merged into rir-country.
+    "geoip.dbip.lite": "CC-BY-4.0",
 }
+DBIP_SOURCE_ID = "geoip.dbip.lite"
+DBIP_ATTRIBUTION = "IP Geolocation by DB-IP — https://db-ip.com"
 V2FLY_SOURCE_ID = "geosite.v2fly.domain-list-community"
 CHINA_LIST_SOURCE_ID = "geosite.felixonmars.dnsmasq-china-list"
 CHINA_LIST_LABEL = "china-list"
@@ -78,6 +86,7 @@ INTERNAL_GEOIP_SEMANTICS = {
     "network-registration-country",
     "network-registration-country-metadata",
     "asn-registration-metadata",
+    "ip-geolocation-country",
 }
 COUNTRY_METADATA_SEMANTICS = {
     "rir-delegated-country-metadata",
@@ -223,7 +232,16 @@ def validate_internal_manifest(manifest: Any) -> dict[str, dict[str, Any]]:
             raise ValueError(
                 f"source {source_id} license_status must be approved, "
                 f"got {source.get('license_status')!r}")
-        if not isinstance(source.get("upstream_commit"), str) \
+        if source_id == DBIP_SOURCE_ID:
+            if not isinstance(source.get("upstream_release"), str) \
+                    or not source["upstream_release"]:
+                raise ValueError(
+                    "DB-IP source is missing upstream_release pin")
+            if source.get("attribution_text") != DBIP_ATTRIBUTION:
+                raise ValueError(
+                    "DB-IP source attribution_text must be "
+                    f"{DBIP_ATTRIBUTION!r} (CC BY 4.0 obligation)")
+        elif not isinstance(source.get("upstream_commit"), str) \
                 or not source["upstream_commit"]:
             raise ValueError(f"source {source_id} is missing upstream_commit")
         sources_by_id[source_id] = source
@@ -290,8 +308,10 @@ def classify_data_file(entry: dict[str, Any]) -> str:
             "geosite-canonical data_file must come from the v2fly or "
             "felixonmars dnsmasq-china-list source")
     if kind in {"geoip-records", "geoip-source-files"} \
-            and not str(source_id).startswith("geoip.ipverse."):
-        raise ValueError(f"{kind} data_file must come from an ipverse source")
+            and not (str(source_id).startswith("geoip.ipverse.")
+                     or source_id == DBIP_SOURCE_ID):
+        raise ValueError(
+            f"{kind} data_file must come from an ipverse or DB-IP source")
     return kind
 
 
@@ -384,13 +404,28 @@ def require_internal_record(
                     f"geosite source_snapshot is not from the "
                     f"{source_name} source")
     elif kind in {"ip-prefix", "asn-metadata", "country-metadata"}:
-        if source_id is not None and not source_id.startswith("geoip.ipverse."):
-            raise ValueError("geoip records must come from an ipverse source")
         semantics = record.get("semantics")
         if semantics not in INTERNAL_GEOIP_SEMANTICS:
             raise ValueError(f"geoip semantics is not in the internal allowlist: {semantics!r}")
-    elif kind == "geoip-country" or record.get("semantics") == "ip-geolocation-country":
-        raise ValueError("geoip_set (true geolocation) must not be generated in internal mode")
+        # Both directions fail closed: ip-geolocation-country
+        # (geoip-country) comes from DB-IP only, and DB-IP produces
+        # nothing else; registration semantics stay ipverse-only and
+        # must never be relabelled as geolocation.
+        if semantics == "ip-geolocation-country":
+            if source_id is not None and source_id != DBIP_SOURCE_ID:
+                raise ValueError(
+                    "ip-geolocation-country records must come from the "
+                    "DB-IP source only")
+            if kind != "ip-prefix":
+                raise ValueError(
+                    "ip-geolocation-country records must be ip-prefix")
+        elif source_id == DBIP_SOURCE_ID:
+            raise ValueError(
+                "DB-IP records must be ip-geolocation-country "
+                "(geoip-country) only")
+        elif source_id is not None \
+                and not source_id.startswith("geoip.ipverse."):
+            raise ValueError("geoip records must come from an ipverse source")
     else:
         raise ValueError(f"unsupported internal record dataset_kind: {kind}")
 
@@ -427,6 +462,7 @@ CAPABILITY_MATRIX: dict[str, dict[str, str]] = {
         "country-metadata": "unsupported-report",
         "label_attribute/logical/invert": "unsupported-reject",
         "registered-country-as-geoip": "unsupported-reject",
+        "ip-geolocation-country": "native",
     },
     "mihomo-derived-mrs": {
         "domain": "native", "domain_suffix": "native",
@@ -437,6 +473,7 @@ CAPABILITY_MATRIX: dict[str, dict[str, str]] = {
         "country-metadata": "unsupported-report",
         "label_attribute/logical/invert": "unsupported-reject",
         "registered-country-as-geoip": "unsupported-reject",
+        "ip-geolocation-country": "derived-lossy",
     },
     "mihomo-geosite-dat": {
         "domain": "native", "domain_suffix": "native",
@@ -447,6 +484,7 @@ CAPABILITY_MATRIX: dict[str, dict[str, str]] = {
         "country-metadata": "unsupported-report",
         "label_attribute/logical/invert": "unsupported-reject",
         "registered-country-as-geoip": "unsupported-reject",
+        "ip-geolocation-country": "derived-lossy",
     },
     "sing-box": {
         "domain": "native", "domain_suffix": "native",
@@ -457,6 +495,7 @@ CAPABILITY_MATRIX: dict[str, dict[str, str]] = {
         "country-metadata": "unsupported-report",
         "label_attribute/logical/invert": "unsupported-reject",
         "registered-country-as-geoip": "unsupported-reject",
+        "ip-geolocation-country": "native",
     },
     "egern": {
         "domain": "research-native", "domain_suffix": "research-native",
@@ -468,6 +507,7 @@ CAPABILITY_MATRIX: dict[str, dict[str, str]] = {
         "country-metadata": "unsupported-report",
         "label_attribute/logical/invert": "unsupported-reject",
         "registered-country-as-geoip": "unsupported-reject",
+        "ip-geolocation-country": "research-native",
     },
     # Stage 4 (official-docs review 2027-01-01; see
     # docs/STAGE4_INTERNAL_ADAPTERS.md). iOS clients have no desktop
@@ -488,6 +528,7 @@ CAPABILITY_MATRIX: dict[str, dict[str, str]] = {
         "country-metadata": "unsupported-report",
         "label_attribute/logical/invert": "unsupported-reject",
         "registered-country-as-geoip": "unsupported-reject",
+        "ip-geolocation-country": "research-native",
     },
     # Surge DOMAIN-SET derived product (official-docs review
     # 2027-01-02; docs/IOS_ADAPTER_DEEPENING.md): plain hostname list,
@@ -507,6 +548,7 @@ CAPABILITY_MATRIX: dict[str, dict[str, str]] = {
         "country-metadata": "unsupported-report",
         "label_attribute/logical/invert": "unsupported-reject",
         "registered-country-as-geoip": "unsupported-reject",
+        "ip-geolocation-country": "derived-lossy",
     },
     "shadowrocket": {
         "domain": "research-native", "domain_suffix": "research-native",
@@ -518,6 +560,7 @@ CAPABILITY_MATRIX: dict[str, dict[str, str]] = {
         "country-metadata": "unsupported-report",
         "label_attribute/logical/invert": "unsupported-reject",
         "registered-country-as-geoip": "unsupported-reject",
+        "ip-geolocation-country": "research-native",
     },
     "quantumult-x": {
         "domain": "research-native", "domain_suffix": "research-native",
@@ -529,6 +572,7 @@ CAPABILITY_MATRIX: dict[str, dict[str, str]] = {
         "country-metadata": "unsupported-report",
         "label_attribute/logical/invert": "unsupported-reject",
         "registered-country-as-geoip": "unsupported-reject",
+        "ip-geolocation-country": "research-native",
     },
     "loon": {
         "domain": "research-native", "domain_suffix": "research-native",
@@ -540,6 +584,7 @@ CAPABILITY_MATRIX: dict[str, dict[str, str]] = {
         "country-metadata": "unsupported-report",
         "label_attribute/logical/invert": "unsupported-reject",
         "registered-country-as-geoip": "unsupported-reject",
+        "ip-geolocation-country": "research-native",
     },
     # V2Ray/Xray routing JSON + geosite.dat; real-parse verified
     # against pinned cores (docs/STAGE4_INTERNAL_ADAPTERS.md).
@@ -553,6 +598,7 @@ CAPABILITY_MATRIX: dict[str, dict[str, str]] = {
         "country-metadata": "unsupported-report",
         "label_attribute/logical/invert": "unsupported-reject",
         "registered-country-as-geoip": "unsupported-reject",
+        "ip-geolocation-country": "native",
     },
     "xray": {
         "domain": "native", "domain_suffix": "native",
@@ -563,6 +609,7 @@ CAPABILITY_MATRIX: dict[str, dict[str, str]] = {
         "country-metadata": "unsupported-report",
         "label_attribute/logical/invert": "unsupported-reject",
         "registered-country-as-geoip": "unsupported-reject",
+        "ip-geolocation-country": "native",
     },
 }
 
@@ -653,13 +700,16 @@ def classify_ir(record: dict[str, Any]) -> tuple[str, str, str] | None:
         if family not in {4, 6}:
             raise ValueError("IP prefix has unsupported address_family")
         if semantics in {"rir-delegated-country",
-                         "network-registration-country"}:
+                         "network-registration-country",
+                         "ip-geolocation-country"}:
             country = record.get("country_code")
             if not isinstance(country, str) or not COUNTRY_RE.match(country):
                 raise ValueError(
-                    "registered-country CIDR record requires ISO alpha-2 country_code")
-            base = "rir-country" if semantics == "rir-delegated-country" \
-                else "network-registration-country"
+                    "country CIDR record requires ISO alpha-2 country_code")
+            base = {"rir-delegated-country": "rir-country",
+                    "network-registration-country":
+                        "network-registration-country",
+                    "ip-geolocation-country": "geoip-country"}[semantics]
             return f"{base}/{country}", f"ip_cidr{family}", prefix
         raise ValueError(f"unsupported IP prefix semantics: {semantics}")
     if kind == "asn-metadata":
@@ -918,21 +968,26 @@ def attribution_documents(manifest: dict[str, Any]) -> tuple[str, dict[str, Any]
     entries = []
     for source in sources:
         text = source.get("attribution_text") or source["source_id"]
+        pin = source.get("upstream_commit") \
+            or source.get("upstream_release", "")
         lines.append(f"- {text} -- license {source['license']}, "
                      f"upstream {source.get('upstream_repository', '')} "
-                     f"@ {source.get('upstream_commit', '')}")
+                     f"@ {pin}")
         entries.append({
             "source_id": source["source_id"],
             "license": source["license"],
             "license_status": source["license_status"],
             "upstream_repository": source.get("upstream_repository"),
             "upstream_commit": source.get("upstream_commit"),
+            "upstream_release": source.get("upstream_release"),
             "attribution_text": text,
         })
     lines += ["",
               "Registered-country CIDR sets (rir-country/, "
               "network-registration-country/) are registration semantics, "
               "not IP geolocation.",
+              "geoip-country/ sets are DB-IP IP geolocation country "
+              "(CC BY 4.0): " + DBIP_ATTRIBUTION + ".",
               ""]
     document = {
         "schema_version": "1.0.0",
@@ -954,6 +1009,9 @@ def attribution_header(manifest: dict[str, Any]) -> str:
             raise ValueError("review source must not appear in attribution")
         lines.append(f"# source {source['source_id']} "
                      f"license={source['license']}")
+        if source["source_id"] == DBIP_SOURCE_ID:
+            lines.append(f"# attribution: {DBIP_ATTRIBUTION} "
+                         "(CC BY 4.0)")
     return "\n".join(lines) + "\n"
 
 
@@ -1010,10 +1068,13 @@ def write_client_outputs(
     target = resolve_client_output_dir(output_dir, client)
     for name in files:
         lowered = name.lower()
-        if "geoip" in lowered:
+        # geoip-country/ is the DB-IP geolocation category and the
+        # only permitted geoip naming; geoip.dat / geoip_set / bare
+        # geoip labels stay forbidden (registration data must never
+        # be presented as geolocation).
+        if "geoip" in lowered and not lowered.startswith("geoip-country/"):
             raise ValueError(
-                f"geoip naming is forbidden for registration-country "
-                f"products: {name}")
+                f"geoip naming outside geoip-country/ is forbidden: {name}")
     attribution_md, attribution_json = attribution_documents(manifest)
     build_id = manifest["build_id"]
     sources = sorted(manifest["sources"], key=lambda s: s["source_id"])
@@ -1027,10 +1088,13 @@ def write_client_outputs(
         "sources:",
         *[f"  - {s['source_id']} license={s['license']} "
           f"license_status={s['license_status']} "
-          f"upstream_commit={s['upstream_commit']}" for s in sources],
+          f"upstream_pin={s.get('upstream_commit') or s.get('upstream_release')}"
+          for s in sources],
         "Registered-country CIDR sets (rir-country/, "
         "network-registration-country/) are registration semantics, "
         "not IP geolocation.",
+        "geoip-country/ sets are DB-IP IP geolocation country "
+        "(CC BY 4.0): " + DBIP_ATTRIBUTION + ".",
         "",
     ])
     file_entries = []

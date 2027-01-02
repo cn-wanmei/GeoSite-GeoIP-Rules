@@ -174,7 +174,7 @@ def render_mihomo(ir: dict[str, Any]) -> tuple[dict[str, bytes], dict[str, Any]]
                                "attribution": "header+sidecar"}
                 derived_jobs.append(("domain", dname,
                                      f"{namespace}.domain.mrs"))
-        elif namespace.startswith(("rir-country/",
+        elif namespace.startswith(("rir-country/", "geoip-country/",
                                    "network-registration-country/")):
             cidrs = _values(ir, namespace, "ip_cidr4") \
                 + _values(ir, namespace, "ip_cidr6")

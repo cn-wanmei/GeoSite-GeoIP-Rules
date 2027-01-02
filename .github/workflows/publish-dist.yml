@@ -7,25 +7,28 @@ name: Publish dist (Raw + Release)
 #
 # Scope and bottom lines (do not weaken without a reviewed PR + user
 # decision):
-# - MIT/CC0/WTFPL only: v2fly geosite + ipverse country-ip-blocks +
-#   as-metadata + felixonmars dnsmasq-china-list (standalone
-#   china-list category, user-approved 2027-01-02; pins upgraded
-#   2027-01-02 to Source/Database mains carrying it, and the
-#   snapshot assert below requires exactly the six approved
-#   sources at schema 1.1.0, so china-list can never silently
-#   drop out of a publish).
-#   Source is sparse-checked-out (v2fly + ipverse + felixonmars
-#   trees only; sing/review data is never fetched into this job), the
-#   snapshot builder asserts stage-1 counts, the renderer allowlist
-#   rejects non-approved sources, and tools/build_dist.py re-asserts
-#   the MIT/CC0/WTFPL public-export allowlist before writing any file.
+# - MIT/CC0/WTFPL/CC-BY-4.0 only: v2fly geosite + ipverse
+#   country-ip-blocks + as-metadata + felixonmars dnsmasq-china-list
+#   (standalone china-list) + DB-IP Country Lite (standalone
+#   geoip-country IP-geolocation category, CC BY 4.0 with attribution
+#   end to end; both user-approved 2027-01-02). The snapshot assert
+#   below requires exactly the seven approved sources at schema
+#   1.2.0, so china-list/geoip-country can never silently drop out.
+#   Source is sparse-checked-out (v2fly + ipverse manifests +
+#   felixonmars + DB-IP trees only; sing/review data is never
+#   fetched into this job), the snapshot builder asserts stage-1
+#   counts, the renderer allowlist rejects non-approved sources, and
+#   tools/build_dist.py re-asserts the public-export allowlist
+#   before writing any file.
 # - Clients: mihomo, sing-box, egern, surge, loon, quantumult-x
 #   (dist dir quantumultx/, official sample verified 2027-01-02),
 #   v2ray, xray. Shadowrocket stays research (no official syntax
 #   docs), not rendered for dist.
 #   network-registration-country and asn-origin-* are not
 #   distributed; rir-country is RIR registration country, never IP
-#   geolocation, and no geoip.dat is generated. Surge DOMAIN-SET is
+#   geolocation, while geoip-country is DB-IP geolocation country --
+#   strictly separate namespaces. No geoip.dat is generated (V2Ray/
+#   Xray get explicit geoip-country ip fragments). Surge DOMAIN-SET is
 #   not distributed in this build (stated in surge/README.md).
 # - Gate before publish: build_dist.py runs its full gate (reverse
 #   scan, manifest/sha256sums, catalog subset, per-client
@@ -63,12 +66,13 @@ concurrency:
   queue: max
 
 env:
-  # Upgraded together 2027-01-02 (china-list full distribution):
-  # Source main carries felixonmars pin 1353593d (accelerated
-  # 107,645 unique domains); Database main builds the schema
-  # 1.1.0 six-source snapshot with china-list canonical 107,645.
-  SOURCE_COMMIT: "90980672b90a6634fca5db783527b674d1ad3431"
-  DATABASE_COMMIT: "2ddc558b2b9acd4887c9abab9fca85b5b5b04dc5"
+  # Upgraded together 2027-01-02 (DB-IP geoip-country full chain):
+  # Source main carries felixonmars china-list 107,645 and DB-IP
+  # Country Lite 2027-01 (664,531 ranges, CC BY 4.0); Database main
+  # builds the schema 1.2.0 seven-source snapshot with china-list
+  # canonical 107,645 and geoip-country canonical 1,318,583 CIDRs.
+  SOURCE_COMMIT: "4fb47f3f393bc2fccea5e230401e6191475eb4a8"
+  DATABASE_COMMIT: "5bb0e061aaee27f921c3cd850608cd82b21a13f5"
   MIHOMO_VERSION: "v1.19.36"
   MIHOMO_ASSET: "mihomo-linux-amd64-v1.19.36.gz"
   MIHOMO_ASSET_SHA256: "05b3d60ccfd828ce62f5b70e1e24f15b8e4cda312e4795d82775ed3ce0c0ffcf"
@@ -138,12 +142,13 @@ jobs:
           fetch-depth: 1
 
       # Sparse checkout: only the ipverse summary manifests, the
-      # v2fly data tree and the felixonmars dnsmasq-china-list
-      # tree. ipverse data files come from immutable Release
+      # v2fly data tree, the felixonmars dnsmasq-china-list tree
+      # and the DB-IP Country Lite 2027-01 archive. ipverse data
+      # files come from immutable Release
       # assets (storage policy, mirroring Database
       # build-internal-snapshot.yml); no other Source dataset
       # (sing included) is fetched.
-      - name: Checkout pinned Source archive (sparse, v2fly + felixonmars + ipverse manifests)
+      - name: Checkout pinned Source archive (sparse, v2fly + felixonmars + DB-IP + ipverse manifests)
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           repository: cn-wanmei/GeoSite-GeoIP-Source
@@ -154,6 +159,7 @@ jobs:
             manifests/generated/geoip/ipverse
             sources/geosite/v2fly/domain-list-community
             sources/geosite/felixonmars/dnsmasq-china-list
+            sources/geoip/dbip/country-lite/2027-01
           sparse-checkout-cone-mode: true
 
       # ipverse pinned data (incl. manifest .jsonl) lives in
@@ -203,7 +209,7 @@ jobs:
           echo "build_id=${build_id}" >> "$GITHUB_OUTPUT"
           echo "Built internal snapshot ${build_id}"
 
-      - name: Validate snapshot and assert MIT/CC0/WTFPL allowlist
+      - name: Validate snapshot and assert MIT/CC0/WTFPL/CC-BY-4.0 allowlist
         env:
           BUILD_ID: ${{ steps.snapshot.outputs.build_id }}
         run: |
@@ -230,8 +236,9 @@ jobs:
               "geoip.ipverse.as-metadata": "CC0-1.0",
               "geoip.ipverse.country-ip-blocks": "CC0-1.0",
               "geoip.ipverse.geo-ip-blocks": "CC0-1.0",
+              "geoip.dbip.lite": "CC-BY-4.0",
           }
-          assert manifest["schema_version"] == "1.1.0", manifest["schema_version"]
+          assert manifest["schema_version"] == "1.2.0", manifest["schema_version"]
           assert {s["source_id"] for s in manifest["sources"]} == set(allowed), \
               [s["source_id"] for s in manifest["sources"]]
           for s in manifest["sources"]:
@@ -240,8 +247,18 @@ jobs:
           china = manifest["counts"]["china_list"]
           assert china["canonical_records"] == 107645, china
           assert china["unique_domains"] == 107645, china
-          print("MIT/CC0/WTFPL ALLOWLIST OK (schema 1.1.0, six sources, "
-                "china-list 107645):", manifest["build_id"])
+          dbip = manifest["counts"]["dbip_country_lite"]
+          assert dbip["canonical_records"] == 1318583, dbip
+          assert dbip["range_records"] == 664531, dbip
+          assert dbip["cn_canonical_records"] == 15353, dbip
+          src = next(s for s in manifest["sources"]
+                     if s["source_id"] == "geoip.dbip.lite")
+          assert src["upstream_release"] == "2027-01", src
+          assert src["attribution_text"] == \
+              "IP Geolocation by DB-IP — https://db-ip.com", src
+          print("MIT/CC0/WTFPL/CC-BY-4.0 ALLOWLIST OK (schema 1.2.0, "
+                "seven sources, china-list 107645, geoip-country "
+                "1318583):", manifest["build_id"])
           PY
 
       - name: Download pinned Mihomo and sing-box (official releases)
@@ -317,8 +334,9 @@ jobs:
               f"- build_id: `{summary['build_id']}`",
               f"- files: {summary['files']}, bytes: {summary['total_bytes']}",
               f"- gate checks passed: {summary['gate_checks_passed']}",
-              "- scope: MIT/CC0/WTFPL (v2fly + ipverse + felixonmars "
-              "china-list 107,645); "
+              "- scope: MIT/CC0/WTFPL/CC-BY-4.0 (v2fly + ipverse + "
+              "felixonmars china-list 107,645 + DB-IP geoip-country "
+              "1,318,583, CC BY 4.0 attribution); "
               "Shadowrocket (research, no official syntax docs), "
               "network-registration-country, "
               "asn-origin and Surge DOMAIN-SET not distributed",
@@ -400,12 +418,16 @@ jobs:
               f"- files: {summary['files']} "
               f"({summary['total_bytes']} bytes), "
               f"gate checks passed: {summary['gate_checks_passed']}",
-              "- scope: MIT/CC0/WTFPL (v2fly/domain-list-community, "
-              "ipverse country-ip-blocks + as-metadata, felixonmars "
-              "dnsmasq-china-list china-list); see "
-              "ATTRIBUTION.md in the dist tree",
+              "- scope: MIT/CC0/WTFPL/CC-BY-4.0 "
+              "(v2fly/domain-list-community, ipverse "
+              "country-ip-blocks + as-metadata, felixonmars "
+              "dnsmasq-china-list china-list, DB-IP Country Lite "
+              "geoip-country); see ATTRIBUTION.md / attribution.json "
+              "in the dist tree",
               "- rir-country is RIR registration country, not IP "
-              "geolocation; no geoip.dat",
+              "geolocation; geoip-country is DB-IP IP geolocation "
+              "country (CC BY 4.0): IP Geolocation by DB-IP — "
+              "https://db-ip.com; no geoip.dat",
               "",
               "Subscribe via Raw (dist branch, or this tag for a fixed "
               "version), e.g.:",
