@@ -16,7 +16,8 @@ RAW = "https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist"
 COMMON = ["google", "china-list", "github", "geolocation-cn"]
 CLIENT_LABELS = [("mihomo", "Mihomo"), ("sing-box", "sing-box"),
                  ("egern", "Egern"), ("surge", "Surge"), ("loon", "Loon"),
-                 ("quantumult-x", "Quantumult X")]
+                 ("quantumult-x", "Quantumult X"),
+                 ("shadowrocket", "Shadowrocket")]
 
 
 def table(catalog_dir: pathlib.Path) -> str:

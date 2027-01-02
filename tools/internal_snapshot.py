@@ -581,8 +581,13 @@ CAPABILITY_MATRIX: dict[str, dict[str, str]] = {
     # Surge/Shadowrocket/Quantumult X/Loon documents a domain-regex
     # rule type, so domain_regex is unsupported-report (counted,
     # never silently dropped). Shadowrocket has no official public
-    # rule-syntax documentation (App Store listing only), so its
-    # IP-ASN form is not rendered either.
+    # rule-syntax documentation (App Store listing only); its line
+    # forms follow the user's real-device format sample
+    # (2027-01-02: DOMAIN/DOMAIN-SUFFIX/DOMAIN-KEYWORD and
+    # IP-CIDR/IP-ASN with no-resolve, no policy field), with
+    # IP-CIDR6,<cidr>,no-resolve as the consistent public
+    # community rule-set convention (no official docs; see
+    # docs/SHADOWROCKET_QUANTUMULTX_EVIDENCE_20270102.md).
     "surge": {
         "domain": "research-native", "domain_suffix": "research-native",
         "domain_keyword": "research-native",
@@ -622,7 +627,7 @@ CAPABILITY_MATRIX: dict[str, dict[str, str]] = {
         "domain_keyword": "research-native",
         "domain_regex": "unsupported-report",
         "ip_cidr4": "research-native", "ip_cidr6": "research-native",
-        "asn": "unsupported-report",
+        "asn": "research-native",
         "asn-origin-prefix": "unsupported-report",
         "country-metadata": "unsupported-report",
         "label_attribute/logical/invert": "unsupported-reject",
@@ -694,10 +699,11 @@ UNSUPPORTED_REASONS_BY_CLIENT = {
     }
     for client in ("surge", "shadowrocket", "quantumult-x", "loon")
 }
-UNSUPPORTED_REASONS_BY_CLIENT["shadowrocket"]["asn"] = (
-    "no official public Shadowrocket rule-syntax documentation "
-    "confirms an IP-ASN form (App Store listing only, 2027-01-01); "
-    "not rendered until real-device verification")
+UNSUPPORTED_REASONS_BY_CLIENT["shadowrocket"]["domain_regex"] = (
+    "no domain-regex form in the user's real-device Shadowrocket "
+    "format sample (2027-01-02) and no official public rule-syntax "
+    "documentation; counted in unsupported-report with actual "
+    "values, never silently dropped")
 UNSUPPORTED_REASONS_BY_CLIENT["surge-domain-set"] = {
     matcher: "Surge DOMAIN-SET is a plain hostname list (bare line = "
              "exact, leading-dot line = suffix; official manual, "

@@ -79,7 +79,9 @@ def record_namespace(record: dict) -> str:
 
 def unsupported_for(client: str, namespace: str, values: set) -> set:
     """Canonical values this client legitimately does not render."""
-    if client in ("surge", "loon", "quantumult-x"):
+    if client in ("surge", "loon", "quantumult-x", "shadowrocket"):
+        # Shadowrocket: no domain-regex form in the user's
+        # real-device format sample (2027-01-02).
         return {(m, v) for m, v in values if m == "domain_regex"}
     if client == "sing-box":
         return {(m, v) for m, v in values if m == "asn"}
@@ -130,12 +132,30 @@ def _parse_list(text: str, rel: str, client: str):
                 raise ValueError(f"{rel}: malformed QX line {line!r}")
             out.append((QX_MATCHERS[parts[0]], parts[1]))
         else:
-            rule, sep, value = line.partition(",")
-            if not sep or rule not in LIST_MATCHERS:
+            # Strict line shape (mutation gate): domain lines are
+            # exactly TYPE,value (a policy suffix must fail, not
+            # parse as part of the value); IP-CIDR/IP-CIDR6 lines
+            # are exactly TYPE,value,no-resolve for every list
+            # client; IP-ASN is TYPE,value,no-resolve for
+            # Shadowrocket (user real-device sample 2027-01-02:
+            # IP-ASN,20473,no-resolve, no policy field) and
+            # TYPE,value for surge/loon.
+            parts = line.split(",")
+            rule = parts[0]
+            if rule not in LIST_MATCHERS or len(parts) < 2:
                 raise ValueError(f"{rel}: malformed list line {line!r}")
-            if rule in ("IP-CIDR", "IP-CIDR6"):
-                value = value.removesuffix(",no-resolve")
-            out.append((LIST_MATCHERS[rule], value))
+            needs_no_resolve = rule in ("IP-CIDR", "IP-CIDR6") or (
+                client == "shadowrocket" and rule == "IP-ASN")
+            if needs_no_resolve:
+                if len(parts) != 3 or parts[2] != "no-resolve":
+                    raise ValueError(
+                        f"{rel}: {client} {rule} line must be exactly "
+                        f"{rule},<value>,no-resolve: {line!r}")
+            elif len(parts) != 2:
+                raise ValueError(
+                    f"{rel}: {client} {rule} line must be exactly "
+                    f"{rule},<value> (no policy field): {line!r}")
+            out.append((LIST_MATCHERS[rule], parts[1]))
     return out
 
 
@@ -196,7 +216,7 @@ def parse_record(output_dir: pathlib.Path, record: dict):
             "/geoip-service/" in rel else "asn-set"
         return _parse_egern(path.read_text(encoding="utf-8"), rel,
                             EGERN_LAYERS[layer])
-    if client in ("surge", "loon", "quantumult-x") \
+    if client in ("surge", "loon", "quantumult-x", "shadowrocket") \
             and fmt == f"{client}-list-research":
         return _parse_list(path.read_text(encoding="utf-8"), rel, client)
     if client in ("v2ray", "xray") and fmt == "routing-rule-fragment-json":
@@ -431,7 +451,8 @@ def canonical_gate_checks(snapshot_manifest, output_dir, records, files,
     # Unsupported reports: regex entries carry actual values, and the
     # reported set equals the canonical regex set per namespace.
     dist_dir = {"quantumult-x": "quantumultx"}
-    for client in ("surge", "loon", "quantumult-x", "mihomo"):
+    for client in ("surge", "loon", "quantumult-x", "shadowrocket",
+                   "mihomo"):
         rel = f"{dist_dir.get(client, client)}/meta/unsupported-report.json"
         try:
             report = json.loads((output_dir / rel).read_text())

@@ -30,7 +30,7 @@ from test_china_list import add_china_source, add_licenses
 from test_dbip_geoip_country import add_dbip_source
 
 CLIENTS = ["mihomo", "sing-box", "egern", "surge", "loon",
-           "quantumult-x", "v2ray", "xray"]
+           "quantumult-x", "shadowrocket", "v2ray", "xray"]
 LOYAL_RECORDS = [
     geoip_record("ip-prefix", "service-prefix", "loyal-google",
                  prefix="192.0.2.0/24", address_family=4,
@@ -131,7 +131,7 @@ class LoyalsoldierGeoipServiceTest(unittest.TestCase):
             {"2001:db8:1::/48"})
         out = self.root / "out"
         build_clients(self.manifest, out,
-                      CLIENTS + ["shadowrocket"])
+                      CLIENTS)
         internal = out / "internal"
         result = reconcile(self.manifest, internal)
         self.assertEqual(result["geoip_service"]["values"],
@@ -177,6 +177,7 @@ class LoyalsoldierGeoipServiceTest(unittest.TestCase):
                     f"surge/geoip-service/rule-set/{svc}.list",
                     f"loon/geoip-service/{svc}.list",
                     f"quantumultx/geoip-service/{svc}.list",
+                    f"shadowrocket/geoip-service/{svc}.list",
                     f"v2ray/geoip-service/{svc}.json",
                     f"xray/geoip-service/{svc}.json"):
                 self.assertTrue((dist / rel).is_file(), rel)
@@ -215,6 +216,7 @@ class LoyalsoldierGeoipServiceTest(unittest.TestCase):
                     "mihomo/README.md", "sing-box/README.md",
                     "egern/README.md", "surge/README.md",
                     "loon/README.md", "quantumultx/README.md",
+                    "shadowrocket/README.md",
                     "v2ray/README.md", "xray/README.md",
                     "mihomo/RULESETS.md", "v2ray/RULESETS.md"):
             text = (dist / rel).read_text()

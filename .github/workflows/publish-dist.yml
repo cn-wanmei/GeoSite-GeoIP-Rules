@@ -28,9 +28,12 @@ name: Publish dist (Raw + Release)
 #   tools/build_dist.py re-asserts the public-export allowlist
 #   before writing any file.
 # - Clients: mihomo, sing-box, egern, surge, loon, quantumult-x
-#   (dist dir quantumultx/, official sample verified 2027-01-02),
-#   v2ray, xray. Shadowrocket stays research (no official syntax
-#   docs), not rendered for dist.
+#   (dist dir quantumultx/, official sample verified and user
+#   real-device check passed 2027-01-02), shadowrocket (dist dir
+#   shadowrocket/, isomorphic to loon/; no official syntax docs,
+#   line forms per the user's real-device format sample
+#   2027-01-02, IP-CIDR6 per public community convention),
+#   v2ray, xray.
 #   network-registration-country and asn-origin-* are not
 #   distributed; rir-country is RIR registration country, never IP
 #   geolocation, while geoip-country is DB-IP geolocation country
@@ -395,7 +398,7 @@ jobs:
 
       # Renderer refuses mismatched tool versions; output stays
       # internal-only under build/internal-products/internal/<client>.
-      - name: Render 8 clients (internal products)
+      - name: Render 9 clients (internal products)
         if: steps.freeze.outputs.skip != 'true'
         env:
           BUILD_ID: ${{ steps.snapshot.outputs.build_id }}
@@ -406,6 +409,7 @@ jobs:
             --output-dir build/internal-products \
             --client mihomo --client sing-box --client egern \
             --client surge --client loon --client quantumult-x \
+            --client shadowrocket \
             --client v2ray --client xray \
             --mihomo-bin build/toolchain/mihomo \
             --sing-box-bin build/toolchain/sing-box
@@ -485,7 +489,9 @@ jobs:
               "twitter 6,887, CC-BY-SA-4.0/GPL-3.0 + MaxMind "
               "attribution, latest only; geoip.dat DB-IP "
               "categories only for mihomo/v2ray/xray); "
-              "Shadowrocket (research, no official syntax docs), "
+              "Shadowrocket shadowrocket/ (user real-device "
+              "format sample 2027-01-02, IP-CIDR6 community "
+              "convention), "
               "network-registration-country, "
               "asn-origin and Surge DOMAIN-SET not distributed",
           ]

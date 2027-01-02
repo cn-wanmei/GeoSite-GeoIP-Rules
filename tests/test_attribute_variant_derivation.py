@@ -37,7 +37,7 @@ from test_build_egern_from_snapshot import (  # noqa: E402
 from test_china_list import add_licenses  # noqa: E402
 
 CLIENTS = ["mihomo", "sing-box", "egern", "surge", "loon",
-           "quantumult-x", "v2ray", "xray"]
+           "quantumult-x", "shadowrocket", "v2ray", "xray"]
 V2FLY = "geosite.v2fly.domain-list-community"
 
 
@@ -148,12 +148,13 @@ class DerivedVariantDistTest(unittest.TestCase):
         suffixes = sing["rules"][0]["domain_suffix"]
         self.assertEqual(sorted(suffixes),
                          ["ads.example.com", "track.example.com"])
-        # egern split sets, surge/loon/qx lists
+        # egern split sets, surge/loon/qx/shadowrocket lists
         self.assertTrue((dist / "egern/geosite/domain-suffix-set/"
                          "acfun-at-ads.yaml").is_file())
         for rel in ("surge/geosite/rule-set/acfun-at-ads.list",
                     "loon/geosite/acfun-at-ads.list",
-                    "quantumultx/geosite/acfun-at-ads.list"):
+                    "quantumultx/geosite/acfun-at-ads.list",
+                    "shadowrocket/geosite/acfun-at-ads.list"):
             text = (dist / rel).read_text()
             self.assertIn("ads.example.com", text, rel)
             self.assertIn("track.example.com", text, rel)

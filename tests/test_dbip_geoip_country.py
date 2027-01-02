@@ -26,7 +26,7 @@ from test_build_egern_from_snapshot import build_snapshot, geoip_record
 from test_china_list import add_china_source, add_licenses
 
 CLIENTS = ["mihomo", "sing-box", "egern", "surge", "loon",
-           "quantumult-x", "v2ray", "xray"]
+           "quantumult-x", "shadowrocket", "v2ray", "xray"]
 DBIP_RECORDS = [
     geoip_record("ip-prefix", "ip-geolocation-country", "dbip-file-1",
                  prefix="203.0.113.0/24", address_family=4,
@@ -119,7 +119,7 @@ class DbipGeoipCountryTest(unittest.TestCase):
             {"192.0.2.0/24"})
         out = self.root / "out"
         build_clients(self.manifest, out,
-                      CLIENTS + ["shadowrocket"])
+                      CLIENTS)
         internal = out / "internal"
         result = reconcile(self.manifest, internal)
         self.assertEqual(result["geoip_country"]["values"],
@@ -162,6 +162,7 @@ class DbipGeoipCountryTest(unittest.TestCase):
                     "surge/geoip-country/rule-set/cn.list",
                     "loon/geoip-country/cn.list",
                     "quantumultx/geoip-country/cn.list",
+                    "shadowrocket/geoip-country/cn.list",
                     "v2ray/geoip-country/cn.json",
                     "xray/geoip-country/cn.json",
                     "catalog/geoip-country.json",
