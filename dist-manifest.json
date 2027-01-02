@@ -1,6 +1,25 @@
 {
+  "apple_cn": {
+    "clients": [
+      "mihomo",
+      "sing-box",
+      "egern",
+      "surge",
+      "loon",
+      "quantumultx",
+      "v2ray (geosite.dat)",
+      "xray (geosite.dat)"
+    ],
+    "license": "WTFPL",
+    "matcher": "domain (full/exact, MetaCubeX-equivalent; narrower than dnsmasq suffix)",
+    "repository": "felixonmars/dnsmasq-china-list",
+    "rule_count": 165,
+    "source": "geosite.felixonmars.dnsmasq-china-list",
+    "source_file": "apple.china.conf",
+    "upstream_commit": "1353593db277f38fc4fad54ead95b9671183c342"
+  },
   "branch": "dist",
-  "build_id": "20270102-f51ce76c8ce48f69",
+  "build_id": "20270102-fe77015a6059c658",
   "china_list": {
     "clients": [
       "mihomo",
@@ -20,40 +39,40 @@
   },
   "clients": {
     "egern": {
-      "rule_files": 3434,
-      "values": 1937376
+      "rule_files": 3436,
+      "values": 1937653
     },
     "loon": {
-      "rule_files": 2565,
-      "values": 1936951
+      "rule_files": 2567,
+      "values": 1937228
     },
     "mihomo": {
-      "rule_files": 7678,
-      "values": 5787225
+      "rule_files": 7684,
+      "values": 5788333
     },
     "quantumult-x": {
-      "rule_files": 2565,
-      "values": 1936951
+      "rule_files": 2567,
+      "values": 1937228
     },
     "sing-box": {
-      "rule_files": 5128,
-      "values": 3620960
+      "rule_files": 5132,
+      "values": 3621514
     },
     "surge": {
-      "rule_files": 2565,
-      "values": 1936951
+      "rule_files": 2567,
+      "values": 1937228
     },
     "v2ray": {
       "rule_files": 252,
-      "values": 1548322
+      "values": 1548599
     },
     "xray": {
       "rule_files": 252,
-      "values": 1548322
+      "values": 1548599
     }
   },
-  "dist_commit": "3379a802d860080f26bf90c6a038ed85295466b3",
-  "file_count": 24476,
+  "dist_commit": "7be225cfc7fa08b20e66312f58d608c39220d6d7",
+  "file_count": 24494,
   "geoip_country": {
     "attribution": "IP Geolocation by DB-IP — https://db-ip.com",
     "attribution_url": "https://db-ip.com",
@@ -76,13 +95,34 @@
     "upstream_release": "2027-01"
   },
   "geosite_dat": {
-    "bytes": 4488619,
-    "categories": 1573,
+    "apple_cn_records": 165,
+    "bytes": 4496589,
+    "categories": 1575,
     "china_list_records": 107645,
-    "records": 229739,
-    "sha256": "e7e4976929ecb41ac518dd27a6e8f8874a59132185ed8e2bb8933b077e1d62ae"
+    "google_cn_records": 112,
+    "records": 230016,
+    "sha256": "4ac5f7b9e2541050c0e1cf25ed17eb8073a485e99c41dfa702fb7c6b4445d4c6"
   },
-  "manifest_sha256": "c7d871b5a57b6efee606e198cfc535288dfa2b42b549dce9e8034ae232110763",
+  "google_cn": {
+    "clients": [
+      "mihomo",
+      "sing-box",
+      "egern",
+      "surge",
+      "loon",
+      "quantumultx",
+      "v2ray (geosite.dat)",
+      "xray (geosite.dat)"
+    ],
+    "license": "WTFPL",
+    "matcher": "domain (full/exact, MetaCubeX-equivalent; narrower than dnsmasq suffix)",
+    "repository": "felixonmars/dnsmasq-china-list",
+    "rule_count": 112,
+    "source": "geosite.felixonmars.dnsmasq-china-list",
+    "source_file": "google.china.conf",
+    "upstream_commit": "1353593db277f38fc4fad54ead95b9671183c342"
+  },
+  "manifest_sha256": "cc883cc400ed4042f8b46f5b15ce81f6ebe84ffd8fed704303af6bdcad1af94f",
   "not_distributed": [
     "sing review data",
     "pending mapping detail",
@@ -92,25 +132,25 @@
     "surge DOMAIN-SET (this build)"
   ],
   "pins": {
-    "cn-wanmei/GeoSite-GeoIP-Database": "5bb0e061aaee27f921c3cd850608cd82b21a13f5",
+    "cn-wanmei/GeoSite-GeoIP-Database": "686be673e11269c39a18840f36fda5664deb2436",
     "cn-wanmei/GeoSite-GeoIP-Source": "4fb47f3f393bc2fccea5e230401e6191475eb4a8",
     "mihomo": "v1.19.36",
     "sing-box": "v1.14.13"
   },
-  "public_export_scope": "MIT/CC0/WTFPL/CC-BY-4.0: v2fly geosite + ipverse country-ip-blocks + ipverse as-metadata + felixonmars dnsmasq-china-list (china-list) + DB-IP Country Lite (geoip-country, CC BY 4.0 attribution)",
-  "published_at": "2027-01-02T00:47:08Z",
+  "public_export_scope": "MIT/CC0/WTFPL/CC-BY-4.0: v2fly geosite + ipverse country-ip-blocks + ipverse as-metadata + felixonmars dnsmasq-china-list (china-list/google-cn/apple-cn) + DB-IP Country Lite (geoip-country, CC BY 4.0 attribution)",
+  "published_at": "2027-01-02T01:05:18Z",
   "raw_base": "https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist",
-  "raw_verification": "tag rules-20270102-r5: geoip-country cn 15353 in all 8 clients (mihomo classical/ipcidr, sing-box source, egern v4 7876+v6 7477, surge/loon/quantumultx list, v2ray/xray fragment), catalog 251 entries total 1318583, file-header/ATTRIBUTION/attribution.json/manifest/README DB-IP CC BY 4.0 attribution present, rir cn 7549 unmixed, no geoip.dat, shadowrocket absent, sha256sums spot checks match",
-  "release_url": "https://github.com/cn-wanmei/GeoSite-GeoIP-Rules/releases/tag/rules-20270102-r5",
-  "rules_commit": "2263a009746e6bef06ab75000aa55fa657b20422",
+  "raw_verification": "tag rules-20270102-r6: google-cn 112 / apple-cn 165 in mihomo classical DOMAIN + domain bare + sing-box domain + egern domain-set + surge/loon DOMAIN + quantumultx host (china-list 107645 suffix forms unchanged), catalog felixonmars/WTFPL rule_count 112/165/107645 client_rule_counts all equal, geosite.dat 1575 categories google-cn 112 domain/Full + apple-cn 165 domain/Full + china-list 107645 domain_suffix, .mrs/.srs present, geoip-country catalog present, shadowrocket absent",
+  "release_url": "https://github.com/cn-wanmei/GeoSite-GeoIP-Rules/releases/tag/rules-20270102-r6",
+  "rules_commit": "05f5d3b1ec67fdb57c9870b7b7e55f01d5ba2706",
   "schema_version": "1.0.0",
-  "snapshot_manifest_sha256": "d7a52b42f1ff805b2a78bbda7a9d79e538f00e076686ce28b2ec892dc04631d6",
-  "snapshot_schema_version": "1.2.0",
+  "snapshot_manifest_sha256": "bf990a5a6097acbb53783e476f90879f6fe3c5c63696dd00f1909eeeb43a1235",
+  "snapshot_schema_version": "1.3.0",
   "status": "published",
-  "tag": "rules-20270102-r5",
-  "tag_object": "de981156e77080c9ce354327de3bd2c02a83e99d",
-  "total_bytes": 501046544,
+  "tag": "rules-20270102-r6",
+  "tag_object": "927e5be78a37b017d55174c756864bc8670118e3",
+  "total_bytes": 501148713,
   "updated": "2027-01-02",
   "workflow": ".github/workflows/publish-dist.yml",
-  "workflow_run": "https://github.com/cn-wanmei/GeoSite-GeoIP-Rules/actions/runs/53224059428"
+  "workflow_run": "https://github.com/cn-wanmei/GeoSite-GeoIP-Rules/actions/runs/53225532310"
 }
