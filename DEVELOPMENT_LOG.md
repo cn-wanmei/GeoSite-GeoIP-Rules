@@ -490,3 +490,23 @@
 ### 后续安排
 1. PR CI 全绿后合并；统一分发时核对 geoip.dat 类别/记录/字节、Raw 三路径与 Release 资产、上一版比较新增 6 路径放行、publish 全量真实解析日志。
 2. 用户侧注意：本 dat 无 private/lan/google 等类别，原 GEOIP 引用这些类别的配置切换前须改显式 CIDR/rule-provider 或保留原来源（README/GEOIP_DAT.md 已明示）。
+
+## 2027-01-02：sing A+C 属性变体派生补齐（Rules，不发布 dist）
+
+### 推进详情
+- 用户决策 **A+C**：sing-geosite 数据不放行、继续 review 隔离（allowlist/ATTRIBUTION/dist 范围不变，publish 不抓取 sing 树）；属性变体由 v2fly（MIT）canonical `rule_attributes` 派生。核实：sing 463 单属性变体中 363 已同名分发、**100 不存在**（734 条，根因为精确集合命名 `label@ads+telemetry` 下无 `label@ads`），另 101 已有单属性变体少收多属性规则（2,444 值）。详见 `docs/ATTRIBUTE_VARIANT_DERIVATION.md`；决策包状态已更新为 A+C 已实施。
+- 派生语义：`label@a` = 属性含 `a` 的全部规则（新增 100、扩充 101）；`label@a+b` 精确集合变体保留（无文件删除）；基础标签不变。变体类别 502 → **602**，geosite 类别（含 china-list/google-cn/apple-cn）2,077 → **2,177**；geosite.dat 类别数不变（1,575，属性逐规则编码原生过滤）。
+- 实现：`tools/internal_snapshot.collect_ir` 派生放置（record_counts 保持单主放置，unsupported 记账恒等式 input=rendered+unsupported+excluded 不变；dist 层 unsupported 按类别文件从 canonical 集重派生、含派生类别）；Egern 独立生成器 `generate_egern_rules.classify_all` 与内部对账 `reconcile_internal_products` 同步独立重算。全客户端渲染支持：mihomo classical/domain（+.mrs 源）、sing-box source JSON（+.srs 源）、egern *_set、surge/loon/quantumult-x .list、v2ray/xray geosite.dat 属性过滤；Shadowrocket 仍 research 不分发。主 README 与 build_dist 生成的客户端 README 同步变体语义说明。
+- 门禁：`tools/dist_canonical_gate.py` 新增派生证明——从 canonical entries 独立重算全部变体命名空间（单属性=属性子集、精确集合=属性集相等）与 grouped canonical 逐值相等；既有逐客户端 rendered+unsupported=canonical 逐类别逐值、catalog 类别集合相等、geosite.dat 全类别解码、unsupported 实际值断言不变。新增 `tests/test_attribute_variant_derivation.py` 8 项：IR 语义、八客户端派生文件、dat 不变、派生类别 regex unsupported 逐类报告、变异拦截（派生类别丢规则/外来规则/整文件缺失）；既有 8 变异不回归。本地全量 **170 tests OK**（含并行合并的 geoip.dat PR #44 后 main `bd4fa29` 基线，无冲突合并）。
+- 本地全量构建验证（snapshot `20270101-ee51cd50a5cb7881`，v2fly+ipverse 口径，--no-binary）：九客户端内部产物生成成功；build_dist 门禁 **120 项全过**（17,565 文件，geo_entries 2,174 = 1,572 基础 + 602 变体），含派生证明与逐条对账。**未发布 dist**：当前仍 tag `rules-20270102-r7` / dist `6db49450`，等统一分发（新 tag）时新增/扩充类别生效，上一版比较应为纯新增+扩充、无路径删除。
+
+### 当前进度 / 是否成功
+- Rules 侧代码/门禁/测试/文档完成；Database 侧派生摘要锚点 + pending 30 收尾同步（见 Database DEVELOPMENT_LOG 同日条目）。PR 号/CI/合并 SHA 于回填节记录。
+
+### 失败与修复
+- 本地测试首跑 1 项失败：Egern 派生文件路径期望写错（实际布局 `egern/geosite/domain-suffix-set/<stem>.yaml`），修正测试后全过；非产品代码问题。
+- 推进期间 Rules main 被并行 PR #44（geoip.dat）推进至 `bd4fa29`，本地改动 stash 后无冲突合并至新 main 并重跑全量测试。
+
+### 后续安排
+1. 统一分发时走 publish-dist 新 tag：验证新增 100 类别各客户端条数、101 扩充类别、上一版比较无删除、Raw 回验抽样派生类别（如 acfun-at-ads）。
+2. 真机抽查仍待用户配合，不标 tested；sing 放行仍须单独决策。
