@@ -485,7 +485,7 @@
 
 ### 当前进度 / 是否成功
 - 代码、门禁、测试、文档与 workflow 已完成待 PR CI 验证；类别 251、记录 1,318,583（CN 15,353）为 canonical 口径，dat 精确字节数以统一分发 summary 的 `geoip_country.geoip_dat` 为准（编码估算约 21.66 MB）。未发布 dist、未改 GOAL.md、sing review/pending 不入产物、注册国家不冒充地理位置底线不变。
-- 本地未运行仓库代码/测试（克隆内容触发执行风险检查，与此前任务一致改走纯文本编辑 + PAT API 推送 + CI 全量验证），以 PR CI 为准，不预先宣称通过。
+- 本地未运行仓库代码/测试（克隆内容触发执行风险检查，与此前任务一致改走纯文本编辑 + PAT API 推送 + CI 全量验证）。PR #44 首轮 CI Run 53244333858 failure：`compare_dist.py` 常量误置于 `__future__` import 前致 SyntaxError、Mihomo API payload 小写 `cn` 且 `size` 即类别计数（脚本原断言大写）；修复后 CI Run 53244427803 success（validate 162 tests OK；geoip-dat-real-parse 合成 dat 3 类别/4 CIDR/CN 2，Mihomo `-t` records: 2 + API size=2，V2Ray/Xray Configuration OK，未知类别三核心均拒绝）。
 
 ### 后续安排
 1. PR CI 全绿后合并；统一分发时核对 geoip.dat 类别/记录/字节、Raw 三路径与 Release 资产、上一版比较新增 6 路径放行、publish 全量真实解析日志。
