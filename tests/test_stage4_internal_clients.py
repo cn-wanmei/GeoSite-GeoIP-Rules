@@ -86,17 +86,17 @@ class Stage4ClientsTest(unittest.TestCase):
     def test_quantumult_x_official_sample_forms(self):
         text = (self.internal / "quantumult-x"
                 / "geosite/google.list").read_text()
-        self.assertIn("host,www.google.com,proxy", text)
-        self.assertIn("host-suffix,google.com,proxy", text)
-        self.assertIn("host-keyword,tube,proxy", text)
+        self.assertIn("host, www.google.com, proxy", text)
+        self.assertIn("host-suffix, google.com, proxy", text)
+        self.assertIn("host-keyword, tube, proxy", text)
         self.assertNotIn("regex", text.lower())
         country = (self.internal / "quantumult-x"
                    / "network-registration-country/US.list").read_text()
-        self.assertIn("ip6-cidr,2001:db8::/32,proxy", country)
+        self.assertIn("ip6-cidr, 2001:db8::/32, proxy", country)
         self.assertNotIn("no-resolve", country)
         asn = (self.internal / "quantumult-x"
                / "asn-registration.list").read_text()
-        self.assertIn("ip-asn,13335,proxy", asn)
+        self.assertIn("ip-asn, 13335, proxy", asn)
         self.assert_accounting("quantumult-x")
 
     def test_v2ray_xray_fragments_and_dat(self):
