@@ -24,7 +24,7 @@ from typing import Any
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from internal_snapshot import (  # noqa: E402
     CHINA_LIST_LABEL, CHINA_LIST_SOURCE_ID, DBIP_SOURCE_ID,
-    load_internal_manifest)
+    FELIXONMARS_LABEL_MATCHERS, load_internal_manifest)
 
 
 def expected_sets(manifest: dict[str, Any], root: Path):
@@ -49,21 +49,24 @@ def expected_sets(manifest: dict[str, Any], root: Path):
                     excluded["country-metadata"] += 1
                     continue
                 if record["dataset_kind"] == "geosite":
-                    # china-list专项: felixonmars WTFPL records are
-                    # china-list/domain_suffix only, and china-list
-                    # comes from that source only (independent of
-                    # the renderer gate, recomputed here).
+                    # felixonmars专项: WTFPL records are exactly
+                    # china-list/domain_suffix or google-cn/apple-cn
+                    # domain (full/exact), and those labels come from
+                    # that source only (independent of the renderer
+                    # gate, recomputed here).
                     if entry.get("source_id") == CHINA_LIST_SOURCE_ID:
-                        if record["target_label"] != CHINA_LIST_LABEL \
-                                or record["matcher_type"] \
-                                != "domain_suffix" \
+                        if FELIXONMARS_LABEL_MATCHERS.get(
+                                record["target_label"]) \
+                                != record["matcher_type"] \
                                 or record.get("rule_attributes"):
                             raise ValueError(
                                 "felixonmars record is not plain "
-                                f"china-list domain_suffix: {record!r}")
-                    elif record["target_label"] == CHINA_LIST_LABEL:
+                                "china-list/google-cn/apple-cn with its "
+                                f"pinned matcher: {record!r}")
+                    elif record["target_label"] in FELIXONMARS_LABEL_MATCHERS:
                         raise ValueError(
-                            "china-list record from non-felixonmars "
+                            f"{record['target_label']} record from "
+                            "non-felixonmars "
                             f"source {entry.get('source_id')!r}")
                     namespace = f"geosite/{record['target_label']}"
                     attrs = sorted(set(record.get("rule_attributes") or []))
@@ -349,6 +352,15 @@ def reconcile(manifest_path: Path, internal_root: Path,
                         "license": "WTFPL",
                         "values": len(china_values)}
                        if china_values else None),
+        **{
+            label.replace("-", "_"): (
+                {"source": CHINA_LIST_SOURCE_ID, "license": "WTFPL",
+                 "values": len(expected.get(
+                     (f"geosite/{label}", "domain"), set()))}
+                if expected.get((f"geosite/{label}", "domain"))
+                else None)
+            for label in ("google-cn", "apple-cn")
+        },
         "geoip_country": ({"source": DBIP_SOURCE_ID,
                            "license": "CC-BY-4.0",
                            "values": geoip_country_values}
