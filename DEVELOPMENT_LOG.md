@@ -510,7 +510,7 @@
 
 ### 测试结果
 - 本地 `python -m unittest discover -s tests`：rebase 前 159 tests OK（基线 152 + 新增 7：SR 真机样本形态/无 policy、dist 形态/catalog/manifest、6 项 SR 变异拦截含丢规则/整类缺失/放宽/policy 后缀/ASN 丢 no-resolve/IP 放宽）；rebase 到 bd4fa29（含 geoip.dat）后 169 tests OK。
-- CI 以 PR checks 为准，合并后回填 PR 号/CI run/合并 SHA。
+- PR #46（head 8b27c842，18 文件逐文件小步提交，远端树与本地逐字一致），CI Validate attribution outputs Run 53244994782 success；合并 SHA 于合并后由父级回填核对。
 
 ### 后续安排
 1. PR CI 绿后合并；不单独 dispatch publish，下次统一分发时 shadowrocket/ 随 dist 进入并回填 dist-manifest.json/README 订阅表（生成器从新 catalog 生成 SR 行）。
