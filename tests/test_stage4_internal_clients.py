@@ -69,18 +69,50 @@ class Stage4ClientsTest(unittest.TestCase):
             self.assertIn("no domain-regex", regex[0]["reason"])
             self.assert_accounting(client)
 
-    def test_shadowrocket_asn_not_rendered(self):
-        self.assertFalse((self.internal / "shadowrocket"
-                          / "asn-registration.list").exists())
-        self.assertFalse((self.internal / "shadowrocket"
-                          / "asn-origin-metadata.list").exists())
-        report = self.unsupported("shadowrocket")
-        asn = [e for e in report["entries"] if e["matcher"] == "asn"]
-        self.assertEqual(sum(e["record_count"] for e in asn), 2)
-        self.assertIn("no official", asn[0]["reason"])
+    def test_shadowrocket_real_device_sample_forms(self):
+        # User real-device format sample 2027-01-02: DOMAIN /
+        # DOMAIN-SUFFIX / DOMAIN-KEYWORD / IP-ASN,20473,no-resolve
+        # / IP-CIDR,<cidr>,no-resolve, no policy field. IP-CIDR6
+        # same shape (community convention, no official docs).
+        google = (self.internal / "shadowrocket"
+                  / "geosite/google.list").read_text()
+        self.assertIn("DOMAIN,www.google.com", google)
+        self.assertIn("DOMAIN-SUFFIX,google.com", google)
+        self.assertIn("DOMAIN-KEYWORD,tube", google)
+        self.assertNotIn("DOMAIN-REGEX", google)
+        asn = (self.internal / "shadowrocket"
+               / "asn-registration.list").read_text()
+        self.assertIn("IP-ASN,13335,no-resolve", asn)
+        country = (self.internal / "shadowrocket"
+                   / "rir-country/US.list").read_text()
+        self.assertIn("IP-CIDR,192.0.2.0/24,no-resolve", country)
         text = (self.internal / "shadowrocket"
                 / "network-registration-country/US.list").read_text()
         self.assertIn("IP-CIDR6,2001:db8::/32,no-resolve", text)
+        # No policy suffix anywhere in SR rule lines.
+        for path in (self.internal / "shadowrocket").rglob("*.list"):
+            for line in path.read_text().splitlines():
+                if not line or line.startswith("#"):
+                    continue
+                parts = line.split(",")
+                if parts[0] in ("IP-CIDR", "IP-CIDR6", "IP-ASN"):
+                    self.assertEqual(parts[2:], ["no-resolve"],
+                                     (path, line))
+                else:
+                    self.assertEqual(len(parts), 2, (path, line))
+        self.assertEqual(
+            CAPABILITY_MATRIX["shadowrocket"]["asn"],
+            "research-native")
+        self.assertEqual(
+            CAPABILITY_MATRIX["shadowrocket"]["domain_regex"],
+            "unsupported-report")
+        report = self.unsupported("shadowrocket")
+        self.assertFalse([e for e in report["entries"]
+                          if e["matcher"] == "asn"])
+        regex = [e for e in report["entries"]
+                 if e["matcher"] == "domain_regex"]
+        self.assertEqual(sum(e["record_count"] for e in regex), 1)
+        self.assertIn("real-device", regex[0]["reason"])
         self.assert_accounting("shadowrocket")
 
     def test_quantumult_x_official_sample_forms(self):
