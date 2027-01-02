@@ -2,6 +2,32 @@
 
 > 面向多客户端的 GeoSite / GeoIP 规则适配、测试与 GitHub Raw 分发项目。
 
+[![最新分发 tag](https://img.shields.io/github/v/tag/cn-wanmei/GeoSite-GeoIP-Rules?label=dist%20tag)](https://github.com/cn-wanmei/GeoSite-GeoIP-Rules/releases)
+[![许可证](https://img.shields.io/badge/license-MIT%20%2F%20CC0%20%2F%20WTFPL-blue)](LICENSE)
+[![分发分支](https://img.shields.io/badge/branch-dist-orange)](https://github.com/cn-wanmei/GeoSite-GeoIP-Rules/tree/dist)
+
+**导航**：[快速订阅链接](#快速订阅链接) · [一键配置示例](#一键配置示例复制即用) · [dist 分支说明](#dist-分支说明) · [jsDelivr 镜像](#jsdelivr-镜像可选) · [FAQ](#faq) · [当前状态](#当前状态2027-01-02单一事实源) · [开发日志](DEVELOPMENT_LOG.md)
+
+当前分发版本 tag `rules-20270102-r3`；日常订阅用滚动分支 `dist`（周更），固定版本把链接中的 `dist` 换成 tag。
+
+## 快速订阅链接
+
+下表为常用集的直达链接（`dist` 滚动最新版）；全部类别见 dist 内各客户端 `RULESETS.md`，复制即用片段见「一键配置示例」。
+
+| 客户端 | google（代理示例） | china-list（国内直连） | rir-cn（注册国家 CN） |
+|---|---|---|---|
+| Mihomo | [classical/google.yaml](https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/mihomo/geosite/classical/google.yaml) | [classical/china-list.yaml](https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/mihomo/geosite/classical/china-list.yaml) | [ipcidr/cn.mrs](https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/mihomo/rir-country/ipcidr/cn.mrs) |
+| sing-box | [binary/google.srs](https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/sing-box/geosite/binary/google.srs) | [binary/china-list.srs](https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/sing-box/geosite/binary/china-list.srs) | [binary/cn.srs](https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/sing-box/rir-country/binary/cn.srs) |
+| Egern | [domain-suffix-set/google.yaml](https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/egern/geosite/domain-suffix-set/google.yaml) | [domain-suffix-set/china-list.yaml](https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/egern/geosite/domain-suffix-set/china-list.yaml) | [ip-cidr-set/cn.yaml](https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/egern/rir-country/ip-cidr-set/cn.yaml) |
+| Surge | [rule-set/google.list](https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/surge/geosite/rule-set/google.list) | [rule-set/china-list.list](https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/surge/geosite/rule-set/china-list.list) | [rule-set/cn.list](https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/surge/rir-country/rule-set/cn.list) |
+| Loon | [geosite/google.list](https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/loon/geosite/google.list) | [geosite/china-list.list](https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/loon/geosite/china-list.list) | [rir-country/cn.list](https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/loon/rir-country/cn.list) |
+| Quantumult X | [geosite/google.list](https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/quantumultx/geosite/google.list) | [geosite/china-list.list](https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/quantumultx/geosite/china-list.list) | [rir-country/cn.list](https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/quantumultx/rir-country/cn.list) |
+| V2Ray | [geosite.dat](https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/v2ray/geosite.dat)（含全部类别） | 同左，`geosite:china-list` | 不提供（见 FAQ rir-country 说明） |
+| Xray | [geosite.dat](https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/xray/geosite.dat)（含全部类别） | 同左，`geosite:china-list` | 不提供（见 FAQ rir-country 说明） |
+
+注：Egern 同一类别可能有多个 matcher set，只引 suffix 会漏精确/正则条目，完整引用见 dist 内 `egern/README.md`。Quantumult X 已加入 dist 构建（`quantumultx/`，随下一次分发 tag 生效，真机未抽查）；Shadowrocket 无官方语法文档，保持 research 不分发。
+
+
 ## 项目职责
 
 Rules 将 Database 的标准化数据转换为不同客户端实际支持的规则格式，执行独立语义校验和产物测试，并通过 GitHub Raw 提供稳定、可直接访问的文件路径。
@@ -209,6 +235,22 @@ curl -L -o geosite.dat https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP
 
 属性变体用 `geosite:<label>@<attr>`（如 `geosite:google@cn`、`geosite:geolocation-!cn`）。本项目不分发 geoip.dat，`geoip:` 规则请继续使用你原有来源；`rir-country` 注册国家集不以 geoip 名义提供。
 
+## `dist` 分支说明
+
+本仓库用两个分支分工，订阅链接只指向 `dist` / tag，不要订阅 `main` 下的任何路径：
+
+| 引用 | 内容 | 更新方式 | 用途 |
+|---|---|---|---|
+| `main` 分支 | 源码、文档、测试、构建门禁 | PR 合并 | 开发与审查；不承载生成产物 |
+| `dist` 分支 | 全量生成产物（各客户端规则集、`catalog/`、`licenses/`、`manifest.json`、`sha256sums.txt`） | 发布流水线 orphan 单提交 force-push（周更 + 手动 dispatch） | 日常订阅（滚动最新） |
+| tag `rules-YYYYMMDD[-rN]` | 与某次发布 `dist` 内容一致的固定快照 | 发布时打 tag，不覆盖 | 固定版本、排障、回退 |
+| GitHub Release（同 tag） | `geosite.dat`×3、`manifest.json`、`sha256sums.txt` 大文件 | 随发布同步 | 大文件下载与校验锚点 |
+
+- `dist` 是机器生成的 orphan 分支：每次发布整体替换为单提交，**请勿向 `dist` 提 PR 或手工改文件**，改动应在 `main` 的生成器/门禁中完成，下次分发生效；`dist` 历史不保留，旧版本靠 tag 回退（保留最近 3 个 tag）。
+- 校验：dist 内 `sha256sums.txt` 为逐文件哈希，`manifest.json` 为构建清单（来源、pin、计数、许可证范围）；本仓 `dist-manifest.json` 是当前分发摘要。内容不一致时以 Raw + `sha256sums.txt` 为准。
+- `catalog/*.json` 只是机器可读索引（类别→路径/条数），不是订阅文件；`licenses/` 与 `ATTRIBUTION.md` 随分发保留上游署名与许可证，再分发不得移除。
+- 门禁失败不发布：任一构建/对账门禁失败时 `dist` 保持上一版，不会推半成品。
+
 ## jsDelivr 镜像（可选）
 
 主通道是 GitHub Raw。Raw 访问不畅时，可把任一 Raw URL 按下表换成 jsDelivr 镜像（路径不变）：
@@ -260,6 +302,8 @@ A：规则数据遵循上游：v2fly MIT、ipverse CC0-1.0、felixonmars WTFPL�
 
 ## 当前进度（历史里程碑，当前真值见文末「当前状态」）
 
+> 本节及随后「Egern 状态 / 阶段 3 / 阶段 4」为 2027-01-01～02 的历史记录，其中「尚未发布订阅 / 分发未开启」等表述已被 2027-01-02 全量分发取代，当前真值只看文末「当前状态」与文首订阅链接。
+
 - [x] 仓库已创建并核验可写。
 - [x] 初始化项目说明、开发规划、客户端矩阵和分发规范。
 - [x] P0：上游数据授权与输入契约已核实并以 manifest/能力矩阵门禁固化（review 数据隔离、公开导出关闭）。
@@ -269,7 +313,7 @@ A：规则数据遵循上游：v2fly MIT、ipverse CC0-1.0、felixonmars WTFPL�
 - [x] P2（Egern 部分）：internal 适配器已开发并全量对账；公开署名注入待公开阶段。
 - [~] P3：已接入 Database 真实 snapshot（internal）；自动构建 CI 与 Raw 目录分发未开启（公开导出须用户批准）。
 
-九客户端 internal 规则文件均已生成并全量对账（本地、不公开）；尚未发布任何订阅地址。
+九客户端 internal 规则文件均已生成并全量对账（本地、不公开）；当时尚未发布任何订阅地址（历史记录，现已分发，见文首）。
 
 ## Egern 状态（2027-01-01 阶段 1 收口）
 
@@ -278,7 +322,7 @@ A：规则数据遵循上游：v2fly MIT、ipverse CC0-1.0、felixonmars WTFPL�
 - [x] internal 模式 + snapshot 适配层（`tools/build_egern_from_snapshot.py`）：以 Database snapshot manifest 为门禁（public_export=false、来源白名单 v2fly MIT + ipverse CC0、data_file sha256 对账），产物强制落 `internal/egern/` 并带 INTERNAL_ONLY 标记与产物清单，拒绝 dist/public/raw 路径，失败保留上一版。
 - [x] 已接真实 Database snapshot 全量生成并对账（本地、不进 Git、不公开）：snapshot build_id `20270101-4e4359531611fc91`，输入记录 1,823,899（geosite canonical 122,085 + ipverse 1,701,814）；3,433 个 YAML（geosite base 1,858、attribute 变体 607、rir-country 470、network-registration-country 496、asn 2），YAML 值合计 1,306,659；excluded asn-origin-prefix 528,156、country-metadata 491；无 geoip_set 文件；两次生成 3,436 个文件（含 INTERNAL_ONLY 与两份 manifest）逐文件 sha256 一致；独立复算（不复用 renderer 分组代码）与产物逐文件值集合精确匹配。geosite 覆盖 1,572 labels，其中 321 个 label 有 attribute 变体（带 attributes 记录 11,418，属性集 9 种）；rir-country 覆盖 238 个国家/地区、network-registration-country 覆盖 253 个，二者语义隔离、互不串扰（独立复算精确匹配；两命名空间前缀值本身有数据重叠属来源事实，不构成串扰）。
 - [ ] Egern App 真机导入抽查尚未做；状态仍为 research，不得标记 implemented/tested。
-- [ ] 正式 Raw 分发与公开导出未开启，须用户批准；当前无公开订阅地址。
+- [ ] 正式 Raw 分发与公开导出当时未开启（历史记录，现已分发，见文首与文末当前状态）。
 
 本地测试当时 40 tests OK（阶段 1 PR-6 合并时 39，收口修复 +1）；现 69 tests OK（2027-01-02 iOS 深化 PR #9 合并时）。Rules PR #3（internal 模式+适配层）合并 `c4d7db6`，CI Run 53127518153 success。
 
@@ -289,7 +333,7 @@ A：规则数据遵循上游：v2fly MIT、ipverse CC0-1.0、felixonmars WTFPL�
 - [x] 3.2 sing-box（钉版 v1.14.13）：JSON version=1 + .srs，全量 5,130 文件/2,163,996 值，`sing-box check` + decompile 往返；ASN 224,661 unsupported-report；domain_suffix 不加前导点。
 - [x] 3.3 Egern 对齐共享层；官方未记载 *_set 集文件格式，保持 research 不标 native。
 - [x] Raw staging 设计演练（发布脚本默认拒绝）；全量独立复算对账、确定性双跑。详见 docs/STAGE3_INTERNAL_ADAPTERS.md。
-- [ ] 真机抽查、公开 Raw 分发与公开导出未开启，须用户批准；当前无公开订阅地址。
+- [ ] 真机抽查当时未做、公开分发当时未开启（历史记录，现已分发；真机状态见文末当前状态）。
 
 ## 阶段 4 内部适配（2027-01-01）
 
@@ -297,7 +341,7 @@ A：规则数据遵循上游：v2fly MIT、ipverse CC0-1.0、felixonmars WTFPL�
 - [x] iOS 深化（2027-01-02 官方文档复核）：Surge DOMAIN-SET 派生产物（2,066 文件/133,067 值，lossy 登记）+ .list 行形态 fail-closed 校验 + Loon 模板按官方示例修正；Shadowrocket/Quantumult X 维持 research。详见 docs/IOS_ADAPTER_DEEPENING.md。
 - [x] V2Ray/Xray routing JSON 片段 + geosite.dat 内部适配（钉版 v5.57.2/v26.12.31 配置测试真实解析；ASN unsupported-report；不生成 geoip 命名）。
 - [x] 全量内部产物独立复算对账与确定性双跑（九客户端）；详见 docs/STAGE4_INTERNAL_ADAPTERS.md。
-- [x] asn-origin-prefix 按需生成内部工具已实施（显式 ASN 清单+硬上限 ASN≤256/前缀≤100,000、snapshot public_export=false 绑定、四客户端 asn-origin/as<ASN> 契约、sidecar 溯源与 unsupported 勾稽；见 docs/ASN_ORIGIN_ON_DEMAND.md）。geoip.dat 仍不生成；真机抽查、公开 Raw 分发与公开导出未开启，须用户批准；当前无公开订阅地址。
+- [x] asn-origin-prefix 按需生成内部工具已实施（显式 ASN 清单+硬上限 ASN≤256/前缀≤100,000、snapshot public_export=false 绑定、四客户端 asn-origin/as<ASN> 契约、sidecar 溯源与 unsupported 勾稽；见 docs/ASN_ORIGIN_ON_DEMAND.md）。geoip.dat 仍不生成；真机抽查当时未做、公开分发当时未开启（历史记录，现已分发；真机状态见文末当前状态）。
 
 ## 当前状态（2027-01-02，单一事实源）
 
@@ -306,3 +350,20 @@ A：规则数据遵循上游：v2fly MIT、ipverse CC0-1.0、felixonmars WTFPL�
 - **许可证**：根目录 `LICENSE` 为 MIT（Copyright cn-wanmei），仅覆盖本仓库自有代码与文档，不重新许可由上游数据生成的规则数据；review/restricted 数据不因该文件获得额外权利。
 - **分发**：用户已于 2027-01-02 批准 layout v2 + 5 修正并开启全量分发（MIT/CC0 首批；同日追加批准 WTFPL `china-list` 类别并已全量分发，tag `rules-20270102-r3`，china-list 107,645 条/客户端，geosite.dat 4,488,619 字节/1,573 类别/229,739 记录）：`dist` 分支 Raw + tag `rules-YYYYMMDD` + Release 大文件，通道为 `.github/workflows/publish-dist.yml`（dispatch + 周更），门禁失败不发布。Quantumult X 已加入 dist 构建（`quantumultx/`，官方样本证实、真机待抽查）；Shadowrocket（无官方语法文档，research）、network-registration-country、asn-origin、Surge DOMAIN-SET 不分发；sing 许可证决策包见 docs/SING_LICENSE_DECISION_PACK_20270102.md（未放行，待用户决策）；sing review 与 pending 明细不进分发树。iOS 四客户端与 Egern 真机抽查仍未做，保持 research，不标 tested/native。一键配置示例/FAQ/jsDelivr 镜像已写入本 README，各客户端 dist README 生成器同步更新，下次分发（周更）生效，当前 dist/tag 内容不变。
 - **测试**：本地 69 tests OK（2027-01-02 PR #9 合并时，CI Run 53166409188 success）。
+
+## 仓库结构与文档索引
+
+| 路径 | 说明 |
+|---|---|
+| `tools/` | 各客户端生成器、dist 构建与门禁（`build_dist.py` 等） |
+| `tests/` | 单元/文档治理守卫测试 |
+| `schemas/` | manifest 等数据契约 Schema |
+| `docs/` | 设计与规范文档（见下） |
+| `docs/archive/` | 历史归档（开发日志旧周期、分支清理清单） |
+| `dist-manifest.json` | 当前分发摘要（tag、pin、计数） |
+| `DEVELOPMENT_LOG.md` | 开发日志（当前周期 + 归档索引） |
+| `DEVELOPMENT_PLAN.md` | 开发规划 |
+
+主要文档：[分发规范](docs/DISTRIBUTION.md) · [客户端兼容矩阵](docs/CLIENT_COMPATIBILITY.md) · [Egern 格式规范](docs/EGERN_FORMAT_SPEC.md) · [iOS 适配深化](docs/IOS_ADAPTER_DEEPENING.md) · [CN 条数对账](docs/CN_COUNT_RECONCILIATION_20270102.md) · [asn-origin 按需生成](docs/ASN_ORIGIN_ON_DEMAND.md) · [阶段 3 内部适配](docs/STAGE3_INTERNAL_ADAPTERS.md) · [阶段 4 内部适配](docs/STAGE4_INTERNAL_ADAPTERS.md)
+
+三仓库分工：[GeoSite-GeoIP-Source](https://github.com/cn-wanmei/GeoSite-GeoIP-Source)（上游采集归档）→ [GeoSite-GeoIP-Database](https://github.com/cn-wanmei/GeoSite-GeoIP-Database)（解析/标准化/合并/审计）→ 本仓库（客户端适配与分发）。
