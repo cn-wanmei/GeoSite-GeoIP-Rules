@@ -72,7 +72,7 @@ def run(cmd, env=None, expect_fail=False):
 
 
 def check_mihomo(binary: pathlib.Path, assets: pathlib.Path,
-                 work: pathlib.Path) -> None:
+                 work: pathlib.Path, cn_records: int) -> None:
     config = work / "mihomo.yaml"
     config.write_text(MIHOMO_CONFIG, encoding="utf-8")
     bad = work / "mihomo-bad.yaml"
@@ -98,10 +98,16 @@ def check_mihomo(binary: pathlib.Path, assets: pathlib.Path,
             except Exception:
                 time.sleep(0.2)
         print("mihomo API /rules:", rules)
+        # Payload is normalised to lower case; size is the loaded
+        # category record count (GEOIP,CN count evidence).
         if not rules or not any(
-                r.get("type") == "GeoIP" and r.get("payload") == "CN"
+                r.get("type") == "GeoIP"
+                and str(r.get("payload", "")).lower() == "cn"
+                and r.get("size") == cn_records
                 for r in rules):
-            raise SystemExit(f"mihomo API rules lack GEOIP,CN: {rules}")
+            raise SystemExit(
+                f"mihomo API rules lack GEOIP,CN size={cn_records}: "
+                f"{rules}")
     finally:
         proc.terminate()
         try:
@@ -149,7 +155,8 @@ def main(argv=None) -> int:
         raise SystemExit("geoip.dat must carry CN and US categories")
     with tempfile.TemporaryDirectory(prefix="dat-real-parse-") as tmp:
         work = pathlib.Path(tmp)
-        check_mihomo(args.mihomo.resolve(), assets, work)
+        check_mihomo(args.mihomo.resolve(), assets, work,
+                     len(geoip["cn"]))
         check_core("v2ray", args.v2ray.resolve(), assets, work)
         check_core("xray", args.xray.resolve(), assets, work)
     print("real-parse OK: mihomo/v2ray/xray loaded geoip.dat "
