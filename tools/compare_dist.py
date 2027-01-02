@@ -12,16 +12,17 @@ paths versus r7 -- that must pass, while a partial geoip.dat trio
 or a later deletion of any of them must fail).
 """
 
-GEOIP_DAT_PATHS = tuple(
-    f"{client}/geoip.dat{sidecar}"
-    for client in ("mihomo", "v2ray", "xray")
-    for sidecar in ("", ".sha256sum"))
 from __future__ import annotations
 
 import argparse
 import json
 import pathlib
 import sys
+
+GEOIP_DAT_PATHS = tuple(
+    f"{client}/geoip.dat{sidecar}"
+    for client in ("mihomo", "v2ray", "xray")
+    for sidecar in ("", ".sha256sum"))
 
 
 def compare(previous: dict, candidate: dict, max_drop_pct: float = 5.0,
