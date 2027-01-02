@@ -4,10 +4,10 @@
 
 | 客户端 / 格式 | GeoSite | GeoIP | 当前状态 | 必须完成的核验 |
 |---|---:|---:|---|---|
-| Mihomo / Clash Meta | classical YAML 主产物 + domain/.mrs 派生已实现并全量对账（internal，钉版 v1.19.36 真实解析） | 注册国家 ipcidr/.mrs + IP-ASN（依赖 ASN mmdb）已实现（internal） | implemented（internal，未真机） | GUI 客户端真机抽查；公开分发未开启 |
+| Mihomo / Clash Meta | classical YAML 主产物 + domain/.mrs 派生已实现并全量对账（internal，钉版 v1.19.36 真实解析） | 注册国家 ipcidr/.mrs + IP-ASN（依赖 ASN mmdb）已实现（internal）；geoip.dat（DB-IP 国家类别，GEOIP,<CC>）任务 5 已实现待统一分发 | implemented（internal，未真机） | GUI 客户端真机抽查；公开分发未开启 |
 | sing-box | JSON version=1 + .srs 已实现并全量对账（internal，钉版 v1.14.13 check/decompile 往返） | 注册国家 ip_cidr 已实现；ASN 无字段 unsupported-report | implemented（internal，未真机） | App 真机抽查；旧版 version=1 可读性；公开分发未开启 |
-| V2Ray | routing JSON 片段 + geosite.dat 已实现并全量对账（internal，钉版 v5.57.2 配置测试真实解析） | 注册国家显式 CIDR `ip` 片段已实现；ASN 无 matcher unsupported-report；不生成 geoip 命名 | implemented（internal，未真机） | GUI 客户端真机抽查；公开分发未开启 |
-| Xray | routing JSON 片段 + geosite.dat（含 @attribute）已实现并全量对账（internal，钉版 v26.12.31 配置测试真实解析） | 注册国家显式 CIDR `ip` 片段已实现；ASN 无 matcher unsupported-report；不生成 geoip 命名 | implemented（internal，未真机） | GUI 客户端真机抽查；公开分发未开启 |
+| V2Ray | routing JSON 片段 + geosite.dat 已实现并全量对账（internal，钉版 v5.57.2 配置测试真实解析） | 注册国家显式 CIDR `ip` 片段已实现；ASN 无 matcher unsupported-report；geoip.dat（DB-IP 国家类别，geoip:<cc>）任务 5 已实现待统一分发，注册/服务集不入 dat | implemented（internal，未真机） | GUI 客户端真机抽查；公开分发未开启 |
+| Xray | routing JSON 片段 + geosite.dat（含 @attribute）已实现并全量对账（internal，钉版 v26.12.31 配置测试真实解析） | 注册国家显式 CIDR `ip` 片段已实现；ASN 无 matcher unsupported-report；geoip.dat（DB-IP 国家类别，geoip:<cc>）任务 5 已实现待统一分发，注册/服务集不入 dat | implemented（internal，未真机） | GUI 客户端真机抽查；公开分发未开启 |
 | Surge | RULE-SET .list + DOMAIN-SET 派生已实现并全量对账（internal，官方手册检阅 2027-01-01、复核 2027-01-02）；domain_regex 无此规则类型 unsupported-report，派生集 keyword/regex/IP/ASN derived-lossy 登记 | 注册国家 IP-CIDR/6 no-resolve + IP-ASN 已实现（internal） | research | App 真机抽查（iOS 6.1.1/Mac 6.13.1）；公开分发未开启 |
 | Shadowrocket | .list 已实现并全量对账（internal）；官方无公开规则语法文档，格式为社区假设；regex/ASN unsupported-report | 注册国家 IP-CIDR/6 no-resolve 已实现（internal） | research | App 真机抽查（2.2.94，含 IP-ASN 证伪/证实）；无官方语法文档保持 research 不分发，路径预留 shadowrocket/（docs/SHADOWROCKET_QUANTUMULTX_EVIDENCE_20270102.md） |
 | Quantumult X | filter .list（host-*/ip6-cidr/ip-asn，占位 policy+force-policy）已实现并全量对账（internal，官方样本检阅）；regex unsupported-report | 注册国家 ip-cidr/ip6-cidr（无 no-resolve 形态）+ ip-asn 已实现（internal） | research | App 真机抽查（1.9.1）；官方样本证实 2027-01-02，已加入 dist（quantumultx/ 同构 loon/，行形态对齐官方样本空格+force-policy），不标 tested |
@@ -47,3 +47,7 @@
 ## 当前状态补充（2027-01-02）
 
 上游 Database mapping active 2,005、pending 30，内部合并 snapshot 185,655 条（public_export=false、sing license_status=review）；本仓库九客户端内部产物仍只消费 approved 基础 snapshot，合并 snapshot 未放行。阶段 3/4 适配与 iOS 深化均已完成内部全量对账（见 README 当前状态）；未真机抽查的客户端保持 research。根目录 MIT LICENSE 仅覆盖自有代码/文档。公开导出与 Raw 分发关闭，无订阅地址。
+
+## geoip.dat 补充（2027-01-02 任务 5）
+
+- 用户批准用 DB-IP 真实地理数据生成 geoip.dat 正式版：只含 geoip-country 国家类别（大写 alpha-2，ZZ 保留），rir-country/geoip-service 永不写入，无 private/lan 类别；与 geosite.dat 并列分发 mihomo/v2ray/xray + .sha256sum，当前 tag r7 不含、下次统一分发后可用。官方文档检阅（Mihomo v1.19.36/V2Ray v5.57.2/Xray v26.12.31，链接与日期）、protobuf schema、对账/变异/上一版比较门禁与真实解析（CI 合成 + publish 全量）见 docs/GEOIP_DAT.md。
