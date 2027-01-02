@@ -13,7 +13,7 @@ name: Publish dist (Raw + Release)
 #   google-cn/apple-cn domain/full exact, MetaCubeX-equivalent) +
 #   DB-IP Country Lite geoip-country IP-geolocation category, CC BY
 #   4.0 with attribution end to end + Loyalsoldier/geoip GEOIP
-#   service sets geoip-service/google/netflix/telegram/twitter,
+#   service sets geoip-service/cloudflare/cloudfront/facebook/fastly/google/netflix/private/telegram/tor/twitter,
 #   CC-BY-SA-4.0/GPL-3.0 with MaxMind attribution, latest version
 #   only (superseded destroyed within 30 days); all user-approved
 #   2027-01-02). The snapshot assert below requires exactly the
@@ -105,13 +105,13 @@ env:
   # (PR #29) carries felixonmars china-list 107,645 + google-cn 112
   # + apple-cn 165, DB-IP Country Lite 2027-01 (664,531 ranges,
   # CC BY 4.0) and Loyalsoldier/geoip 202612310016 geoip-service
-  # google 6,733/netflix 122/telegram 12/twitter 20 (6,887,
+  # 10 service sets (9,039,
   # CC-BY-SA-4.0/GPL-3.0 + MaxMind attribution, latest only);
   # Database main (PR #36) builds the schema 1.4.0 eight-source
   # snapshot with those counts and geoip-country canonical
   # 1,318,583 CIDRs.
-  SOURCE_COMMIT: "5d3643bc28021cb61406f6f9ba4d239c7c8c44db"
-  DATABASE_COMMIT: "fc09f6a1405b58b720d38de17da6ac917dcc11dc"
+  SOURCE_COMMIT: "f26d6ea532e123cace927bcb0b237feb2d9bd2ef"
+  DATABASE_COMMIT: "0cd2920d256acc7033c61c7a7b9aaebaa3740ec3"
   MIHOMO_VERSION: "v1.19.36"
   MIHOMO_ASSET: "mihomo-linux-amd64-v1.19.36.gz"
   MIHOMO_ASSET_SHA256: "05b3d60ccfd828ce62f5b70e1e24f15b8e4cda312e4795d82775ed3ce0c0ffcf"
@@ -355,9 +355,11 @@ jobs:
           assert 10 <= loyal["netflix_records"] <= 5000, loyal
           assert 1 <= loyal["telegram_records"] <= 1000, loyal
           assert 1 <= loyal["twitter_records"] <= 1000, loyal
-          assert loyal["canonical_records"] == (
-              loyal["google_records"] + loyal["netflix_records"]
-              + loyal["telegram_records"] + loyal["twitter_records"]), loyal
+          assert loyal["canonical_records"] == sum(
+              loyal[f"{c}_records"] for c in (
+                  "cloudflare", "cloudfront", "facebook", "fastly",
+                  "google", "netflix", "private", "telegram", "tor",
+                  "twitter")), loyal
           lsrc = next(s for s in manifest["sources"]
                       if s["source_id"] == "geoip.loyalsoldier.geoip")
           assert __import__("re").fullmatch(
@@ -485,8 +487,7 @@ jobs:
               "(v2fly + ipverse + felixonmars china-list 107,645 + "
               "google-cn 112 + apple-cn 165 (full/exact) + DB-IP "
               "geoip-country 1,318,583, CC BY 4.0 attribution + "
-              "Loyalsoldier geoip-service google/netflix/telegram/"
-              "twitter 6,887, CC-BY-SA-4.0/GPL-3.0 + MaxMind "
+              "Loyalsoldier geoip-service 10 sets 9,039, CC-BY-SA-4.0/GPL-3.0 + MaxMind "
               "attribution, latest only; geoip.dat DB-IP "
               "categories only for mihomo/v2ray/xray); "
               "Shadowrocket shadowrocket/ (user real-device "
@@ -663,7 +664,7 @@ jobs:
               "country-ip-blocks + as-metadata, felixonmars "
               "dnsmasq-china-list china-list/google-cn/apple-cn, "
               "DB-IP Country Lite geoip-country, Loyalsoldier/geoip "
-              "geoip-service google/netflix/telegram/twitter); see "
+              "geoip-service cloudflare/cloudfront/facebook/fastly/google/netflix/private/telegram/tor/twitter); see "
               "ATTRIBUTION.md / attribution.json in the dist tree",
               "- rir-country is RIR registration country, not IP "
               "geolocation; geoip-country is DB-IP IP geolocation "

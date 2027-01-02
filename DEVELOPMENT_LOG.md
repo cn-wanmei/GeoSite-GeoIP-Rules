@@ -546,3 +546,9 @@
 - 统一分发：Publish Run 53248996277 success，tag rules-20270102-r8，dist 3d7194fe，Release 2027-01-02T04:59:47Z。新门禁逐条对账/类别集合/dat 解码/上一版比较全过。
 - Raw 回验：shadowrocket google/category-ai-not-cn 200 且 DOMAIN, 形态；mihomo geoip.dat 21,659,601 B、geosite.dat 4,496,589 B；manifest build_id 20270102-654598712ac16bcc。
 - 遗留：main push validate Run 53245820726 geoip-dat-real-parse failure（PR #48 CI success，疑偶发/外部），待观察；旧 tag 30 天删除待办不变。
+
+## 2027-01-02：geoip-service 补齐上游全部服务类（4→10 类，Rules 阶段）
+
+### 推进详情
+- 用户批准补齐同一固定发行 202612310016 的 cloudflare 917、cloudfront 249、facebook 124、fastly 95、tor 739、private 28，geoip-service 合计 9,039 条；LOYAL_CATEGORIES、Egern 生成器、publish 断言（十类求和）、README/生成文案同步。
+- 许可证/署名不变（CC-BY-SA-4.0 AND GPL-3.0-only + MaxMind），仅最新版分发、旧版 30 天销毁；Source/Database pin 于全链 PR 合并后回填，逐条对账门禁后重新分发，失败保留上一版。

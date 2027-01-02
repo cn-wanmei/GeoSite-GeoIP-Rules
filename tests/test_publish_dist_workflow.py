@@ -15,10 +15,10 @@ WF = (ROOT / ".github/workflows/publish-dist.yml").read_text(
 class PublishDistWorkflowTest(unittest.TestCase):
     def test_pins(self):
         self.assertIn(
-            'SOURCE_COMMIT: "5d3643bc28021cb61406f6f9ba4d239c7c8c44db"',
+            'SOURCE_COMMIT: "f26d6ea532e123cace927bcb0b237feb2d9bd2ef"',
             WF)
         self.assertIn(
-            'DATABASE_COMMIT: "fc09f6a1405b58b720d38de17da6ac917dcc11dc"',
+            'DATABASE_COMMIT: "0cd2920d256acc7033c61c7a7b9aaebaa3740ec3"',
             WF)
 
     def test_ipverse_release_assets_step(self):
