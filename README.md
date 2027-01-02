@@ -25,7 +25,7 @@ Egern 为正式支持目标。其规则语法、字段、文件格式和版本�
 ## 分发约束
 
 - 主通道 GitHub Raw：生成产物位于独立 `dist` 分支（orphan 单提交、每次发布 force-push，main 不承载海量生成文件）；固定版本用 tag `rules-YYYYMMDD` 替换 URL 中的 `dist`。
-- 大文件与校验锚点同步 GitHub Release（geosite.dat×3、manifest.json、sha256sums.txt），与 Raw 同源同哈希；不使用 GitHub Pages，不依赖第三方 CDN。
+- 大文件与校验锚点同步 GitHub Release（geosite.dat×3、manifest.json、sha256sums.txt），与 Raw 同源同哈希；不使用 GitHub Pages；jsDelivr 仅为可选镜像（见下「jsDelivr 镜像」），主通道不依赖第三方 CDN。
 - 分发范围 MIT/CC0/WTFPL（v2fly + ipverse + felixonmars dnsmasq-china-list 独立 `china-list` 类别，用户 2027-01-02 批准；不并入 `cn`/`geolocation-cn`，独立类别 107,645 条 domain_suffix，已随 tag `rules-20270102-r3` 全量分发）：sing review、pending 明细、network-registration-country、asn-origin 前缀集不进分发树；Shadowrocket / Quantumult X 格式未证实，暂不分发；Surge 本次无 DOMAIN-SET（见 dist 内 surge/README.md）。
 - `rir-country` 为 RIR 注册国家 CIDR 集，不是 IP 地理位置；不生成 geoip.dat。
 - 构建与门禁（`tools/build_dist.py`）全部通过后才发布；任一门禁失败不发布，dist 保持上一版。周更（每周一 UTC 自动发布）+ 手动 dispatch，tag 已存在则失败、不覆盖。
@@ -48,6 +48,214 @@ Raw 基础地址：`https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Ru
 - 机器可读索引 `catalog/geosite.json`、`catalog/rir-country.json`、`catalog/asn.json` 仅为索引、**不是订阅文件**，请勿作为规则订阅添加；文件哈希见 dist 内 `manifest.json` / `sha256sums.txt`，当前分发摘要见本仓 `dist-manifest.json`。
 - 属性变体文件名 `@` -> `-at-`、`!` -> `not-`（如 `google@cn` -> `google-at-cn`、`geolocation-!cn` -> `geolocation-not-cn`）；canonical label 见 catalog。
 - 完整示例：`https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/mihomo/geosite/classical/google.yaml`
+
+## 一键配置示例（复制即用）
+
+以下片段可直接复制到现有配置中合并使用（不是完整订阅/完整配置）。`PROXY` / `Proxy` / `proxy` 与 `DIRECT` / `direct` 是策略名占位符，请替换为你配置中已有的策略组或出站 tag；规则顺序即匹配顺序，请按需调整。示例统一用 `google`（走代理）+ 国内直连集演示；把文件名换成 `<client>/RULESETS.md` 中的任一类别即可订阅其他规则集。当前分发版本 tag `rules-20270102-r3`（build `20270101-a44bb2a0cd79d8a3`）；`dist` 为滚动最新版，固定版本把 URL 中的 `dist` 换成 tag。
+
+### Mihomo
+
+```yaml
+rule-providers:
+  google:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/mihomo/geosite/classical/google.yaml"
+    path: ./ruleset/google.yaml
+    interval: 86400
+  china-list:
+    type: http
+    behavior: classical
+    format: yaml
+    url: "https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/mihomo/geosite/classical/china-list.yaml"
+    path: ./ruleset/china-list.yaml
+    interval: 86400
+  rir-cn:
+    type: http
+    behavior: ipcidr
+    format: mrs
+    url: "https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/mihomo/rir-country/ipcidr/cn.mrs"
+    path: ./ruleset/rir-cn.mrs
+    interval: 86400
+rules:
+  - RULE-SET,google,PROXY
+  - RULE-SET,china-list,DIRECT
+  - RULE-SET,rir-cn,DIRECT,no-resolve
+  # 其余规则与 MATCH 放在后面
+```
+
+也可以用 `geosite.dat` + `GEOSITE` 规则（二选一，不要与上面的同类别 RULE-SET 重复叠加）：
+
+```yaml
+geo-auto-update: true
+geo-update-interval: 24
+geox-url:
+  geosite: "https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/mihomo/geosite.dat"
+  # 本项目不分发 geoip.dat / mmdb：geoip、mmdb 请保留你原有来源，不要指向本仓库
+rules:
+  - GEOSITE,google,PROXY
+  - GEOSITE,china-list,DIRECT
+  - GEOSITE,cn,DIRECT
+```
+
+### sing-box
+
+合并到现有配置的 `route` 中；`proxy` / `direct` 须是你已定义的 outbound tag（没有 `proxy` 时改成你的代理出站名）：
+
+```json
+{
+  "route": {
+    "rule_set": [
+      {
+        "type": "remote",
+        "tag": "google",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/sing-box/geosite/binary/google.srs",
+        "update_interval": "1d"
+      },
+      {
+        "type": "remote",
+        "tag": "china-list",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/sing-box/geosite/binary/china-list.srs",
+        "update_interval": "1d"
+      },
+      {
+        "type": "remote",
+        "tag": "rir-cn",
+        "format": "binary",
+        "url": "https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/sing-box/rir-country/binary/cn.srs",
+        "update_interval": "1d"
+      }
+    ],
+    "rules": [
+      { "rule_set": "google", "outbound": "proxy" },
+      { "rule_set": "china-list", "outbound": "direct" },
+      { "rule_set": "rir-cn", "outbound": "direct" }
+    ]
+  }
+}
+```
+
+注：`download_detour` 在 sing-box 1.14 已弃用（1.16 移除），上例不使用它；若规则集必须经代理下载，1.14+ 请按官方文档用 `http_client`，旧版本可用 `"download_detour": "proxy"`。
+
+### Egern
+
+合并到主配置 `rules`（`rule_set` 引用的 match/policy/update_interval 为官方记载字段；集文件内 `*_set` 格式官方未记载、属 research，真机系统矩阵未完成，见 FAQ）：
+
+```yaml
+rules:
+  - rule_set:
+      match: "https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/egern/geosite/domain-suffix-set/google.yaml"
+      policy: Proxy
+      update_interval: 86400
+  - rule_set:
+      match: "https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/egern/geosite/domain-suffix-set/china-list.yaml"
+      policy: DIRECT
+      update_interval: 86400
+  - rule_set:
+      match: "https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/egern/rir-country/ip-cidr-set/cn.yaml"
+      policy: DIRECT
+      update_interval: 86400
+  - rule_set:
+      match: "https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/egern/rir-country/ip-cidr6-set/cn.yaml"
+      policy: DIRECT
+      update_interval: 86400
+```
+
+注意：Egern 按 matcher 拆文件，同一类别可能同时有 `domain-set`（精确）/ `domain-suffix-set`（后缀）/ `domain-regex-set`（正则）多个文件，只引用 suffix 会漏掉精确/正则条目；完整引用以 dist 内 `egern/README.md` 常用表与 `egern/RULESETS.md` 为准（如 `google` 三个 set 都要引）。
+
+### Surge
+
+```ini
+[Rule]
+RULE-SET,https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/surge/geosite/rule-set/google.list,Proxy,update-interval=86400
+RULE-SET,https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/surge/geosite/rule-set/china-list.list,DIRECT,update-interval=86400
+RULE-SET,https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/surge/rir-country/rule-set/cn.list,DIRECT,no-resolve,update-interval=86400
+# 其余规则与 FINAL 放在后面
+```
+
+### Loon
+
+```ini
+[Remote Rule]
+https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/loon/geosite/google.list,PROXY
+https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/loon/geosite/china-list.list,DIRECT
+https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/loon/rir-country/cn.list,DIRECT
+```
+
+### V2Ray / Xray
+
+两客户端都只分发 `geosite.dat`（含全部 1,573 个类别），无远程自动更新：先下载到核心可读位置，再在 routing 中引用类别。
+
+```bash
+# V2Ray（Xray 把路径中的 v2ray 换成 xray，目标目录换成 Xray 的资源目录）
+curl -L -o geosite.dat https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/v2ray/geosite.dat
+# 放到 V2Ray 资源目录（或与可执行文件同目录 / V2RAY_LOCATION_ASSET 指向目录），更新时重新下载覆盖并重启核心
+```
+
+```json
+{
+  "routing": {
+    "rules": [
+      { "type": "field", "domain": ["geosite:google"], "outboundTag": "proxy" },
+      { "type": "field", "domain": ["geosite:china-list", "geosite:cn"], "outboundTag": "direct" }
+    ]
+  }
+}
+```
+
+属性变体用 `geosite:<label>@<attr>`（如 `geosite:google@cn`、`geosite:geolocation-!cn`）。本项目不分发 geoip.dat，`geoip:` 规则请继续使用你原有来源；`rir-country` 注册国家集不以 geoip 名义提供。
+
+## jsDelivr 镜像（可选）
+
+主通道是 GitHub Raw。Raw 访问不畅时，可把任一 Raw URL 按下表换成 jsDelivr 镜像（路径不变）：
+
+| 通道 | 基础地址 | 说明 |
+|---|---|---|
+| GitHub Raw（主） | `https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/` | 滚动最新；固定版把 `dist` 换 tag |
+| jsDelivr（镜像） | `https://cdn.jsdelivr.net/gh/cn-wanmei/GeoSite-GeoIP-Rules@dist/` | 同上，`@dist` 可换 `@rules-20270102-r3` 等 tag |
+| GitHub Release | `https://github.com/cn-wanmei/GeoSite-GeoIP-Rules/releases/tag/rules-20270102-r3` | geosite.dat×3、manifest.json、sha256sums.txt 大文件 |
+
+例：`https://cdn.jsdelivr.net/gh/cn-wanmei/GeoSite-GeoIP-Rules@dist/mihomo/geosite/classical/google.yaml`
+
+- 可达性：2027-01-02 已实测 jsDelivr `@dist` 的 dist README、mihomo `google.yaml`、loon `google.list`、egern `domain-suffix-set/google.yaml` 与 `@rules-20270102-r3` 的 surge `google.list` 均可正常返回当前 build 内容。
+- 缓存延迟：jsDelivr 对分支引用（`@dist`）缓存最长约 12 小时，周更发布后镜像可能晚数小时才更新到新版；tag 引用（如 `@rules-20270102-r3`）内容固定、长期缓存，适合固定版本。需要第一时间拿到新版请用 Raw `dist`；镜像内容与 Raw 不一致时以 Raw + `sha256sums.txt` 为准。
+- 限额：jsDelivr 默认不服务单文件超过 20 MB 的 GitHub 文件；本分发单文件均远小于此（最大 geosite.dat 约 4.5 MB、manifest.json 约 3.5 MB）。
+- jsDelivr 是第三方公共 CDN，本项目不对其可用性、缓存与带宽作承诺；它只是同一公开仓库文件的镜像，不改变许可证与署名要求。
+
+## FAQ
+
+**Q：`dist` 和 tag 用哪个？**
+A：日常订阅用 `dist`（滚动最新，周更自动跟随）；需要可复现/排障/回退时用 tag（如 `rules-20270102-r3`）固定版本，确认新版无问题再切回 `dist`。
+
+**Q：多久更新一次？更新失败会怎样？**
+A：每周一 UTC 自动构建发布（也可手动 dispatch）。构建门禁任一失败则不发布，`dist` 保持上一版，不会推半成品；客户端侧建议更新间隔 1 天（示例已设）。
+
+**Q：`cn`、`geolocation-cn`、`china-list` 有什么区别？**
+A：`cn`（8,887 条）与 `geolocation-cn`（8,856 条）是 v2fly 策展类别；`china-list`（107,645 条）是 felixonmars/dnsmasq-china-list（WTFPL）独立类别，未并入前两者。三者重叠但互不包含，按需选一作国内直连集即可，不要误以为条数多就是包含关系；量级差的对账见 `docs/CN_COUNT_RECONCILIATION_20270102.md`。
+
+**Q：`rir-country/cn` 是 GeoIP 中国 IP 段吗？**
+A：不是。它是 RIR 注册国家为 CN 的 CIDR 集（注册口径，不是 IP 地理位置），与地理定位口径的 geoip 段不完全一致。本项目不生成 geoip.dat，也不把注册国家冒充地理位置。
+
+**Q：为什么没有 Shadowrocket / Quantumult X？Surge 为什么没有 DOMAIN-SET？**
+A：两客户端规则格式尚无官方文档证实 + 真机验证，未证实格式不分发；Surge 本构建只分发 RULE-SET `.list`，DOMAIN-SET 派生文件未包含（同一文件不得兼作两者）。Egern/Surge/Loon 亦未完成真机系统矩阵，保持 research，不标 tested；真机报错请用 Issue 模板反馈（附客户端/版本/链接）。
+
+**Q：文件名里的 `-at-`、`not-` 是什么？**
+A：属性变体转义：`@` → `-at-`、`!` → `not-`（如 `google@cn` → `google-at-cn.yaml`、`geolocation-!cn` → `geolocation-not-cn.yaml`）；canonical label 见 dist 内 `catalog/geosite.json`。V2Ray/Xray/Mihomo dat 内仍用原始 `geosite:google@cn` 形式。
+
+**Q：`catalog/*.json` 能当订阅添加吗？**
+A：不能。它只是机器可读索引（类别→文件路径/条数），不是任何客户端的规则格式；订阅请用各客户端目录下的规则文件。
+
+**Q：某类别在 Surge/Loon 条数比 Mihomo 少，丢规则了吗？**
+A：Surge/Loon 无 domain-regex 形态，425 条 domain_regex 不入集（明细见 dist 内 `<client>/meta/unsupported-report.json`），不是静默丢失；需要正则条目请用 Mihomo classical / sing-box / Egern。
+
+**Q：规则报错/导入失败怎么办？**
+A：先确认三件事：① 链接通道（Raw/jsDelivr/tag）与文件路径无误；② 策略名已替换为你配置中存在的名称；③ 客户端版本支持该格式（如 Mihomo .mrs、sing-box .srs 需较新核心）。仍失败请到本仓库 Issues 用「真机报错」或「规则错误」模板提交，附客户端、版本、完整链接、预期与实际、报错原文（注意脱敏，不要贴订阅地址/节点信息）。
+
+**Q：许可证？可以再分发吗？**
+A：规则数据遵循上游：v2fly MIT、ipverse CC0-1.0、felixonmars WTFPL，许可证原文随 dist 分发（`licenses/`、`ATTRIBUTION.md`）；本仓库自有代码/文档为 MIT。再分发请保留上游署名与许可证。
 
 ## 当前进度（历史里程碑，当前真值见文末「当前状态」）
 
@@ -95,5 +303,5 @@ Raw 基础地址：`https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Ru
 - **上游实测**：Database mapping active **2,005**、pending **30**，内部合并 snapshot **185,655** 条（public_export=false、sing license_status=review）。本仓库客户端产物仍只消费 approved 基础 snapshot（v2fly+ipverse）；合并 snapshot 未获公开/客户端放行，门禁负例拒绝不变。
 - **适配进度**：阶段 3（Mihomo v1.19.36、sing-box v1.14.13、Egern）与阶段 4（Surge、Shadowrocket、Quantumult X、Loon、V2Ray、Xray）内部适配已完成，九客户端全量独立复算对账与确定性双跑通过；iOS 深化（Surge DOMAIN-SET 派生等）已落地。iOS 四客户端与 Egern 未真机抽查，保持 research，不标 tested/native。
 - **许可证**：根目录 `LICENSE` 为 MIT（Copyright cn-wanmei），仅覆盖本仓库自有代码与文档，不重新许可由上游数据生成的规则数据；review/restricted 数据不因该文件获得额外权利。
-- **分发**：用户已于 2027-01-02 批准 layout v2 + 5 修正并开启全量分发（MIT/CC0 首批；同日追加批准 WTFPL `china-list` 类别并已全量分发，tag `rules-20270102-r3`，china-list 107,645 条/客户端，geosite.dat 4,488,619 字节/1,573 类别/229,739 记录）：`dist` 分支 Raw + tag `rules-YYYYMMDD` + Release 大文件，通道为 `.github/workflows/publish-dist.yml`（dispatch + 周更），门禁失败不发布。Shadowrocket/Quantumult X、network-registration-country、asn-origin、Surge DOMAIN-SET 不分发；sing review 与 pending 明细不进分发树。iOS 四客户端与 Egern 真机抽查仍未做，保持 research，不标 tested/native。
+- **分发**：用户已于 2027-01-02 批准 layout v2 + 5 修正并开启全量分发（MIT/CC0 首批；同日追加批准 WTFPL `china-list` 类别并已全量分发，tag `rules-20270102-r3`，china-list 107,645 条/客户端，geosite.dat 4,488,619 字节/1,573 类别/229,739 记录）：`dist` 分支 Raw + tag `rules-YYYYMMDD` + Release 大文件，通道为 `.github/workflows/publish-dist.yml`（dispatch + 周更），门禁失败不发布。Shadowrocket/Quantumult X、network-registration-country、asn-origin、Surge DOMAIN-SET 不分发；sing review 与 pending 明细不进分发树。iOS 四客户端与 Egern 真机抽查仍未做，保持 research，不标 tested/native。一键配置示例/FAQ/jsDelivr 镜像已写入本 README，各客户端 dist README 生成器同步更新，下次分发（周更）生效，当前 dist/tag 内容不变。
 - **测试**：本地 69 tests OK（2027-01-02 PR #9 合并时，CI Run 53166409188 success）。
