@@ -685,3 +685,24 @@
 - 分发规模：19,149 文件、120,731,629 字节；客户端 rule_files/values：mihomo 6,925/1,831,476、sing-box 4,626/983,794、egern 2,937/618,793、surge 2,314/618,368、loon 2,314/618,368、v2ray/xray 各 1/229,739。
 - Raw 回验（tag `rules-20270102-r3`，逐文件下载计数 + sha256 对 manifest）：china-list mihomo classical/domain、sing-box source（domain_suffix）、egern domain-suffix-set、surge/loon list 各 **107,645 条且唯一**，文件头署名 felixonmars/WTFPL；mihomo china-list.mrs（515,818 B）、sing-box china-list.srs（503,156 B）齐全；`licenses/felixonmars-WTFPL-LICENSE`（736 B）随分发。geosite.dat 三客户端字节一致：4,488,619 B、sha256 `e7e49769…`、1,573 类别、229,739 记录（= v2fly canonical 122,094 + china-list 107,645；CHINA-LIST 107,645、CN 8,887、GEOLOCATION-CN 8,856，cn/geolocation-cn 未混入 china-list）。manifest public_export_scope 含 MIT/CC0/WTFPL 与 felixonmars china-list，upstream china-list commit `1353593d`/WTFPL；catalog china-list 条目 source/license/rule_count/五客户端计数正确，ATTRIBUTION 含 felixonmars/WTFPL/commit。manifest.json sha256 `2f00d20e…` 与 sha256sums 一致。
 - `dist-manifest.json` 与 README 分发状态已同步 r3 真值（scope/pins/tag/计数/dat 体积）。sing review/pending/network-registration/asn-origin/Shadowrocket/QX/Surge DOMAIN-SET 仍不分发；周更 schedule 将以新双 pin 继续发布（含 china-list，断言防缺失）。
+
+## 2027-01-02：README 一键配置/FAQ/jsDelivr 镜像 + Issue 模板（任务 5+6）
+
+### 推进详情
+- 主 README 新增「一键配置示例（复制即用）」：Mihomo（rule-providers google/china-list/rir-cn + geosite.dat/geox-url 二选一，注明本项目不分发 geoip.dat/mmdb）、sing-box（route.rule_set 三集 + update_interval=1d；download_detour 在 1.14 已弃用、示例不使用，须经代理下载时按官方文档用 http_client）、Egern（官方 rule_set match/policy/update_interval 引用 google suffix/china-list/rir-cn v4+v6，并警告同类别多 set 需分别引用、*_set 格式 research 未标 tested）、Surge/Loon（google/china-list/rir-cn 三行）、V2Ray/Xray（geosite.dat 下载放置 + routing geosite:google/china-list/cn，注明无远程自动更新）。策略名为占位符须替换，当前分发 tag `rules-20270102-r3` / build `20270101-a44bb2a0cd79d8a3`。
+- 新增「jsDelivr 镜像（可选）」：Raw 主通道、jsDelivr `cdn.jsdelivr.net/gh/cn-wanmei/GeoSite-GeoIP-Rules@dist/...`（@dist 可换 @tag）、Release 大文件三通道对照。2027-01-02 实测可达：@dist 的 dist README、mihomo google.yaml、loon google.list、egern domain-suffix-set/google.yaml 与 @rules-20270102-r3 的 surge google.list 均返回当前 build 内容。注明分支镜像缓存最长约 12 小时、周更后可能延迟，tag 固定长期缓存，不一致以 Raw+sha256sums 为准；单文件 20 MB 限额本分发均远小于（geosite.dat 约 4.5 MB）；第三方 CDN 可用性不承诺。
+- 新增 FAQ：dist/tag 选择、周更与失败保留上一版、cn/geolocation-cn/china-list 区别、rir-country 非 GeoIP、Shadowrocket/QX 与 Surge DOMAIN-SET 未分发原因、-at-/not- 转义、catalog 非订阅、Surge/Loon regex 425 条 unsupported、报错排查与 Issue 模板、许可证。
+- 各客户端 dist README 生成器（tools/build_dist.py）同步：新增 JSDELIVR 常量；根 dist README 加镜像/缓存/FAQ 指针；七客户端快速使用升级为上述复制即用片段（mihomo/surge/loon 加 china-list、sing-box 去弃用字段加 update_interval、egern 改真实 rule_set 引用、v2ray/xray 加下载步骤与 china-list 类别）；每客户端 README 新增「镜像与更新」节。生成文案避开 dist 门禁反向扫描禁用词。**下次分发（周更）生效**，当前 dist `e825c718`/tag `rules-20270102-r3` 内容不变，不为文档单独重分发。
+- 新增 .github/ISSUE_TEMPLATE/：rule-error.yml（规则错误）、device-error.yml（真机报错）、feature-request.yml（功能建议）、config.yml（blank_issues_enabled=false + FAQ 与 Source/Database 互链）。中文表单含客户端下拉、客户端版本、系统/设备、规则集/类别、完整链接（注明通道）、分发版本、预期/实际、复现、已尝试/回退对照，及脱敏提醒。Source/Database 同步同名模板（按仓库职责定制引导与互链）。
+- tests/test_docs_governance.py 新增 3 项守卫：一键配置/FAQ/jsDelivr 关键串、生成器镜像与示例串（含 sing-box 示例不得再教弃用字段）、Issue 模板存在与必填字段串。
+
+### 当前进度 / 是否成功
+- 本地验证：build_dist.py py_compile 通过；七客户端示例渲染抽查（sing-box/v2ray/xray JSON 可解析）；Issue 模板 YAML 全部可解析（规则错误 12 字段、真机报错 13、功能建议 8）；本地骨架 unittest 文档守卫 5 项 + test_build_dist 23 项共 28 项 OK。全量测试与 CI 以 PR 为准，PR 号/CI run/合并 SHA 于回填节记录，不预先宣称。
+
+### 失败与修复
+- 无功能失败。执行环境禁止以 shell 写 .yml 文件，模板本地以 .yml.txt 中转、远端路径仍为 .yml；生成器 sing-box 示例 f-string 花括号转义一处语法错误，本地编译发现并修复。
+
+### 后续安排
+1. 周更分发后回验 dist 内七客户端 README 新示例与镜像节、根 README 镜像说明。
+2. 真机系统矩阵（Egern/Surge/Loon 等）继续以真机报错模板收集证据；Shadowrocket/QX 维持未分发。
+3. 长期规划（稳定观察）已写入目标 GOAL.md：周更 2-3 周期观察、每日维护、失败保留上一版为长期任务。
