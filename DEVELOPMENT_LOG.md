@@ -706,3 +706,8 @@
 1. 周更分发后回验 dist 内七客户端 README 新示例与镜像节、根 README 镜像说明。
 2. 真机系统矩阵（Egern/Surge/Loon 等）继续以真机报错模板收集证据；Shadowrocket/QX 维持未分发。
 3. 长期规划（稳定观察）已写入目标 GOAL.md：周更 2-3 周期观察、每日维护、失败保留上一版为长期任务。
+
+### 回填（2027-01-02，任务 5+6 合并）
+- Rules PR #29（分支 `muse/readme-faq-issue-templates-20270102`，head `c66e9c0c48eceb576dc8a5cc1f02fce88bbed8ca`，8 文件）已合并，合并提交 `3eff168176d09334751e1c5a09638aacfcfae23f`；PR CI Validate attribution outputs Run 53220162370 success，合并后 main push Run 53220287113 success。
+- Source PR #22 合并 `c6a95724ab27994e8bff6c38c5bbaff282459a35`、Database PR #29 合并 `f0971b3bc743f0fcf442e655a031f7097c5a77ac`（均无 CI check runs，文档/模板路径未触发 workflow，不宣称 CI 通过）；三仓 .github/ISSUE_TEMPLATE 四文件已在 main 核对存在。
+- dist/tag 不变：生成器更新下次周更分发生效，届时回验七客户端 README。
