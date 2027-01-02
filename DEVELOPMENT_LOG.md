@@ -361,3 +361,10 @@
 1. `muse/docs-governance-20270102` 待人工确认内容已被 PR #12 完全取代后删除。
 2. 后续每次发布新 tag 时执行「保留最近 3 个」；已合并 `muse/*` 分支随合并及时删除，不再积压。
 3. 开发日志按月归档：跨月时把上月条目移入 `docs/archive/` 并更新索引。
+
+### 回填（2027-01-02，Quantumult X 分发 r4 发布成功 + Raw 回验）
+- PR #33 已合并（合并提交 `7d48a7cab9893629adb2a62310dcc011df0cf945`；PR CI Run 53220816146 success，main push Run 53220913177 success）。首版 PR #31 因并行任务推进 main 致 DEVELOPMENT_LOG 冲突关闭，内容相同重基为 #33。
+- dispatch publish-dist `rules-20270102-r4` Run 53220920761 **success**：dist 分支 `9aa0ebf133b992f0571c555ceab0fa47242ae888`，annotated tag object `3bce78ae433afc48c4a9bee94eb389eaaad0d7e3`，Release 已同步（published_at 2027-01-02T00:20:09Z）。build_id `20270102-a44bb2a0cd79d8a3`。
+- 分发规模：21,466 文件；quantumult-x 2,314 rule files/618,368 值，与 loon/surge 逐数一致；其余客户端计数与 r3 一致。
+- Raw 回验（dist 分支）：quantumultx/README 计数 2,314/618,368、china-list 107,645、regex unsupported 68 类别/425 条；google.list 1,157 行 `host, <value>, proxy` 形态；china-list.list 107,645 行唯一 `host-suffix, <value>, proxy`；rir-country/cn 7,549、asn-registration 126,896；manifest quantumultx 文件 2,317（含 README/RULESETS/meta）、shadowrocket 文件 0 且 `shadowrocket/README.md` 404；manifest sha256 `83108c7d…`。
+- Shadowrocket 维持 research 不分发；sing 继续 review 隔离，决策包待用户拍板；真机样本包待用户核对，QX 不标 tested。
