@@ -26,7 +26,7 @@ Egern 为正式支持目标。其规则语法、字段、文件格式和版本�
 
 - 主通道 GitHub Raw：生成产物位于独立 `dist` 分支（orphan 单提交、每次发布 force-push，main 不承载海量生成文件）；固定版本用 tag `rules-YYYYMMDD` 替换 URL 中的 `dist`。
 - 大文件与校验锚点同步 GitHub Release（geosite.dat×3、manifest.json、sha256sums.txt），与 Raw 同源同哈希；不使用 GitHub Pages；jsDelivr 仅为可选镜像（见下「jsDelivr 镜像」），主通道不依赖第三方 CDN。
-- 分发范围 MIT/CC0/WTFPL（v2fly + ipverse + felixonmars dnsmasq-china-list 独立 `china-list` 类别，用户 2027-01-02 批准；不并入 `cn`/`geolocation-cn`，独立类别 107,645 条 domain_suffix，已随 tag `rules-20270102-r3` 全量分发）：sing review、pending 明细、network-registration-country、asn-origin 前缀集不进分发树；Shadowrocket / Quantumult X 格式未证实，暂不分发；Surge 本次无 DOMAIN-SET（见 dist 内 surge/README.md）。
+- 分发范围 MIT/CC0/WTFPL（v2fly + ipverse + felixonmars dnsmasq-china-list 独立 `china-list` 类别，用户 2027-01-02 批准；不并入 `cn`/`geolocation-cn`，独立类别 107,645 条 domain_suffix，已随 tag `rules-20270102-r3` 全量分发）：sing review、pending 明细、network-registration-country、asn-origin 前缀集不进分发树；Quantumult X 官方样本证实（2027-01-02）已加入 dist 构建（`quantumultx/` 同构 `loon/`，随下一次分发 tag 生效，真机未抽查不标 tested）；Shadowrocket 无官方公开规则语法文档，保持 research 不分发（证据见 docs/SHADOWROCKET_QUANTUMULTX_EVIDENCE_20270102.md）；Surge 本次无 DOMAIN-SET（见 dist 内 surge/README.md）。
 - `rir-country` 为 RIR 注册国家 CIDR 集，不是 IP 地理位置；不生成 geoip.dat。
 - 构建与门禁（`tools/build_dist.py`）全部通过后才发布；任一门禁失败不发布，dist 保持上一版。周更（每周一 UTC 自动发布）+ 手动 dispatch，tag 已存在则失败、不覆盖。
 - 不承诺 Raw 无限带宽或绝对可用性。
@@ -42,6 +42,7 @@ Raw 基础地址：`https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Ru
 | Egern | `egern/geosite/domain-suffix-set/google.yaml`、`egern/rir-country/ip-cidr-set/cn.yaml` | 按 matcher 拆 set |
 | Surge | `surge/geosite/rule-set/google.list`、`surge/rir-country/rule-set/cn.list` | RULE-SET；本次无 DOMAIN-SET |
 | Loon | `loon/geosite/google.list`、`loon/rir-country/cn.list` | 远程规则 .list |
+| Quantumult X | `quantumultx/geosite/google.list`、`quantumultx/rir-country/cn.list` | filter_remote + force-policy（占位 policy 必须覆盖） |
 | V2Ray / Xray | `v2ray/geosite.dat`、`xray/geosite.dat` | 仅 geosite.dat，`geosite:<label>` 引用 |
 
 - 每客户端快速使用与常用表：dist 内 `<client>/README.md`；全量清单 `<client>/RULESETS.md`。
@@ -303,5 +304,5 @@ A：规则数据遵循上游：v2fly MIT、ipverse CC0-1.0、felixonmars WTFPL�
 - **上游实测**：Database mapping active **2,005**、pending **30**，内部合并 snapshot **185,655** 条（public_export=false、sing license_status=review）。本仓库客户端产物仍只消费 approved 基础 snapshot（v2fly+ipverse）；合并 snapshot 未获公开/客户端放行，门禁负例拒绝不变。
 - **适配进度**：阶段 3（Mihomo v1.19.36、sing-box v1.14.13、Egern）与阶段 4（Surge、Shadowrocket、Quantumult X、Loon、V2Ray、Xray）内部适配已完成，九客户端全量独立复算对账与确定性双跑通过；iOS 深化（Surge DOMAIN-SET 派生等）已落地。iOS 四客户端与 Egern 未真机抽查，保持 research，不标 tested/native。
 - **许可证**：根目录 `LICENSE` 为 MIT（Copyright cn-wanmei），仅覆盖本仓库自有代码与文档，不重新许可由上游数据生成的规则数据；review/restricted 数据不因该文件获得额外权利。
-- **分发**：用户已于 2027-01-02 批准 layout v2 + 5 修正并开启全量分发（MIT/CC0 首批；同日追加批准 WTFPL `china-list` 类别并已全量分发，tag `rules-20270102-r3`，china-list 107,645 条/客户端，geosite.dat 4,488,619 字节/1,573 类别/229,739 记录）：`dist` 分支 Raw + tag `rules-YYYYMMDD` + Release 大文件，通道为 `.github/workflows/publish-dist.yml`（dispatch + 周更），门禁失败不发布。Shadowrocket/Quantumult X、network-registration-country、asn-origin、Surge DOMAIN-SET 不分发；sing review 与 pending 明细不进分发树。iOS 四客户端与 Egern 真机抽查仍未做，保持 research，不标 tested/native。一键配置示例/FAQ/jsDelivr 镜像已写入本 README，各客户端 dist README 生成器同步更新，下次分发（周更）生效，当前 dist/tag 内容不变。
+- **分发**：用户已于 2027-01-02 批准 layout v2 + 5 修正并开启全量分发（MIT/CC0 首批；同日追加批准 WTFPL `china-list` 类别并已全量分发，tag `rules-20270102-r3`，china-list 107,645 条/客户端，geosite.dat 4,488,619 字节/1,573 类别/229,739 记录）：`dist` 分支 Raw + tag `rules-YYYYMMDD` + Release 大文件，通道为 `.github/workflows/publish-dist.yml`（dispatch + 周更），门禁失败不发布。Quantumult X 已加入 dist 构建（`quantumultx/`，官方样本证实、真机待抽查）；Shadowrocket（无官方语法文档，research）、network-registration-country、asn-origin、Surge DOMAIN-SET 不分发；sing 许可证决策包见 docs/SING_LICENSE_DECISION_PACK_20270102.md（未放行，待用户决策）；sing review 与 pending 明细不进分发树。iOS 四客户端与 Egern 真机抽查仍未做，保持 research，不标 tested/native。一键配置示例/FAQ/jsDelivr 镜像已写入本 README，各客户端 dist README 生成器同步更新，下次分发（周更）生效，当前 dist/tag 内容不变。
 - **测试**：本地 69 tests OK（2027-01-02 PR #9 合并时，CI Run 53166409188 success）。
