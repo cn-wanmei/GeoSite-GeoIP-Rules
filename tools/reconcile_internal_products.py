@@ -246,16 +246,13 @@ _QX_REVERSE = {"host": "domain", "host-suffix": "domain_suffix",
 
 def check_list_client(client: str, client_dir: Path, expected) -> int:
     """Stage 4 .list products; domain_regex is unsupported-report for
-    all four clients and ASN is unsupported for Shadowrocket, so
-    those expected sets must be absent from the files."""
+    all four clients, so it must be absent from the files.
+    Shadowrocket IP-CIDR/IP-CIDR6/IP-ASN lines must carry exactly
+    no-resolve and no policy field (user real-device format sample
+    2027-01-02; IP-CIDR6 community convention)."""
     reverse = _QX_REVERSE if client == "quantumult-x" else _LIST_REVERSE
     checked = 0
     for namespace in sorted({ns for ns, _ in expected}):
-        if client == "shadowrocket" and expected.get((namespace, "asn")):
-            if (client_dir / f"{namespace}.list").exists():
-                raise ValueError(
-                    f"shadowrocket ASN file must not exist: {namespace}")
-            continue
         path = client_dir / f"{namespace}.list"
         if not path.is_file():
             raise ValueError(f"{client} list missing: {namespace}")
@@ -273,9 +270,12 @@ def check_list_client(client: str, client_dir: Path, expected) -> int:
                 if len(parts) != 3 or parts[2] != "proxy":
                     raise ValueError(
                         f"quantumult-x placeholder policy missing: {line}")
-            elif matcher in ("ip_cidr4", "ip_cidr6"):
+            elif matcher in ("ip_cidr4", "ip_cidr6") or (
+                    client == "shadowrocket" and matcher == "asn"):
                 if parts[2:] != ["no-resolve"]:
-                    raise ValueError(f"{client} CIDR without no-resolve: {line}")
+                    raise ValueError(
+                        f"{client} IP rule without exact no-resolve "
+                        f"(policy field forbidden): {line}")
             elif len(parts) != 2:
                 raise ValueError(f"{client} unexpected fields: {line}")
             actual[matcher].add(value)
