@@ -390,3 +390,8 @@
 1. 合并后 dispatch 新 tag（同日修订号以远端最新 tag 为准），Raw 回验 geoip-country cn 各客户端 15,353 条、文件头署名、catalog/ATTRIBUTION/attribution.json/manifest、rir-country cn 不混入、sha256sums 抽验。
 2. 回填 dist-manifest.json、README 分发状态与本日志发布结果。
 3. Egern/Surge/Loon 真机矩阵继续收集证据，research 状态不标 tested。
+
+### 回填（2027-01-02，r5 首次 dispatch 失败与修复）
+- PR #36 已合并（合并提交 `d05be11b883ab2d0800c67185493d3f3f45d91d3`；PR CI Run 53222894610 success，main push Run 53223074817 success）。
+- 首次 dispatch publish-dist `rules-20270102-r5` Run 53223091100 **failure**：snapshot 构建成功，但校验断言步 `KeyError: 'cn_canonical_records'`——Database counts 实际字段为 `cn_cidrs`（15,353），workflow 断言字段名写错。失败发生在渲染/推送前，dist 分支（r4 `9aa0ebf`）/tag/Release 未动，r5 tag 仍空闲。
+- 修复：workflow 与守卫测试断言字段名改为 `cn_cidrs`；合并后重新 dispatch r5。

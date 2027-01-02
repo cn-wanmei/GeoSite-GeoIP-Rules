@@ -250,7 +250,7 @@ jobs:
           dbip = manifest["counts"]["dbip_country_lite"]
           assert dbip["canonical_records"] == 1318583, dbip
           assert dbip["range_records"] == 664531, dbip
-          assert dbip["cn_canonical_records"] == 15353, dbip
+          assert dbip["cn_cidrs"] == 15353, dbip
           src = next(s for s in manifest["sources"]
                      if s["source_id"] == "geoip.dbip.lite")
           assert src["upstream_release"] == "2027-01", src
