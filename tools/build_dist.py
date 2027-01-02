@@ -32,11 +32,20 @@ same day):
   asserted here, source by source, fail-closed.
 - Distributed clients: mihomo, sing-box, egern, surge, loon, v2ray,
   xray, quantumult-x (dist dir quantumultx/, layout isomorphic to
-  loon/; official sample verified 2027-01-02, real-device check
-  pending, not labelled tested). Shadowrocket is not distributed:
-  no official public rule-syntax documentation exists (rechecked
-  2027-01-02), so it stays research/internal until real-device
-  evidence; see docs/SHADOWROCKET_QUANTUMULTX_EVIDENCE_20270102.md.
+  loon/; official sample verified 2027-01-02 and the user's
+  real-device check passed the same day, full matrix pending, not
+  labelled tested) and shadowrocket (dist dir shadowrocket/,
+  layout isomorphic to loon/: shadowrocket/<namespace>/
+  <category>.list). Shadowrocket has no official public
+  rule-syntax documentation; its line forms follow the user's
+  real-device format sample (2027-01-02: DOMAIN/DOMAIN-SUFFIX/
+  DOMAIN-KEYWORD, IP-CIDR/IP-ASN with no-resolve, no policy
+  field), with IP-CIDR6,<cidr>,no-resolve as the consistent
+  public community rule-set convention (evidence graded in
+  docs/SHADOWROCKET_QUANTUMULTX_EVIDENCE_20270102.md; IPv6
+  real-device spot check still pending, not labelled tested).
+  Code-layer inclusion only in this change: the next unified
+  dist publish carries shadowrocket/; no dist publish here.
 - network-registration-country and asn-origin-* namespaces are never
   distributed; rir-country keeps RIR *registration* semantics and is
   never presented as IP geolocation, while geoip-country is DB-IP
@@ -83,10 +92,10 @@ import shutil
 import sys
 
 CLIENTS = ["mihomo", "sing-box", "egern", "surge", "loon",
-           "quantumult-x", "v2ray", "xray"]
+           "quantumult-x", "shadowrocket", "v2ray", "xray"]
 # Dist directory per client (path layout fixed 2027-01-02):
-# quantumult-x ships under quantumultx/, isomorphic to loon/;
-# shadowrocket/ is reserved the same way if/when it is verified.
+# quantumult-x ships under quantumultx/ and shadowrocket under
+# shadowrocket/, both isomorphic to loon/.
 DIST_DIR = {client: client for client in CLIENTS}
 DIST_DIR["quantumult-x"] = "quantumultx"
 RAW = "https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist"
@@ -267,7 +276,7 @@ def map_path(client: str, entry: dict):
             if m:
                 layer = m.group(1).replace("_", "-")
                 return (top, cc, f"egern/{top}/{layer}/{cc}.yaml")
-    if client in ("surge", "loon", "quantumult-x"):
+    if client in ("surge", "loon", "quantumult-x", "shadowrocket"):
         if fmt != f"{client}-list-research":
             return None
         if client == "surge":
@@ -276,8 +285,8 @@ def map_path(client: str, entry: dict):
                 "surge/geosite/rule-set", "surge/rir-country/rule-set",
                 "surge/asn/rule-set/asn-registration.list")
         else:
-            # loon/ and quantumultx/ share one layout (fixed
-            # 2027-01-02): <dir>/geosite/<stem>.list,
+            # loon/, quantumultx/ and shadowrocket/ share one
+            # layout (fixed 2027-01-02): <dir>/geosite/<stem>.list,
             # <dir>/rir-country/<cc>.list, <dir>/asn/*.list.
             base = DIST_DIR[client]
             geosite_dir = f"{base}/geosite"
@@ -449,7 +458,7 @@ def aggregate_client_values(records) -> dict:
 def regex_unsupported_entries(records, client: str,
                               canonical_sets=None) -> list:
     """Per-category domain_regex drops for surge/loon/quantumult-x/
-    mihomo-derived.
+    shadowrocket/mihomo-derived.
 
     The internal renderer reports unsupported canonical *records*
     once, attributed to the attribute-variant namespace (378 regex
@@ -461,8 +470,8 @@ def regex_unsupported_entries(records, client: str,
     needs 68 entries / 425 drops.  Derive them from the dist
     records themselves: canonical category count is the egern
     split-set sum (disjoint matcher partitions), rendered is the
-    client's own file (surge/loon/quantumultx .list, mihomo domain
-    .yaml).
+    client's own file (surge/loon/quantumultx/shadowrocket .list,
+    mihomo domain .yaml).
     """
     canonical = {}
     rendered = {}
@@ -472,7 +481,8 @@ def regex_unsupported_entries(records, client: str,
         label = record["label"]
         if record["client"] == "egern":
             canonical[label] = canonical.get(label, 0) + record["values"]
-        if client in ("surge", "loon", "quantumult-x") \
+        if client in ("surge", "loon", "quantumult-x",
+                       "shadowrocket") \
                 and record["client"] == client:
             rendered[label] = record["values"]
         if client == "mihomo" and record["client"] == "mihomo" \
@@ -531,10 +541,17 @@ def regex_unsupported_entries(records, client: str,
                 "capability_status": "unsupported-report",
                 "matcher": "domain_regex",
                 "namespace": f"geosite/{stem(label)}",
-                "reason": "client documents no domain-regex rule "
-                          "type (official docs, 2027-01-01); counted "
-                          "in unsupported-report with actual values, "
-                          "never silently dropped",
+                "reason": ("no domain-regex form in the user's "
+                           "real-device Shadowrocket format sample "
+                           "(2027-01-02) and no official public "
+                           "rule-syntax documentation; counted in "
+                           "unsupported-report with actual values, "
+                           "never silently dropped"
+                           if client == "shadowrocket" else
+                           "client documents no domain-regex rule "
+                           "type (official docs, 2027-01-01); counted "
+                           "in unsupported-report with actual values, "
+                           "never silently dropped"),
                 "record_count": dropped,
                 "values": values,
             })
@@ -637,7 +654,8 @@ def build(internal_dir: pathlib.Path, snapshot_manifest: pathlib.Path,
         report = json.loads((internal_dir / client
                              / "unsupported-report.json").read_text())
         entries = []
-        if client in ("surge", "loon", "quantumult-x", "mihomo"):
+        if client in ("surge", "loon", "quantumult-x",
+                       "shadowrocket", "mihomo"):
             regex_entries = regex_unsupported_entries(records, client,
                                                   canonical)
             regex_unsupported[client] = sum(
@@ -647,7 +665,8 @@ def build(internal_dir: pathlib.Path, snapshot_manifest: pathlib.Path,
         for entry in report["entries"]:
             ns = entry.get("namespace") or ""
             if entry.get("matcher") == "domain_regex" and client in (
-                    "surge", "loon", "quantumult-x", "mihomo"):
+                    "surge", "loon", "quantumult-x", "shadowrocket",
+                    "mihomo"):
                 continue  # replaced by per-category entries above
             if client == "mihomo" and entry.get("derived_scope") \
                     == "mihomo-derived-mrs":
@@ -837,7 +856,8 @@ def build(internal_dir: pathlib.Path, snapshot_manifest: pathlib.Path,
             "not merged into cn/geolocation-cn or google/apple "
             "(google-cn/apple-cn are domain/full exact, "
             "MetaCubeX-equivalent); all other labels are v2fly (MIT). rule_count is the sing-box source count; "
-            "surge/loon/quantumultx omit domain_regex values (see "
+            "surge/loon/quantumultx/shadowrocket omit "
+            "domain_regex values (see "
             "meta/unsupported-report.json). mihomo/v2ray/xray "
             "geosite.dat contains all categories."),
         "rir-country": catalog_doc(
@@ -1108,7 +1128,7 @@ License texts: `licenses/v2fly-LICENSE` (MIT), `licenses/ipverse-CC0-LICENSE` (C
     (output_dir / "README.md").write_text(f"""# GeoSite-GeoIP-Rules — dist
 
 Generated rule sets for Mihomo, sing-box, Egern, Surge, Loon,
-Quantumult X, V2Ray and Xray.
+Quantumult X, Shadowrocket, V2Ray and Xray.
 Updated {updated} (build_id: see manifest.json). Sources: v2fly/domain-list-community (MIT),
 ipverse (CC0-1.0){", felixonmars/dnsmasq-china-list (WTFPL)" if has_china_list else ""}{", DB-IP Country Lite (CC BY 4.0)" if has_geoip_country else ""}{", Loyalsoldier/geoip GEOIP service sets (CC-BY-SA-4.0 / GPL-3.0)" if has_geoip_service else ""}; see `ATTRIBUTION.md` and `attribution.json`.{china_readme}{geoip_readme}{service_readme}
 
@@ -1147,6 +1167,7 @@ in the catalog.
     surge_regex = regex_unsupported.get("surge", 0)
     loon_regex = regex_unsupported.get("loon", 0)
     qx_regex = regex_unsupported.get("quantumult-x", 0)
+    sr_regex = regex_unsupported.get("shadowrocket", 0)
     format_notes = {
         "mihomo": (
             "`geosite/classical/*.yaml` 与 `rir-country/classical/*.yaml`、"
@@ -1303,7 +1324,8 @@ in the catalog.
             "policy 被忽略）。官方样本无 domain-regex 与 no-resolve "
             f"形态：domain_regex 值不入集（共 {qx_regex} 条，见 "
             "`meta/unsupported-report.json`），IP 行不带 no-resolve，"
-            "域名流量可能触发解析。真机抽查未做，不标 tested。",
+            "域名流量可能触发解析。用户真机验证已通过"
+            "（2027-01-02）；全量真机矩阵未做，不标 tested。",
             "[filter_remote]\n"
             f"{RAW}/quantumultx/geosite/google.list, tag=google, "
             "force-policy=proxy, enabled=true\n"
@@ -1315,6 +1337,37 @@ in the catalog.
             f"# geoip-service/google: {RAW}/quantumultx/geoip-service/"
             "google.list, tag=geoip-google, force-policy=proxy"
             "（Loyalsoldier，CC-BY-SA-4.0/GPL-3.0）"),
+        "shadowrocket": (
+            "`geosite/*.list`、`rir-country/*.list`、"
+            "`geoip-country/*.list`（DB-IP 地理位置国家，CC BY 4.0）、"
+            "`geoip-service/*.list`（Loyalsoldier GEOIP 服务集，"
+            "CC-BY-SA-4.0/GPL-3.0）、"
+            "`asn/asn-registration.list` 为 Shadowrocket 远程规则集"
+            "（RULE-SET 引用，policy 在引用行指定，文件行内无 "
+            "policy）。行形态以用户真机格式样本为准（2027-01-02）："
+            "`DOMAIN,<域名>`、`DOMAIN-SUFFIX,<域名>`、"
+            "`DOMAIN-KEYWORD,<关键词>`、"
+            "`IP-CIDR,<IPv4 CIDR>,no-resolve`、"
+            "`IP-ASN,<ASN>,no-resolve`；同批 Quantumult X 真机验证"
+            "已通过。IPv6 行 `IP-CIDR6,<IPv6 CIDR>,no-resolve` 为"
+            "公开社区规则集一致惯例（Shadowrocket 无官方公开规则"
+            "语法文档，用户样本未直接含 IPv6 行，证据等级低于真机"
+            "样本，待真机抽查 IPv6 类别，不标 tested）。无 "
+            "domain-regex 形态：domain_regex 值不入集"
+            f"（共 {sr_regex} 条，实际值见 "
+            "`meta/unsupported-report.json`，不静默删除）。",
+            "[Rule]\n"
+            f"RULE-SET,{RAW}/shadowrocket/geosite/google.list,PROXY\n"
+            f"RULE-SET,{RAW}/shadowrocket/geosite/china-list.list,"
+            "DIRECT\n"
+            f"RULE-SET,{RAW}/shadowrocket/rir-country/cn.list,DIRECT\n"
+            f"# geoip-country/cn: RULE-SET,{RAW}/shadowrocket/"
+            "geoip-country/cn.list,DIRECT（DB-IP，CC BY 4.0）\n"
+            f"# geoip-service/google: RULE-SET,{RAW}/shadowrocket/"
+            "geoip-service/google.list,PROXY（Loyalsoldier，"
+            "CC-BY-SA-4.0/GPL-3.0）\n"
+            f"# asn: RULE-SET,{RAW}/shadowrocket/asn/"
+            "asn-registration.list,PROXY"),
         "v2ray": (
             f"分发 `geosite.dat`（含全部 {base_count:,} 个 canonical "
             "类别，属性变体以 `geosite:<label>@<attr>` 形式引用，如 "
@@ -1818,7 +1871,9 @@ def _felixonmars_value_sets(output_dir, label, matcher):
     sets["egern"] = egern
 
     for client, rel in (("surge", f"surge/geosite/rule-set/{label}.list"),
-                        ("loon", f"loon/geosite/{label}.list")):
+                        ("loon", f"loon/geosite/{label}.list"),
+                        ("shadowrocket",
+                         f"shadowrocket/geosite/{label}.list")):
         values = set()
         for line in (output_dir / rel).read_text().splitlines():
             line = line.strip()
@@ -1880,7 +1935,8 @@ def china_list_gate_checks(records, files, by_label, manifest,
                   "felixonmars/WTFPL/regions")
             counts = {c: vals.get(("geosite", label, c))
                       for c in ("mihomo", "sing-box", "egern", "surge",
-                                "loon", "quantumult-x")}
+                                "loon", "quantumult-x",
+                                "shadowrocket")}
             check(all(counts.values())
                   and len(set(counts.values())) == 1,
                   f"{label} per-client rule counts identical {counts}")
@@ -1896,6 +1952,7 @@ def china_list_gate_checks(records, files, by_label, manifest,
                 f"surge/geosite/rule-set/{label}.list",
                 f"loon/geosite/{label}.list",
                 f"quantumultx/geosite/{label}.list",
+                f"shadowrocket/geosite/{label}.list",
                 "licenses/felixonmars-WTFPL-LICENSE",
             }
             # Binary products exist only when the pinned client tools
@@ -1928,7 +1985,8 @@ def china_list_gate_checks(records, files, by_label, manifest,
                 check(not mismatched and len(reference)
                       == counts.get("sing-box"),
                       f"{label} exact value sets identical across "
-                      f"mihomo/sing-box/egern/surge/loon/quantumult-x "
+                      f"mihomo/sing-box/egern/surge/loon/quantumult-x/"
+                      f"shadowrocket "
                       f"({matcher}, {len(reference)} values; "
                       f"mismatched={mismatched})")
             except (OSError, ValueError, KeyError) as exc:
@@ -2043,6 +2101,7 @@ def dbip_gate_checks(records, files, manifest, output_dir,
             "surge/geoip-country/rule-set/cn.list",
             "loon/geoip-country/cn.list",
             "quantumultx/geoip-country/cn.list",
+            "shadowrocket/geoip-country/cn.list",
             "v2ray/geoip-country/cn.json",
             "xray/geoip-country/cn.json",
             "mihomo/geoip.dat",
@@ -2066,6 +2125,7 @@ def dbip_gate_checks(records, files, manifest, output_dir,
                     "surge/geoip-country/rule-set/cn.list",
                     "loon/geoip-country/cn.list",
                     "quantumultx/geoip-country/cn.list",
+                    "shadowrocket/geoip-country/cn.list",
                     "egern/geoip-country/ip-cidr-set/cn.yaml"):
             header = (output_dir / rel).read_text().splitlines()[:8]
             check(any(DBIP_ATTRIBUTION in line for line in header)
@@ -2206,6 +2266,7 @@ def loyalsoldier_gate_checks(records, files, manifest, output_dir,
                 f"surge/geoip-service/rule-set/{svc}.list",
                 f"loon/geoip-service/{svc}.list",
                 f"quantumultx/geoip-service/{svc}.list",
+                f"shadowrocket/geoip-service/{svc}.list",
                 f"v2ray/geoip-service/{svc}.json",
                 f"xray/geoip-service/{svc}.json",
             }
@@ -2229,6 +2290,7 @@ def loyalsoldier_gate_checks(records, files, manifest, output_dir,
                     "surge/geoip-service/rule-set/google.list",
                     "loon/geoip-service/google.list",
                     "quantumultx/geoip-service/google.list",
+                    "shadowrocket/geoip-service/google.list",
                     "egern/geoip-service/ip-cidr-set/google.yaml"):
             if rel not in files:
                 check(False, f"{rel} missing for header check")
@@ -2263,7 +2325,8 @@ def loyalsoldier_gate_checks(records, files, manifest, output_dir,
         for rel in ("README.md", "mihomo/README.md",
                     "sing-box/README.md", "egern/README.md",
                     "surge/README.md", "loon/README.md",
-                    "quantumultx/README.md", "v2ray/README.md",
+                    "quantumultx/README.md",
+                    "shadowrocket/README.md", "v2ray/README.md",
                     "xray/README.md", "mihomo/RULESETS.md",
                     "v2ray/RULESETS.md"):
             text = (output_dir / rel).read_text()
@@ -2307,9 +2370,12 @@ def gate(internal_dir: pathlib.Path, snapshot_manifest: pathlib.Path,
     bad_names = [f for f in files if "@" in f or "!" in f]
     check(not bad_names, f"filenames without @/! (bad={bad_names[:5]})")
 
+    # shadowrocket is a distributed client since the user
+    # real-device format sample (2027-01-02), so it is no longer a
+    # reverse-scan marker; review/pending/internal markers stay.
     markers = [b"INTERNAL ONLY", b"public_export=false",
                b'"public_export": false', b"hidden_files", b"/home/hatch",
-               b"shadowrocket", b"network-registration",
+               b"network-registration",
                b"asn-origin", b"INTERNAL_ONLY"]
     hits = collections.Counter()
     hit_examples = {}
