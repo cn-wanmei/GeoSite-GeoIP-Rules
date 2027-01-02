@@ -15,8 +15,13 @@ produce no geoip.dat at all. iOS
 deepening (2027-01-02, docs/IOS_ADAPTER_DEEPENING.md): Surge
 DOMAIN-SET derived product (lossy-registered, separate paths) and
 fail-closed .list line-shape validation; Loon reference template
-corrected to the officially documented form; Shadowrocket /
-Quantumult X stay research.
+corrected to the officially documented form. Shadowrocket line
+forms follow the user's real-device format sample (2027-01-02;
+DOMAIN/DOMAIN-SUFFIX/DOMAIN-KEYWORD, IP-CIDR/IP-ASN + no-resolve,
+no policy field; IP-CIDR6 + no-resolve per public community
+rule-set convention, no official docs) and Quantumult X passed
+the user's real-device check the same day; both stay
+research-native (no full device matrix).
 
 Input is exclusively the approved internal-production snapshot
 (v2fly MIT + ipverse CC0-1.0) through the shared gate layer in
@@ -459,10 +464,13 @@ QX_PLACEHOLDER_POLICY = "proxy"
 
 STAGE4_PINS = {
     "surge": "iOS 6.1.1 / Mac 6.13.1 (research, no desktop kernel)",
-    "shadowrocket": "2.2.94 (research, no official syntax docs)",
+    "shadowrocket": "2.2.94 (user real-device format sample "
+                      "2027-01-02; IP-CIDR6 community convention, "
+                      "no official syntax docs; research)",
     "quantumult-x": "1.9.1 (official sample verified 2027-01-02; "
-                       "distributed as quantumultx/, real-device "
-                       "check pending, not tested)",
+                       "distributed as quantumultx/; user "
+                       "real-device check passed 2027-01-02, "
+                       "full matrix pending, not tested)",
     "loon": "3.5.5 (research, no desktop kernel)",
     "v2ray": "v5.57.2 (real-parse verified, config test)",
     "xray": "v26.12.31 (real-parse verified, config test)",
@@ -588,8 +596,6 @@ def render_list_client(ir: dict[str, Any], client: str,
     files: dict[str, bytes] = {}
     meta: dict[str, dict[str, Any]] = {}
     for namespace in _namespaces(ir):
-        if client == "shadowrocket" and _values(ir, namespace, "asn"):
-            continue  # IP-ASN unconfirmed officially: unsupported-report
         lines: list[str] = []
         composition: dict[str, int] = {}
         for matcher in ("domain", "domain_suffix", "domain_keyword",
@@ -609,7 +615,13 @@ def render_list_client(ir: dict[str, Any], client: str,
                     # 2027-01-02): "host-suffix, example.com, proxy".
                     lines.append(f"{rules[matcher]}, {value}, "
                                  f"{QX_PLACEHOLDER_POLICY}")
-                elif matcher in ("ip_cidr4", "ip_cidr6"):
+                elif matcher in ("ip_cidr4", "ip_cidr6") or (
+                        client == "shadowrocket" and matcher == "asn"):
+                    # Shadowrocket user real-device sample
+                    # (2027-01-02): IP-CIDR/IP-ASN lines carry
+                    # no-resolve and no policy field, e.g.
+                    # IP-ASN,20473,no-resolve. IP-CIDR6 follows
+                    # the same shape (community convention).
                     lines.append(f"{rules[matcher]},{value},no-resolve")
                 else:
                     lines.append(f"{rules[matcher]},{value}")
