@@ -1,10 +1,11 @@
 # GeoSite-GeoIP-Rules
 
-> GeoSite / GeoIP 多客户端规则集订阅：把 v2fly、ipverse、felixonmars、DB-IP 上游数据适配为 Mihomo、sing-box、Egern、Surge、Loon、Quantumult X、V2Ray、Xray 可直接订阅的规则文件，经 GitHub Raw（`dist` 分支）周更分发；发布前逐客户端逐条对账（rendered + unsupported = canonical），门禁失败保留上一版。
+> GeoSite / GeoIP 多客户端规则集订阅：把 v2fly、ipverse、felixonmars、DB-IP、Loyalsoldier/geoip 上游数据适配为 Mihomo、sing-box、Egern、Surge、Loon、Quantumult X、V2Ray、Xray 可直接订阅的规则文件，经 GitHub Raw（`dist` 分支）周更分发；发布前逐客户端逐条对账（rendered + unsupported = canonical），门禁失败保留上一版。
 
 [![最新分发 tag](https://img.shields.io/github/v/tag/cn-wanmei/GeoSite-GeoIP-Rules?label=dist%20tag)](https://github.com/cn-wanmei/GeoSite-GeoIP-Rules/releases/latest)
-[![许可证](https://img.shields.io/badge/license-MIT%20%2F%20CC0%20%2F%20WTFPL%20%2F%20CC%20BY%204.0-blue)](#许可证)
+[![许可证](https://img.shields.io/badge/license-MIT%20%2F%20CC0%20%2F%20WTFPL%20%2F%20CC%20BY%204.0%20%2F%20CC%20BY--SA%204.0%2BGPL-blue)](#许可证)
 [![DB-IP CC BY 4.0](https://img.shields.io/badge/DB--IP-CC%20BY%204.0-green)](https://db-ip.com)
+[![GEOIP CC BY-SA/GPL](https://img.shields.io/badge/GEOIP-CC%20BY--SA%204.0%20%2F%20GPL--3.0-green)](https://www.maxmind.com)
 [![分发分支](https://img.shields.io/badge/branch-dist-orange)](https://github.com/cn-wanmei/GeoSite-GeoIP-Rules/tree/dist)
 
 **导航**：[三步快速开始](#三步快速开始) · [订阅表](#订阅表catalog-生成) · [一键配置示例](#一键配置示例复制即用) · [校验与回滚](#校验与回滚) · [许可证](#许可证) · [jsDelivr 镜像](#jsdelivr-镜像可选) · [FAQ](#faq) · [当前状态](#当前状态2027-01-02单一事实源) · [开发日志](DEVELOPMENT_LOG.md)
@@ -13,7 +14,7 @@
 
 ## 三步快速开始
 
-1. **选客户端与类别**：在下方订阅表或 dist 内 `<client>/RULESETS.md` 找类别（如 `google` 走代理、`china-list`/`geolocation-cn` 国内直连、`rir-country/cn` 注册国家、`geoip-country/cn` 地理位置国家）。
+1. **选客户端与类别**：在下方订阅表或 dist 内 `<client>/RULESETS.md` 找类别（如 `google` 走代理、`china-list`/`geolocation-cn` 国内直连、`rir-country/cn` 注册国家、`geoip-country/cn` 地理位置国家、`geoip-service/google` 服务前缀集）。
 2. **复制配置片段**：把「一键配置示例」中对应客户端片段合并进你的配置，策略名（`PROXY`/`DIRECT` 等）换成你已有的策略组；或直接把订阅表 Raw URL 填入客户端远程规则集。
 3. **设自动更新并校验**：更新间隔建议 1 天；大文件（geosite.dat）用 Release 最新版链接下载并核对 `.sha256sum`（见「校验与回滚」）。
 
@@ -33,7 +34,7 @@
 | V2Ray / Xray | [geosite.dat](https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/v2ray/geosite.dat) / [geosite.dat](https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/xray/geosite.dat)（全部 1,575 类别，以 `geosite:<label>` 引用） | 同左 | 同左 | 同左 |
 <!-- END catalog-subscription-table -->
 
-注：Egern 同一类别可能有多个 matcher set，只引 suffix 会漏精确/正则条目，完整引用见 dist 内 `egern/README.md`。`rir-country` 为 RIR 注册国家、不是 IP 地理位置；`geoip-country` 为 DB-IP IP 地理位置国家（CC BY 4.0：IP Geolocation by DB-IP — https://db-ip.com），两者严格分开，不要混用。
+注：Egern 同一类别可能有多个 matcher set，只引 suffix 会漏精确/正则条目，完整引用见 dist 内 `egern/README.md`。`rir-country` 为 RIR 注册国家、不是 IP 地理位置；`geoip-country` 为 DB-IP IP 地理位置国家（CC BY 4.0：IP Geolocation by DB-IP — https://db-ip.com），`geoip-service/{google,netflix,telegram,twitter}` 为 Loyalsoldier/geoip GEOIP 服务前缀集（CC-BY-SA-4.0 / GPL-3.0；GeoIP service prefix sets by Loyalsoldier/geoip (CC-BY-SA-4.0 / GPL-3.0); This product includes GeoLite2 data created by MaxMind, available from https://www.maxmind.com.），三者严格分开，不要混用；geoip-service 仅分发最新版，旧版 30 天内销毁。
 
 ## 校验与回滚
 
@@ -43,7 +44,7 @@
 
 ## 许可证
 
-本仓库自有代码/文档为 MIT（见 `LICENSE`）；规则数据遵循上游并随 dist 分发许可证原文（`licenses/`、`ATTRIBUTION.md`、`attribution.json`）：v2fly/domain-list-community **MIT**、ipverse **CC0-1.0**、felixonmars/dnsmasq-china-list **WTFPL**、DB-IP Country Lite **CC BY 4.0**（署名：IP Geolocation by DB-IP — https://db-ip.com，再分发不得移除）。sing review / pending 数据不进分发树。
+本仓库自有代码/文档为 MIT（见 `LICENSE`）；规则数据遵循上游并随 dist 分发许可证原文（`licenses/`、`ATTRIBUTION.md`、`attribution.json`）：v2fly/domain-list-community **MIT**、ipverse **CC0-1.0**、felixonmars/dnsmasq-china-list **WTFPL**、DB-IP Country Lite **CC BY 4.0**（署名：IP Geolocation by DB-IP — https://db-ip.com，再分发不得移除）、Loyalsoldier/geoip GEOIP 服务集 **CC-BY-SA-4.0 + GPL-3.0**（双许可文本未划分代码/数据范围、两份全带；署名：GeoIP service prefix sets by Loyalsoldier/geoip (CC-BY-SA-4.0 / GPL-3.0); This product includes GeoLite2 data created by MaxMind, available from https://www.maxmind.com. 再分发须 share-alike、保留署名并承担同等义务，仅最新版、旧版 30 天内销毁）。sing review / pending 数据不进分发树。
 
 ## 项目职责
 
@@ -69,8 +70,9 @@ Egern 为正式支持目标。其规则语法、字段、文件格式和版本�
 
 - 主通道 GitHub Raw：生成产物位于独立 `dist` 分支（orphan 单提交、每次发布 force-push，main 不承载海量生成文件）；固定版本用 tag `rules-YYYYMMDD` 替换 URL 中的 `dist`。
 - 大文件与校验锚点同步 GitHub Release（geosite.dat×3、manifest.json、sha256sums.txt），与 Raw 同源同哈希；不使用 GitHub Pages；jsDelivr 仅为可选镜像（见下「jsDelivr 镜像」），主通道不依赖第三方 CDN。
-- 分发范围 MIT/CC0/WTFPL/CC-BY-4.0（v2fly + ipverse + felixonmars dnsmasq-china-list 独立 `china-list` 类别 107,645 条（domain_suffix）+ `google-cn` 112 条 / `apple-cn` 165 条（domain/full 精确匹配，与 MetaCubeX meta-rules-dat 等量；Egern 为 `domain-set/google-cn.yaml`、`domain-set/apple-cn.yaml`，其余客户端同 china-list 路径换名，V2Ray/Xray/Mihomo 以 `geosite:google-cn`/`geosite:apple-cn` 引用 geosite.dat） + DB-IP Country Lite 独立 `geoip-country` 类别，均用户 2027-01-02 批准）：sing review、pending 明细、network-registration-country、asn-origin 前缀集不进分发树；Quantumult X 官方样本证实（2027-01-02）已分发（`quantumultx/` 同构 `loon/`，自 tag `rules-20270102-r4` 起，真机未抽查不标 tested）；Shadowrocket 无官方公开规则语法文档，保持 research 不分发（证据见 docs/SHADOWROCKET_QUANTUMULTX_EVIDENCE_20270102.md）；Surge 本次无 DOMAIN-SET（见 dist 内 surge/README.md）。
+- 分发范围 MIT/CC0/WTFPL/CC-BY-4.0/CC-BY-SA-4.0+GPL-3.0（v2fly + ipverse + felixonmars dnsmasq-china-list 独立 `china-list` 类别 107,645 条（domain_suffix）+ `google-cn` 112 条 / `apple-cn` 165 条（domain/full 精确匹配，与 MetaCubeX meta-rules-dat 等量；Egern 为 `domain-set/google-cn.yaml`、`domain-set/apple-cn.yaml`，其余客户端同 china-list 路径换名，V2Ray/Xray/Mihomo 以 `geosite:google-cn`/`geosite:apple-cn` 引用 geosite.dat） + DB-IP Country Lite 独立 `geoip-country` 类别 + Loyalsoldier/geoip 独立 `geoip-service/{google,netflix,telegram,twitter}` 类别（6,887 条），均用户 2027-01-02 批准）：sing review、pending 明细、network-registration-country、asn-origin 前缀集不进分发树；Quantumult X 官方样本证实（2027-01-02）已分发（`quantumultx/` 同构 `loon/`，自 tag `rules-20270102-r4` 起，真机未抽查不标 tested）；Shadowrocket 无官方公开规则语法文档，保持 research 不分发（证据见 docs/SHADOWROCKET_QUANTUMULTX_EVIDENCE_20270102.md）；Surge 本次无 DOMAIN-SET（见 dist 内 surge/README.md）。
 - `rir-country` 为 RIR 注册国家 CIDR 集，不是 IP 地理位置；`geoip-country` 为 DB-IP IP 地理位置国家 CIDR 集（2027-01 版 664,531 区间 → 1,318,583 条最小 CIDR，251 个国家/地区，CN 15,353 条），与 `rir-country` 严格分开命名/目录/catalog。DB-IP 数据为 CC BY 4.0：IP Geolocation by DB-IP — https://db-ip.com（署名见 dist 内文件头、`catalog/geoip-country.json`、`ATTRIBUTION.md`、`attribution.json`、各 README 与 `manifest.json`，许可证全文 `licenses/dbip-CC-BY-4.0-LICENSE`）。不生成 geoip.dat；V2Ray/Xray 以显式 `geoip-country/<cc>.json` ip 路由片段分发。
+- `geoip-service` 为 Loyalsoldier/geoip GEOIP 服务前缀集（Release `202612310016`：google 6,733、netflix 122、telegram 12、twitter 20），与 `geoip-country`/`rir-country` 严格分开命名/目录/catalog。许可证 CC-BY-SA-4.0 AND GPL-3.0-only（双文本 `licenses/loyalsoldier-CC-BY-SA-4.0-LICENSE` + `licenses/loyalsoldier-GPL-3.0-LICENSE`），署名 GeoIP service prefix sets by Loyalsoldier/geoip (CC-BY-SA-4.0 / GPL-3.0); This product includes GeoLite2 data created by MaxMind, available from https://www.maxmind.com.（见 dist 内文件头、`catalog/geoip-service.json`、`ATTRIBUTION.md`、`attribution.json`、各客户端 README 与 `manifest.json`）。仅分发最新版；旧版停止分发并在 30 天内销毁（含旧 dist tag，下游同等义务）。不生成 geoip.dat；V2Ray/Xray 以显式 `geoip-service/<svc>.json` ip 路由片段分发。
 - 构建与门禁（`tools/build_dist.py`）全部通过后才发布；任一门禁失败不发布，dist 保持上一版。周更（每周一 UTC 自动发布）+ 手动 dispatch，tag 已存在则失败、不覆盖。
 - 不承诺 Raw 无限带宽或绝对可用性。
 
@@ -80,16 +82,16 @@ Raw 基础地址：`https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Ru
 
 | 客户端 | 示例（google / cn） | 说明 |
 |---|---|---|
-| Mihomo | `mihomo/geosite/classical/google.yaml`、`mihomo/rir-country/ipcidr/cn.mrs`、`mihomo/geoip-country/ipcidr/cn.mrs`、`mihomo/geosite.dat` | classical/domain/ipcidr 三种 behavior |
-| sing-box | `sing-box/geosite/binary/google.srs`、`sing-box/rir-country/binary/cn.srs`、`sing-box/geoip-country/binary/cn.srs` | source JSON + binary .srs |
-| Egern | `egern/geosite/domain-suffix-set/google.yaml`、`egern/rir-country/ip-cidr-set/cn.yaml`、`egern/geoip-country/ip-cidr-set/cn.yaml` | 按 matcher 拆 set |
-| Surge | `surge/geosite/rule-set/google.list`、`surge/rir-country/rule-set/cn.list`、`surge/geoip-country/rule-set/cn.list` | RULE-SET；本次无 DOMAIN-SET |
-| Loon | `loon/geosite/google.list`、`loon/rir-country/cn.list`、`loon/geoip-country/cn.list` | 远程规则 .list |
-| Quantumult X | `quantumultx/geosite/google.list`、`quantumultx/rir-country/cn.list`、`quantumultx/geoip-country/cn.list` | filter_remote + force-policy（占位 policy 必须覆盖） |
-| V2Ray / Xray | `v2ray/geosite.dat`、`xray/geosite.dat`、`v2ray/geoip-country/cn.json` | geosite.dat 以 `geosite:<label>` 引用；geoip-country 为显式 ip 片段 |
+| Mihomo | `mihomo/geosite/classical/google.yaml`、`mihomo/rir-country/ipcidr/cn.mrs`、`mihomo/geoip-country/ipcidr/cn.mrs`、`mihomo/geoip-service/ipcidr/google.mrs`、`mihomo/geosite.dat` | classical/domain/ipcidr 三种 behavior |
+| sing-box | `sing-box/geosite/binary/google.srs`、`sing-box/rir-country/binary/cn.srs`、`sing-box/geoip-country/binary/cn.srs`、`sing-box/geoip-service/binary/google.srs` | source JSON + binary .srs |
+| Egern | `egern/geosite/domain-suffix-set/google.yaml`、`egern/rir-country/ip-cidr-set/cn.yaml`、`egern/geoip-country/ip-cidr-set/cn.yaml`、`egern/geoip-service/ip-cidr-set/google.yaml` | 按 matcher 拆 set |
+| Surge | `surge/geosite/rule-set/google.list`、`surge/rir-country/rule-set/cn.list`、`surge/geoip-country/rule-set/cn.list`、`surge/geoip-service/rule-set/google.list` | RULE-SET；本次无 DOMAIN-SET |
+| Loon | `loon/geosite/google.list`、`loon/rir-country/cn.list`、`loon/geoip-country/cn.list`、`loon/geoip-service/google.list` | 远程规则 .list |
+| Quantumult X | `quantumultx/geosite/google.list`、`quantumultx/rir-country/cn.list`、`quantumultx/geoip-country/cn.list`、`quantumultx/geoip-service/google.list` | filter_remote + force-policy（占位 policy 必须覆盖） |
+| V2Ray / Xray | `v2ray/geosite.dat`、`xray/geosite.dat`、`v2ray/geoip-country/cn.json`、`v2ray/geoip-service/google.json` | geosite.dat 以 `geosite:<label>` 引用；geoip-country/geoip-service 为显式 ip 片段 |
 
 - 每客户端快速使用与常用表：dist 内 `<client>/README.md`；全量清单 `<client>/RULESETS.md`。
-- 机器可读索引 `catalog/geosite.json`、`catalog/rir-country.json`、`catalog/geoip-country.json`、`catalog/asn.json` 仅为索引、**不是订阅文件**，请勿作为规则订阅添加；文件哈希见 dist 内 `manifest.json` / `sha256sums.txt`，当前分发摘要见本仓 `dist-manifest.json`。
+- 机器可读索引 `catalog/geosite.json`、`catalog/rir-country.json`、`catalog/geoip-country.json`、`catalog/geoip-service.json`、`catalog/asn.json` 仅为索引、**不是订阅文件**，请勿作为规则订阅添加；文件哈希见 dist 内 `manifest.json` / `sha256sums.txt`，当前分发摘要见本仓 `dist-manifest.json`。
 - 属性变体文件名 `@` -> `-at-`、`!` -> `not-`（如 `google@cn` -> `google-at-cn`、`geolocation-!cn` -> `geolocation-not-cn`）；canonical label 见 catalog。
 - 完整示例：`https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/mihomo/geosite/classical/google.yaml`
 
@@ -326,7 +328,7 @@ A：Surge/Loon 无 domain-regex 形态，425 条 domain_regex 不入集（明细
 A：先确认三件事：① 链接通道（Raw/jsDelivr/tag）与文件路径无误；② 策略名已替换为你配置中存在的名称；③ 客户端版本支持该格式（如 Mihomo .mrs、sing-box .srs 需较新核心）。仍失败请到本仓库 Issues 用「真机报错」或「规则错误」模板提交，附客户端、版本、完整链接、预期与实际、报错原文（注意脱敏，不要贴订阅地址/节点信息）。
 
 **Q：许可证？可以再分发吗？**
-A：规则数据遵循上游：v2fly MIT、ipverse CC0-1.0、felixonmars WTFPL、DB-IP Country Lite CC BY 4.0（IP Geolocation by DB-IP — https://db-ip.com），许可证原文随 dist 分发（`licenses/`、`ATTRIBUTION.md`）；本仓库自有代码/文档为 MIT。再分发请保留上游署名与许可证。
+A：规则数据遵循上游：v2fly MIT、ipverse CC0-1.0、felixonmars WTFPL、DB-IP Country Lite CC BY 4.0（IP Geolocation by DB-IP — https://db-ip.com）、Loyalsoldier/geoip GEOIP 服务集 CC-BY-SA-4.0 + GPL-3.0（GeoIP service prefix sets by Loyalsoldier/geoip (CC-BY-SA-4.0 / GPL-3.0); This product includes GeoLite2 data created by MaxMind, available from https://www.maxmind.com.），许可证原文随 dist 分发（`licenses/`、`ATTRIBUTION.md`）；本仓库自有代码/文档为 MIT。再分发请保留上游署名与许可证；geoip-service 再分发还须 share-alike 且仅保留最新版、旧版 30 天内销毁。
 
 ## 当前进度（历史里程碑，当前真值见文末「当前状态」）
 
