@@ -51,6 +51,9 @@ import sys
 
 CLIENTS = ["mihomo", "sing-box", "egern", "surge", "loon", "v2ray", "xray"]
 RAW = "https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist"
+# Optional third-party mirror of the same public files; branch
+# references are cached up to ~12h, tag references are fixed.
+JSDELIVR = "https://cdn.jsdelivr.net/gh/cn-wanmei/GeoSite-GeoIP-Rules@dist"
 
 # Public-export allowlist: source_id -> the only license accepted.
 # Snapshot sources outside this map (e.g. sing review data) fail the
@@ -720,6 +723,11 @@ ipverse (CC0-1.0){", felixonmars/dnsmasq-china-list (WTFPL)" if has_china_list e
 - File hashes and sizes: `manifest.json`, `sha256sums.txt`
 
 Raw URL base: `{RAW}/`
+jsDelivr mirror (optional): `{JSDELIVR}/` + same path. Branch mirror
+references are cached up to ~12 hours, so after a weekly release the
+mirror may lag; tag references are fixed. Raw + `sha256sums.txt` win
+on any mismatch. Copy-ready per-client examples and FAQ: repository
+README (main branch) and `<client>/README.md` quick start below.
 {tag_line}
 `rir-country` is RIR registration country, not IP geolocation. Attribute variant
 filenames replace `@` with `-at-` and `!` with `not-` (`google@cn` ->
@@ -751,36 +759,56 @@ in the catalog.
             "    format: mrs\n"
             f"    url: \"{RAW}/mihomo/rir-country/ipcidr/cn.mrs\"\n"
             "    path: ./ruleset/cn.mrs\n    interval: 86400\n"
+            "  china-list:\n    type: http\n"
+            "    behavior: classical\n    format: yaml\n"
+            f"    url: \"{RAW}/mihomo/geosite/classical/china-list.yaml\"\n"
+            "    path: ./ruleset/china-list.yaml\n    interval: 86400\n"
             "rules:\n  - RULE-SET,google,PROXY\n"
-            "  - RULE-SET,cn,DIRECT"),
+            "  - RULE-SET,china-list,DIRECT\n"
+            "  - RULE-SET,cn,DIRECT,no-resolve"),
         "sing-box": (
             "`geosite|rir-country/source/*.json` 为 rule-set source"
             "（version 1 JSON），`binary/*.srs` 为编译后的二进制 "
-            "rule-set，推荐订阅 .srs。sing-box 无 ASN matcher，本构建"
+            "rule-set，推荐订阅 .srs。proxy/direct 须替换为已有 outbound "
+            "tag；download_detour 在 1.14 已弃用，须经代理下载时按官方 "
+            "文档用 http_client。sing-box 无 ASN matcher，本构建"
             "不分发 asn 集（见 `meta/unsupported-report.json`）。",
-            "\"route\": {\"rule_set\": [\n"
+            "{\"route\": {\"rule_set\": [\n"
             "  {\"type\": \"remote\", \"tag\": \"google\", "
-            "\"format\": \"binary\",\n"
-            f"   \"url\": \"{RAW}/sing-box/geosite/binary/google.srs\", "
-            "\"download_detour\": \"proxy\"},\n"
-            "  {\"type\": \"remote\", \"tag\": \"cn\", "
-            "\"format\": \"binary\",\n"
-            f"   \"url\": \"{RAW}/sing-box/rir-country/binary/cn.srs\", "
-            "\"download_detour\": \"proxy\"}\n"
-            "], \"rules\": [{\"rule_set\": \"google\", "
-            "\"outbound\": \"proxy\"},\n"
-            "            {\"rule_set\": \"cn\", "
-            "\"outbound\": \"direct\"}]}"),
+            "\"format\": \"binary\", \"update_interval\": \"1d\",\n"
+            f"   \"url\": \"{RAW}/sing-box/geosite/binary/google.srs\"}},\n"
+            "  {\"type\": \"remote\", \"tag\": \"china-list\", "
+            "\"format\": \"binary\", \"update_interval\": \"1d\",\n"
+            f"   \"url\": \"{RAW}/sing-box/geosite/binary/china-list.srs\"}},\n"
+            "  {\"type\": \"remote\", \"tag\": \"rir-cn\", "
+            "\"format\": \"binary\", \"update_interval\": \"1d\",\n"
+            f"   \"url\": \"{RAW}/sing-box/rir-country/binary/cn.srs\"}}\n"
+            "], \"rules\": [\n"
+            "  {\"rule_set\": \"google\", \"outbound\": \"proxy\"},\n"
+            "  {\"rule_set\": \"china-list\", \"outbound\": \"direct\"},\n"
+            "  {\"rule_set\": \"rir-cn\", \"outbound\": \"direct\"}]}}"),
         "egern": (
             "按 matcher 拆分：`geosite/domain-set`（精确域名）、"
             "`domain-suffix-set`（后缀）、`domain-regex-set`（正则），"
             "`rir-country/ip-cidr-set`（IPv4）与 `ip-cidr6-set`（IPv6），"
             "`asn/asn-set/asn-registration.yaml`。同一类别可能同时有多个 "
-            "set 文件，需分别引用；无对应 matcher 值的类别不出该 set 文件。",
-            "# 在 Egern 规则中以 URL 引用对应 set 文件，例如：\n"
-            f"# {RAW}/egern/geosite/domain-suffix-set/google.yaml\n"
-            f"# {RAW}/egern/rir-country/ip-cidr-set/cn.yaml\n"
-            "# 具体引用语法以 Egern 官方文档为准。"),
+            "set 文件，需分别引用（只引 suffix 会漏精确/正则条目，完整引用见"
+            "下方常用表）；无对应 matcher 值的类别不出该 set 文件。"
+            "rule_set 的 match/policy/update_interval 为官方记载字段；"
+            "集文件内 *_set 格式官方未记载，属 research，未标 tested。",
+            "rules:\n"
+            "  - rule_set:\n"
+            f"      match: \"{RAW}/egern/geosite/domain-suffix-set/google.yaml\"\n"
+            "      policy: Proxy\n      update_interval: 86400\n"
+            "  - rule_set:\n"
+            f"      match: \"{RAW}/egern/geosite/domain-suffix-set/china-list.yaml\"\n"
+            "      policy: DIRECT\n      update_interval: 86400\n"
+            "  - rule_set:\n"
+            f"      match: \"{RAW}/egern/rir-country/ip-cidr-set/cn.yaml\"\n"
+            "      policy: DIRECT\n      update_interval: 86400\n"
+            "  - rule_set:\n"
+            f"      match: \"{RAW}/egern/rir-country/ip-cidr6-set/cn.yaml\"\n"
+            "      policy: DIRECT\n      update_interval: 86400"),
         "surge": (
             "`geosite/rule-set/*.list`、`rir-country/rule-set/*.list`、"
             "`asn/rule-set/asn-registration.list` 为 RULE-SET 文件"
@@ -791,6 +819,8 @@ in the catalog.
             "[Rule]\n"
             f"RULE-SET,{RAW}/surge/geosite/rule-set/google.list,Proxy,"
             "update-interval=86400\n"
+            f"RULE-SET,{RAW}/surge/geosite/rule-set/china-list.list,"
+            "DIRECT,update-interval=86400\n"
             f"RULE-SET,{RAW}/surge/rir-country/rule-set/cn.list,DIRECT,"
             "no-resolve,update-interval=86400"),
         "loon": (
@@ -801,27 +831,38 @@ in the catalog.
             "`meta/unsupported-report.json`）。",
             "[Remote Rule]\n"
             f"{RAW}/loon/geosite/google.list,PROXY\n"
+            f"{RAW}/loon/geosite/china-list.list,DIRECT\n"
             f"{RAW}/loon/rir-country/cn.list,DIRECT"),
         "v2ray": (
             f"仅分发 `geosite.dat`（含全部 {base_count:,} 个 canonical "
             "类别，属性变体以 `geosite:<label>@<attr>` 形式引用，如 "
             "`geosite:google@cn`、`geosite:geolocation-!cn`）。V2Ray "
             "核心路由无 ASN matcher，本构建不分发 rir-country/asn 集。",
-            "\"routing\": {\"rules\": [\n"
+            f"# 1) 下载 geosite.dat 到核心资源目录（无远程自动更新，"
+            "更新时重新下载覆盖并重启）：\n"
+            f"#    curl -L -o geosite.dat {RAW}/v2ray/geosite.dat\n"
+            "# 2) routing 中引用类别（proxy/direct 替换为已有 outboundTag）：\n"
+            "{\"routing\": {\"rules\": [\n"
             "  {\"type\": \"field\", \"domain\": [\"geosite:google\"], "
             "\"outboundTag\": \"proxy\"},\n"
-            "  {\"type\": \"field\", \"domain\": [\"geosite:cn\"], "
-            "\"outboundTag\": \"direct\"}\n]}"),
+            "  {\"type\": \"field\", "
+            "\"domain\": [\"geosite:china-list\", \"geosite:cn\"], "
+            "\"outboundTag\": \"direct\"}\n]}}"),
         "xray": (
             f"仅分发 `geosite.dat`（含全部 {base_count:,} 个 canonical "
             "类别，属性变体以 `geosite:<label>@<attr>` 形式引用，如 "
             "`geosite:google@cn`、`geosite:geolocation-!cn`）。Xray "
             "核心路由无 ASN matcher，本构建不分发 rir-country/asn 集。",
-            "\"routing\": {\"rules\": [\n"
+            f"# 1) 下载 geosite.dat 到核心资源目录（无远程自动更新，"
+            "更新时重新下载覆盖并重启）：\n"
+            f"#    curl -L -o geosite.dat {RAW}/xray/geosite.dat\n"
+            "# 2) routing 中引用类别（proxy/direct 替换为已有 outboundTag）：\n"
+            "{\"routing\": {\"rules\": [\n"
             "  {\"type\": \"field\", \"domain\": [\"geosite:google\"], "
             "\"outboundTag\": \"proxy\"},\n"
-            "  {\"type\": \"field\", \"domain\": [\"geosite:cn\"], "
-            "\"outboundTag\": \"direct\"}\n]}"),
+            "  {\"type\": \"field\", "
+            "\"domain\": [\"geosite:china-list\", \"geosite:cn\"], "
+            "\"outboundTag\": \"direct\"}\n]}}"),
     }
     common_geo = ["google", "youtube", "github", "openai", "telegram",
                   "netflix", "category-ads-all", "geolocation-cn",
@@ -897,6 +938,13 @@ Build `{build_id}`，更新 {updated}。来源与许可证见 [`../ATTRIBUTION.m
   `geolocation-!cn` -> `geolocation-not-cn`）；canonical label 见 `../catalog/geosite.json`。
 - `rir-country` 为 RIR 注册国家 CIDR 集，不是 IP 地理位置；`asn` 为注册 ASN 汇总表，
   不是 per-ASN 前缀集。
+
+## 镜像与更新
+
+- 主通道 Raw：`{RAW}/{client}/...`（`dist` 为滚动最新，周更发布；固定版本把 `dist` 换成 tag）。
+- 可选 jsDelivr 镜像：`{JSDELIVR}/{client}/...`（路径不变，`@dist` 可换 `@<tag>`）。分支镜像缓存最长约 12 小时，周更后可能延迟；不一致时以 Raw + `../sha256sums.txt` 为准。第三方 CDN 可用性不作承诺。
+- 构建失败不发布，`dist` 保持上一版。`../catalog/*.json` 是索引、不是订阅；`cn`/`geolocation-cn` 为 v2fly 类别，`china-list` 为独立类别、互不包含；`rir-country` 是注册国家、不是地理位置。
+- 报错反馈：到仓库 Issues 用「真机报错」/「规则错误」模板，附客户端、版本、完整链接、预期与实际。
 
 ## 格式说明
 
