@@ -552,3 +552,11 @@
 ### 推进详情
 - 用户批准补齐同一固定发行 202612310016 的 cloudflare 917、cloudfront 249、facebook 124、fastly 95、tor 739、private 28，geoip-service 合计 9,039 条；LOYAL_CATEGORIES、Egern 生成器、publish 断言（十类求和）、README/生成文案同步。
 - 许可证/署名不变（CC-BY-SA-4.0 AND GPL-3.0-only + MaxMind），仅最新版分发、旧版 30 天销毁；Source/Database pin 于全链 PR 合并后回填，逐条对账门禁后重新分发，失败保留上一版。
+
+## 2027-01-02：geoip-service 补齐十类别分发完成（r9）
+
+- 全链：Source PR #33（合并 `f26d6ea`，CI Run 53253578927 success；首跑因 workflow 行号清单漂移失败，修复后通过）、Database PR #40（合并 `0cd2920`，snapshot Run 53253993238 success，Source pin 升级）、Rules PR #50（合并 `a2760ae`，CI Run 53255841032 success，publish pin 升级至 Source `f26d6ea` / Database `0cd2920`）。
+- 分发：Publish Run 53255975383 success，tag `rules-20270102-r9`，dist `0c621f7`。逐条对账门禁（rendered+unsupported=canonical 值级）通过。
+- 条数：cloudflare 917、cloudfront 249、facebook 124、fastly 95、google 6,733、netflix 122、private 28、telegram 12、tor 739、twitter 20，合计 9,039（IPv4 5,010 / IPv6 4,029）。Raw 回验 Shadowrocket 十类条数全部一致，Egern/Mihomo 抽验一致（Egern ip_cidr_set 仅 IPv4 字段口径）。
+- 许可证：Loyalsoldier CC-BY-SA-4.0 / GPL-3.0 + MaxMind 署名随分发；仅分发最新版，旧 tag 须于 2027-02-01 前删除（30 天销毁义务）。
+- 后续：旧 dist tag 到期删除跟踪；Claude 补充审查待配额恢复。
