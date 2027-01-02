@@ -19,7 +19,7 @@
     "upstream_commit": "1353593db277f38fc4fad54ead95b9671183c342"
   },
   "branch": "dist",
-  "build_id": "20270102-fe77015a6059c658",
+  "build_id": "20270102-654598712ac16bcc",
   "china_list": {
     "clients": [
       "mihomo",
@@ -39,40 +39,40 @@
   },
   "clients": {
     "egern": {
-      "rule_files": 3436,
-      "values": 1937653
+      "rule_files": 3444,
+      "values": 1944540
     },
     "loon": {
-      "rule_files": 2567,
-      "values": 1937228
+      "rule_files": 2571,
+      "values": 1944115
     },
     "mihomo": {
-      "rule_files": 7684,
-      "values": 5788333
+      "rule_files": 7696,
+      "values": 5808994
     },
     "quantumult-x": {
-      "rule_files": 2567,
-      "values": 1937228
+      "rule_files": 2571,
+      "values": 1944115
     },
     "sing-box": {
-      "rule_files": 5132,
-      "values": 3621514
+      "rule_files": 5140,
+      "values": 3635288
     },
     "surge": {
-      "rule_files": 2567,
-      "values": 1937228
+      "rule_files": 2571,
+      "values": 1944115
     },
     "v2ray": {
-      "rule_files": 252,
-      "values": 1548599
+      "rule_files": 256,
+      "values": 1555486
     },
     "xray": {
-      "rule_files": 252,
-      "values": 1548599
+      "rule_files": 256,
+      "values": 1555486
     }
   },
-  "dist_commit": "7be225cfc7fa08b20e66312f58d608c39220d6d7",
-  "file_count": 24494,
+  "dist_commit": "6db49450bfdab130044e444832490fd73e43eb82",
+  "file_count": 24548,
   "geoip_country": {
     "attribution": "IP Geolocation by DB-IP — https://db-ip.com",
     "attribution_url": "https://db-ip.com",
@@ -93,6 +93,36 @@
     "rule_count": 1318583,
     "source": "geoip.dbip.lite",
     "upstream_release": "2027-01"
+  },
+  "geoip_service": {
+    "attribution": "GeoIP service prefix sets by Loyalsoldier/geoip (CC-BY-SA-4.0 / GPL-3.0); This product includes GeoLite2 data created by MaxMind, available from https://www.maxmind.com.",
+    "attribution_url": "https://www.maxmind.com",
+    "by_category": {
+      "google": 6733,
+      "netflix": 122,
+      "telegram": 12,
+      "twitter": 20
+    },
+    "clients": [
+      "mihomo",
+      "sing-box",
+      "egern",
+      "surge",
+      "loon",
+      "quantumultx",
+      "v2ray",
+      "xray"
+    ],
+    "license": "CC-BY-SA-4.0 AND GPL-3.0-only",
+    "license_files": [
+      "licenses/loyalsoldier-CC-BY-SA-4.0-LICENSE",
+      "licenses/loyalsoldier-GPL-3.0-LICENSE"
+    ],
+    "retention": "latest version only; superseded versions destroyed within 30 days",
+    "rule_count": 6887,
+    "source": "geoip.loyalsoldier.geoip",
+    "upstream_commit": "5f9d62ce7792bc54d7ce7597baed6194d9519b3a",
+    "upstream_release": "202612310016"
   },
   "geosite_dat": {
     "apple_cn_records": 165,
@@ -122,7 +152,7 @@
     "source_file": "google.china.conf",
     "upstream_commit": "1353593db277f38fc4fad54ead95b9671183c342"
   },
-  "manifest_sha256": "cc883cc400ed4042f8b46f5b15ce81f6ebe84ffd8fed704303af6bdcad1af94f",
+  "manifest_sha256": "7369d3e15ea238b697723b3c3f43f8ed10112049fa66415687488ff1c7cf54c3",
   "not_distributed": [
     "sing review data",
     "pending mapping detail",
@@ -132,25 +162,25 @@
     "surge DOMAIN-SET (this build)"
   ],
   "pins": {
-    "cn-wanmei/GeoSite-GeoIP-Database": "686be673e11269c39a18840f36fda5664deb2436",
-    "cn-wanmei/GeoSite-GeoIP-Source": "4fb47f3f393bc2fccea5e230401e6191475eb4a8",
+    "cn-wanmei/GeoSite-GeoIP-Database": "fc09f6a1405b58b720d38de17da6ac917dcc11dc",
+    "cn-wanmei/GeoSite-GeoIP-Source": "5d3643bc28021cb61406f6f9ba4d239c7c8c44db",
     "mihomo": "v1.19.36",
     "sing-box": "v1.14.13"
   },
-  "public_export_scope": "MIT/CC0/WTFPL/CC-BY-4.0: v2fly geosite + ipverse country-ip-blocks + ipverse as-metadata + felixonmars dnsmasq-china-list (china-list/google-cn/apple-cn) + DB-IP Country Lite (geoip-country, CC BY 4.0 attribution)",
-  "published_at": "2027-01-02T01:05:18Z",
+  "public_export_scope": "MIT/CC0/WTFPL/CC-BY-4.0/CC-BY-SA-4.0+GPL-3.0: v2fly geosite + ipverse country-ip-blocks + ipverse as-metadata + felixonmars dnsmasq-china-list (china-list/google-cn/apple-cn) + DB-IP Country Lite (geoip-country, CC BY 4.0 attribution) + Loyalsoldier/geoip GEOIP service sets (geoip-service/google/netflix/telegram/twitter, CC-BY-SA-4.0/GPL-3.0 + MaxMind attribution, latest only)",
+  "published_at": "2027-01-02T02:30:17Z",
   "raw_base": "https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist",
-  "raw_verification": "tag rules-20270102-r6: google-cn 112 / apple-cn 165 in mihomo classical DOMAIN + domain bare + sing-box domain + egern domain-set + surge/loon DOMAIN + quantumultx host (china-list 107645 suffix forms unchanged), catalog felixonmars/WTFPL rule_count 112/165/107645 client_rule_counts all equal, geosite.dat 1575 categories google-cn 112 domain/Full + apple-cn 165 domain/Full + china-list 107645 domain_suffix, .mrs/.srs present, geoip-country catalog present, shadowrocket absent",
-  "release_url": "https://github.com/cn-wanmei/GeoSite-GeoIP-Rules/releases/tag/rules-20270102-r6",
-  "rules_commit": "05f5d3b1ec67fdb57c9870b7b7e55f01d5ba2706",
+  "raw_verification": "tag rules-20270102-r7: geoip-service google 6733/netflix 122/telegram 12/twitter 20 in all 8 clients (mihomo classical+ipcidr, sing-box source, egern ip-cidr+ip-cidr6 sets, surge/loon/quantumultx list, v2ray/xray ip fragments), catalog geoip-service 4 entries CC-BY-SA-4.0 AND GPL-3.0-only + MaxMind attribution, ATTRIBUTION/attribution.json obligations, dual license files, geosite.dat sha256sum verifies x3, latest download links 200, china-list 107645/geoip-country cn 15353 unchanged",
+  "release_url": "https://github.com/cn-wanmei/GeoSite-GeoIP-Rules/releases/tag/rules-20270102-r7",
+  "rules_commit": "3814beca4384364cd5abc95050c42d4fff8533f6",
   "schema_version": "1.0.0",
-  "snapshot_manifest_sha256": "bf990a5a6097acbb53783e476f90879f6fe3c5c63696dd00f1909eeeb43a1235",
-  "snapshot_schema_version": "1.3.0",
+  "snapshot_manifest_sha256": "7e4cddee16fc0b170142f0fa2cabc30be0024875b7610e02fdc926be811c9387",
+  "snapshot_schema_version": "1.4.0",
   "status": "published",
-  "tag": "rules-20270102-r6",
-  "tag_object": "927e5be78a37b017d55174c756864bc8670118e3",
-  "total_bytes": 501148713,
+  "tag": "rules-20270102-r7",
+  "tag_object": "04274eb1be79d5b7d38e05249b05547653189639",
+  "total_bytes": 502621234,
   "updated": "2027-01-02",
   "workflow": ".github/workflows/publish-dist.yml",
-  "workflow_run": "https://github.com/cn-wanmei/GeoSite-GeoIP-Rules/actions/runs/53225532310"
+  "workflow_run": "https://github.com/cn-wanmei/GeoSite-GeoIP-Rules/actions/runs/53234406769"
 }

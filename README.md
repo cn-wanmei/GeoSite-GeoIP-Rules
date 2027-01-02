@@ -10,7 +10,7 @@
 
 **导航**：[三步快速开始](#三步快速开始) · [订阅表](#订阅表catalog-生成) · [一键配置示例](#一键配置示例复制即用) · [校验与回滚](#校验与回滚) · [许可证](#许可证) · [jsDelivr 镜像](#jsdelivr-镜像可选) · [FAQ](#faq) · [当前状态](#当前状态2027-01-02单一事实源) · [开发日志](DEVELOPMENT_LOG.md)
 
-当前分发版本 tag `rules-20270102-r6`（geosite.dat 1,575 类别；含 DB-IP `geoip-country` 1,318,583 条 CC BY 4.0、felixonmars `china-list` 107,645 / `google-cn` 112 / `apple-cn` 165 条 WTFPL）；日常订阅用滚动分支 `dist`（周更），固定版本把链接中的 `dist` 换成 tag。Quantumult X 已分发（`quantumultx/`，自 tag `rules-20270102-r4` 起，真机未抽查不标 tested）；Shadowrocket 无官方语法文档，保持 research 不分发。
+当前分发版本 tag `rules-20270102-r7`（geosite.dat 1,575 类别；含 DB-IP `geoip-country` 1,318,583 条 CC BY 4.0、felixonmars `china-list` 107,645 / `google-cn` 112 / `apple-cn` 165 条 WTFPL、Loyalsoldier `geoip-service` google 6,733 / netflix 122 / telegram 12 / twitter 20 条 CC-BY-SA-4.0/GPL-3.0 + MaxMind 署名）；日常订阅用滚动分支 `dist`（周更），固定版本把链接中的 `dist` 换成 tag。Quantumult X 已分发（`quantumultx/`，自 tag `rules-20270102-r4` 起，真机未抽查不标 tested）；Shadowrocket 无官方语法文档，保持 research 不分发。
 
 ## 三步快速开始
 
@@ -39,7 +39,7 @@
 ## 校验与回滚
 
 - **校验**：dist 内 `sha256sums.txt` 为逐文件哈希、`manifest.json` 为构建清单（build_id 只在此文件）；`geosite.dat` 旁有 `geosite.dat.sha256sum`。Release 最新版直达：[mihomo-geosite.dat](https://github.com/cn-wanmei/GeoSite-GeoIP-Rules/releases/latest/download/mihomo-geosite.dat)、[v2ray-geosite.dat](https://github.com/cn-wanmei/GeoSite-GeoIP-Rules/releases/latest/download/v2ray-geosite.dat)、[xray-geosite.dat](https://github.com/cn-wanmei/GeoSite-GeoIP-Rules/releases/latest/download/xray-geosite.dat)、[manifest.json](https://github.com/cn-wanmei/GeoSite-GeoIP-Rules/releases/latest/download/manifest.json)、[sha256sums.txt](https://github.com/cn-wanmei/GeoSite-GeoIP-Rules/releases/latest/download/sha256sums.txt)（`.sha256sum` 同理换文件名；旧 tag 的 Release 无 `.sha256sum` 资产时以 `sha256sums.txt` 为准）。
-- **回滚（用户侧）**：把订阅 URL 中的 `dist` 换成任一旧 tag（如 `rules-20270102-r5`）即固定旧版；确认新版无问题再切回 `dist`。tag 不覆盖、不自动删除：截至 2027-01-02 共保留 6 个 tag（`rules-20270102` 及 `-r2`…`-r6`），无自动清理策略。
+- **回滚（用户侧）**：把订阅 URL 中的 `dist` 换成任一旧 tag（如 `rules-20270102-r5`）即固定旧版；确认新版无问题再切回 `dist`。tag 不覆盖、不自动删除：截至 2027-01-02 共保留 7 个 tag（`rules-20270102` 及 `-r2`…`-r7`）；geoip-service 旧版按 MaxMind 30 天口径在新版发布后 30 天内删除旧 tag，其余无自动清理策略。
 - **回滚（维护侧）**：`rollback-dist` 工作流把 `dist` 重置到指定 tag 并冻结周更（`.github/dist-freeze.json`），解冻须显式 dispatch；构建/门禁失败不发布，`dist` 保持上一版。
 
 ## 许可证
@@ -97,7 +97,7 @@ Raw 基础地址：`https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Ru
 
 ## 一键配置示例（复制即用）
 
-以下片段可直接复制到现有配置中合并使用（不是完整订阅/完整配置）。`PROXY` / `Proxy` / `proxy` 与 `DIRECT` / `direct` 是策略名占位符，请替换为你配置中已有的策略组或出站 tag；规则顺序即匹配顺序，请按需调整。示例统一用 `google`（走代理）+ 国内直连集演示；把文件名换成 `<client>/RULESETS.md` 中的任一类别即可订阅其他规则集。当前分发版本 tag `rules-20270102-r6`（build `20270102-fe77015a6059c658`）；`dist` 为滚动最新版，固定版本把 URL 中的 `dist` 换成 tag。
+以下片段可直接复制到现有配置中合并使用（不是完整订阅/完整配置）。`PROXY` / `Proxy` / `proxy` 与 `DIRECT` / `direct` 是策略名占位符，请替换为你配置中已有的策略组或出站 tag；规则顺序即匹配顺序，请按需调整。示例统一用 `google`（走代理）+ 国内直连集演示；把文件名换成 `<client>/RULESETS.md` 中的任一类别即可订阅其他规则集。当前分发版本 tag `rules-20270102-r7`（build `20270102-654598712ac16bcc`）；`dist` 为滚动最新版，固定版本把 URL 中的 `dist` 换成 tag。
 
 ### Mihomo
 
@@ -288,20 +288,20 @@ curl -L -o geosite.dat https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP
 | 通道 | 基础地址 | 说明 |
 |---|---|---|
 | GitHub Raw（主） | `https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/` | 滚动最新；固定版把 `dist` 换 tag |
-| jsDelivr（镜像） | `https://cdn.jsdelivr.net/gh/cn-wanmei/GeoSite-GeoIP-Rules@dist/` | 同上，`@dist` 可换 `@rules-20270102-r6` 等 tag |
+| jsDelivr（镜像） | `https://cdn.jsdelivr.net/gh/cn-wanmei/GeoSite-GeoIP-Rules@dist/` | 同上，`@dist` 可换 `@rules-20270102-r7` 等 tag |
 | GitHub Release | `https://github.com/cn-wanmei/GeoSite-GeoIP-Rules/releases/latest` | geosite.dat×3、manifest.json、sha256sums.txt 大文件 |
 
 例：`https://cdn.jsdelivr.net/gh/cn-wanmei/GeoSite-GeoIP-Rules@dist/mihomo/geosite/classical/google.yaml`
 
 - 可达性：2027-01-02 已实测 jsDelivr `@dist` 的 dist README、mihomo `google.yaml`、loon `google.list`、egern `domain-suffix-set/google.yaml` 与 `@rules-20270102-r3` 的 surge `google.list` 均可正常返回当前 build 内容。
-- 缓存延迟：jsDelivr 对分支引用（`@dist`）缓存最长约 12 小时，周更发布后镜像可能晚数小时才更新到新版；tag 引用（如 `@rules-20270102-r6`）内容固定、长期缓存，适合固定版本。需要第一时间拿到新版请用 Raw `dist`；镜像内容与 Raw 不一致时以 Raw + `sha256sums.txt` 为准。
+- 缓存延迟：jsDelivr 对分支引用（`@dist`）缓存最长约 12 小时，周更发布后镜像可能晚数小时才更新到新版；tag 引用（如 `@rules-20270102-r7`）内容固定、长期缓存，适合固定版本。需要第一时间拿到新版请用 Raw `dist`；镜像内容与 Raw 不一致时以 Raw + `sha256sums.txt` 为准。
 - 限额：jsDelivr 默认不服务单文件超过 20 MB 的 GitHub 文件；本分发单文件均远小于此（最大 geosite.dat 约 4.5 MB、manifest.json 约 3.5 MB）。
 - jsDelivr 是第三方公共 CDN，本项目不对其可用性、缓存与带宽作承诺；它只是同一公开仓库文件的镜像，不改变许可证与署名要求。
 
 ## FAQ
 
 **Q：`dist` 和 tag 用哪个？**
-A：日常订阅用 `dist`（滚动最新，周更自动跟随）；需要可复现/排障/回退时用 tag（如 `rules-20270102-r6`）固定版本，确认新版无问题再切回 `dist`。
+A：日常订阅用 `dist`（滚动最新，周更自动跟随）；需要可复现/排障/回退时用 tag（如 `rules-20270102-r7`）固定版本，确认新版无问题再切回 `dist`。
 
 **Q：多久更新一次？更新失败会怎样？**
 A：每周一 UTC 自动构建发布（也可手动 dispatch）。构建门禁任一失败则不发布，`dist` 保持上一版，不会推半成品；客户端侧建议更新间隔 1 天（示例已设）。
@@ -378,7 +378,7 @@ A：规则数据遵循上游：v2fly MIT、ipverse CC0-1.0、felixonmars WTFPL�
 - **上游实测**：Database mapping active **2,005**、pending **30**，内部合并 snapshot **185,655** 条（public_export=false、sing license_status=review）。本仓库客户端产物仍只消费 approved 基础 snapshot（v2fly+ipverse）；合并 snapshot 未获公开/客户端放行，门禁负例拒绝不变。
 - **适配进度**：阶段 3（Mihomo v1.19.36、sing-box v1.14.13、Egern）与阶段 4（Surge、Shadowrocket、Quantumult X、Loon、V2Ray、Xray）内部适配已完成，九客户端全量独立复算对账与确定性双跑通过；iOS 深化（Surge DOMAIN-SET 派生等）已落地。iOS 四客户端与 Egern 未真机抽查，保持 research，不标 tested/native。
 - **许可证**：根目录 `LICENSE` 为 MIT（Copyright cn-wanmei），仅覆盖本仓库自有代码与文档，不重新许可由上游数据生成的规则数据；review/restricted 数据不因该文件获得额外权利。
-- **分发**：用户已于 2027-01-02 批准 layout v2 + 5 修正并开启全量分发（MIT/CC0 首批；同日追加批准 WTFPL `china-list` 类别并已全量分发，tag `rules-20270102-r6`，china-list 107,645 条/客户端，geosite.dat 1,575 类别）：`dist` 分支 Raw + tag `rules-YYYYMMDD` + Release 大文件，通道为 `.github/workflows/publish-dist.yml`（dispatch + 周更），门禁失败不发布。Quantumult X 已分发（`quantumultx/`，官方样本证实、真机待抽查）；Shadowrocket（无官方语法文档，research）、network-registration-country、asn-origin、Surge DOMAIN-SET 不分发；sing 许可证决策包见 docs/SING_LICENSE_DECISION_PACK_20270102.md（未放行，待用户决策）；sing review 与 pending 明细不进分发树。iOS 四客户端与 Egern 真机抽查仍未做，保持 research，不标 tested/native。一键配置示例/FAQ/jsDelivr 镜像已写入本 README；Claude 审查 B 线修复（canonical 逐条门禁等）已合并代码，下次分发（周更）生效，当前 dist/tag 内容不变。
+- **分发**：用户已于 2027-01-02 批准 layout v2 + 5 修正并开启全量分发（MIT/CC0 首批；同日追加批准 WTFPL `china-list` 类别、DB-IP `geoip-country` 与 Loyalsoldier `geoip-service` 并已全量分发，当前 tag `rules-20270102-r7`，china-list 107,645 条/客户端、geoip-service 6,887 条/客户端，geosite.dat 1,575 类别）：`dist` 分支 Raw + tag `rules-YYYYMMDD` + Release 大文件，通道为 `.github/workflows/publish-dist.yml`（dispatch + 周更），门禁失败不发布。Quantumult X 已分发（`quantumultx/`，官方样本证实、真机待抽查）；Shadowrocket（无官方语法文档，research）、network-registration-country、asn-origin、Surge DOMAIN-SET 不分发；sing 许可证决策包见 docs/SING_LICENSE_DECISION_PACK_20270102.md（未放行，待用户决策）；sing review 与 pending 明细不进分发树。iOS 四客户端与 Egern 真机抽查仍未做，保持 research，不标 tested/native。一键配置示例/FAQ/jsDelivr 镜像已写入本 README；Claude 审查 B 线修复（canonical 逐条门禁等）已于 r7 分发全量生效（逐条对账/类别集合/dat 解码/上一版比较全过）。
 - **测试**：本地 69 tests OK（2027-01-02 PR #9 合并时，CI Run 53166409188 success）。
 
 ## 仓库结构与文档索引
