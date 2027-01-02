@@ -812,6 +812,22 @@ def collect_ir(items: Iterable[tuple[dict[str, Any], str]]) -> dict[str, Any]:
     Counter, total record count, and per-(namespace, matcher) record
     counts (pre-dedup, variant records counted once under their variant
     namespace) for unsupported accounting.
+
+    Attribute-variant derivation (sing A+C decision, 2027-01-02; sing
+    data stays review-isolated, nothing here reads it): a geosite
+    record with rule_attributes A is placed in the base label, in the
+    exact-set variant label@a+b (legacy, retained), and in every
+    single-attribute derived variant label@a for a in A.  Hence
+    label@a == {rules of label whose attributes contain a} exactly --
+    the same semantics as geosite.dat attribute filtering
+    (GEOSITE,label@a).  Before this, label@a held only rules whose
+    attribute set was exactly {a}, so labels whose a-rules all carry
+    a second attribute (e.g. ads+telemetry) had no label@a category
+    at all.  Derived placements are grouped-only: record_counts keeps
+    one primary placement per record so unsupported accounting
+    (input = rendered + unsupported + excluded) is unchanged; the
+    dist gate re-derives per-file unsupported values from the grouped
+    canonical sets, derived namespaces included.
     """
     grouped: dict[tuple[str, str], set[str]] = {}
     geosite_entries: dict[str, set[tuple[str, str, tuple[str, ...]]]] = {}
@@ -839,6 +855,10 @@ def collect_ir(items: Iterable[tuple[dict[str, Any], str]]) -> dict[str, Any]:
         if namespace.startswith("geosite/") and "@" in namespace:
             base = namespace.split("@", 1)[0]
             grouped.setdefault((base, matcher), set()).add(value)
+            # Single-attribute derived variants label@a (see docstring).
+            for attr in sorted(set(record.get("rule_attributes") or [])):
+                grouped.setdefault((f"{base}@{attr}", matcher),
+                                   set()).add(value)
     return {"grouped": grouped, "excluded": excluded, "total_records": total,
             "record_counts": record_counts,
             "geosite_entries": geosite_entries}

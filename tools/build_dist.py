@@ -60,7 +60,13 @@ same day):
 - Attribute variant filenames replace "@" with "-at-" and "!" with
   "not-" (google@cn -> google-at-cn, geolocation-!cn ->
   geolocation-not-cn); canonical labels live in catalog/*.json, which
-  is an index only and explicitly not a subscription file.
+  is an index only and explicitly not a subscription file. Variant
+  semantics (sing A+C derivation, 2027-01-02; sing data itself stays
+  review-isolated and is never read here): label@a is exactly the
+  subset of label rules whose v2fly rule_attributes contain a (the
+  geosite.dat attribute-filter semantics), derived in the IR layer;
+  legacy exact-set variants label@a+b are retained alongside. The
+  canonical gate re-proves both from canonical entries per build.
 - Text headers are re-written for distribution; internal-only markers
   must not survive (the gate reverse-scans the whole tree).
 
@@ -1496,6 +1502,8 @@ in the catalog.
 {f"- `china-list`/`google-cn`/`apple-cn` 为 felixonmars/dnsmasq-china-list（WTFPL）独立类别，更新 {updated}，未并入 `cn`/`geolocation-cn` 或 `google`/`apple`；google-cn/apple-cn 为 domain/full 精确匹配（与 MetaCubeX 等量），china-list 为 domain_suffix。" if has_china_list else "- 本构建未包含 `china-list`/`google-cn`/`apple-cn` 类别（snapshot 未含 felixonmars WTFPL 来源）。"}
 - 属性变体文件名：`@` -> `-at-`，`!` -> `not-`（如 `google@cn` -> `google-at-cn`，
   `geolocation-!cn` -> `geolocation-not-cn`）；canonical label 见 `../catalog/geosite.json`。
+  变体语义：`label@a` 为 label 中属性含 `a` 的全部规则（v2fly MIT 数据派生，
+  与 geosite.dat 属性过滤一致）；`label@a+b` 为属性集恰为 {{a, b}} 的精确集合变体。
 - `rir-country` 为 RIR 注册国家 CIDR 集，不是 IP 地理位置；`geoip-country` 为 DB-IP
   IP 地理位置国家 CIDR 集（CC BY 4.0，{DBIP_ATTRIBUTION}），与 rir-country 严格分开；
   `geoip-service` 为 Loyalsoldier/geoip GEOIP 服务前缀集（google/netflix/telegram/

@@ -175,14 +175,26 @@ def render_rule_set(field: str, values: Iterable[str]) -> str:
     return "\n".join(lines) + "\n"
 
 def classify_all(record: dict[str, Any], mode: str = "public") -> list[tuple[str, str, str]]:
-    """All (field, value, namespace) placements; attribute variants also join the base label set."""
+    """All (field, value, namespace) placements.
+
+    Attribute variants also join the base label set, and every
+    single-attribute derived variant label@a (a in rule_attributes)
+    is placed as well, mirroring internal_snapshot.collect_ir:
+    label@a == {rules of label whose attributes contain a} (sing
+    A+C derivation from v2fly MIT data, 2027-01-02).
+    """
     classified = classify(record, mode=mode)
     if classified is None:
         return []
     field, value, namespace = classified
     placements = [(field, value, namespace)]
     if record.get("dataset_kind") == "geosite" and "@" in namespace:
-        placements.append((field, value, namespace.split("@", 1)[0]))
+        base = namespace.split("@", 1)[0]
+        placements.append((field, value, base))
+        for attr in sorted(set(record.get("rule_attributes") or [])):
+            derived = f"{base}@{attr}"
+            if derived != namespace:
+                placements.append((field, value, derived))
     return placements
 
 def group_rule_sets(
