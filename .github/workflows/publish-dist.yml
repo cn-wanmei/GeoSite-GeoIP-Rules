@@ -19,9 +19,11 @@ name: Publish dist (Raw + Release)
 #   snapshot builder asserts stage-1 counts, the renderer allowlist
 #   rejects non-approved sources, and tools/build_dist.py re-asserts
 #   the MIT/CC0/WTFPL public-export allowlist before writing any file.
-# - Clients: mihomo, sing-box, egern, surge, loon, v2ray, xray.
-#   Shadowrocket / Quantumult X are not distributed (unverified
-#   formats). network-registration-country and asn-origin-* are not
+# - Clients: mihomo, sing-box, egern, surge, loon, quantumult-x
+#   (dist dir quantumultx/, official sample verified 2027-01-02),
+#   v2ray, xray. Shadowrocket stays research (no official syntax
+#   docs), not rendered for dist.
+#   network-registration-country and asn-origin-* are not
 #   distributed; rir-country is RIR registration country, never IP
 #   geolocation, and no geoip.dat is generated. Surge DOMAIN-SET is
 #   not distributed in this build (stated in surge/README.md).
@@ -268,7 +270,7 @@ jobs:
 
       # Renderer refuses mismatched tool versions; output stays
       # internal-only under build/internal-products/internal/<client>.
-      - name: Render 7 clients (internal products)
+      - name: Render 8 clients (internal products)
         env:
           BUILD_ID: ${{ steps.snapshot.outputs.build_id }}
         run: |
@@ -277,7 +279,8 @@ jobs:
             --snapshot-manifest "build/snapshots/${BUILD_ID}/manifest.json" \
             --output-dir build/internal-products \
             --client mihomo --client sing-box --client egern \
-            --client surge --client loon --client v2ray --client xray \
+            --client surge --client loon --client quantumult-x \
+            --client v2ray --client xray \
             --mihomo-bin build/toolchain/mihomo \
             --sing-box-bin build/toolchain/sing-box
           df -h .
@@ -316,7 +319,8 @@ jobs:
               f"- gate checks passed: {summary['gate_checks_passed']}",
               "- scope: MIT/CC0/WTFPL (v2fly + ipverse + felixonmars "
               "china-list 107,645); "
-              "Shadowrocket/QX, network-registration-country, "
+              "Shadowrocket (research, no official syntax docs), "
+              "network-registration-country, "
               "asn-origin and Surge DOMAIN-SET not distributed",
           ]
           for client, count in summary["client_rule_files"].items():
