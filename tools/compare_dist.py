@@ -6,7 +6,16 @@ silently lose paths or shrink rule counts versus the version users
 currently subscribe to.  Deleted paths fail by default (explicit
 --allow-path-deletions dispatch override only); per-client value
 totals and file count may not drop more than --max-drop-pct percent.
+Added paths are allowed and reported (geoip.dat task 5: the first
+dist carrying mihomo/v2ray/xray geoip.dat + .sha256sum adds six
+paths versus r7 -- that must pass, while a partial geoip.dat trio
+or a later deletion of any of them must fail).
 """
+
+GEOIP_DAT_PATHS = tuple(
+    f"{client}/geoip.dat{sidecar}"
+    for client in ("mihomo", "v2ray", "xray")
+    for sidecar in ("", ".sha256sum"))
 from __future__ import annotations
 
 import argparse
@@ -20,6 +29,12 @@ def compare(previous: dict, candidate: dict, max_drop_pct: float = 5.0,
     failures = []
     prev_paths = {f["path"] for f in previous.get("files", [])}
     new_paths = {f["path"] for f in candidate.get("files", [])}
+    added_geoip = [p for p in GEOIP_DAT_PATHS if p in new_paths]
+    if added_geoip and len(added_geoip) != len(GEOIP_DAT_PATHS):
+        failures.append(
+            f"geoip.dat trio incomplete in candidate "
+            f"(present={added_geoip}); mihomo/v2ray/xray geoip.dat "
+            "and .sha256sum must ship together or not at all")
     deleted = sorted(prev_paths - new_paths)
     if deleted and not allow_path_deletions:
         failures.append(
@@ -65,10 +80,14 @@ def main(argv=None) -> int:
         for failure in failures:
             print(f"FAIL {failure}", file=sys.stderr)
         return 1
+    prev_paths = {f["path"] for f in previous.get("files", [])}
+    new_paths = {f["path"] for f in candidate.get("files", [])}
+    added = sorted(new_paths - prev_paths)
     print(f"previous-dist comparison OK "
           f"(files {previous.get('file_count')} -> "
           f"{candidate.get('file_count')}, max drop "
-          f"{args.max_drop_pct}%)")
+          f"{args.max_drop_pct}%, added paths {len(added)}"
+          + (f" e.g. {added[:6]}" if added else "") + ")")
     return 0
 
 
