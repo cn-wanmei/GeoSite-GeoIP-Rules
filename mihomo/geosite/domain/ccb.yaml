@@ -1,0 +1,21 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.ccb-life.com.cn"
+  - "+.ccb.cn"
+  - "+.ccb.com"
+  - "+.ccb.com.cn"
+  - "+.ccbcos.com"
+  - "+.ccbfund.cn"
+  - "+.ccbfund.com"
+  - "+.ccbfund.com.cn"
+  - "+.ccbfutures.cn"
+  - "+.ccbfutures.com"
+  - "+.ccbintl.com.hk"
+  - "+.ccbleasing.com"
+  - "+.ccblife-test.com.cn"
+  - "+.ccbseoul.com"
+  - "+.ccbtrust.com.cn"
+  - "+.ccbxt.com"

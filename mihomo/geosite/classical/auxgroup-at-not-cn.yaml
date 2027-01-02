@@ -1,0 +1,12 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - DOMAIN-SUFFIX,aufit-air.com
+  - DOMAIN-SUFFIX,aux-global.com
+  - DOMAIN-SUFFIX,auxair.com
+  - DOMAIN-SUFFIX,auxcac.cn
+  - DOMAIN-SUFFIX,auxsmart.com
+  - DOMAIN-SUFFIX,sanxingelectric.com
+  - DOMAIN-SUFFIX,shinflow.com

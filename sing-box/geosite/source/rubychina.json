@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "ruby-china.org",
+        "rubyconfchina.org"
+      ]
+    }
+  ],
+  "version": 1
+}

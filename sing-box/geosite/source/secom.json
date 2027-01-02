@@ -1,0 +1,12 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "managedpki.ne.jp",
+        "secom.co.jp",
+        "secomtrust.net"
+      ]
+    }
+  ],
+  "version": 1
+}

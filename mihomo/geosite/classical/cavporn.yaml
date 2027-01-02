@@ -1,0 +1,8 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - DOMAIN-SUFFIX,cavporn.com
+  - DOMAIN-SUFFIX,cavporn.github.io
+  - "DOMAIN-REGEX,(^|\\.)cav1(0[2-9]|1[0-9])\\.com$"

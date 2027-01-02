@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "hm.com",
+        "hm.com.cn"
+      ]
+    }
+  ],
+  "version": 1
+}

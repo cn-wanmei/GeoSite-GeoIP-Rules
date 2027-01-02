@@ -1,0 +1,25 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.diskstation.me"
+  - "+.dscloud.biz"
+  - "+.dscloud.me"
+  - "+.dscloud.mobi"
+  - "+.dsmynas.com"
+  - "+.dsmynas.net"
+  - "+.dsmynas.org"
+  - "+.familyds.com"
+  - "+.familyds.net"
+  - "+.familyds.org"
+  - "+.gofile.me"
+  - "+.i234.me"
+  - "+.myds.me"
+  - "+.quickconnect.cn"
+  - "+.quickconnect.to"
+  - "+.synology.cn"
+  - "+.synology.com"
+  - "+.synology.me"
+  - "+.synologydownload.com"
+  - "+.synologyupdate.com"

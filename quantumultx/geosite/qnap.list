@@ -1,0 +1,12 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, mycloudnas.com, proxy
+host-suffix, myqnapcloud.cn, proxy
+host-suffix, myqnapcloud.com, proxy
+host-suffix, qlink.to, proxy
+host-suffix, qlinkto.cn, proxy
+host-suffix, qnap.com, proxy
+host-suffix, qnap.com.cn, proxy
+host-suffix, qnapsupport.net, proxy

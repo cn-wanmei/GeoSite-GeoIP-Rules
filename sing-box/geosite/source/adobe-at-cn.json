@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "adobedc.cn"
+      ]
+    }
+  ],
+  "version": 1
+}

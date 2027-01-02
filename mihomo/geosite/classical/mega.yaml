@@ -1,0 +1,12 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - DOMAIN-SUFFIX,mega.co.nz
+  - DOMAIN-SUFFIX,mega.io
+  - DOMAIN-SUFFIX,mega.nz
+  - DOMAIN-SUFFIX,megaad.nz
+  - DOMAIN-SUFFIX,megapay.nz
+  - DOMAIN-SUFFIX,megas4.com
+  - DOMAIN-SUFFIX,transfer.it

@@ -1,0 +1,9 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, 168sex.top, proxy
+host-suffix, a7sex.com, proxy
+host-suffix, ctotires.com, proxy
+host-suffix, ferryclean.com, proxy
+host-suffix, zhimeishe888.com, proxy

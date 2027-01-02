@@ -1,0 +1,13 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "nudevista.com",
+        "nudevista.es",
+        "nudevista.net",
+        "nudevista.vip"
+      ]
+    }
+  ],
+  "version": 1
+}

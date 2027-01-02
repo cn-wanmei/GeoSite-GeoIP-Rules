@@ -1,0 +1,15 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.machigoto.jp"
+  - "+.mainichi-athletepartners.jp"
+  - "+.mainichi.jp"
+  - "+.mainichibooks.com"
+  - "+.meijinsen.jp"
+  - "+.mirailab.tech"
+  - "+.mottainai.info"
+  - "+.newsgawakaru.com"
+  - "+.sponichi.co.jp"
+  - "+.weekly-economist.com"

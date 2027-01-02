@@ -1,0 +1,12 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, extremetube.com, proxy
+host-suffix, keezmovies.com, proxy
+host-suffix, yopornshop.com, proxy
+host-suffix, youporn.com, proxy
+host-suffix, youporngay.com, proxy
+host-suffix, youpornpremium.com, proxy
+host-suffix, youpornru.com, proxy
+host-suffix, ypncdn.com, proxy

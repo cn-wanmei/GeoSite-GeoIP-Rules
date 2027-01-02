@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "meitustat.com"
+      ]
+    }
+  ],
+  "version": 1
+}

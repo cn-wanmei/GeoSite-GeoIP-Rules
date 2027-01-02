@@ -1,0 +1,13 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - DOMAIN-SUFFIX,cuntempire.com
+  - DOMAIN-SUFFIX,cuntwars.com
+  - DOMAIN-SUFFIX,dirtyleague.com
+  - DOMAIN-SUFFIX,faptitans.com
+  - DOMAIN-SUFFIX,hooligapps.com
+  - DOMAIN-SUFFIX,slotbitches.com
+  - DOMAIN-SUFFIX,smutstone.com
+  - DOMAIN-SUFFIX,townofsins.com

@@ -1,0 +1,8 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, codeium.com, proxy
+host-suffix, codeiumdata.com, proxy
+host-suffix, windsurf.build, proxy
+host-suffix, windsurf.com, proxy

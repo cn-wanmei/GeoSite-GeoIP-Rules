@@ -1,0 +1,10 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, oreil.ly, proxy
+host-suffix, oreilly.com, proxy
+host-suffix, oreilly.com.cn, proxy
+host-suffix, oreilly.review, proxy
+host-suffix, oreillystatic.com, proxy
+host-suffix, orl.ly, proxy

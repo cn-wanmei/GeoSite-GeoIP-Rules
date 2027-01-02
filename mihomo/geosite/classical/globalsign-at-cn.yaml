@@ -1,0 +1,12 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - DOMAIN,cdn.globalsigncdn.com.cdn.cloudflare.net
+  - DOMAIN,crl.globalsign.net
+  - DOMAIN-SUFFIX,alphassl.com
+  - DOMAIN-SUFFIX,easy-signing.com
+  - DOMAIN-SUFFIX,globalsign.cn
+  - DOMAIN-SUFFIX,globalsign.com
+  - DOMAIN-SUFFIX,globalsigncdn.com

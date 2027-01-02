@@ -1,0 +1,5 @@
+domain_suffix_set:
+  - "analytics-sg.tiktok.com"
+  - "analytics.tiktok.com"
+  - "insights-collector.gog.com"
+  - "log-upload-os.hoyoverse.com"

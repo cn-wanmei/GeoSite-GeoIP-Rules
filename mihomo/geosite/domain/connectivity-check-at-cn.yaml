@@ -1,0 +1,15 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "conn1.oppomobile.com"
+  - "conn2.oppomobile.com"
+  - "connect.rom.miui.com"
+  - "connectivity.samsung.com.cn"
+  - "connectivitycheck.platform.hicloud.com"
+  - "connectivitycheck.platform.hihonorcloud.com"
+  - "wifi.vivo.com.cn"
+  - "www.gstatic.com"
+  - "www.qualcomm.cn"
+  - "+.captive.apple.com"

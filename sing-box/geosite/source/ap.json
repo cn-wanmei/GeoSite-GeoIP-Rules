@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "ap.org",
+        "apnews.com"
+      ]
+    }
+  ],
+  "version": 1
+}

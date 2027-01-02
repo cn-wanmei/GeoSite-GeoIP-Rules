@@ -1,0 +1,12 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "sb-cd.com",
+        "spankbang.com",
+        "spankbang.party"
+      ]
+    }
+  ],
+  "version": 1
+}

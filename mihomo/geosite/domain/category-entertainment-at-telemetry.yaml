@@ -1,0 +1,11 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "disney.my.sentry.io"
+  - "sentry.ppy.sh"
+  - "+.analytics-sg.tiktok.com"
+  - "+.analytics.tiktok.com"
+  - "+.insights-collector.gog.com"
+  - "+.log-upload-os.hoyoverse.com"

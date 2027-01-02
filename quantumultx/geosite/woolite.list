@@ -1,0 +1,11 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, woolite.ca, proxy
+host-suffix, woolite.cn, proxy
+host-suffix, woolite.com, proxy
+host-suffix, woolite.com.cn, proxy
+host-suffix, woolite.pl, proxy
+host-suffix, woolite.us, proxy
+host-suffix, woolitecarpet.com, proxy

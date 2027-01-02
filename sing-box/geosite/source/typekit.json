@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "typekit.com",
+        "typekit.net"
+      ]
+    }
+  ],
+  "version": 1
+}

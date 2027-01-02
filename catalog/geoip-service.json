@@ -1,0 +1,588 @@
+{
+ "catalog": "geoip-service",
+ "updated": "2027-01-02",
+ "notice": "Index only - NOT a subscription file. Do not add this URL as a rule subscription; subscribe to the per-client rule files listed in each entry. 此文件仅为索引，不是订阅文件，请勿作为规则订阅添加。",
+ "note": "Loyalsoldier/geoip GEOIP service prefix sets cloudflare/cloudfront/facebook/fastly/google/netflix/private/telegram/tor/twitter (CC-BY-SA-4.0 AND GPL-3.0-only). GeoIP service prefix sets by Loyalsoldier/geoip (CC-BY-SA-4.0 / GPL-3.0); This product includes GeoLite2 data created by MaxMind, available from https://www.maxmind.com. Service semantics, strictly separate from geoip-country geolocation and rir-country registration; latest upstream version only, superseded versions destroyed within 30 days. rule_count is the sing-box source count; every distributed client renders the same canonical CIDRs.",
+ "entry_count": 10,
+ "entries": [
+  {
+   "label": "cloudflare",
+   "filename_stem": "cloudflare",
+   "category": "services",
+   "attributes": [],
+   "semantics": "service-prefix (Loyalsoldier/geoip GEOIP service prefix set; not country data, not RIR registration, not DB-IP geolocation)",
+   "source": "Loyalsoldier/geoip",
+   "license": "CC-BY-SA-4.0 AND GPL-3.0-only",
+   "attribution": "GeoIP service prefix sets by Loyalsoldier/geoip (CC-BY-SA-4.0 / GPL-3.0); This product includes GeoLite2 data created by MaxMind, available from https://www.maxmind.com.",
+   "attribution_url": "https://www.maxmind.com",
+   "rule_count": 917,
+   "client_rule_counts": {
+    "mihomo": 917,
+    "sing-box": 917,
+    "egern": 917,
+    "surge": 917,
+    "loon": 917,
+    "quantumult-x": 917,
+    "shadowrocket": 917,
+    "v2ray": 917,
+    "xray": 917
+   },
+   "updated": "2027-01-02",
+   "clients": {
+    "mihomo": [
+     "mihomo/geoip-service/classical/cloudflare.yaml",
+     "mihomo/geoip-service/ipcidr/cloudflare.mrs",
+     "mihomo/geoip-service/ipcidr/cloudflare.yaml"
+    ],
+    "sing-box": [
+     "sing-box/geoip-service/binary/cloudflare.srs",
+     "sing-box/geoip-service/source/cloudflare.json"
+    ],
+    "egern": [
+     "egern/geoip-service/ip-cidr-set/cloudflare.yaml",
+     "egern/geoip-service/ip-cidr6-set/cloudflare.yaml"
+    ],
+    "surge": [
+     "surge/geoip-service/rule-set/cloudflare.list"
+    ],
+    "loon": [
+     "loon/geoip-service/cloudflare.list"
+    ],
+    "quantumult-x": [
+     "quantumultx/geoip-service/cloudflare.list"
+    ],
+    "shadowrocket": [
+     "shadowrocket/geoip-service/cloudflare.list"
+    ],
+    "v2ray": [
+     "v2ray/geoip-service/cloudflare.json"
+    ],
+    "xray": [
+     "xray/geoip-service/cloudflare.json"
+    ]
+   },
+   "unsupported_clients": []
+  },
+  {
+   "label": "cloudfront",
+   "filename_stem": "cloudfront",
+   "category": "services",
+   "attributes": [],
+   "semantics": "service-prefix (Loyalsoldier/geoip GEOIP service prefix set; not country data, not RIR registration, not DB-IP geolocation)",
+   "source": "Loyalsoldier/geoip",
+   "license": "CC-BY-SA-4.0 AND GPL-3.0-only",
+   "attribution": "GeoIP service prefix sets by Loyalsoldier/geoip (CC-BY-SA-4.0 / GPL-3.0); This product includes GeoLite2 data created by MaxMind, available from https://www.maxmind.com.",
+   "attribution_url": "https://www.maxmind.com",
+   "rule_count": 249,
+   "client_rule_counts": {
+    "mihomo": 249,
+    "sing-box": 249,
+    "egern": 249,
+    "surge": 249,
+    "loon": 249,
+    "quantumult-x": 249,
+    "shadowrocket": 249,
+    "v2ray": 249,
+    "xray": 249
+   },
+   "updated": "2027-01-02",
+   "clients": {
+    "mihomo": [
+     "mihomo/geoip-service/classical/cloudfront.yaml",
+     "mihomo/geoip-service/ipcidr/cloudfront.mrs",
+     "mihomo/geoip-service/ipcidr/cloudfront.yaml"
+    ],
+    "sing-box": [
+     "sing-box/geoip-service/binary/cloudfront.srs",
+     "sing-box/geoip-service/source/cloudfront.json"
+    ],
+    "egern": [
+     "egern/geoip-service/ip-cidr-set/cloudfront.yaml",
+     "egern/geoip-service/ip-cidr6-set/cloudfront.yaml"
+    ],
+    "surge": [
+     "surge/geoip-service/rule-set/cloudfront.list"
+    ],
+    "loon": [
+     "loon/geoip-service/cloudfront.list"
+    ],
+    "quantumult-x": [
+     "quantumultx/geoip-service/cloudfront.list"
+    ],
+    "shadowrocket": [
+     "shadowrocket/geoip-service/cloudfront.list"
+    ],
+    "v2ray": [
+     "v2ray/geoip-service/cloudfront.json"
+    ],
+    "xray": [
+     "xray/geoip-service/cloudfront.json"
+    ]
+   },
+   "unsupported_clients": []
+  },
+  {
+   "label": "facebook",
+   "filename_stem": "facebook",
+   "category": "services",
+   "attributes": [],
+   "semantics": "service-prefix (Loyalsoldier/geoip GEOIP service prefix set; not country data, not RIR registration, not DB-IP geolocation)",
+   "source": "Loyalsoldier/geoip",
+   "license": "CC-BY-SA-4.0 AND GPL-3.0-only",
+   "attribution": "GeoIP service prefix sets by Loyalsoldier/geoip (CC-BY-SA-4.0 / GPL-3.0); This product includes GeoLite2 data created by MaxMind, available from https://www.maxmind.com.",
+   "attribution_url": "https://www.maxmind.com",
+   "rule_count": 124,
+   "client_rule_counts": {
+    "mihomo": 124,
+    "sing-box": 124,
+    "egern": 124,
+    "surge": 124,
+    "loon": 124,
+    "quantumult-x": 124,
+    "shadowrocket": 124,
+    "v2ray": 124,
+    "xray": 124
+   },
+   "updated": "2027-01-02",
+   "clients": {
+    "mihomo": [
+     "mihomo/geoip-service/classical/facebook.yaml",
+     "mihomo/geoip-service/ipcidr/facebook.mrs",
+     "mihomo/geoip-service/ipcidr/facebook.yaml"
+    ],
+    "sing-box": [
+     "sing-box/geoip-service/binary/facebook.srs",
+     "sing-box/geoip-service/source/facebook.json"
+    ],
+    "egern": [
+     "egern/geoip-service/ip-cidr-set/facebook.yaml",
+     "egern/geoip-service/ip-cidr6-set/facebook.yaml"
+    ],
+    "surge": [
+     "surge/geoip-service/rule-set/facebook.list"
+    ],
+    "loon": [
+     "loon/geoip-service/facebook.list"
+    ],
+    "quantumult-x": [
+     "quantumultx/geoip-service/facebook.list"
+    ],
+    "shadowrocket": [
+     "shadowrocket/geoip-service/facebook.list"
+    ],
+    "v2ray": [
+     "v2ray/geoip-service/facebook.json"
+    ],
+    "xray": [
+     "xray/geoip-service/facebook.json"
+    ]
+   },
+   "unsupported_clients": []
+  },
+  {
+   "label": "fastly",
+   "filename_stem": "fastly",
+   "category": "services",
+   "attributes": [],
+   "semantics": "service-prefix (Loyalsoldier/geoip GEOIP service prefix set; not country data, not RIR registration, not DB-IP geolocation)",
+   "source": "Loyalsoldier/geoip",
+   "license": "CC-BY-SA-4.0 AND GPL-3.0-only",
+   "attribution": "GeoIP service prefix sets by Loyalsoldier/geoip (CC-BY-SA-4.0 / GPL-3.0); This product includes GeoLite2 data created by MaxMind, available from https://www.maxmind.com.",
+   "attribution_url": "https://www.maxmind.com",
+   "rule_count": 95,
+   "client_rule_counts": {
+    "mihomo": 95,
+    "sing-box": 95,
+    "egern": 95,
+    "surge": 95,
+    "loon": 95,
+    "quantumult-x": 95,
+    "shadowrocket": 95,
+    "v2ray": 95,
+    "xray": 95
+   },
+   "updated": "2027-01-02",
+   "clients": {
+    "mihomo": [
+     "mihomo/geoip-service/classical/fastly.yaml",
+     "mihomo/geoip-service/ipcidr/fastly.mrs",
+     "mihomo/geoip-service/ipcidr/fastly.yaml"
+    ],
+    "sing-box": [
+     "sing-box/geoip-service/binary/fastly.srs",
+     "sing-box/geoip-service/source/fastly.json"
+    ],
+    "egern": [
+     "egern/geoip-service/ip-cidr-set/fastly.yaml",
+     "egern/geoip-service/ip-cidr6-set/fastly.yaml"
+    ],
+    "surge": [
+     "surge/geoip-service/rule-set/fastly.list"
+    ],
+    "loon": [
+     "loon/geoip-service/fastly.list"
+    ],
+    "quantumult-x": [
+     "quantumultx/geoip-service/fastly.list"
+    ],
+    "shadowrocket": [
+     "shadowrocket/geoip-service/fastly.list"
+    ],
+    "v2ray": [
+     "v2ray/geoip-service/fastly.json"
+    ],
+    "xray": [
+     "xray/geoip-service/fastly.json"
+    ]
+   },
+   "unsupported_clients": []
+  },
+  {
+   "label": "google",
+   "filename_stem": "google",
+   "category": "services",
+   "attributes": [],
+   "semantics": "service-prefix (Loyalsoldier/geoip GEOIP service prefix set; not country data, not RIR registration, not DB-IP geolocation)",
+   "source": "Loyalsoldier/geoip",
+   "license": "CC-BY-SA-4.0 AND GPL-3.0-only",
+   "attribution": "GeoIP service prefix sets by Loyalsoldier/geoip (CC-BY-SA-4.0 / GPL-3.0); This product includes GeoLite2 data created by MaxMind, available from https://www.maxmind.com.",
+   "attribution_url": "https://www.maxmind.com",
+   "rule_count": 6733,
+   "client_rule_counts": {
+    "mihomo": 6733,
+    "sing-box": 6733,
+    "egern": 6733,
+    "surge": 6733,
+    "loon": 6733,
+    "quantumult-x": 6733,
+    "shadowrocket": 6733,
+    "v2ray": 6733,
+    "xray": 6733
+   },
+   "updated": "2027-01-02",
+   "clients": {
+    "mihomo": [
+     "mihomo/geoip-service/classical/google.yaml",
+     "mihomo/geoip-service/ipcidr/google.mrs",
+     "mihomo/geoip-service/ipcidr/google.yaml"
+    ],
+    "sing-box": [
+     "sing-box/geoip-service/binary/google.srs",
+     "sing-box/geoip-service/source/google.json"
+    ],
+    "egern": [
+     "egern/geoip-service/ip-cidr-set/google.yaml",
+     "egern/geoip-service/ip-cidr6-set/google.yaml"
+    ],
+    "surge": [
+     "surge/geoip-service/rule-set/google.list"
+    ],
+    "loon": [
+     "loon/geoip-service/google.list"
+    ],
+    "quantumult-x": [
+     "quantumultx/geoip-service/google.list"
+    ],
+    "shadowrocket": [
+     "shadowrocket/geoip-service/google.list"
+    ],
+    "v2ray": [
+     "v2ray/geoip-service/google.json"
+    ],
+    "xray": [
+     "xray/geoip-service/google.json"
+    ]
+   },
+   "unsupported_clients": []
+  },
+  {
+   "label": "netflix",
+   "filename_stem": "netflix",
+   "category": "services",
+   "attributes": [],
+   "semantics": "service-prefix (Loyalsoldier/geoip GEOIP service prefix set; not country data, not RIR registration, not DB-IP geolocation)",
+   "source": "Loyalsoldier/geoip",
+   "license": "CC-BY-SA-4.0 AND GPL-3.0-only",
+   "attribution": "GeoIP service prefix sets by Loyalsoldier/geoip (CC-BY-SA-4.0 / GPL-3.0); This product includes GeoLite2 data created by MaxMind, available from https://www.maxmind.com.",
+   "attribution_url": "https://www.maxmind.com",
+   "rule_count": 122,
+   "client_rule_counts": {
+    "mihomo": 122,
+    "sing-box": 122,
+    "egern": 122,
+    "surge": 122,
+    "loon": 122,
+    "quantumult-x": 122,
+    "shadowrocket": 122,
+    "v2ray": 122,
+    "xray": 122
+   },
+   "updated": "2027-01-02",
+   "clients": {
+    "mihomo": [
+     "mihomo/geoip-service/classical/netflix.yaml",
+     "mihomo/geoip-service/ipcidr/netflix.mrs",
+     "mihomo/geoip-service/ipcidr/netflix.yaml"
+    ],
+    "sing-box": [
+     "sing-box/geoip-service/binary/netflix.srs",
+     "sing-box/geoip-service/source/netflix.json"
+    ],
+    "egern": [
+     "egern/geoip-service/ip-cidr-set/netflix.yaml",
+     "egern/geoip-service/ip-cidr6-set/netflix.yaml"
+    ],
+    "surge": [
+     "surge/geoip-service/rule-set/netflix.list"
+    ],
+    "loon": [
+     "loon/geoip-service/netflix.list"
+    ],
+    "quantumult-x": [
+     "quantumultx/geoip-service/netflix.list"
+    ],
+    "shadowrocket": [
+     "shadowrocket/geoip-service/netflix.list"
+    ],
+    "v2ray": [
+     "v2ray/geoip-service/netflix.json"
+    ],
+    "xray": [
+     "xray/geoip-service/netflix.json"
+    ]
+   },
+   "unsupported_clients": []
+  },
+  {
+   "label": "private",
+   "filename_stem": "private",
+   "category": "services",
+   "attributes": [],
+   "semantics": "service-prefix (Loyalsoldier/geoip GEOIP service prefix set; not country data, not RIR registration, not DB-IP geolocation)",
+   "source": "Loyalsoldier/geoip",
+   "license": "CC-BY-SA-4.0 AND GPL-3.0-only",
+   "attribution": "GeoIP service prefix sets by Loyalsoldier/geoip (CC-BY-SA-4.0 / GPL-3.0); This product includes GeoLite2 data created by MaxMind, available from https://www.maxmind.com.",
+   "attribution_url": "https://www.maxmind.com",
+   "rule_count": 28,
+   "client_rule_counts": {
+    "mihomo": 28,
+    "sing-box": 28,
+    "egern": 28,
+    "surge": 28,
+    "loon": 28,
+    "quantumult-x": 28,
+    "shadowrocket": 28,
+    "v2ray": 28,
+    "xray": 28
+   },
+   "updated": "2027-01-02",
+   "clients": {
+    "mihomo": [
+     "mihomo/geoip-service/classical/private.yaml",
+     "mihomo/geoip-service/ipcidr/private.mrs",
+     "mihomo/geoip-service/ipcidr/private.yaml"
+    ],
+    "sing-box": [
+     "sing-box/geoip-service/binary/private.srs",
+     "sing-box/geoip-service/source/private.json"
+    ],
+    "egern": [
+     "egern/geoip-service/ip-cidr-set/private.yaml",
+     "egern/geoip-service/ip-cidr6-set/private.yaml"
+    ],
+    "surge": [
+     "surge/geoip-service/rule-set/private.list"
+    ],
+    "loon": [
+     "loon/geoip-service/private.list"
+    ],
+    "quantumult-x": [
+     "quantumultx/geoip-service/private.list"
+    ],
+    "shadowrocket": [
+     "shadowrocket/geoip-service/private.list"
+    ],
+    "v2ray": [
+     "v2ray/geoip-service/private.json"
+    ],
+    "xray": [
+     "xray/geoip-service/private.json"
+    ]
+   },
+   "unsupported_clients": []
+  },
+  {
+   "label": "telegram",
+   "filename_stem": "telegram",
+   "category": "services",
+   "attributes": [],
+   "semantics": "service-prefix (Loyalsoldier/geoip GEOIP service prefix set; not country data, not RIR registration, not DB-IP geolocation)",
+   "source": "Loyalsoldier/geoip",
+   "license": "CC-BY-SA-4.0 AND GPL-3.0-only",
+   "attribution": "GeoIP service prefix sets by Loyalsoldier/geoip (CC-BY-SA-4.0 / GPL-3.0); This product includes GeoLite2 data created by MaxMind, available from https://www.maxmind.com.",
+   "attribution_url": "https://www.maxmind.com",
+   "rule_count": 12,
+   "client_rule_counts": {
+    "mihomo": 12,
+    "sing-box": 12,
+    "egern": 12,
+    "surge": 12,
+    "loon": 12,
+    "quantumult-x": 12,
+    "shadowrocket": 12,
+    "v2ray": 12,
+    "xray": 12
+   },
+   "updated": "2027-01-02",
+   "clients": {
+    "mihomo": [
+     "mihomo/geoip-service/classical/telegram.yaml",
+     "mihomo/geoip-service/ipcidr/telegram.mrs",
+     "mihomo/geoip-service/ipcidr/telegram.yaml"
+    ],
+    "sing-box": [
+     "sing-box/geoip-service/binary/telegram.srs",
+     "sing-box/geoip-service/source/telegram.json"
+    ],
+    "egern": [
+     "egern/geoip-service/ip-cidr-set/telegram.yaml",
+     "egern/geoip-service/ip-cidr6-set/telegram.yaml"
+    ],
+    "surge": [
+     "surge/geoip-service/rule-set/telegram.list"
+    ],
+    "loon": [
+     "loon/geoip-service/telegram.list"
+    ],
+    "quantumult-x": [
+     "quantumultx/geoip-service/telegram.list"
+    ],
+    "shadowrocket": [
+     "shadowrocket/geoip-service/telegram.list"
+    ],
+    "v2ray": [
+     "v2ray/geoip-service/telegram.json"
+    ],
+    "xray": [
+     "xray/geoip-service/telegram.json"
+    ]
+   },
+   "unsupported_clients": []
+  },
+  {
+   "label": "tor",
+   "filename_stem": "tor",
+   "category": "services",
+   "attributes": [],
+   "semantics": "service-prefix (Loyalsoldier/geoip GEOIP service prefix set; not country data, not RIR registration, not DB-IP geolocation)",
+   "source": "Loyalsoldier/geoip",
+   "license": "CC-BY-SA-4.0 AND GPL-3.0-only",
+   "attribution": "GeoIP service prefix sets by Loyalsoldier/geoip (CC-BY-SA-4.0 / GPL-3.0); This product includes GeoLite2 data created by MaxMind, available from https://www.maxmind.com.",
+   "attribution_url": "https://www.maxmind.com",
+   "rule_count": 739,
+   "client_rule_counts": {
+    "mihomo": 739,
+    "sing-box": 739,
+    "egern": 739,
+    "surge": 739,
+    "loon": 739,
+    "quantumult-x": 739,
+    "shadowrocket": 739,
+    "v2ray": 739,
+    "xray": 739
+   },
+   "updated": "2027-01-02",
+   "clients": {
+    "mihomo": [
+     "mihomo/geoip-service/classical/tor.yaml",
+     "mihomo/geoip-service/ipcidr/tor.mrs",
+     "mihomo/geoip-service/ipcidr/tor.yaml"
+    ],
+    "sing-box": [
+     "sing-box/geoip-service/binary/tor.srs",
+     "sing-box/geoip-service/source/tor.json"
+    ],
+    "egern": [
+     "egern/geoip-service/ip-cidr-set/tor.yaml"
+    ],
+    "surge": [
+     "surge/geoip-service/rule-set/tor.list"
+    ],
+    "loon": [
+     "loon/geoip-service/tor.list"
+    ],
+    "quantumult-x": [
+     "quantumultx/geoip-service/tor.list"
+    ],
+    "shadowrocket": [
+     "shadowrocket/geoip-service/tor.list"
+    ],
+    "v2ray": [
+     "v2ray/geoip-service/tor.json"
+    ],
+    "xray": [
+     "xray/geoip-service/tor.json"
+    ]
+   },
+   "unsupported_clients": []
+  },
+  {
+   "label": "twitter",
+   "filename_stem": "twitter",
+   "category": "services",
+   "attributes": [],
+   "semantics": "service-prefix (Loyalsoldier/geoip GEOIP service prefix set; not country data, not RIR registration, not DB-IP geolocation)",
+   "source": "Loyalsoldier/geoip",
+   "license": "CC-BY-SA-4.0 AND GPL-3.0-only",
+   "attribution": "GeoIP service prefix sets by Loyalsoldier/geoip (CC-BY-SA-4.0 / GPL-3.0); This product includes GeoLite2 data created by MaxMind, available from https://www.maxmind.com.",
+   "attribution_url": "https://www.maxmind.com",
+   "rule_count": 20,
+   "client_rule_counts": {
+    "mihomo": 20,
+    "sing-box": 20,
+    "egern": 20,
+    "surge": 20,
+    "loon": 20,
+    "quantumult-x": 20,
+    "shadowrocket": 20,
+    "v2ray": 20,
+    "xray": 20
+   },
+   "updated": "2027-01-02",
+   "clients": {
+    "mihomo": [
+     "mihomo/geoip-service/classical/twitter.yaml",
+     "mihomo/geoip-service/ipcidr/twitter.mrs",
+     "mihomo/geoip-service/ipcidr/twitter.yaml"
+    ],
+    "sing-box": [
+     "sing-box/geoip-service/binary/twitter.srs",
+     "sing-box/geoip-service/source/twitter.json"
+    ],
+    "egern": [
+     "egern/geoip-service/ip-cidr-set/twitter.yaml",
+     "egern/geoip-service/ip-cidr6-set/twitter.yaml"
+    ],
+    "surge": [
+     "surge/geoip-service/rule-set/twitter.list"
+    ],
+    "loon": [
+     "loon/geoip-service/twitter.list"
+    ],
+    "quantumult-x": [
+     "quantumultx/geoip-service/twitter.list"
+    ],
+    "shadowrocket": [
+     "shadowrocket/geoip-service/twitter.list"
+    ],
+    "v2ray": [
+     "v2ray/geoip-service/twitter.json"
+    ],
+    "xray": [
+     "xray/geoip-service/twitter.json"
+    ]
+   },
+   "unsupported_clients": []
+  }
+ ]
+}

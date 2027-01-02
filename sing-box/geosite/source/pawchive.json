@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "pawchive.pw",
+        "pawchive.st"
+      ]
+    }
+  ],
+  "version": 1
+}

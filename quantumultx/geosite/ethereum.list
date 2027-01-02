@@ -1,0 +1,8 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, devcon.org, proxy
+host-suffix, ethereum.foundation, proxy
+host-suffix, ethereum.org, proxy
+host-suffix, etherscan.io, proxy

@@ -1,0 +1,24 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.51nod.com"
+  - "+.acwing.com"
+  - "+.adacpp.com"
+  - "+.hihocoder.com"
+  - "+.jisuanke.com"
+  - "+.kidsccshow.com"
+  - "+.leetcode-cn.com"
+  - "+.leetcode.cn"
+  - "+.lingkou.cn"
+  - "+.lingkou.com"
+  - "+.lingkou.xyz"
+  - "+.luogu.com.cn"
+  - "+.oi-wiki.com"
+  - "+.openjudge.cn"
+  - "+.rqnoj.cn"
+  - "+.uoj.ac"
+  - "+.vijos.org"
+  - "+.xmoj.tech"
+  - "+.yundouxueyuan.com"

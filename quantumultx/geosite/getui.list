@@ -1,0 +1,11 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, gepush.com, proxy
+host-suffix, getui.cn, proxy
+host-suffix, getui.com, proxy
+host-suffix, getui.net, proxy
+host-suffix, igehuo.com, proxy
+host-suffix, igetui.com, proxy
+host-suffix, igexin.com, proxy

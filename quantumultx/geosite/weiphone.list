@@ -1,0 +1,8 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, feng.com, proxy
+host-suffix, fengimg.com, proxy
+host-suffix, weiphone.net, proxy
+host-suffix, wfdata.club, proxy

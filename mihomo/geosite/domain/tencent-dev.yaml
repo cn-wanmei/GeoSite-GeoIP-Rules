@@ -1,0 +1,21 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "+.badjs.weixinbridge.com"
+  - "+.cnb.cool"
+  - "+.cnb.space"
+  - "+.coding.me"
+  - "+.coding.net"
+  - "+.openmidas.com"
+  - "+.qq.design"
+  - "+.qqgamedesign.com"
+  - "+.tencent-cloud.cn"
+  - "+.tencent-cloud.com"
+  - "+.tencent.design"
+  - "+.tencentcloud.com"
+  - "+.tjstats.com"
+  - "+.wegamedeveloper.com"
+  - "+.weixinbridge.com"
+  - "+.weui.io"

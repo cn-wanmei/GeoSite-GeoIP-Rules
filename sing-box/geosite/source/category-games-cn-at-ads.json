@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "kurogames-ads.com",
+        "log-upload.mihoyo.com"
+      ]
+    }
+  ],
+  "version": 1
+}

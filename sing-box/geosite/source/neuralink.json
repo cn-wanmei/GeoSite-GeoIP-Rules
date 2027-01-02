@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "neuralink.com"
+      ]
+    }
+  ],
+  "version": 1
+}

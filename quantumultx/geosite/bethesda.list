@@ -1,0 +1,10 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, beth.games, proxy
+host-suffix, bethesda.net, proxy
+host-suffix, bethesdagamestudios.com, proxy
+host-suffix, bethsoft.com, proxy
+host-suffix, doom.com, proxy
+host-suffix, elderscrolls.com, proxy

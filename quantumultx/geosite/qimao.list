@@ -1,0 +1,10 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, jiuyue919.com, proxy
+host-suffix, qimao.com, proxy
+host-suffix, qm989.com, proxy
+host-suffix, qmniu.com, proxy
+host-suffix, quehu.com, proxy
+host-suffix, wtzw.com, proxy

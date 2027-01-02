@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "konachan.com",
+        "konachan.net"
+      ]
+    }
+  ],
+  "version": 1
+}

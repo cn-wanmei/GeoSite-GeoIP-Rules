@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "liberapay.com",
+        "liberapay.org"
+      ]
+    }
+  ],
+  "version": 1
+}

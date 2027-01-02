@@ -1,0 +1,14 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "impala-media-production.s3.amazonaws.com"
+  - "+.sc-cdn.net"
+  - "+.sc-gw.com"
+  - "+.sc-static.net"
+  - "+.snap-dev.net"
+  - "+.snap.com"
+  - "+.snapads.com"
+  - "+.snapchat.com"
+  - "+.snapkit.co"

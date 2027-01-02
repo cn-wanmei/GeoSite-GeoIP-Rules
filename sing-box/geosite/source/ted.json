@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "ted.com",
+        "tedcdn.com"
+      ]
+    }
+  ],
+  "version": 1
+}

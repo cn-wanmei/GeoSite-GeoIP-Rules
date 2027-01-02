@@ -1,0 +1,10 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+host-suffix, gryphline.cn, proxy
+host-suffix, gryphline.com, proxy
+host-suffix, gryphline.com.cn, proxy
+host-suffix, gryphline.net, proxy
+host-suffix, hg-cdn.com, proxy
+host-suffix, skport.com, proxy

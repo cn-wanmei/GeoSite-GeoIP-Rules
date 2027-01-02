@@ -1,0 +1,14 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "cpatrk.net",
+        "talkingdata.com",
+        "talkinggame.com",
+        "tdsdk.cpatrk.net",
+        "tendcloud.com"
+      ]
+    }
+  ],
+  "version": 1
+}

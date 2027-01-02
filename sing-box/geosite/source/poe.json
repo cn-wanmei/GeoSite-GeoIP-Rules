@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "poe.com",
+        "poecdn.net"
+      ]
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,13 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+payload:
+  - "gog-cdn-lumen.secure2.footprint.net"
+  - "gog-cdn.akamaized.net"
+  - "gog.qtlglb.com"
+  - "+.gog-services.com"
+  - "+.gog-statics.com"
+  - "+.gog.com"
+  - "+.gogalaxy.com"
+  - "+.insights-collector.gog.com"

@@ -1,0 +1,9 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: Loyalsoldier/geoip GEOIP service sets (CC-BY-SA-4.0 / GPL-3.0); service prefix sets, not country data
+# attribution: GeoIP service prefix sets by Loyalsoldier/geoip (CC-BY-SA-4.0 / GPL-3.0); This product includes GeoLite2 data created by MaxMind, available from https://www.maxmind.com.
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+ip_cidr6_set:
+  - "2400:6680:f000::/36"
+  - "2606:1f80:f000::/36"
+  - "2a04:9d40:f000::/36"

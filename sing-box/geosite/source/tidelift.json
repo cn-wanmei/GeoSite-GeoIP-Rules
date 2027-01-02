@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "tidelift.com"
+      ]
+    }
+  ],
+  "version": 1
+}

@@ -1,0 +1,10 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "badjs.weixinbridge.com"
+      ]
+    }
+  ],
+  "version": 1
+}

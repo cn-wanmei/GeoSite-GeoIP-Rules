@@ -1,0 +1,11 @@
+{
+  "rules": [
+    {
+      "domain_suffix": [
+        "librewolf.dev",
+        "librewolf.net"
+      ]
+    }
+  ],
+  "version": 1
+}

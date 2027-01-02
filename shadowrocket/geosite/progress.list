@@ -1,0 +1,10 @@
+# GeoSite-GeoIP-Rules
+# updated=2027-01-02
+# source: v2fly/domain-list-community (MIT)
+# attribution: https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/ATTRIBUTION.md
+DOMAIN-SUFFIX,chef.io
+DOMAIN-SUFFIX,getfiddler.com
+DOMAIN-SUFFIX,kemptechnologies.com
+DOMAIN-SUFFIX,progress.com
+DOMAIN-SUFFIX,sharefile.com
+DOMAIN-SUFFIX,telerik.com
