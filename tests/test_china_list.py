@@ -25,7 +25,7 @@ from test_build_egern_from_snapshot import build_snapshot, geosite_record
 
 CHINA_DOMAINS = ["example.cn", "example.com.cn", "cdn.example.net"]
 CLIENTS = ["mihomo", "sing-box", "egern", "surge", "loon",
-           "v2ray", "xray"]
+           "quantumult-x", "v2ray", "xray"]
 
 
 def china_record(value, **overrides):
