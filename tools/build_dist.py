@@ -320,6 +320,9 @@ def assert_public_export_allowlist(snapshot: dict) -> dict:
 def transform_text(data: bytes, typ: str, build_id: str,
                    updated: str, label: str | None = None) -> bytes:
     """Replace the internal-only header block with a public header.
+    build_id is deliberately NOT written to file headers (Claude
+    review 2027-01-02): it lives only in manifest.json, so a weekly
+    rebuild with unchanged data does not churn every file.
     felixonmars-category files carry the felixonmars/WTFPL source
     line, never the v2fly/MIT one."""
     text = data.decode("utf-8")
@@ -332,7 +335,7 @@ def transform_text(data: bytes, typ: str, build_id: str,
                       if label in FELIXONMARS_LABEL_MATCHERS
                       else HEADER_SRC[typ])
         header = ["# GeoSite-GeoIP-Rules",
-                  f"# build_id={build_id} updated={updated}",
+                  f"# updated={updated}",
                   header_src,
                   f"# attribution: {RAW}/ATTRIBUTION.md"]
         lines = header + lines[i:]
@@ -341,7 +344,7 @@ def transform_text(data: bytes, typ: str, build_id: str,
         # Headerless formats (egern *_set yaml): CC BY 4.0
         # attribution must still ride the file itself.
         header = ["# GeoSite-GeoIP-Rules",
-                  f"# build_id={build_id} updated={updated}",
+                  f"# updated={updated}",
                   HEADER_SRC["geoip-country"],
                   f"# attribution: {RAW}/ATTRIBUTION.md"]
         text = "\n".join(header + lines)
@@ -387,7 +390,8 @@ def aggregate_client_values(records) -> dict:
     return vals
 
 
-def regex_unsupported_entries(records, client: str) -> list:
+def regex_unsupported_entries(records, client: str,
+                              canonical_sets=None) -> list:
     """Per-category domain_regex drops for surge/loon/quantumult-x/
     mihomo-derived.
 
@@ -429,27 +433,54 @@ def regex_unsupported_entries(records, client: str) -> list:
                 f"{canonical[label]}")
         if dropped == 0:
             continue
+        # Actual values from canonical IR (never count-only): the
+        # gate asserts reported set == canonical set per namespace.
+        canon_values = (canonical_sets or {}).get(f"geosite/{label}", set())
         if client == "mihomo":
-            entries.append({
-                "capability_status": "derived-lossy",
-                "derived_scope": "mihomo-derived-mrs",
-                "matcher": "domain_regex",
-                "namespace": f"geosite/{stem(label)}",
-                "reason": "derived domain/ipcidr (.mrs) format cannot "
-                          "express regex; kept in classical main "
-                          "product",
-                "record_count": dropped,
-            })
+            for matcher in ("domain_keyword", "domain_regex"):
+                values = sorted(v for m, v in canon_values if m == matcher)
+                if not values:
+                    continue
+                entries.append({
+                    "capability_status": "derived-lossy",
+                    "derived_scope": "mihomo-derived-mrs",
+                    "matcher": matcher,
+                    "namespace": f"geosite/{stem(label)}",
+                    "reason": "derived domain/ipcidr (.mrs) format "
+                              "cannot express keyword/regex; kept in "
+                              "classical main product",
+                    "record_count": len(values),
+                    "values": values,
+                })
+            if canonical_sets is None:
+                entries.append({
+                    "capability_status": "derived-lossy",
+                    "derived_scope": "mihomo-derived-mrs",
+                    "matcher": "domain_regex",
+                    "namespace": f"geosite/{stem(label)}",
+                    "reason": "derived domain/ipcidr (.mrs) format "
+                              "cannot express regex; kept in classical "
+                              "main product",
+                    "record_count": dropped,
+                    "values": [],
+                })
         else:
+            values = sorted(v for m, v in canon_values
+                            if m == "domain_regex")
+            if canonical_sets is not None and len(values) != dropped:
+                raise ValueError(
+                    f"{client} geosite/{label} canonical regex count "
+                    f"{len(values)} != rendered drop {dropped}")
             entries.append({
                 "capability_status": "unsupported-report",
                 "matcher": "domain_regex",
                 "namespace": f"geosite/{stem(label)}",
                 "reason": "client documents no domain-regex rule "
                           "type (official docs, 2027-01-01); counted "
-                          "in unsupported-report, never silently "
-                          "dropped",
+                          "in unsupported-report with actual values, "
+                          "never silently dropped",
                 "record_count": dropped,
+                "values": values,
             })
     return entries
 
@@ -542,20 +573,28 @@ def build(internal_dir: pathlib.Path, snapshot_manifest: pathlib.Path,
     # the internal per-record attribution (378) understated the
     # per-file drops (425 across base + attribute-variant files).
     regex_unsupported = {}
+    sys.path.insert(0, str(pathlib.Path(__file__).parent))
+    from dist_canonical_gate import canonical_namespaces
+    _ir, canonical = canonical_namespaces(snapshot_manifest)
     for client in CLIENTS:
         report = json.loads((internal_dir / client
                              / "unsupported-report.json").read_text())
         entries = []
         if client in ("surge", "loon", "quantumult-x", "mihomo"):
-            regex_entries = regex_unsupported_entries(records, client)
+            regex_entries = regex_unsupported_entries(records, client,
+                                                  canonical)
             regex_unsupported[client] = sum(
-                e["record_count"] for e in regex_entries)
+                e["record_count"] for e in regex_entries
+                if e["matcher"] == "domain_regex")
             entries.extend(regex_entries)
         for entry in report["entries"]:
             ns = entry.get("namespace") or ""
             if entry.get("matcher") == "domain_regex" and client in (
                     "surge", "loon", "quantumult-x", "mihomo"):
                 continue  # replaced by per-category entries above
+            if client == "mihomo" and entry.get("derived_scope") \
+                    == "mihomo-derived-mrs":
+                continue  # replaced above, with actual values
             if ns.startswith(("network-registration-country",
                               "asn-origin")):
                 continue
@@ -573,7 +612,7 @@ def build(internal_dir: pathlib.Path, snapshot_manifest: pathlib.Path,
                 .replace("in stage 1; data stays in the snapshot",
                          "in this distribution"))
             entries.append(entry)
-        out = {"build_id": build_id, "client": client,
+        out = {"client": client,
                "public_export": True,
                "note": "Matchers/values not representable in this "
                        "client's distributed formats; scoped to "
@@ -606,7 +645,7 @@ def build(internal_dir: pathlib.Path, snapshot_manifest: pathlib.Path,
             clients[client] = sorted(clients[client])
 
     def catalog_doc(typ, entries, note):
-        return {"catalog": typ, "build_id": build_id, "updated": updated,
+        return {"catalog": typ, "updated": updated,
                 "notice": "Index only - NOT a subscription file. Do not "
                           "add this URL as a rule subscription; "
                           "subscribe to the per-client rule files listed "
@@ -817,7 +856,7 @@ def build(internal_dir: pathlib.Path, snapshot_manifest: pathlib.Path,
         if has_china_list else "")
     (output_dir / "ATTRIBUTION.md").write_text(f"""# Attribution
 
-Build: `{build_id}` (snapshot generated {snapshot['generated_at']}, updated {updated}). This distribution
+Snapshot generated {snapshot['generated_at']}, updated {updated} (build_id: see manifest.json). This distribution
 contains only MIT / CC0-1.0 / WTFPL / CC-BY-4.0 upstream data listed below.
 
 ## Sources actually distributed
@@ -841,7 +880,7 @@ License texts: `licenses/v2fly-LICENSE` (MIT), `licenses/ipverse-CC0-LICENSE` (C
 """)
 
     attribution_doc = {
-        "build_id": build_id, "updated": updated,
+        "updated": updated,
         "notice": "Machine-readable attribution for every distributed "
                   "source. Index only - NOT a subscription file.",
         "sources": [
@@ -886,7 +925,7 @@ License texts: `licenses/v2fly-LICENSE` (MIT), `licenses/ipverse-CC0-LICENSE` (C
 
 Generated rule sets for Mihomo, sing-box, Egern, Surge, Loon,
 Quantumult X, V2Ray and Xray.
-Build `{build_id}`, updated {updated}. Sources: v2fly/domain-list-community (MIT),
+Updated {updated} (build_id: see manifest.json). Sources: v2fly/domain-list-community (MIT),
 ipverse (CC0-1.0){", felixonmars/dnsmasq-china-list (WTFPL)" if has_china_list else ""}{", DB-IP Country Lite (CC BY 4.0)" if has_geoip_country else ""}; see `ATTRIBUTION.md` and `attribution.json`.{china_readme}{geoip_readme}
 
 - Per-client quick start and format notes: `<client>/README.md`
@@ -1153,7 +1192,7 @@ in the catalog.
                     f"`{RAW}/{asn_clients[client][0]}` |")
         (output_dir / DIST_DIR[client] / "README.md").write_text(f"""# {client} 规则集
 
-Build `{build_id}`，更新 {updated}。来源与许可证见 [`../ATTRIBUTION.md`](../ATTRIBUTION.md)。
+更新 {updated}（build_id 见 ../manifest.json）。来源与许可证见 [`../ATTRIBUTION.md`](../ATTRIBUTION.md)。
 全量规则集清单见 [`RULESETS.md`](RULESETS.md)；机器可读索引见 `../catalog/`（索引文件不是订阅）。
 
 ## 快速使用
@@ -1192,7 +1231,7 @@ Build `{build_id}`，更新 {updated}。来源与许可证见 [`../ATTRIBUTION.m
 """)
 
         lines = [f"# {client} 全量规则集清单", "",
-                 f"Build `{build_id}`，更新 {updated}。路径为 dist 相对路径，"
+                 f"更新 {updated}。路径为 dist 相对路径，"
                  f"Raw URL = `{RAW}/` + 路径。"]
         if has_geoip_country:
             lines.append(
@@ -1270,6 +1309,14 @@ Build `{build_id}`，更新 {updated}。来源与许可证见 [`../ATTRIBUTION.m
                 lines.append("本客户端无 ASN matcher，不分发 asn 集。")
         (output_dir / DIST_DIR[client] / "RULESETS.md").write_text(
             "\n".join(lines) + "\n")
+
+    # geosite.dat.sha256sum sidecars (per client, next to the dat).
+    for client in ("mihomo", "v2ray", "xray"):
+        dat_rel = f"{client}/geosite.dat"
+        if (output_dir / dat_rel).is_file():
+            digest = sha256_bytes((output_dir / dat_rel).read_bytes())
+            (output_dir / f"{dat_rel}.sha256sum").write_text(
+                f"{digest}  geosite.dat\n")
 
     # Manifest + sha256sums (self-reference handled as documented).
     all_files = sorted(p.relative_to(output_dir).as_posix()
@@ -1837,6 +1884,22 @@ def gate(internal_dir: pathlib.Path, snapshot_manifest: pathlib.Path,
         check(by_label["google@cn"]["filename_stem"] == "google-at-cn",
               "catalog maps google@cn -> google-at-cn")
 
+    sys.path.insert(0, str(pathlib.Path(__file__).parent))
+    from dist_canonical_gate import canonical_gate_checks
+    for passed, msg in canonical_gate_checks(
+            snapshot_manifest, output_dir, records, files, stem):
+        check(passed, msg)
+    build_id = snapshot["build_id"]
+    leaked = [rel for rel in files if rel != "manifest.json"
+              and build_id.encode() in (output_dir / rel).read_bytes()]
+    check(not leaked,
+          f"build_id only in manifest.json (leaked={leaked[:5]})")
+    for client in ("mihomo", "v2ray", "xray"):
+        sidecar = output_dir / client / "geosite.dat.sha256sum"
+        dat = output_dir / client / "geosite.dat"
+        check(sidecar.is_file() and dat.is_file() and sidecar.read_text()
+              == f"{sha256_bytes(dat.read_bytes())}  geosite.dat\n",
+              f"{client}/geosite.dat.sha256sum verifies")
     for passed, msg in china_list_gate_checks(
             records, files, by_label, manifest, output_dir,
             has_china_list):
@@ -1857,7 +1920,8 @@ def gate(internal_dir: pathlib.Path, snapshot_manifest: pathlib.Path,
         on_disk = [f for f in files
                    if f.startswith(DIST_DIR[client] + "/")
                    and not f.endswith(("README.md", "RULESETS.md",
-                                        "meta/unsupported-report.json"))]
+                                        "meta/unsupported-report.json",
+                                        "geosite.dat.sha256sum"))]
         check(sorted(on_disk) == sorted(r["path"] for r in incl),
               f"{client} dist rule files on disk == included "
               f"({len(on_disk)} vs {len(incl)})")
