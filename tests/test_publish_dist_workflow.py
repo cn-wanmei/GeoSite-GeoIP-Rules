@@ -51,7 +51,7 @@ class PublishDistWorkflowTest(unittest.TestCase):
         # Task 4: DB-IP geoip-country can never silently drop out
         # of a publish, and its CC BY 4.0 attribution is asserted.
         self.assertIn('dbip["canonical_records"] == 1318583', WF)
-        self.assertIn('dbip["cn_canonical_records"] == 15353', WF)
+        self.assertIn('dbip["cn_cidrs"] == 15353', WF)
         self.assertIn(
             "sources/geoip/dbip/country-lite/2027-01", WF)
         self.assertIn('"geoip.dbip.lite": "CC-BY-4.0"', WF)
