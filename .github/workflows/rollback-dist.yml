@@ -1,0 +1,110 @@
+name: Rollback dist (freeze scheduled publish)
+
+# Manual rollback (Claude review 2027-01-02): reset the dist branch to
+# an existing tag commit and set the freeze switch so the weekly
+# schedule cannot overwrite the rollback.  Unfreeze is a separate
+# explicit dispatch.  Tags/Releases are never deleted or moved.
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "rollback = dist -> tag + freeze; unfreeze = clear freeze only"
+        required: true
+        type: choice
+        options: [rollback, unfreeze]
+      tag:
+        description: "Existing tag to roll back to (rules-YYYYMMDD[-rN])"
+        required: false
+        type: string
+        default: ""
+      reason:
+        description: "Reason recorded in .github/dist-freeze.json"
+        required: false
+        type: string
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: publish-dist
+  cancel-in-progress: false
+  queue: max
+
+jobs:
+  rollback:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - name: Checkout main
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 1
+
+      - name: Roll back dist to tag and freeze
+        if: inputs.mode == 'rollback'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+          REASON: ${{ inputs.reason }}
+        run: |
+          set -euo pipefail
+          if ! printf '%s' "${TAG}" | grep -Eq '^rules-[0-9]{8}(-r[0-9]+)?$'; then
+            echo "invalid tag: ${TAG}" >&2; exit 1
+          fi
+          tag_sha="$(gh api "repos/${GITHUB_REPOSITORY}/commits/${TAG}" --jq .sha)"
+          prev_dist="$(gh api "repos/${GITHUB_REPOSITORY}/git/ref/heads/dist" --jq .object.sha)"
+          echo "dist ${prev_dist} -> ${TAG} (${tag_sha})"
+          git init -q rollback-repo
+          cd rollback-repo
+          git config credential.helper \
+            '!f() { echo username=x-access-token; echo "password=$GH_TOKEN"; }; f'
+          git remote add origin "https://github.com/${GITHUB_REPOSITORY}.git"
+          git fetch -q --depth 1 origin "refs/tags/${TAG}"
+          git push --force-with-lease="refs/heads/dist:${prev_dist}" \
+            origin "FETCH_HEAD:refs/heads/dist"
+          cd ..
+          python3 - <<'PY'
+          import datetime, json, os
+          doc = {"frozen": True, "reason": os.environ.get("REASON", ""),
+                 "rollback_tag": os.environ["TAG"],
+                 "updated_at": datetime.datetime.now(
+                     datetime.timezone.utc).isoformat()}
+          open(".github/dist-freeze.json", "w").write(
+              json.dumps(doc, ensure_ascii=False, indent=2) + "\n")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email \
+            "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .github/dist-freeze.json
+          git commit -q -m "dist: rollback to ${TAG} and freeze scheduled publish"
+          git push origin HEAD:main
+          echo "rolled back to ${TAG}; scheduled publish frozen" \
+            >> "$GITHUB_STEP_SUMMARY"
+
+      - name: Unfreeze scheduled publish
+        if: inputs.mode == 'unfreeze'
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import datetime, json
+          doc = {"frozen": False, "reason": "", "rollback_tag": "",
+                 "updated_at": datetime.datetime.now(
+                     datetime.timezone.utc).isoformat()}
+          open(".github/dist-freeze.json", "w").write(
+              json.dumps(doc, ensure_ascii=False, indent=2) + "\n")
+          PY
+          git config user.name "github-actions[bot]"
+          git config user.email \
+            "41898282+github-actions[bot]@users.noreply.github.com"
+          git add .github/dist-freeze.json
+          if git diff --cached --quiet; then
+            echo "already unfrozen"
+          else
+            git commit -q -m "dist: unfreeze scheduled publish"
+            git push origin HEAD:main
+          fi
