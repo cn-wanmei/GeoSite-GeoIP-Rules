@@ -540,3 +540,9 @@
 ### 后续安排
 1. PR CI 绿后合并；不单独 dispatch publish，下次统一分发时 shadowrocket/ 随 dist 进入并回填 dist-manifest.json/README 订阅表（生成器从新 catalog 生成 SR 行）。
 2. 用户真机抽查 Shadowrocket IPv6 类别（IP-CIDR6 证据升级）与大文件（china-list/asn-registration）导入；完成前 research、不标 tested。
+
+## 2027-01-02 r8 统一分发回填（sing A+C / geoip.dat / Shadowrocket）
+- 上一执行中断无报告，本轮先核查远端避免重复：代码层已合并 Rules #44 geoip.dat、#45 sing A+C 变体、#47 回填、#48 Shadowrocket list 全量；Database #38 sing A+C+pending30 收尾；Source #31/#32 ipverse 瘦身。dist 仍 r7，未重复改代码。
+- 统一分发：Publish Run 53248996277 success，tag rules-20270102-r8，dist 3d7194fe，Release 2027-01-02T04:59:47Z。新门禁逐条对账/类别集合/dat 解码/上一版比较全过。
+- Raw 回验：shadowrocket google/category-ai-not-cn 200 且 DOMAIN, 形态；mihomo geoip.dat 21,659,601 B、geosite.dat 4,496,589 B；manifest build_id 20270102-654598712ac16bcc。
+- 遗留：main push validate Run 53245820726 geoip-dat-real-parse failure（PR #48 CI success，疑偶发/外部），待观察；旧 tag 30 天删除待办不变。
