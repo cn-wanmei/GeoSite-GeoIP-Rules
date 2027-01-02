@@ -4,12 +4,16 @@
 Input is the internal client products rendered by
 tools/build_internal_clients.py from the approved internal-production
 snapshot (v2fly MIT + ipverse CC0-1.0 + felixonmars
-dnsmasq-china-list WTFPL + DB-IP Country Lite CC BY 4.0). This tool
+dnsmasq-china-list WTFPL + DB-IP Country Lite CC BY 4.0 +
+Loyalsoldier/geoip GEOIP service sets CC-BY-SA-4.0/GPL-3.0 with
+MaxMind GeoLite2 attribution). This tool
 is the public export boundary approved by the user on 2027-01-02
 (china-list stage C; DB-IP geoip-country task 4; google-cn/apple-cn
-补齐, same day):
+补齐, same day; GEOIP google/netflix/telegram/twitter 全链纳入,
+same day):
 
-- Only MIT/CC0/WTFPL/CC-BY-4.0 allowlisted sources may be
+- Only MIT/CC0/WTFPL/CC-BY-4.0/CC-BY-SA-4.0+GPL-3.0 allowlisted
+  sources may be
   distributed. The china-list (domain_suffix) and google-cn /
   apple-cn (domain/full exact, MetaCubeX meta-rules-dat equivalent)
   categories are standalone felixonmars data, never merged into
@@ -39,6 +43,14 @@ is the public export boundary approved by the user on 2027-01-02
   *geolocation* country -- the two namespaces/directories/catalogs
   are strictly separate. No geoip.dat is generated; V2Ray/Xray
   distribute geoip-country as explicit ip routing fragments.
+- geoip-service/{google,netflix,telegram,twitter} are standalone
+  Loyalsoldier/geoip service prefix sets (CC-BY-SA-4.0 AND
+  GPL-3.0-only, scope not divided upstream, plus MaxMind GeoLite2
+  attribution/EULA obligations), optional for old pins, never
+  merged into geoip-country/rir-country and never presented as
+  country data. Only the latest upstream version is distributed;
+  superseded versions are destroyed within 30 days (see
+  ATTRIBUTION.md); V2Ray/Xray use explicit ip fragments.
 - Surge DOMAIN-SET derived files are not distributed in this build
   (the surge README states this); only RULE-SET .list files ship.
 - Attribute variant filenames replace "@" with "-at-" and "!" with
@@ -89,9 +101,16 @@ ALLOWED_SOURCES = {
     "geoip.ipverse.country-ip-blocks": "CC0-1.0",
     "geoip.ipverse.geo-ip-blocks": "CC0-1.0",
     "geoip.dbip.lite": "CC-BY-4.0",
+    "geoip.loyalsoldier.geoip": "CC-BY-SA-4.0 AND GPL-3.0-only",
 }
 DBIP_SOURCE_ID = "geoip.dbip.lite"
 DBIP_ATTRIBUTION = "IP Geolocation by DB-IP — https://db-ip.com"
+LOYAL_SOURCE_ID = "geoip.loyalsoldier.geoip"
+LOYAL_ATTRIBUTION = (
+    "GeoIP service prefix sets by Loyalsoldier/geoip "
+    "(CC-BY-SA-4.0 / GPL-3.0); This product includes GeoLite2 data "
+    "created by MaxMind, available from https://www.maxmind.com.")
+LOYAL_CATEGORIES = ("google", "netflix", "telegram", "twitter")
 CHINA_LIST_SOURCE_ID = "geosite.felixonmars.dnsmasq-china-list"
 CHINA_LIST_LABEL = "china-list"
 # felixonmars label -> pinned matcher (google-cn/apple-cn exact/full).
@@ -108,12 +127,16 @@ DISTRIBUTED_SOURCES = (
     "geoip.ipverse.as-metadata",
     "geoip.ipverse.country-ip-blocks",
 )
-OPTIONAL_DISTRIBUTED_SOURCES = (CHINA_LIST_SOURCE_ID, DBIP_SOURCE_ID)
+OPTIONAL_DISTRIBUTED_SOURCES = (CHINA_LIST_SOURCE_ID, DBIP_SOURCE_ID,
+                                LOYAL_SOURCE_ID)
 PUBLIC_EXPORT_SCOPE = (
-    "MIT/CC0/WTFPL/CC-BY-4.0: v2fly geosite + ipverse "
-    "country-ip-blocks + ipverse as-metadata + felixonmars "
+    "MIT/CC0/WTFPL/CC-BY-4.0/CC-BY-SA-4.0+GPL-3.0: v2fly geosite + "
+    "ipverse country-ip-blocks + ipverse as-metadata + felixonmars "
     "dnsmasq-china-list (china-list/google-cn/apple-cn) + DB-IP "
-    "Country Lite (geoip-country, CC BY 4.0 attribution)"
+    "Country Lite (geoip-country, CC BY 4.0 attribution) + "
+    "Loyalsoldier/geoip GEOIP service sets "
+    "(geoip-service/google/netflix/telegram/twitter, "
+    "CC-BY-SA-4.0/GPL-3.0 + MaxMind attribution, latest only)"
 )
 
 HEADER_SRC = {
@@ -128,6 +151,14 @@ HEADER_SRC = {
                      "IP geolocation country, not RIR registration\n"
                      "# attribution: IP Geolocation by DB-IP — "
                      "https://db-ip.com",
+    "geoip-service": "# source: Loyalsoldier/geoip GEOIP service "
+                     "sets (CC-BY-SA-4.0 / GPL-3.0); service prefix "
+                     "sets, not country data\n"
+                     "# attribution: GeoIP service prefix sets by "
+                     "Loyalsoldier/geoip (CC-BY-SA-4.0 / GPL-3.0); "
+                     "This product includes GeoLite2 data created "
+                     "by MaxMind, available from "
+                     "https://www.maxmind.com.",
     "asn": "# source: ipverse/as-metadata (CC0-1.0); "
            "ASN registration list",
 }
@@ -159,9 +190,9 @@ def exclusion_reason(client: str, entry: dict) -> str | None:
     if fmt in ("plain-mirror", "sha256sum"):
         return f"{fmt} sidecar/mirror is not distributed"
     if client in ("v2ray", "xray") and fmt == "routing-rule-fragment-json" \
-            and top != "geoip-country":
-        return ("v2ray/xray distribute geosite.dat plus geoip-country "
-                "ip fragments only")
+            and top not in ("geoip-country", "geoip-service"):
+        return ("v2ray/xray distribute geosite.dat plus geoip-country/"
+                "geoip-service ip fragments only")
     return None
 
 
@@ -188,7 +219,7 @@ def map_path(client: str, entry: dict):
             if fmt == "domain-mrs":
                 return ("geosite", label,
                         f"mihomo/geosite/domain/{stem(label)}.mrs")
-        if top in ("rir-country", "geoip-country"):
+        if top in ("rir-country", "geoip-country", "geoip-service"):
             cc = ns.split("/", 1)[1].lower()
             if fmt == "classical-yaml":
                 return (top, cc, f"mihomo/{top}/classical/{cc}.yaml")
@@ -197,7 +228,8 @@ def map_path(client: str, entry: dict):
             if fmt == "ipcidr-mrs":
                 return (top, cc, f"mihomo/{top}/ipcidr/{cc}.mrs")
     if client == "sing-box":
-        if top in ("geosite", "rir-country", "geoip-country"):
+        if top in ("geosite", "rir-country", "geoip-country",
+                   "geoip-service"):
             label = ns.split("/", 1)[1]
             name = stem(label) if top == "geosite" else label.lower()
             if fmt == "source-json-v1":
@@ -221,7 +253,7 @@ def map_path(client: str, entry: dict):
                 layer = m.group(1).replace("_", "-")
                 return ("geosite", label,
                         f"egern/geosite/{layer}/{stem(label)}.yaml")
-        if top in ("rir-country", "geoip-country"):
+        if top in ("rir-country", "geoip-country", "geoip-service"):
             cc = ns.split("/", 1)[1].lower()
             m = re.match(r".+\.(ip_cidr_set|ip_cidr6_set)\.yaml$", path)
             if m:
@@ -249,7 +281,7 @@ def map_path(client: str, entry: dict):
             label = ns.split("/", 1)[1]
             return ("geosite", label,
                     f"{geosite_dir}/{stem(label)}.list")
-        if top in ("rir-country", "geoip-country"):
+        if top in ("rir-country", "geoip-country", "geoip-service"):
             cc = ns.split("/", 1)[1].lower()
             dst = (f"surge/{top}/rule-set/{cc}.list"
                    if client == "surge"
@@ -258,16 +290,18 @@ def map_path(client: str, entry: dict):
     if client in ("v2ray", "xray"):
         if path == "geosite.dat":
             return ("geosite-dat", None, f"{client}/geosite.dat")
-        if top == "geoip-country" and fmt == "routing-rule-fragment-json":
+        if top in ("geoip-country", "geoip-service") \
+                and fmt == "routing-rule-fragment-json":
             cc = ns.split("/", 1)[1].lower()
-            return ("geoip-country", cc, f"{client}/geoip-country/{cc}.json")
+            return (top, cc, f"{client}/{top}/{cc}.json")
     return None
 
 
 def assert_public_export_allowlist(snapshot: dict) -> dict:
     """Fail closed unless every snapshot source is
-    MIT/CC0/WTFPL/CC-BY-4.0 approved. Required distributed sources
-    must be present; china-list and DB-IP geoip-country are optional
+    MIT/CC0/WTFPL/CC-BY-4.0/CC-BY-SA+GPL approved. Required
+    distributed sources must be present; china-list, DB-IP
+    geoip-country and Loyalsoldier geoip-service are optional
     (see DISTRIBUTED_SOURCES) but, when present, must carry their
     license/attribution evidence."""
     if snapshot.get("snapshot_kind") != "internal-production":
@@ -285,7 +319,7 @@ def assert_public_export_allowlist(snapshot: dict) -> dict:
         sid = source.get("source_id")
         if sid not in ALLOWED_SOURCES:
             raise ValueError(
-                f"source is not in the MIT/CC0/WTFPL public-export "
+                f"source is not in the public-export "
                 f"allowlist: {sid!r}")
         if source.get("license") != ALLOWED_SOURCES[sid]:
             raise ValueError(
@@ -309,6 +343,16 @@ def assert_public_export_allowlist(snapshot: dict) -> dict:
                 "DB-IP source needs upstream_repository, "
                 "upstream_release and the exact CC BY 4.0 attribution "
                 f"text {DBIP_ATTRIBUTION!r}")
+        if sid == LOYAL_SOURCE_ID and (
+                not source.get("upstream_repository")
+                or not source.get("upstream_release")
+                or not source.get("upstream_commit")
+                or source.get("attribution_text") != LOYAL_ATTRIBUTION):
+            raise ValueError(
+                "Loyalsoldier source needs upstream_repository, "
+                "upstream_release, upstream_commit and the exact "
+                "CC-BY-SA/GPL + MaxMind attribution text "
+                f"{LOYAL_ATTRIBUTION!r}")
         sources[sid] = source
     missing = [sid for sid in DISTRIBUTED_SOURCES if sid not in sources]
     if missing:
@@ -340,12 +384,13 @@ def transform_text(data: bytes, typ: str, build_id: str,
                   f"# attribution: {RAW}/ATTRIBUTION.md"]
         lines = header + lines[i:]
         text = "\n".join(lines)
-    elif typ == "geoip-country":
-        # Headerless formats (egern *_set yaml): CC BY 4.0
-        # attribution must still ride the file itself.
+    elif typ in ("geoip-country", "geoip-service"):
+        # Headerless formats (egern *_set yaml): CC BY 4.0 /
+        # CC-BY-SA+GPL+MaxMind attribution must still ride the
+        # file itself.
         header = ["# GeoSite-GeoIP-Rules",
                   f"# updated={updated}",
-                  HEADER_SRC["geoip-country"],
+                  HEADER_SRC[typ],
                   f"# attribution: {RAW}/ATTRIBUTION.md"]
         text = "\n".join(header + lines)
     return text.encode("utf-8")
@@ -545,6 +590,7 @@ def build(internal_dir: pathlib.Path, snapshot_manifest: pathlib.Path,
     sources = assert_public_export_allowlist(snapshot)
     has_china_list = CHINA_LIST_SOURCE_ID in sources
     has_geoip_country = DBIP_SOURCE_ID in sources
+    has_geoip_service = LOYAL_SOURCE_ID in sources
     build_id = snapshot["build_id"]
     manifests = load_product_manifests(internal_dir, build_id)
     records, excluded = plan_records(manifests)
@@ -617,7 +663,8 @@ def build(internal_dir: pathlib.Path, snapshot_manifest: pathlib.Path,
                "note": "Matchers/values not representable in this "
                        "client's distributed formats; scoped to "
                        "distributed namespaces (geosite, rir-country, "
-                       "geoip-country, asn). domain_regex entries are per "
+                       "geoip-country, geoip-service, asn). "
+                       "domain_regex entries are per "
                        "distributed category file (base and "
                        "attribute-variant files counted separately), "
                        "so rendered + unsupported = canonical "
@@ -718,6 +765,33 @@ def build(internal_dir: pathlib.Path, snapshot_manifest: pathlib.Path,
             "unsupported_clients": [c for c in CLIENTS
                                     if c not in clients]})
 
+    service_entries = []
+    for (typ, label), clients in sorted(by_key.items()):
+        if typ != "geoip-service":
+            continue
+        service_entries.append({
+            "label": label, "filename_stem": label,
+            "category": "services",
+            "attributes": [],
+            "semantics": "service-prefix (Loyalsoldier/geoip GEOIP "
+                         "service prefix set; not country data, "
+                         "not RIR registration, not DB-IP "
+                         "geolocation)",
+            "source": "Loyalsoldier/geoip",
+            "license": "CC-BY-SA-4.0 AND GPL-3.0-only",
+            "attribution": LOYAL_ATTRIBUTION,
+            "attribution_url": "https://www.maxmind.com",
+            "rule_count": vals.get(("geoip-service", label,
+                                    "sing-box"), 0),
+            "client_rule_counts": {
+                c: vals[("geoip-service", label, c)] for c in CLIENTS
+                if ("geoip-service", label, c) in vals},
+            "updated": updated,
+            "clients": {c: clients[c] for c in CLIENTS
+                        if c in clients},
+            "unsupported_clients": [c for c in CLIENTS
+                                    if c not in clients]})
+
     asn_clients = by_key[("asn", "asn-registration")]
     asn_entries = [{
         "label": "asn-registration", "filename_stem": "asn-registration",
@@ -765,6 +839,17 @@ def build(internal_dir: pathlib.Path, snapshot_manifest: pathlib.Path,
             "distributed client renders the same canonical CIDRs "
             "(see meta/unsupported-report.json for derived-format "
             "limits)."),
+        "geoip-service": catalog_doc(
+            "geoip-service", service_entries,
+            "Loyalsoldier/geoip GEOIP service prefix sets "
+            "google/netflix/telegram/twitter (CC-BY-SA-4.0 AND "
+            "GPL-3.0-only). " + LOYAL_ATTRIBUTION + " Service "
+            "semantics, strictly separate from geoip-country "
+            "geolocation and rir-country registration; latest "
+            "upstream version only, superseded versions destroyed "
+            "within 30 days. rule_count is the sing-box source "
+            "count; every distributed client renders the same "
+            "canonical CIDRs."),
         "asn": catalog_doc(
             "asn", asn_entries,
             "Only the aggregate ASN registration list is distributed; "
@@ -816,6 +901,22 @@ def build(internal_dir: pathlib.Path, snapshot_manifest: pathlib.Path,
             dbip_license,
             output_dir / "licenses/dbip-CC-BY-4.0-LICENSE")
 
+    if has_geoip_service:
+        # CC-BY-SA-4.0 and GPL-3.0 texts must both ship with
+        # geoip-service (dual license, scope not divided upstream).
+        for snapshot_name, dist_name in (
+                ("loyalsoldier-CC-BY-SA-4.0-LICENSE",
+                 "loyalsoldier-CC-BY-SA-4.0-LICENSE"),
+                ("loyalsoldier-GPL-3.0-LICENSE",
+                 "loyalsoldier-GPL-3.0-LICENSE")):
+            license_path = snapshot_root / "licenses" / snapshot_name
+            if not license_path.is_file():
+                raise ValueError(
+                    "Loyalsoldier source present but license file "
+                    f"missing under snapshot licenses/: {snapshot_name}")
+            shutil.copyfile(license_path,
+                            output_dir / "licenses" / dist_name)
+
     def src_line(sid):
         s = sources[sid]
         pin = s.get("upstream_commit") or s.get("upstream_release")
@@ -843,6 +944,34 @@ def build(internal_dir: pathlib.Path, snapshot_manifest: pathlib.Path,
         "`zz` is DB-IP unknown/reserved. No geoip.dat is generated; "
         "V2Ray/Xray use explicit `ip` routing fragments.\n"
         if has_geoip_country else "")
+    service_attribution = (
+        f"{src_line(LOYAL_SOURCE_ID)} (geoip-service "
+        f"google/netflix/telegram/twitter CIDR sets only; release "
+        f"{sources[LOYAL_SOURCE_ID]['upstream_release']}, updated "
+        f"{updated}; latest version only, superseded versions "
+        f"destroyed within 30 days)\n"
+        if has_geoip_service else "")
+    service_license_line = (
+        ", `licenses/loyalsoldier-CC-BY-SA-4.0-LICENSE` "
+        "(CC-BY-SA-4.0), `licenses/loyalsoldier-GPL-3.0-LICENSE` "
+        "(GPL-3.0)" if has_geoip_service else "")
+    service_semantics = (
+        "- `geoip-service/google|netflix|telegram|twitter` sets are "
+        "Loyalsoldier/geoip **service prefix** CIDR sets "
+        "(CC-BY-SA-4.0 AND GPL-3.0-only; the upstream repository "
+        "ships both license texts without dividing code/data "
+        "scope, so both are carried): " + LOYAL_ATTRIBUTION + " "
+        "They derive in part from MaxMind GeoLite2 data (ASN-based "
+        "selection; google/telegram also merge the services' "
+        "official feeds upstream) and are strictly separate from "
+        "`geoip-country` geolocation and `rir-country` "
+        "registration. Only the latest upstream version is "
+        "distributed; superseded versions stop being distributed "
+        "and are destroyed within 30 days (MaxMind GeoLite EULA "
+        "obligation); downstream redistribution carries the same "
+        "attribution/share-alike/30-day obligations. No geoip.dat "
+        "is generated; V2Ray/Xray use explicit `ip` routing "
+        "fragments.\n" if has_geoip_service else "")
     china_semantics = (
         "- `china-list` / `google-cn` / `apple-cn` are standalone "
         "felixonmars/dnsmasq-china-list categories (WTFPL): "
@@ -857,19 +986,19 @@ def build(internal_dir: pathlib.Path, snapshot_manifest: pathlib.Path,
     (output_dir / "ATTRIBUTION.md").write_text(f"""# Attribution
 
 Snapshot generated {snapshot['generated_at']}, updated {updated} (build_id: see manifest.json). This distribution
-contains only MIT / CC0-1.0 / WTFPL / CC-BY-4.0 upstream data listed below.
+contains only MIT / CC0-1.0 / WTFPL / CC-BY-4.0 / CC-BY-SA-4.0+GPL-3.0 upstream data listed below.
 
 ## Sources actually distributed
 
 {src_line('geosite.v2fly.domain-list-community')} (geosite rule sets, geosite.dat)
-{china_attribution}{geoip_attribution}{src_line('geoip.ipverse.country-ip-blocks')} (rir-country CIDR sets)
+{china_attribution}{geoip_attribution}{service_attribution}{src_line('geoip.ipverse.country-ip-blocks')} (rir-country CIDR sets)
 {src_line('geoip.ipverse.as-metadata')} (asn registration list)
 
-License texts: `licenses/v2fly-LICENSE` (MIT), `licenses/ipverse-CC0-LICENSE` (CC0-1.0){china_license_line}{geoip_license_line}.
+License texts: `licenses/v2fly-LICENSE` (MIT), `licenses/ipverse-CC0-LICENSE` (CC0-1.0){china_license_line}{geoip_license_line}{service_license_line}.
 
 ## Semantics
 
-{china_semantics}{geoip_semantics}- `geosite` labels follow v2fly/domain-list-community canonical labels. Attribute
+{china_semantics}{geoip_semantics}{service_semantics}- `geosite` labels follow v2fly/domain-list-community canonical labels. Attribute
   variants keep the canonical label in `catalog/geosite.json`; distributed filenames
   replace `@` with `-at-` and `!` with `not-` (e.g. `google@cn` -> `google-at-cn`,
   `geolocation-!cn` -> `geolocation-not-cn`).
@@ -895,12 +1024,23 @@ License texts: `licenses/v2fly-LICENSE` (MIT), `licenses/ipverse-CC0-LICENSE` (C
             + tuple(s for s in OPTIONAL_DISTRIBUTED_SOURCES
                     if s in sources)],
         "obligations": (
-            [{"source_id": DBIP_SOURCE_ID, "license": "CC-BY-4.0",
-              "attribution": DBIP_ATTRIBUTION,
-              "attribution_url": "https://db-ip.com",
-              "applies_to": "geoip-country/",
-              "license_file": "licenses/dbip-CC-BY-4.0-LICENSE"}]
-            if has_geoip_country else []),
+            ([{"source_id": DBIP_SOURCE_ID, "license": "CC-BY-4.0",
+               "attribution": DBIP_ATTRIBUTION,
+               "attribution_url": "https://db-ip.com",
+               "applies_to": "geoip-country/",
+               "license_file": "licenses/dbip-CC-BY-4.0-LICENSE"}]
+             if has_geoip_country else [])
+            + ([{"source_id": LOYAL_SOURCE_ID,
+                 "license": "CC-BY-SA-4.0 AND GPL-3.0-only",
+                 "attribution": LOYAL_ATTRIBUTION,
+                 "attribution_url": "https://www.maxmind.com",
+                 "applies_to": "geoip-service/",
+                 "license_files": [
+                     "licenses/loyalsoldier-CC-BY-SA-4.0-LICENSE",
+                     "licenses/loyalsoldier-GPL-3.0-LICENSE"],
+                 "retention": "latest version only; superseded "
+                              "versions destroyed within 30 days"}]
+               if has_geoip_service else [])),
     }
     (output_dir / "attribution.json").write_text(
         json.dumps(attribution_doc, ensure_ascii=False, indent=1) + "\n")
@@ -913,6 +1053,16 @@ License texts: `licenses/v2fly-LICENSE` (MIT), `licenses/ipverse-CC0-LICENSE` (C
         f"updated {updated}; IP geolocation country, separate from "
         f"`rir-country` registration. {DBIP_ATTRIBUTION}."
         if has_geoip_country else "")
+    service_readme = (
+        f" `geoip-service` category: Loyalsoldier/geoip GEOIP "
+        f"service sets google/netflix/telegram/twitter "
+        f"(CC-BY-SA-4.0 / GPL-3.0) release "
+        f"{sources[LOYAL_SOURCE_ID]['upstream_release']}, updated "
+        f"{updated}; service prefix sets, separate from "
+        f"`geoip-country`/`rir-country`; latest version only, "
+        f"superseded versions destroyed within 30 days. "
+        f"{LOYAL_ATTRIBUTION}"
+        if has_geoip_service else "")
     china_readme = (
         f" `china-list`/`google-cn`/`apple-cn` categories: "
         f"felixonmars/dnsmasq-china-list (WTFPL) @ "
@@ -926,12 +1076,13 @@ License texts: `licenses/v2fly-LICENSE` (MIT), `licenses/ipverse-CC0-LICENSE` (C
 Generated rule sets for Mihomo, sing-box, Egern, Surge, Loon,
 Quantumult X, V2Ray and Xray.
 Updated {updated} (build_id: see manifest.json). Sources: v2fly/domain-list-community (MIT),
-ipverse (CC0-1.0){", felixonmars/dnsmasq-china-list (WTFPL)" if has_china_list else ""}{", DB-IP Country Lite (CC BY 4.0)" if has_geoip_country else ""}; see `ATTRIBUTION.md` and `attribution.json`.{china_readme}{geoip_readme}
+ipverse (CC0-1.0){", felixonmars/dnsmasq-china-list (WTFPL)" if has_china_list else ""}{", DB-IP Country Lite (CC BY 4.0)" if has_geoip_country else ""}{", Loyalsoldier/geoip GEOIP service sets (CC-BY-SA-4.0 / GPL-3.0)" if has_geoip_service else ""}; see `ATTRIBUTION.md` and `attribution.json`.{china_readme}{geoip_readme}{service_readme}
 
 - Per-client quick start and format notes: `<client>/README.md`
 - Full rule-set list per client: `<client>/RULESETS.md`
 - Machine-readable index (not a subscription): `catalog/geosite.json`,
-  `catalog/rir-country.json`, `catalog/geoip-country.json`, `catalog/asn.json`
+  `catalog/rir-country.json`, `catalog/geoip-country.json`,
+  `catalog/geoip-service.json`, `catalog/asn.json`
 - File hashes and sizes: `manifest.json`, `sha256sums.txt`
 
 Raw URL base: `{RAW}/`
@@ -942,7 +1093,9 @@ on any mismatch. Copy-ready per-client examples and FAQ: repository
 README (main branch) and `<client>/README.md` quick start below.
 {tag_line}
 `rir-country` is RIR registration country, not IP geolocation; `geoip-country`
-is DB-IP IP geolocation country (CC BY 4.0, {DBIP_ATTRIBUTION}). Attribute variant
+is DB-IP IP geolocation country (CC BY 4.0, {DBIP_ATTRIBUTION}); `geoip-service`
+is Loyalsoldier/geoip service prefix sets google/netflix/telegram/twitter
+(CC-BY-SA-4.0 / GPL-3.0; {LOYAL_ATTRIBUTION}). Attribute variant
 filenames replace `@` with `-at-` and `!` with `not-` (`google@cn` ->
 `google-at-cn`, `geolocation-!cn` -> `geolocation-not-cn`); canonical labels are
 in the catalog.
@@ -960,11 +1113,14 @@ in the catalog.
         "mihomo": (
             "`geosite/classical/*.yaml` 与 `rir-country/classical/*.yaml`、"
             "`geoip-country/classical/*.yaml`（DB-IP 地理位置国家，"
-            "CC BY 4.0）、"
+            "CC BY 4.0）、`geoip-service/classical/*.yaml`"
+            "（Loyalsoldier GEOIP 服务集 google/netflix/telegram/"
+            "twitter，CC-BY-SA-4.0/GPL-3.0，含 MaxMind 署名）、"
             "`asn/classical/asn-registration.yaml` 为 classical behavior 的 "
             "rule-provider payload；`geosite/domain/*.yaml|*.mrs` 为 domain "
             "behavior（.mrs 为二进制）；`rir-country/ipcidr/*.yaml|*.mrs`、"
-            "`geoip-country/ipcidr/*.yaml|*.mrs` "
+            "`geoip-country/ipcidr/*.yaml|*.mrs`、"
+            "`geoip-service/ipcidr/*.yaml|*.mrs` "
             "为 ipcidr behavior。`geosite.dat` 为 Mihomo geosite 数据文件。"
             "domain/ipcidr 派生集不含 keyword/regex/ASN 等不可表示值，"
             "明细见 `meta/unsupported-report.json`。",
@@ -984,9 +1140,11 @@ in the catalog.
             "  - RULE-SET,china-list,DIRECT\n"
             "  - RULE-SET,cn,DIRECT,no-resolve\n"
             "# geoip-country/cn（DB-IP 地理位置，CC BY 4.0）同理引用 "
-            "mihomo/geoip-country/ipcidr/cn.mrs"),
+            "mihomo/geoip-country/ipcidr/cn.mrs\n"
+            "# geoip-service/google: mihomo/geoip-service/ipcidr/"
+            "google.mrs（Loyalsoldier，CC-BY-SA-4.0/GPL-3.0）"),
         "sing-box": (
-            "`geosite|rir-country|geoip-country/source/*.json` 为 rule-set source"
+            "`geosite|rir-country|geoip-country|geoip-service/source/*.json` 为 rule-set source"
             "（version 1 JSON），`binary/*.srs` 为编译后的二进制 "
             "rule-set，推荐订阅 .srs。proxy/direct 须替换为已有 outbound "
             "tag；download_detour 在 1.14 已弃用，须经代理下载时按官方 "
@@ -1007,11 +1165,14 @@ in the catalog.
             "  {\"rule_set\": \"china-list\", \"outbound\": \"direct\"},\n"
             "  {\"rule_set\": \"rir-cn\", \"outbound\": \"direct\"}]}}"
             "\n# geoip-country/cn: sing-box/geoip-country/binary/cn.srs"
-            "（DB-IP，CC BY 4.0）"),
+            "（DB-IP，CC BY 4.0）"
+            "\n# geoip-service/google: sing-box/geoip-service/binary/"
+            "google.srs（Loyalsoldier，CC-BY-SA-4.0/GPL-3.0）"),
         "egern": (
             "按 matcher 拆分：`geosite/domain-set`（精确域名）、"
             "`domain-suffix-set`（后缀）、`domain-regex-set`（正则），"
-            "`rir-country/ip-cidr-set`、`geoip-country/ip-cidr-set`（IPv4）"
+            "`rir-country/ip-cidr-set`、`geoip-country/ip-cidr-set`、"
+            "`geoip-service/ip-cidr-set`（IPv4）"
             "与对应 `ip-cidr6-set`（IPv6），"
             "`asn/asn-set/asn-registration.yaml`。同一类别可能同时有多个 "
             "set 文件，需分别引用（只引 suffix 会漏精确/正则条目，完整引用见"
@@ -1032,11 +1193,15 @@ in the catalog.
             f"      match: \"{RAW}/egern/rir-country/ip-cidr6-set/cn.yaml\"\n"
             "      policy: DIRECT\n      update_interval: 86400\n"
             "# geoip-country/cn: egern/geoip-country/ip-cidr-set/cn.yaml"
-            " + ip-cidr6-set/cn.yaml（DB-IP，CC BY 4.0）"),
+            " + ip-cidr6-set/cn.yaml（DB-IP，CC BY 4.0）\n"
+            "# geoip-service/google: egern/geoip-service/ip-cidr-set/"
+            "google.yaml + ip-cidr6-set/google.yaml"
+            "（Loyalsoldier，CC-BY-SA-4.0/GPL-3.0）"),
         "surge": (
             "`geosite/rule-set/*.list`、`rir-country/rule-set/*.list`、"
             "`geoip-country/rule-set/*.list`（DB-IP 地理位置国家，"
-            "CC BY 4.0）、"
+            "CC BY 4.0）、`geoip-service/rule-set/*.list`"
+            "（Loyalsoldier GEOIP 服务集，CC-BY-SA-4.0/GPL-3.0）、"
             "`asn/rule-set/asn-registration.list` 为 RULE-SET 文件"
             "（逐行规则、无 policy）。Surge 无 DOMAIN-REGEX 类型，"
             f"domain_regex 值不入集（共 {surge_regex} 条，见 "
@@ -1050,9 +1215,14 @@ in the catalog.
             f"RULE-SET,{RAW}/surge/rir-country/rule-set/cn.list,DIRECT,"
             "no-resolve,update-interval=86400\n"
             f"# geoip-country/cn: RULE-SET,{RAW}/surge/geoip-country/"
-            "rule-set/cn.list,DIRECT,no-resolve（DB-IP，CC BY 4.0）"),
+            "rule-set/cn.list,DIRECT,no-resolve（DB-IP，CC BY 4.0）\n"
+            f"# geoip-service/google: RULE-SET,{RAW}/surge/"
+            "geoip-service/rule-set/google.list,PROXY,no-resolve"
+            "（Loyalsoldier，CC-BY-SA-4.0/GPL-3.0）"),
         "loon": (
             "`geosite/*.list`、`rir-country/*.list`、`geoip-country/*.list`、"
+            "`geoip-service/*.list`（Loyalsoldier GEOIP 服务集，"
+            "CC-BY-SA-4.0/GPL-3.0）、"
             "`asn/asn-registration.list` 为远程规则文件（逐行规则、"
             "无 policy）。Loon 无 domain-regex 形态，domain_regex 值"
             f"不入集（共 {loon_regex} 条，见 "
@@ -1062,10 +1232,14 @@ in the catalog.
             f"{RAW}/loon/geosite/china-list.list,DIRECT\n"
             f"{RAW}/loon/rir-country/cn.list,DIRECT\n"
             f"# geoip-country/cn: {RAW}/loon/geoip-country/cn.list,DIRECT"
-            "（DB-IP，CC BY 4.0）"),
+            "（DB-IP，CC BY 4.0）\n"
+            f"# geoip-service/google: {RAW}/loon/geoip-service/"
+            "google.list,PROXY（Loyalsoldier，CC-BY-SA-4.0/GPL-3.0）"),
         "quantumult-x": (
             "`geosite/*.list`、`rir-country/*.list`、"
             "`geoip-country/*.list`（DB-IP 地理位置国家，CC BY 4.0）、"
+            "`geoip-service/*.list`（Loyalsoldier GEOIP 服务集，"
+            "CC-BY-SA-4.0/GPL-3.0）、"
             "`asn/asn-registration.list` 为 Quantumult X filter 远程资源"
             "（官方样本 crossutility/Quantumult-X sample.conf v1.9.0 "
             "build 973 / filter.snippet，2027-01-02 复核；App 1.9.1）。"
@@ -1084,14 +1258,21 @@ in the catalog.
             "force-policy=direct, enabled=true\n"
             f"# geoip-country/cn: {RAW}/quantumultx/geoip-country/"
             "cn.list, tag=geoip-cn, force-policy=direct（DB-IP，"
-            "CC BY 4.0）"),
+            "CC BY 4.0）\n"
+            f"# geoip-service/google: {RAW}/quantumultx/geoip-service/"
+            "google.list, tag=geoip-google, force-policy=proxy"
+            "（Loyalsoldier，CC-BY-SA-4.0/GPL-3.0）"),
         "v2ray": (
             f"仅分发 `geosite.dat`（含全部 {base_count:,} 个 canonical "
             "类别，属性变体以 `geosite:<label>@<attr>` 形式引用，如 "
             "`geosite:google@cn`、`geosite:geolocation-!cn`）。V2Ray "
             "核心路由无 ASN matcher，本构建不分发 rir-country/asn 集；"
             "`geoip-country/<cc>.json` 为显式 ip 路由片段（DB-IP "
-            "地理位置国家，CC BY 4.0），不生成 geoip.dat。",
+            "地理位置国家，CC BY 4.0）；`geoip-service/<svc>.json` "
+            "同为显式 ip 路由片段（Loyalsoldier GEOIP 服务集 "
+            "google/netflix/telegram/twitter，CC-BY-SA-4.0/GPL-3.0，"
+            "含 MaxMind 署名义务，见 ../ATTRIBUTION.md），"
+            "不生成 geoip.dat。",
             f"# 1) 下载 geosite.dat 到核心资源目录（无远程自动更新，"
             "更新时重新下载覆盖并重启）：\n"
             f"#    curl -L -o geosite.dat {RAW}/v2ray/geosite.dat\n"
@@ -1103,14 +1284,21 @@ in the catalog.
             "\"domain\": [\"geosite:china-list\", \"geosite:cn\"], "
             "\"outboundTag\": \"direct\"},\n"
             "# geoip-country/cn: 把 geoip-country/cn.json 的 ip 数组"
-            "并入 field 规则（DB-IP，CC BY 4.0）\n]}}"),
+            "并入 field 规则（DB-IP，CC BY 4.0）\n"
+            "# geoip-service/google: 把 geoip-service/google.json 的 "
+            "ip 数组并入 field 规则（Loyalsoldier，"
+            "CC-BY-SA-4.0/GPL-3.0）\n]}}"),
         "xray": (
             f"仅分发 `geosite.dat`（含全部 {base_count:,} 个 canonical "
             "类别，属性变体以 `geosite:<label>@<attr>` 形式引用，如 "
             "`geosite:google@cn`、`geosite:geolocation-!cn`）。Xray "
             "核心路由无 ASN matcher，本构建不分发 rir-country/asn 集；"
             "`geoip-country/<cc>.json` 为显式 ip 路由片段（DB-IP "
-            "地理位置国家，CC BY 4.0），不生成 geoip.dat。",
+            "地理位置国家，CC BY 4.0）；`geoip-service/<svc>.json` "
+            "同为显式 ip 路由片段（Loyalsoldier GEOIP 服务集 "
+            "google/netflix/telegram/twitter，CC-BY-SA-4.0/GPL-3.0，"
+            "含 MaxMind 署名义务，见 ../ATTRIBUTION.md），"
+            "不生成 geoip.dat。",
             f"# 1) 下载 geosite.dat 到核心资源目录（无远程自动更新，"
             "更新时重新下载覆盖并重启）：\n"
             f"#    curl -L -o geosite.dat {RAW}/xray/geosite.dat\n"
@@ -1122,7 +1310,10 @@ in the catalog.
             "\"domain\": [\"geosite:china-list\", \"geosite:cn\"], "
             "\"outboundTag\": \"direct\"},\n"
             "# geoip-country/cn: 把 geoip-country/cn.json 的 ip 数组"
-            "并入 field 规则（DB-IP，CC BY 4.0）\n]}}"),
+            "并入 field 规则（DB-IP，CC BY 4.0）\n"
+            "# geoip-service/google: 把 geoip-service/google.json 的 "
+            "ip 数组并入 field 规则（Loyalsoldier，"
+            "CC-BY-SA-4.0/GPL-3.0）\n]}}"),
     }
     common_geo = ["google", "youtube", "github", "openai", "telegram",
                   "netflix", "category-ads-all", "geolocation-cn",
@@ -1132,6 +1323,7 @@ in the catalog.
     geo_by_label = {e["label"]: e for e in geo_entries}
     rir_by_label = {e["label"]: e for e in rir_entries}
     geoip_by_label = {e["label"]: e for e in geoip_entries}
+    service_by_label = {e["label"]: e for e in service_entries}
     client_counts = collections.Counter(r["client"] for r in records)
     client_values = collections.Counter()
     for record in records:
@@ -1148,6 +1340,12 @@ in the catalog.
                 if entry and client in entry["clients"]:
                     rows.append(
                         f"| geoip-country/{cc} | {entry['rule_count']} | "
+                        f"`{RAW}/{entry['clients'][client][0]}` |")
+            for svc in LOYAL_CATEGORIES:
+                entry = service_by_label.get(svc)
+                if entry and client in entry["clients"]:
+                    rows.append(
+                        f"| geoip-service/{svc} | {entry['rule_count']} | "
                         f"`{RAW}/{entry['clients'][client][0]}` |")
         else:
             for label in common_geo:
@@ -1185,6 +1383,16 @@ in the catalog.
                 rows.append(
                     f"| geoip-country/{cc} | {entry['rule_count']} | "
                     f"{urls} |")
+            for svc in LOYAL_CATEGORIES:
+                entry = service_by_label.get(svc)
+                if not entry or client not in entry["clients"]:
+                    continue
+                paths = (entry["clients"][client] if client == "egern"
+                         else entry["clients"][client][:1])
+                urls = "<br>".join(f"`{RAW}/{pp}`" for pp in paths)
+                rows.append(
+                    f"| geoip-service/{svc} | {entry['rule_count']} | "
+                    f"{urls} |")
             if client in asn_clients:
                 rows.append(
                     f"| asn/asn-registration | "
@@ -1210,19 +1418,22 @@ in the catalog.
 ## 汇总
 
 - 本客户端分发规则文件 {client_counts[client]} 个，值合计 {client_values[client]}（多格式文件重复计数）。
-- geosite 类别（含属性变体）{len(geo_entries)} 个；rir-country {len(rir_entries)} 个国家/地区；geoip-country {len(geoip_entries)} 个国家/地区。
+- geosite 类别（含属性变体）{len(geo_entries)} 个；rir-country {len(rir_entries)} 个国家/地区；geoip-country {len(geoip_entries)} 个国家/地区；geoip-service {len(service_entries)} 个服务集（google/netflix/telegram/twitter）。
 {f"- `china-list`/`google-cn`/`apple-cn` 为 felixonmars/dnsmasq-china-list（WTFPL）独立类别，更新 {updated}，未并入 `cn`/`geolocation-cn` 或 `google`/`apple`；google-cn/apple-cn 为 domain/full 精确匹配（与 MetaCubeX 等量），china-list 为 domain_suffix。" if has_china_list else "- 本构建未包含 `china-list`/`google-cn`/`apple-cn` 类别（snapshot 未含 felixonmars WTFPL 来源）。"}
 - 属性变体文件名：`@` -> `-at-`，`!` -> `not-`（如 `google@cn` -> `google-at-cn`，
   `geolocation-!cn` -> `geolocation-not-cn`）；canonical label 见 `../catalog/geosite.json`。
 - `rir-country` 为 RIR 注册国家 CIDR 集，不是 IP 地理位置；`geoip-country` 为 DB-IP
   IP 地理位置国家 CIDR 集（CC BY 4.0，{DBIP_ATTRIBUTION}），与 rir-country 严格分开；
-  `asn` 为注册 ASN 汇总表，不是 per-ASN 前缀集。
+  `geoip-service` 为 Loyalsoldier/geoip GEOIP 服务前缀集（google/netflix/telegram/
+  twitter，CC-BY-SA-4.0/GPL-3.0，{LOYAL_ATTRIBUTION}），仅分发最新版、旧版 30 天内
+  销毁，与 geoip-country/rir-country 严格分开；`asn` 为注册 ASN 汇总表，不是
+  per-ASN 前缀集。
 
 ## 镜像与更新
 
 - 主通道 Raw：`{RAW}/{DIST_DIR[client]}/...`（`dist` 为滚动最新，周更发布；固定版本把 `dist` 换成 tag）。
 - 可选 jsDelivr 镜像：`{JSDELIVR}/{DIST_DIR[client]}/...`（路径不变，`@dist` 可换 `@<tag>`）。分支镜像缓存最长约 12 小时，周更后可能延迟；不一致时以 Raw + `../sha256sums.txt` 为准。第三方 CDN 可用性不作承诺。
-- 构建失败不发布，`dist` 保持上一版。`../catalog/*.json` 是索引、不是订阅；`cn`/`geolocation-cn` 为 v2fly 类别，`china-list` 为独立类别、互不包含；`rir-country` 是注册国家、不是地理位置；`geoip-country` 是 DB-IP 地理位置国家（CC BY 4.0）。
+- 构建失败不发布，`dist` 保持上一版。`../catalog/*.json` 是索引、不是订阅；`cn`/`geolocation-cn` 为 v2fly 类别，`china-list` 为独立类别、互不包含；`rir-country` 是注册国家、不是地理位置；`geoip-country` 是 DB-IP 地理位置国家（CC BY 4.0）；`geoip-service` 是 Loyalsoldier GEOIP 服务集（CC-BY-SA-4.0/GPL-3.0，含 MaxMind 署名）。
 - 报错反馈：到仓库 Issues 用「真机报错」/「规则错误」模板，附客户端、版本、完整链接、预期与实际。
 
 ## 格式说明
@@ -1240,6 +1451,15 @@ in the catalog.
                 f"{sources[DBIP_SOURCE_ID]['upstream_release']}，"
                 f"更新 {updated}；IP 地理位置国家，与 rir-country "
                 f"注册国家严格分开。{DBIP_ATTRIBUTION}。")
+        if has_geoip_service:
+            lines.append(
+                f"`geoip-service` 来源 Loyalsoldier/geoip GEOIP "
+                f"服务集（CC-BY-SA-4.0 / GPL-3.0）release "
+                f"{sources[LOYAL_SOURCE_ID]['upstream_release']}，"
+                f"更新 {updated}；google/netflix/telegram/twitter "
+                f"服务前缀集，与 geoip-country/rir-country 严格"
+                f"分开，仅最新版、旧版 30 天内销毁。"
+                f"{LOYAL_ATTRIBUTION}")
         if has_china_list:
             lines.append(
                 f"`china-list`/`google-cn`/`apple-cn` 来源 felixonmars/dnsmasq-china-list"
@@ -1259,6 +1479,16 @@ in the catalog.
                       "CC BY 4.0）", "",
                       "| label | 规则数 | 文件 |", "|---|---:|---|"]
             for entry in geoip_entries:
+                if client not in entry["clients"]:
+                    continue
+                files = "<br>".join(f"`{p}`"
+                                    for p in entry["clients"][client])
+                lines.append(f"| {entry['label']} | "
+                             f"{entry['rule_count']} | {files} |")
+            lines += ["", "## geoip-service（Loyalsoldier GEOIP "
+                      "服务集，CC-BY-SA-4.0/GPL-3.0）", "",
+                      "| label | 规则数 | 文件 |", "|---|---:|---|"]
+            for entry in service_entries:
                 if client not in entry["clients"]:
                     continue
                 files = "<br>".join(f"`{p}`"
@@ -1294,6 +1524,16 @@ in the catalog.
                       "CC BY 4.0）", "",
                       "| label | 规则数 | 文件 |", "|---|---:|---|"]
             for entry in geoip_entries:
+                if client not in entry["clients"]:
+                    continue
+                files = "<br>".join(f"`{p}`"
+                                    for p in entry["clients"][client])
+                lines.append(f"| {entry['label']} | "
+                             f"{entry['rule_count']} | {files} |")
+            lines += ["", "## geoip-service（Loyalsoldier GEOIP "
+                      "服务集，CC-BY-SA-4.0/GPL-3.0）", "",
+                      "| label | 规则数 | 文件 |", "|---|---:|---|"]
+            for entry in service_entries:
                 if client not in entry["clients"]:
                     continue
                 files = "<br>".join(f"`{p}`"
@@ -1380,6 +1620,20 @@ in the catalog.
             "geo_entries": len(geo_entries),
             "rir_entries": len(rir_entries),
             "geoip_country_entries": len(geoip_entries),
+            "geoip_service_entries": len(service_entries),
+            "geoip_service": (
+                {"source": LOYAL_SOURCE_ID,
+                 "license": "CC-BY-SA-4.0 AND GPL-3.0-only",
+                 "attribution": LOYAL_ATTRIBUTION,
+                 "upstream_release":
+                     sources[LOYAL_SOURCE_ID]["upstream_release"],
+                 "updated": updated,
+                 "rule_count": sum(e["rule_count"]
+                                   for e in service_entries),
+                 "by_category": {
+                     svc: vals.get(("geoip-service", svc, "sing-box"), 0)
+                     for svc in LOYAL_CATEGORIES}}
+                if has_geoip_service else None),
             "geoip_country": (
                 {"source": DBIP_SOURCE_ID, "license": "CC-BY-4.0",
                  "attribution": DBIP_ATTRIBUTION,
@@ -1747,6 +2001,146 @@ def dbip_gate_checks(records, files, manifest, output_dir,
     return results
 
 
+def loyalsoldier_gate_checks(records, files, manifest, output_dir,
+                             has_geoip_service):
+    """geoip-service专项对账 as (passed, message) pairs for gate().
+
+    With the Loyalsoldier CC-BY-SA-4.0/GPL-3.0 source declared,
+    exactly google/netflix/telegram/twitter must be present, every
+    distributed client must carry each with one identical canonical
+    count, and the CC-BY-SA/GPL + MaxMind attribution must appear in
+    catalog, file headers, ATTRIBUTION.md, attribution.json,
+    README/RULESETS and manifest, with both license texts shipped.
+    Without it, no geoip-service artifact may exist.
+    """
+    results = []
+
+    def check(cond, msg):
+        results.append((bool(cond), msg))
+
+    service_records = [r for r in records
+                       if r["type"] == "geoip-service"]
+    service_files = [f for f in files if "geoip-service" in f
+                     and f != "catalog/geoip-service.json"]
+    if has_geoip_service:
+        doc = json.loads(
+            (output_dir / "catalog/geoip-service.json").read_text())
+        entries = doc["entries"]
+        check(sorted(e["label"] for e in entries)
+              == sorted(LOYAL_CATEGORIES)
+              and all(
+                  e.get("source") == "Loyalsoldier/geoip"
+                  and e.get("license")
+                  == "CC-BY-SA-4.0 AND GPL-3.0-only"
+                  and e.get("attribution") == LOYAL_ATTRIBUTION
+                  and "service-prefix" in e.get("semantics", "")
+                  for e in entries),
+              "catalog geoip-service exactly google/netflix/"
+              "telegram/twitter with Loyalsoldier/CC-BY-SA+GPL/"
+              "MaxMind attribution/service-prefix semantics")
+        vals = aggregate_client_values(records)
+        mismatched = []
+        for svc in LOYAL_CATEGORIES:
+            counts = {c: vals.get(("geoip-service", svc, c))
+                      for c in CLIENTS}
+            if None in counts.values() \
+                    or len(set(counts.values())) != 1 \
+                    or not list(counts.values())[0]:
+                mismatched.append((svc, counts))
+        check(not mismatched,
+              "geoip-service per-client counts identical for "
+              "google/netflix/telegram/twitter "
+              f"(mismatched={mismatched[:3]})")
+        check(sum(e["rule_count"] for e in entries) == sum(
+            vals.get(("geoip-service", svc, "sing-box"), 0)
+            for svc in LOYAL_CATEGORIES),
+            "catalog geoip-service rule_count sum == canonical total")
+        expected_paths = {"catalog/geoip-service.json",
+                          "licenses/loyalsoldier-CC-BY-SA-4.0-LICENSE",
+                          "licenses/loyalsoldier-GPL-3.0-LICENSE",
+                          "attribution.json"}
+        for svc in LOYAL_CATEGORIES:
+            expected_paths |= {
+                f"mihomo/geoip-service/classical/{svc}.yaml",
+                f"mihomo/geoip-service/ipcidr/{svc}.yaml",
+                f"sing-box/geoip-service/source/{svc}.json",
+                f"surge/geoip-service/rule-set/{svc}.list",
+                f"loon/geoip-service/{svc}.list",
+                f"quantumultx/geoip-service/{svc}.list",
+                f"v2ray/geoip-service/{svc}.json",
+                f"xray/geoip-service/{svc}.json",
+            }
+            # Egern splits by family; google has both families in
+            # the pinned release, others checked via counts above.
+            if svc == "google":
+                expected_paths |= {
+                    "egern/geoip-service/ip-cidr-set/google.yaml",
+                    "egern/geoip-service/ip-cidr6-set/google.yaml",
+                }
+        if any(r["path"].endswith(".mrs") for r in records):
+            expected_paths.add(
+                "mihomo/geoip-service/ipcidr/google.mrs")
+        if any(r["path"].endswith(".srs") for r in records):
+            expected_paths.add(
+                "sing-box/geoip-service/binary/google.srs")
+        check(expected_paths <= set(files),
+              "geoip-service files present for all distributed "
+              f"clients (missing={sorted(expected_paths - set(files))})")
+        for rel in ("mihomo/geoip-service/classical/google.yaml",
+                    "surge/geoip-service/rule-set/google.list",
+                    "loon/geoip-service/google.list",
+                    "quantumultx/geoip-service/google.list",
+                    "egern/geoip-service/ip-cidr-set/google.yaml"):
+            if rel not in files:
+                check(False, f"{rel} missing for header check")
+                continue
+            header = (output_dir / rel).read_text().splitlines()[:8]
+            check(any("Loyalsoldier/geoip" in line
+                      and "CC-BY-SA-4.0" in line for line in header)
+                  and any("MaxMind" in line for line in header),
+                  f"{rel} header carries Loyalsoldier CC-BY-SA/"
+                  "GPL + MaxMind attribution")
+        attribution = (output_dir / "ATTRIBUTION.md").read_text()
+        check(LOYAL_ATTRIBUTION in attribution
+              and "CC-BY-SA-4.0" in attribution
+              and "GPL-3.0" in attribution
+              and "30 days" in attribution
+              and manifest.get("updated", "") in attribution,
+              "ATTRIBUTION.md carries Loyalsoldier/MaxMind "
+              "attribution, dual license, 30-day retention, date")
+        attr_doc = json.loads(
+            (output_dir / "attribution.json").read_text())
+        check(any(o.get("source_id") == LOYAL_SOURCE_ID
+                  and o.get("attribution") == LOYAL_ATTRIBUTION
+                  for o in attr_doc.get("obligations", [])),
+              "attribution.json carries Loyalsoldier obligation")
+        upstream = manifest.get("upstream", {}).get(LOYAL_SOURCE_ID, {})
+        check(upstream.get("license")
+              == "CC-BY-SA-4.0 AND GPL-3.0-only"
+              and upstream.get("attribution_text") == LOYAL_ATTRIBUTION
+              and bool(upstream.get("release")),
+              "manifest upstream Loyalsoldier license/attribution/"
+              "release")
+        for rel in ("README.md", "mihomo/README.md",
+                    "sing-box/README.md", "egern/README.md",
+                    "surge/README.md", "loon/README.md",
+                    "quantumultx/README.md", "v2ray/README.md",
+                    "xray/README.md", "mihomo/RULESETS.md",
+                    "v2ray/RULESETS.md"):
+            text = (output_dir / rel).read_text()
+            check("geoip-service" in text and "Loyalsoldier" in text
+                  and "MaxMind" in text,
+                  f"{rel} mentions geoip-service/Loyalsoldier/MaxMind")
+        check(not any(f.endswith("geoip.dat") for f in files),
+              "no geoip.dat generated (geoip-service)")
+    else:
+        check(not service_records and not service_files,
+              "no geoip-service artifacts without the declared "
+              f"Loyalsoldier source (records={len(service_records)} "
+              f"files={service_files[:5]})")
+    return results
+
+
 def gate(internal_dir: pathlib.Path, snapshot_manifest: pathlib.Path,
          output_dir: pathlib.Path) -> dict:
     """Verify a built dist tree; raise ValueError on any failure."""
@@ -1754,6 +2148,7 @@ def gate(internal_dir: pathlib.Path, snapshot_manifest: pathlib.Path,
     gate_sources = assert_public_export_allowlist(snapshot)
     has_china_list = CHINA_LIST_SOURCE_ID in gate_sources
     has_geoip_country = DBIP_SOURCE_ID in gate_sources
+    has_geoip_service = LOYAL_SOURCE_ID in gate_sources
     manifests = load_product_manifests(internal_dir, snapshot["build_id"])
     records, _excluded = plan_records(manifests)
     fails, notes = [], []
@@ -1839,16 +2234,18 @@ def gate(internal_dir: pathlib.Path, snapshot_manifest: pathlib.Path,
     check(manifest["file_count"] == len(files),
           "manifest file_count matches disk")
     check(manifest.get("public_export_scope") == PUBLIC_EXPORT_SCOPE,
-          "manifest public_export_scope is MIT/CC0/WTFPL/CC-BY-4.0")
+          "manifest public_export_scope is MIT/CC0/WTFPL/CC-BY-4.0/"
+          "CC-BY-SA+GPL")
     expected_upstream = set(DISTRIBUTED_SOURCES) | {
         s for s in OPTIONAL_DISTRIBUTED_SOURCES if s in gate_sources}
     check(set(manifest.get("upstream", {})) == expected_upstream,
           "manifest upstream is exactly the distributed "
-          "MIT/CC0/WTFPL/CC-BY-4.0 sources")
+          "MIT/CC0/WTFPL/CC-BY-4.0/CC-BY-SA+GPL sources")
 
     cat_paths = set()
     cat_counts = {}
-    for name in ("geosite", "rir-country", "geoip-country", "asn"):
+    for name in ("geosite", "rir-country", "geoip-country",
+                 "geoip-service", "asn"):
         doc = json.loads((output_dir / f"catalog/{name}.json").read_text())
         cat_counts[name] = len(doc["entries"])
         check("NOT a subscription" in doc["notice"],
@@ -1863,6 +2260,8 @@ def gate(internal_dir: pathlib.Path, snapshot_manifest: pathlib.Path,
                             if r["type"] == "rir-country"}),
         "geoip-country": len({r["label"] for r in records
                               if r["type"] == "geoip-country"}),
+        "geoip-service": len({r["label"] for r in records
+                              if r["type"] == "geoip-service"}),
         "asn": 1,
     }
     check(cat_paths <= mpaths,
@@ -1907,6 +2306,9 @@ def gate(internal_dir: pathlib.Path, snapshot_manifest: pathlib.Path,
     for passed, msg in dbip_gate_checks(
             records, files, manifest, output_dir, has_geoip_country):
         check(passed, msg)
+    for passed, msg in loyalsoldier_gate_checks(
+            records, files, manifest, output_dir, has_geoip_service):
+        check(passed, msg)
 
     for client in CLIENTS:
         pm = manifests[client]
@@ -1938,6 +2340,7 @@ def gate(internal_dir: pathlib.Path, snapshot_manifest: pathlib.Path,
     for rel in ("README.md", "ATTRIBUTION.md", "manifest.json",
                 "sha256sums.txt", "catalog/geosite.json",
                 "catalog/rir-country.json", "catalog/geoip-country.json",
+                "catalog/geoip-service.json",
                 "catalog/asn.json", "attribution.json",
                 "licenses/v2fly-LICENSE", "licenses/ipverse-CC0-LICENSE"):
         check((output_dir / rel).exists(), f"root {rel} exists")
