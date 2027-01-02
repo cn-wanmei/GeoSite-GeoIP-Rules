@@ -35,8 +35,12 @@ name: Publish dist (Raw + Release)
 #   distributed; rir-country is RIR registration country, never IP
 #   geolocation, while geoip-country is DB-IP geolocation country
 #   and geoip-service is Loyalsoldier service prefix sets --
-#   strictly separate namespaces. No geoip.dat is generated (V2Ray/
-#   Xray get explicit geoip-country/geoip-service ip fragments).
+#   strictly separate namespaces. geoip.dat (task 5) ships beside
+#   geosite.dat for mihomo/v2ray/xray with DB-IP geoip-country
+#   categories only (no registration/service/private); V2Ray/Xray
+#   also keep explicit geoip-country/geoip-service ip fragments.
+#   The build job real-parses the full-size dat files with pinned
+#   Mihomo/V2Ray/Xray cores before anything is published.
 #   Surge DOMAIN-SET is
 #   not distributed in this build (stated in surge/README.md).
 # - Gate before publish: build_dist.py runs its full gate (reverse
@@ -113,6 +117,12 @@ env:
   SING_BOX_ASSET: "sing-box-1.14.13-linux-amd64.tar.gz"
   SING_BOX_ASSET_SHA256: "330664c1c5e10594ca2800a92365459afff3edaf1fae23d8231704f9c136bdb6"
   SING_BOX_BIN_SHA256: "c6b9612fd7c51d0933604ed0d02c063bba9fa98e6cac665a82f64d5424b26751"
+  V2RAY_VERSION: "v5.57.2"
+  V2RAY_ASSET: "v2ray-linux-64.zip"
+  V2RAY_ASSET_SHA256: "b53cf6eb5d8f8876a66e5ffd3d42f156ff75ccd896dcf9d8040194e425dccbe6"
+  XRAY_VERSION: "v26.12.31"
+  XRAY_ASSET: "Xray-linux-64.zip"
+  XRAY_ASSET_SHA256: "0bbcb82064445b3bac014f36769a5edb0450572648663980b37348c4ecd2b6dd"
 
 # Freeze switch: .github/dist-freeze.json {"frozen": true, ...} makes
 # scheduled runs skip (rollback workflow sets it); manual dispatch
@@ -420,6 +430,39 @@ jobs:
             --summary-out build/dist-summary.json \
             --gate-report-out build/dist-gate-report.json
           cat build/dist-summary.json
+      # Real-parse the full-size dat files with the pinned cores:
+      # Mihomo GEOIP,CN (geodata-mode dat) + API rule check, V2Ray
+      # and Xray geoip:cn / ext:geoip.dat:cn config tests, each
+      # with an unknown-category negative that must be rejected.
+      # A failure aborts before publish; previous dist is kept.
+      - name: Real-parse geosite.dat/geoip.dat (pinned cores)
+        if: steps.freeze.outputs.skip != 'true'
+        run: |
+          set -euo pipefail
+          mkdir -p build/real-parse/assets
+          cp build/dist-tree/mihomo/geosite.dat \
+             build/dist-tree/mihomo/geoip.dat build/real-parse/assets/
+          ls -l build/real-parse/assets/
+          curl -fsSL --retry 3 -o "build/toolchain/${V2RAY_ASSET}" \
+            "https://github.com/v2fly/v2ray-core/releases/download/${V2RAY_VERSION}/${V2RAY_ASSET}"
+          echo "${V2RAY_ASSET_SHA256}  build/toolchain/${V2RAY_ASSET}" \
+            | sha256sum -c -
+          curl -fsSL --retry 3 -o "build/toolchain/${XRAY_ASSET}" \
+            "https://github.com/XTLS/Xray-core/releases/download/${XRAY_VERSION}/${XRAY_ASSET}"
+          echo "${XRAY_ASSET_SHA256}  build/toolchain/${XRAY_ASSET}" \
+            | sha256sum -c -
+          mkdir -p build/toolchain/v2ray build/toolchain/xray
+          unzip -q -o "build/toolchain/${V2RAY_ASSET}" \
+            -d build/toolchain/v2ray
+          unzip -q -o "build/toolchain/${XRAY_ASSET}" \
+            -d build/toolchain/xray
+          chmod +x build/toolchain/v2ray/v2ray build/toolchain/xray/xray
+          python3 rules/tools/check_dat_real_parse.py \
+            --assets build/real-parse/assets \
+            --mihomo build/toolchain/mihomo \
+            --v2ray build/toolchain/v2ray/v2ray \
+            --xray build/toolchain/xray/xray
+
       - name: Publish summary
         if: steps.freeze.outputs.skip != 'true'
         env:
@@ -440,7 +483,8 @@ jobs:
               "geoip-country 1,318,583, CC BY 4.0 attribution + "
               "Loyalsoldier geoip-service google/netflix/telegram/"
               "twitter 6,887, CC-BY-SA-4.0/GPL-3.0 + MaxMind "
-              "attribution, latest only); "
+              "attribution, latest only; geoip.dat DB-IP "
+              "categories only for mihomo/v2ray/xray); "
               "Shadowrocket (research, no official syntax docs), "
               "network-registration-country, "
               "asn-origin and Surge DOMAIN-SET not distributed",
@@ -559,7 +603,7 @@ jobs:
             git push --atomic origin HEAD:refs/heads/dist "refs/tags/${TAG}"
           fi
           echo "pushed dist branch and tag ${TAG} atomically"
-      - name: Create Release with geosite.dat x3, manifest, sha256sums
+      - name: Create Release with geosite.dat/geoip.dat x3, manifest, sha256sums
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ needs.build.outputs.tag }}
@@ -574,6 +618,12 @@ jobs:
             build/release-assets/v2ray-geosite.dat
           cp build/dist-tree/xray/geosite.dat \
             build/release-assets/xray-geosite.dat
+          cp build/dist-tree/mihomo/geoip.dat \
+            build/release-assets/mihomo-geoip.dat
+          cp build/dist-tree/v2ray/geoip.dat \
+            build/release-assets/v2ray-geoip.dat
+          cp build/dist-tree/xray/geoip.dat \
+            build/release-assets/xray-geoip.dat
           cp build/dist-tree/manifest.json build/release-assets/
           cp build/dist-tree/sha256sums.txt build/release-assets/
           cp build/dist-tree/mihomo/geosite.dat.sha256sum \
@@ -582,6 +632,12 @@ jobs:
             build/release-assets/v2ray-geosite.dat.sha256sum
           cp build/dist-tree/xray/geosite.dat.sha256sum \
             build/release-assets/xray-geosite.dat.sha256sum
+          cp build/dist-tree/mihomo/geoip.dat.sha256sum \
+            build/release-assets/mihomo-geoip.dat.sha256sum
+          cp build/dist-tree/v2ray/geoip.dat.sha256sum \
+            build/release-assets/v2ray-geoip.dat.sha256sum
+          cp build/dist-tree/xray/geoip.dat.sha256sum \
+            build/release-assets/xray-geoip.dat.sha256sum
           python - <<'PY'
           import json, os
           summary = json.load(open("build/dist-summary.json"))
@@ -613,7 +669,8 @@ jobs:
               "GeoLite2 data created by MaxMind, available from "
               "https://www.maxmind.com. Latest version only; "
               "superseded versions destroyed within 30 days; "
-              "no geoip.dat",
+              "geoip.dat contains DB-IP geoip-country categories "
+              "only (no registration/service/private)",
               "",
               "Subscribe via Raw (dist branch, or this tag for a fixed "
               "version), e.g.:",
@@ -622,7 +679,8 @@ jobs:
               f"- `{raw}/{tag}/sing-box/geosite/binary/google.srs`",
               f"- `{raw}/dist/surge/geosite/rule-set/google.list`",
               "",
-              "Assets: geosite.dat per client (identical bytes), "
+              "Assets: geosite.dat and geoip.dat per client "
+              "(identical bytes across mihomo/v2ray/xray), "
               "manifest.json and sha256sums.txt for verification. "
               "catalog/*.json in the dist tree is an index, not a "
               "subscription file.",
@@ -638,11 +696,17 @@ jobs:
             build/release-assets/mihomo-geosite.dat \
             build/release-assets/v2ray-geosite.dat \
             build/release-assets/xray-geosite.dat \
+            build/release-assets/mihomo-geoip.dat \
+            build/release-assets/v2ray-geoip.dat \
+            build/release-assets/xray-geoip.dat \
             build/release-assets/manifest.json \
             build/release-assets/sha256sums.txt \
             build/release-assets/mihomo-geosite.dat.sha256sum \
             build/release-assets/v2ray-geosite.dat.sha256sum \
-            build/release-assets/xray-geosite.dat.sha256sum
+            build/release-assets/xray-geosite.dat.sha256sum \
+            build/release-assets/mihomo-geoip.dat.sha256sum \
+            build/release-assets/v2ray-geoip.dat.sha256sum \
+            build/release-assets/xray-geoip.dat.sha256sum
           gh release view "${TAG}" --repo "${GITHUB_REPOSITORY}" \
             --json url,tagName,assets \
             --jq '{url, tagName, assets: [.assets[].name]}'
@@ -703,6 +767,16 @@ jobs:
             if [ -f "dist-tree/${client}/geosite.dat.sha256sum" ]; then
               cp "dist-tree/${client}/geosite.dat.sha256sum" \
                 "release-assets/${client}-geosite.dat.sha256sum"
+            fi
+            # geoip.dat exists from the first post-task-5 dist;
+            # older tags (r7 and before) have none.
+            if [ -f "dist-tree/${client}/geoip.dat" ]; then
+              cp "dist-tree/${client}/geoip.dat" \
+                "release-assets/${client}-geoip.dat"
+            fi
+            if [ -f "dist-tree/${client}/geoip.dat.sha256sum" ]; then
+              cp "dist-tree/${client}/geoip.dat.sha256sum" \
+                "release-assets/${client}-geoip.dat.sha256sum"
             fi
           done
           gh release create "${TAG}" --repo "${GITHUB_REPOSITORY}" \
