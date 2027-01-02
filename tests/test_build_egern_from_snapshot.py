@@ -334,7 +334,7 @@ class InternalSnapshotAdapterTests(unittest.TestCase):
                     return
 
         mutate_manifest(self.manifest_path, nullify_records)
-        with self.assertRaisesRegex(ValueError, "source_id=null must be auxiliary|ipverse source"):
+        with self.assertRaisesRegex(ValueError, "source_id=null must be auxiliary|ipverse or DB-IP source"):
             self.build()
 
     def test_record_count_mismatch_rejected(self):
@@ -377,15 +377,34 @@ class InternalSnapshotAdapterTests(unittest.TestCase):
                     build_from_snapshot(manifest_path, self.root / f"out-{label}")
 
     def test_geoip_set_semantics_rejected_internal(self):
-        files = default_files()
-        role, source_id, records = files["geoip/geo-ip-blocks.records.jsonl"]
-        records.append(geoip_record(
-            "geoip-country", "ip-geolocation-country", "geo-file-1",
-            country_code="US"))
-        files["geoip/geo-ip-blocks.records.jsonl"] = (role, source_id, records)
-        manifest_path = build_snapshot(self.root / "snap-geoip", files)
-        with self.assertRaisesRegex(ValueError, "geoip_set"):
-            build_from_snapshot(manifest_path, self.root / "out-geoip")
+        # Task 4: ip-geolocation-country is allowed only as DB-IP
+        # ip-prefix records (geoip-country category). A geoip-country
+        # dataset_kind, or geolocation semantics from an ipverse
+        # source, still fails closed -- registration data must never
+        # be relabelled as geolocation, and no geoip_set is made.
+        for label, record in (
+                ("kind", geoip_record(
+                    "geoip-country", "ip-geolocation-country",
+                    "geo-file-1", country_code="US")),
+                ("source", geoip_record(
+                    "ip-prefix", "ip-geolocation-country", "geo-file-1",
+                    prefix="192.0.2.0/24", address_family=4,
+                    country_code="US"))):
+            with self.subTest(label=label):
+                files = default_files()
+                role, source_id, records = files[
+                    "geoip/geo-ip-blocks.records.jsonl"]
+                records = list(records) + [record]
+                files["geoip/geo-ip-blocks.records.jsonl"] = (
+                    role, source_id, records)
+                manifest_path = build_snapshot(
+                    self.root / f"snap-geoip-{label}", files)
+                with self.assertRaisesRegex(
+                        ValueError,
+                        "unsupported internal record dataset_kind|"
+                        "DB-IP source only"):
+                    build_from_snapshot(
+                        manifest_path, self.root / f"out-geoip-{label}")
 
     def test_dangling_source_file_id_rejected(self):
         files = default_files()

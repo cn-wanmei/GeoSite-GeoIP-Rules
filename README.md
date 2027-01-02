@@ -52,8 +52,8 @@ Egern 为正式支持目标。其规则语法、字段、文件格式和版本�
 
 - 主通道 GitHub Raw：生成产物位于独立 `dist` 分支（orphan 单提交、每次发布 force-push，main 不承载海量生成文件）；固定版本用 tag `rules-YYYYMMDD` 替换 URL 中的 `dist`。
 - 大文件与校验锚点同步 GitHub Release（geosite.dat×3、manifest.json、sha256sums.txt），与 Raw 同源同哈希；不使用 GitHub Pages；jsDelivr 仅为可选镜像（见下「jsDelivr 镜像」），主通道不依赖第三方 CDN。
-- 分发范围 MIT/CC0/WTFPL（v2fly + ipverse + felixonmars dnsmasq-china-list 独立 `china-list` 类别，用户 2027-01-02 批准；不并入 `cn`/`geolocation-cn`，独立类别 107,645 条 domain_suffix，已随 tag `rules-20270102-r3` 全量分发）：sing review、pending 明细、network-registration-country、asn-origin 前缀集不进分发树；Quantumult X 官方样本证实（2027-01-02）已加入 dist 构建（`quantumultx/` 同构 `loon/`，随下一次分发 tag 生效，真机未抽查不标 tested）；Shadowrocket 无官方公开规则语法文档，保持 research 不分发（证据见 docs/SHADOWROCKET_QUANTUMULTX_EVIDENCE_20270102.md）；Surge 本次无 DOMAIN-SET（见 dist 内 surge/README.md）。
-- `rir-country` 为 RIR 注册国家 CIDR 集，不是 IP 地理位置；不生成 geoip.dat。
+- 分发范围 MIT/CC0/WTFPL/CC-BY-4.0（v2fly + ipverse + felixonmars dnsmasq-china-list 独立 `china-list` 类别 107,645 条 + DB-IP Country Lite 独立 `geoip-country` 类别，均用户 2027-01-02 批准）：sing review、pending 明细、network-registration-country、asn-origin 前缀集不进分发树；Quantumult X 官方样本证实（2027-01-02）已加入 dist 构建（`quantumultx/` 同构 `loon/`，随下一次分发 tag 生效，真机未抽查不标 tested）；Shadowrocket 无官方公开规则语法文档，保持 research 不分发（证据见 docs/SHADOWROCKET_QUANTUMULTX_EVIDENCE_20270102.md）；Surge 本次无 DOMAIN-SET（见 dist 内 surge/README.md）。
+- `rir-country` 为 RIR 注册国家 CIDR 集，不是 IP 地理位置；`geoip-country` 为 DB-IP IP 地理位置国家 CIDR 集（2027-01 版 664,531 区间 → 1,318,583 条最小 CIDR，251 个国家/地区，CN 15,353 条），与 `rir-country` 严格分开命名/目录/catalog。DB-IP 数据为 CC BY 4.0：IP Geolocation by DB-IP — https://db-ip.com（署名见 dist 内文件头、`catalog/geoip-country.json`、`ATTRIBUTION.md`、`attribution.json`、各 README 与 `manifest.json`，许可证全文 `licenses/dbip-CC-BY-4.0-LICENSE`）。不生成 geoip.dat；V2Ray/Xray 以显式 `geoip-country/<cc>.json` ip 路由片段分发。
 - 构建与门禁（`tools/build_dist.py`）全部通过后才发布；任一门禁失败不发布，dist 保持上一版。周更（每周一 UTC 自动发布）+ 手动 dispatch，tag 已存在则失败、不覆盖。
 - 不承诺 Raw 无限带宽或绝对可用性。
 
@@ -63,16 +63,16 @@ Raw 基础地址：`https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Ru
 
 | 客户端 | 示例（google / cn） | 说明 |
 |---|---|---|
-| Mihomo | `mihomo/geosite/classical/google.yaml`、`mihomo/rir-country/ipcidr/cn.mrs`、`mihomo/geosite.dat` | classical/domain/ipcidr 三种 behavior |
-| sing-box | `sing-box/geosite/binary/google.srs`、`sing-box/rir-country/binary/cn.srs` | source JSON + binary .srs |
-| Egern | `egern/geosite/domain-suffix-set/google.yaml`、`egern/rir-country/ip-cidr-set/cn.yaml` | 按 matcher 拆 set |
-| Surge | `surge/geosite/rule-set/google.list`、`surge/rir-country/rule-set/cn.list` | RULE-SET；本次无 DOMAIN-SET |
-| Loon | `loon/geosite/google.list`、`loon/rir-country/cn.list` | 远程规则 .list |
-| Quantumult X | `quantumultx/geosite/google.list`、`quantumultx/rir-country/cn.list` | filter_remote + force-policy（占位 policy 必须覆盖） |
-| V2Ray / Xray | `v2ray/geosite.dat`、`xray/geosite.dat` | 仅 geosite.dat，`geosite:<label>` 引用 |
+| Mihomo | `mihomo/geosite/classical/google.yaml`、`mihomo/rir-country/ipcidr/cn.mrs`、`mihomo/geoip-country/ipcidr/cn.mrs`、`mihomo/geosite.dat` | classical/domain/ipcidr 三种 behavior |
+| sing-box | `sing-box/geosite/binary/google.srs`、`sing-box/rir-country/binary/cn.srs`、`sing-box/geoip-country/binary/cn.srs` | source JSON + binary .srs |
+| Egern | `egern/geosite/domain-suffix-set/google.yaml`、`egern/rir-country/ip-cidr-set/cn.yaml`、`egern/geoip-country/ip-cidr-set/cn.yaml` | 按 matcher 拆 set |
+| Surge | `surge/geosite/rule-set/google.list`、`surge/rir-country/rule-set/cn.list`、`surge/geoip-country/rule-set/cn.list` | RULE-SET；本次无 DOMAIN-SET |
+| Loon | `loon/geosite/google.list`、`loon/rir-country/cn.list`、`loon/geoip-country/cn.list` | 远程规则 .list |
+| Quantumult X | `quantumultx/geosite/google.list`、`quantumultx/rir-country/cn.list`、`quantumultx/geoip-country/cn.list` | filter_remote + force-policy（占位 policy 必须覆盖） |
+| V2Ray / Xray | `v2ray/geosite.dat`、`xray/geosite.dat`、`v2ray/geoip-country/cn.json` | geosite.dat 以 `geosite:<label>` 引用；geoip-country 为显式 ip 片段 |
 
 - 每客户端快速使用与常用表：dist 内 `<client>/README.md`；全量清单 `<client>/RULESETS.md`。
-- 机器可读索引 `catalog/geosite.json`、`catalog/rir-country.json`、`catalog/asn.json` 仅为索引、**不是订阅文件**，请勿作为规则订阅添加；文件哈希见 dist 内 `manifest.json` / `sha256sums.txt`，当前分发摘要见本仓 `dist-manifest.json`。
+- 机器可读索引 `catalog/geosite.json`、`catalog/rir-country.json`、`catalog/geoip-country.json`、`catalog/asn.json` 仅为索引、**不是订阅文件**，请勿作为规则订阅添加；文件哈希见 dist 内 `manifest.json` / `sha256sums.txt`，当前分发摘要见本仓 `dist-manifest.json`。
 - 属性变体文件名 `@` -> `-at-`、`!` -> `not-`（如 `google@cn` -> `google-at-cn`、`geolocation-!cn` -> `geolocation-not-cn`）；canonical label 见 catalog。
 - 完整示例：`https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/mihomo/geosite/classical/google.yaml`
 
@@ -280,7 +280,7 @@ A：每周一 UTC 自动构建发布（也可手动 dispatch）。构建门禁�
 A：`cn`（8,887 条）与 `geolocation-cn`（8,856 条）是 v2fly 策展类别；`china-list`（107,645 条）是 felixonmars/dnsmasq-china-list（WTFPL）独立类别，未并入前两者。三者重叠但互不包含，按需选一作国内直连集即可，不要误以为条数多就是包含关系；量级差的对账见 `docs/CN_COUNT_RECONCILIATION_20270102.md`。
 
 **Q：`rir-country/cn` 是 GeoIP 中国 IP 段吗？**
-A：不是。它是 RIR 注册国家为 CN 的 CIDR 集（注册口径，不是 IP 地理位置），与地理定位口径的 geoip 段不完全一致。本项目不生成 geoip.dat，也不把注册国家冒充地理位置。
+A：不是。它是 RIR 注册国家为 CN 的 CIDR 集（注册口径，不是 IP 地理位置），与地理定位口径的 geoip 段不完全一致。本项目不生成 geoip.dat，也不把注册国家冒充地理位置。需要 IP 地理位置国家段时用 `geoip-country/cn`（DB-IP Country Lite，CC BY 4.0，CN 15,353 条 CIDR；IP Geolocation by DB-IP — https://db-ip.com），两者口径不同、不要混用。
 
 **Q：为什么没有 Shadowrocket / Quantumult X？Surge 为什么没有 DOMAIN-SET？**
 A：两客户端规则格式尚无官方文档证实 + 真机验证，未证实格式不分发；Surge 本构建只分发 RULE-SET `.list`，DOMAIN-SET 派生文件未包含（同一文件不得兼作两者）。Egern/Surge/Loon 亦未完成真机系统矩阵，保持 research，不标 tested；真机报错请用 Issue 模板反馈（附客户端/版本/链接）。

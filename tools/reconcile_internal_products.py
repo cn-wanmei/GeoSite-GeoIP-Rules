@@ -23,7 +23,8 @@ from typing import Any
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from internal_snapshot import (  # noqa: E402
-    CHINA_LIST_LABEL, CHINA_LIST_SOURCE_ID, load_internal_manifest)
+    CHINA_LIST_LABEL, CHINA_LIST_SOURCE_ID, DBIP_SOURCE_ID,
+    load_internal_manifest)
 
 
 def expected_sets(manifest: dict[str, Any], root: Path):
@@ -73,8 +74,25 @@ def expected_sets(manifest: dict[str, Any], root: Path):
                         grouped[(ns, record["matcher_type"])].add(
                             record["matcher_value"])
                 elif record["dataset_kind"] == "ip-prefix":
-                    base = ("rir-country" if semantics == "rir-delegated-country"
-                            else "network-registration-country")
+                    # geoip-country (DB-IP geolocation) recomputed
+                    # independently; source/semantics both checked.
+                    if semantics == "ip-geolocation-country":
+                        if entry.get("source_id") != DBIP_SOURCE_ID:
+                            raise ValueError(
+                                "ip-geolocation-country record from "
+                                f"non-DB-IP source {entry.get('source_id')!r}")
+                        base = "geoip-country"
+                    elif entry.get("source_id") == DBIP_SOURCE_ID:
+                        raise ValueError(
+                            "DB-IP record is not ip-geolocation-country: "
+                            f"{semantics!r}")
+                    elif semantics == "rir-delegated-country":
+                        base = "rir-country"
+                    elif semantics == "network-registration-country":
+                        base = "network-registration-country"
+                    else:
+                        raise ValueError(
+                            f"unexpected ip-prefix semantics {semantics!r}")
                     grouped[(f"{base}/{record['country_code']}",
                              f"ip_cidr{record['address_family']}")].add(
                                  record["prefix"])
@@ -321,13 +339,20 @@ def reconcile(manifest_path: Path, internal_root: Path,
     expected, excluded, total = expected_sets(manifest, root)
     china_values = expected.get(
         (f"geosite/{CHINA_LIST_LABEL}", "domain_suffix"), set())
+    geoip_country_values = sum(
+        len(values) for (ns, _matcher), values in expected.items()
+        if ns.startswith("geoip-country/"))
     result: dict[str, Any] = {
         "input_records": total,
         "excluded": dict(excluded),
         "china_list": ({"source": CHINA_LIST_SOURCE_ID,
                         "license": "WTFPL",
                         "values": len(china_values)}
-                       if china_values else None)}
+                       if china_values else None),
+        "geoip_country": ({"source": DBIP_SOURCE_ID,
+                           "license": "CC-BY-4.0",
+                           "values": geoip_country_values}
+                          if geoip_country_values else None)}
     checkers = (("mihomo", check_mihomo), ("sing-box", check_sing_box),
                 ("egern", check_egern),
                 ("surge", lambda d, e: check_list_client("surge", d, e)),
