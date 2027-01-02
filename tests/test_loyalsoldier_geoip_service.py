@@ -47,6 +47,24 @@ LOYAL_RECORDS = [
     geoip_record("ip-prefix", "service-prefix", "loyal-twitter",
                  prefix="2001:db8:1::/48", address_family=6,
                  category="twitter"),
+    geoip_record("ip-prefix", "service-prefix", "loyal-cloudflare",
+                 prefix="192.0.3.0/24", address_family=4,
+                 category="cloudflare"),
+    geoip_record("ip-prefix", "service-prefix", "loyal-cloudfront",
+                 prefix="192.0.4.0/24", address_family=4,
+                 category="cloudfront"),
+    geoip_record("ip-prefix", "service-prefix", "loyal-facebook",
+                 prefix="192.0.5.0/24", address_family=4,
+                 category="facebook"),
+    geoip_record("ip-prefix", "service-prefix", "loyal-fastly",
+                 prefix="192.0.6.0/24", address_family=4,
+                 category="fastly"),
+    geoip_record("ip-prefix", "service-prefix", "loyal-private",
+                 prefix="192.0.7.0/24", address_family=4,
+                 category="private"),
+    geoip_record("ip-prefix", "service-prefix", "loyal-tor",
+                 prefix="192.0.8.0/24", address_family=4,
+                 category="tor"),
 ]
 
 
@@ -65,8 +83,9 @@ def add_loyal_source(snapshot_root: Path, manifest_path: Path,
                 "category": svc,
                 "license": "CC-BY-SA-4.0 AND GPL-3.0-only",
                 "attribution": LOYAL_ATTRIBUTION,
-            } for svc in ("google", "netflix", "telegram",
-                          "twitter")]),
+            } for svc in ("cloudflare", "cloudfront", "facebook",
+                          "fastly", "google", "netflix", "private",
+                          "telegram", "tor", "twitter")]),
         "geoip/loyalsoldier-geoip-service-summary.json": (
             "geoip-summary", [{"category": "geoip-service"}]),
     }
@@ -165,11 +184,15 @@ class LoyalsoldierGeoipServiceTest(unittest.TestCase):
                          len(LOYAL_RECORDS))
         self.assertEqual(
             summary["geoip_service"]["by_category"],
-            {"google": 2, "netflix": 1, "telegram": 1,
+            {"cloudflare": 1, "cloudfront": 1, "facebook": 1,
+             "fastly": 1, "google": 2, "netflix": 1, "private": 1,
+             "telegram": 1, "tor": 1,
              "twitter": 1})
         self.assertEqual(summary["geoip_service"]["attribution"],
                          LOYAL_ATTRIBUTION)
-        for svc in ("google", "netflix", "telegram", "twitter"):
+        for svc in ("cloudflare", "cloudfront", "facebook", "fastly",
+                    "google", "netflix", "private", "telegram",
+                    "tor", "twitter"):
             for rel in (
                     f"mihomo/geoip-service/classical/{svc}.yaml",
                     f"mihomo/geoip-service/ipcidr/{svc}.yaml",
@@ -192,7 +215,9 @@ class LoyalsoldierGeoipServiceTest(unittest.TestCase):
             (dist / "catalog/geoip-service.json").read_text())
         by_label = {e["label"]: e for e in catalog["entries"]}
         self.assertEqual(sorted(by_label),
-                         ["google", "netflix", "telegram", "twitter"])
+                         ["cloudflare", "cloudfront", "facebook", "fastly",
+                          "google", "netflix", "private", "telegram",
+                          "tor", "twitter"])
         self.assertEqual(by_label["google"]["rule_count"], 2)
         self.assertEqual(by_label["google"]["license"],
                          "CC-BY-SA-4.0 AND GPL-3.0-only")

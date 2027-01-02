@@ -128,10 +128,10 @@ def classify(record: dict[str, Any], mode: str = "public") -> tuple[str, str, st
             if family not in {4, 6}:
                 raise ValueError("GEOIP service prefix has unsupported address_family")
             category = record.get("category")
-            if category not in {"google", "netflix", "telegram", "twitter"}:
+            if category not in {"cloudflare", "cloudfront", "facebook", "fastly", "google", "netflix", "private", "telegram", "tor", "twitter"}:
                 raise ValueError(
                     "service-prefix record requires category in "
-                    "google/netflix/telegram/twitter")
+                    "cloudflare/cloudfront/facebook/fastly/google/netflix/private/telegram/tor/twitter")
             return ("ip_cidr_set" if family == 4 else "ip_cidr6_set"), prefix, f"geoip-service/{category}"
         if semantics == "asn-origin-prefix":
             asn = record.get("asn")

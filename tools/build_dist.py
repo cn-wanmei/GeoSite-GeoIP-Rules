@@ -9,7 +9,7 @@ Loyalsoldier/geoip GEOIP service sets CC-BY-SA-4.0/GPL-3.0 with
 MaxMind GeoLite2 attribution). This tool
 is the public export boundary approved by the user on 2027-01-02
 (china-list stage C; DB-IP geoip-country task 4; google-cn/apple-cn
-补齐, same day; GEOIP google/netflix/telegram/twitter 全链纳入,
+补齐, same day; GEOIP cloudflare/cloudfront/facebook/fastly/google/netflix/private/telegram/tor/twitter 全链纳入,
 same day):
 
 - Only MIT/CC0/WTFPL/CC-BY-4.0/CC-BY-SA-4.0+GPL-3.0 allowlisted
@@ -55,7 +55,7 @@ same day):
   mihomo/v2ray/xray and contains *only* DB-IP geoip-country
   categories (uppercase alpha-2, ZZ kept, no private/lan/service);
   V2Ray/Xray also keep the explicit geoip-country ip fragments.
-- geoip-service/{google,netflix,telegram,twitter} are standalone
+- geoip-service/{cloudflare,cloudfront,facebook,fastly,google,netflix,private,telegram,tor,twitter} are standalone
   Loyalsoldier/geoip service prefix sets (CC-BY-SA-4.0 AND
   GPL-3.0-only, scope not divided upstream, plus MaxMind GeoLite2
   attribution/EULA obligations), optional for old pins, never
@@ -129,7 +129,7 @@ LOYAL_ATTRIBUTION = (
     "GeoIP service prefix sets by Loyalsoldier/geoip "
     "(CC-BY-SA-4.0 / GPL-3.0); This product includes GeoLite2 data "
     "created by MaxMind, available from https://www.maxmind.com.")
-LOYAL_CATEGORIES = ("google", "netflix", "telegram", "twitter")
+LOYAL_CATEGORIES = ("cloudflare", "cloudfront", "facebook", "fastly", "google", "netflix", "private", "telegram", "tor", "twitter")
 CHINA_LIST_SOURCE_ID = "geosite.felixonmars.dnsmasq-china-list"
 CHINA_LIST_LABEL = "china-list"
 # felixonmars label -> pinned matcher (google-cn/apple-cn exact/full).
@@ -155,7 +155,7 @@ PUBLIC_EXPORT_SCOPE = (
     "Country Lite (geoip-country + geoip.dat, CC BY 4.0 "
     "attribution) + "
     "Loyalsoldier/geoip GEOIP service sets "
-    "(geoip-service/google/netflix/telegram/twitter, "
+    "(geoip-service/cloudflare/cloudfront/facebook/fastly/google/netflix/private/telegram/tor/twitter, "
     "CC-BY-SA-4.0/GPL-3.0 + MaxMind attribution, latest only)"
 )
 
@@ -889,7 +889,7 @@ def build(internal_dir: pathlib.Path, snapshot_manifest: pathlib.Path,
         "geoip-service": catalog_doc(
             "geoip-service", service_entries,
             "Loyalsoldier/geoip GEOIP service prefix sets "
-            "google/netflix/telegram/twitter (CC-BY-SA-4.0 AND "
+            "cloudflare/cloudfront/facebook/fastly/google/netflix/private/telegram/tor/twitter (CC-BY-SA-4.0 AND "
             "GPL-3.0-only). " + LOYAL_ATTRIBUTION + " Service "
             "semantics, strictly separate from geoip-country "
             "geolocation and rir-country registration; latest "
@@ -1002,7 +1002,7 @@ def build(internal_dir: pathlib.Path, snapshot_manifest: pathlib.Path,
         if has_geoip_country else "")
     service_attribution = (
         f"{src_line(LOYAL_SOURCE_ID)} (geoip-service "
-        f"google/netflix/telegram/twitter CIDR sets only; release "
+        f"cloudflare/cloudfront/facebook/fastly/google/netflix/private/telegram/tor/twitter CIDR sets only; release "
         f"{sources[LOYAL_SOURCE_ID]['upstream_release']}, updated "
         f"{updated}; latest version only, superseded versions "
         f"destroyed within 30 days)\n"
@@ -1012,7 +1012,7 @@ def build(internal_dir: pathlib.Path, snapshot_manifest: pathlib.Path,
         "(CC-BY-SA-4.0), `licenses/loyalsoldier-GPL-3.0-LICENSE` "
         "(GPL-3.0)" if has_geoip_service else "")
     service_semantics = (
-        "- `geoip-service/google|netflix|telegram|twitter` sets are "
+        "- `geoip-service/cloudflare|cloudfront|facebook|fastly|google|netflix|private|telegram|tor|twitter` sets are "
         "Loyalsoldier/geoip **service prefix** CIDR sets "
         "(CC-BY-SA-4.0 AND GPL-3.0-only; the upstream repository "
         "ships both license texts without dividing code/data "
@@ -1115,7 +1115,7 @@ License texts: `licenses/v2fly-LICENSE` (MIT), `licenses/ipverse-CC0-LICENSE` (C
         if has_geoip_country else "")
     service_readme = (
         f" `geoip-service` category: Loyalsoldier/geoip GEOIP "
-        f"service sets google/netflix/telegram/twitter "
+        f"service sets cloudflare/cloudfront/facebook/fastly/google/netflix/private/telegram/tor/twitter "
         f"(CC-BY-SA-4.0 / GPL-3.0) release "
         f"{sources[LOYAL_SOURCE_ID]['upstream_release']}, updated "
         f"{updated}; service prefix sets, separate from "
@@ -1154,7 +1154,7 @@ README (main branch) and `<client>/README.md` quick start below.
 {tag_line}
 `rir-country` is RIR registration country, not IP geolocation; `geoip-country`
 is DB-IP IP geolocation country (CC BY 4.0, {DBIP_ATTRIBUTION}); `geoip-service`
-is Loyalsoldier/geoip service prefix sets google/netflix/telegram/twitter
+is Loyalsoldier/geoip service prefix sets cloudflare/cloudfront/facebook/fastly/google/netflix/private/telegram/tor/twitter
 (CC-BY-SA-4.0 / GPL-3.0; {LOYAL_ATTRIBUTION}). Attribute variant
 filenames replace `@` with `-at-` and `!` with `not-` (`google@cn` ->
 `google-at-cn`, `geolocation-!cn` -> `geolocation-not-cn`); canonical labels are
@@ -1179,8 +1179,7 @@ in the catalog.
             "`geosite/classical/*.yaml` 与 `rir-country/classical/*.yaml`、"
             "`geoip-country/classical/*.yaml`（DB-IP 地理位置国家，"
             "CC BY 4.0）、`geoip-service/classical/*.yaml`"
-            "（Loyalsoldier GEOIP 服务集 google/netflix/telegram/"
-            "twitter，CC-BY-SA-4.0/GPL-3.0，含 MaxMind 署名）、"
+            "（Loyalsoldier GEOIP 服务集十类，CC-BY-SA-4.0/GPL-3.0，含 MaxMind 署名）、"
             "`asn/classical/asn-registration.yaml` 为 classical behavior 的 "
             "rule-provider payload；`geosite/domain/*.yaml|*.mrs` 为 domain "
             "behavior（.mrs 为二进制）；`rir-country/ipcidr/*.yaml|*.mrs`、"
@@ -1385,7 +1384,7 @@ in the catalog.
             "`geoip-country/<cc>.json` 为显式 ip 路由片段（DB-IP "
             "地理位置国家，CC BY 4.0）；`geoip-service/<svc>.json` "
             "同为显式 ip 路由片段（Loyalsoldier GEOIP 服务集 "
-            "google/netflix/telegram/twitter，CC-BY-SA-4.0/GPL-3.0，"
+            "cloudflare/cloudfront/facebook/fastly/google/netflix/private/telegram/tor/twitter，CC-BY-SA-4.0/GPL-3.0，"
             "含 MaxMind 署名义务，见 ../ATTRIBUTION.md），"
             "geoip-service 不写入 geoip.dat。",
             f"# 1) 下载 geosite.dat 与 geoip.dat 到核心资源目录"
@@ -1419,7 +1418,7 @@ in the catalog.
             "`geoip-country/<cc>.json` 为显式 ip 路由片段（DB-IP "
             "地理位置国家，CC BY 4.0）；`geoip-service/<svc>.json` "
             "同为显式 ip 路由片段（Loyalsoldier GEOIP 服务集 "
-            "google/netflix/telegram/twitter，CC-BY-SA-4.0/GPL-3.0，"
+            "cloudflare/cloudfront/facebook/fastly/google/netflix/private/telegram/tor/twitter，CC-BY-SA-4.0/GPL-3.0，"
             "含 MaxMind 署名义务，见 ../ATTRIBUTION.md），"
             "geoip-service 不写入 geoip.dat。",
             f"# 1) 下载 geosite.dat 与 geoip.dat 到核心资源目录"
@@ -1551,7 +1550,7 @@ in the catalog.
 ## 汇总
 
 - 本客户端分发规则文件 {client_counts[client]} 个，值合计 {client_values[client]}（多格式文件重复计数）。
-- geosite 类别（含属性变体）{len(geo_entries)} 个；rir-country {len(rir_entries)} 个国家/地区；geoip-country {len(geoip_entries)} 个国家/地区；geoip-service {len(service_entries)} 个服务集（google/netflix/telegram/twitter）。
+- geosite 类别（含属性变体）{len(geo_entries)} 个；rir-country {len(rir_entries)} 个国家/地区；geoip-country {len(geoip_entries)} 个国家/地区；geoip-service {len(service_entries)} 个服务集（cloudflare/cloudfront/facebook/fastly/google/netflix/private/telegram/tor/twitter）。
 {f"- `china-list`/`google-cn`/`apple-cn` 为 felixonmars/dnsmasq-china-list（WTFPL）独立类别，更新 {updated}，未并入 `cn`/`geolocation-cn` 或 `google`/`apple`；google-cn/apple-cn 为 domain/full 精确匹配（与 MetaCubeX 等量），china-list 为 domain_suffix。" if has_china_list else "- 本构建未包含 `china-list`/`google-cn`/`apple-cn` 类别（snapshot 未含 felixonmars WTFPL 来源）。"}
 - 属性变体文件名：`@` -> `-at-`，`!` -> `not-`（如 `google@cn` -> `google-at-cn`，
   `geolocation-!cn` -> `geolocation-not-cn`）；canonical label 见 `../catalog/geosite.json`。
@@ -1559,8 +1558,7 @@ in the catalog.
   与 geosite.dat 属性过滤一致）；`label@a+b` 为属性集恰为 {{a, b}} 的精确集合变体。
 - `rir-country` 为 RIR 注册国家 CIDR 集，不是 IP 地理位置；`geoip-country` 为 DB-IP
   IP 地理位置国家 CIDR 集（CC BY 4.0，{DBIP_ATTRIBUTION}），与 rir-country 严格分开；
-  `geoip-service` 为 Loyalsoldier/geoip GEOIP 服务前缀集（google/netflix/telegram/
-  twitter，CC-BY-SA-4.0/GPL-3.0，{LOYAL_ATTRIBUTION}），仅分发最新版、旧版 30 天内
+  `geoip-service` 为 Loyalsoldier/geoip GEOIP 服务前缀集（十类，CC-BY-SA-4.0/GPL-3.0，{LOYAL_ATTRIBUTION}），仅分发最新版、旧版 30 天内
   销毁，与 geoip-country/rir-country 严格分开；`asn` 为注册 ASN 汇总表，不是
   per-ASN 前缀集。
 
@@ -1591,7 +1589,7 @@ in the catalog.
                 f"`geoip-service` 来源 Loyalsoldier/geoip GEOIP "
                 f"服务集（CC-BY-SA-4.0 / GPL-3.0）release "
                 f"{sources[LOYAL_SOURCE_ID]['upstream_release']}，"
-                f"更新 {updated}；google/netflix/telegram/twitter "
+                f"更新 {updated}；cloudflare/cloudfront/facebook/fastly/google/netflix/private/telegram/tor/twitter "
                 f"服务前缀集，与 geoip-country/rir-country 严格"
                 f"分开，仅最新版、旧版 30 天内销毁。"
                 f"{LOYAL_ATTRIBUTION}")
@@ -2213,7 +2211,7 @@ def loyalsoldier_gate_checks(records, files, manifest, output_dir,
     """geoip-service专项对账 as (passed, message) pairs for gate().
 
     With the Loyalsoldier CC-BY-SA-4.0/GPL-3.0 source declared,
-    exactly google/netflix/telegram/twitter must be present, every
+    exactly cloudflare/cloudfront/facebook/fastly/google/netflix/private/telegram/tor/twitter must be present, every
     distributed client must carry each with one identical canonical
     count, and the CC-BY-SA/GPL + MaxMind attribution must appear in
     catalog, file headers, ATTRIBUTION.md, attribution.json,
@@ -2242,8 +2240,7 @@ def loyalsoldier_gate_checks(records, files, manifest, output_dir,
                   and e.get("attribution") == LOYAL_ATTRIBUTION
                   and "service-prefix" in e.get("semantics", "")
                   for e in entries),
-              "catalog geoip-service exactly google/netflix/"
-              "telegram/twitter with Loyalsoldier/CC-BY-SA+GPL/"
+              "catalog geoip-service exactly ten categories with Loyalsoldier/CC-BY-SA+GPL/"
               "MaxMind attribution/service-prefix semantics")
         vals = aggregate_client_values(records)
         mismatched = []
@@ -2256,7 +2253,7 @@ def loyalsoldier_gate_checks(records, files, manifest, output_dir,
                 mismatched.append((svc, counts))
         check(not mismatched,
               "geoip-service per-client counts identical for "
-              "google/netflix/telegram/twitter "
+              "cloudflare/cloudfront/facebook/fastly/google/netflix/private/telegram/tor/twitter "
               f"(mismatched={mismatched[:3]})")
         check(sum(e["rule_count"] for e in entries) == sum(
             vals.get(("geoip-service", svc, "sing-box"), 0)

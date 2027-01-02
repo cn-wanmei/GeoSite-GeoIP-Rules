@@ -61,7 +61,7 @@ ALLOWED_INTERNAL_SOURCES = {
     # attribution carried end to end, never merged into rir-country.
     "geoip.dbip.lite": "CC-BY-4.0",
     # User-approved 2027-01-02: Loyalsoldier/geoip GEOIP service
-    # sets google/netflix/telegram/twitter, CC-BY-SA-4.0 + GPL-3.0
+    # sets cloudflare/cloudfront/facebook/fastly/google/netflix/private/telegram/tor/twitter, CC-BY-SA-4.0 + GPL-3.0
     # dual license (scope not divided upstream) with MaxMind
     # GeoLite2 attribution/EULA obligations; distributed only as
     # the geoip-service category, latest version only (superseded
@@ -76,7 +76,7 @@ LOYAL_ATTRIBUTION = (
     "GeoIP service prefix sets by Loyalsoldier/geoip "
     "(CC-BY-SA-4.0 / GPL-3.0); This product includes GeoLite2 data "
     "created by MaxMind, available from https://www.maxmind.com.")
-LOYAL_CATEGORIES = ("google", "netflix", "telegram", "twitter")
+LOYAL_CATEGORIES = ("cloudflare", "cloudfront", "facebook", "fastly", "google", "netflix", "private", "telegram", "tor", "twitter")
 V2FLY_SOURCE_ID = "geosite.v2fly.domain-list-community"
 CHINA_LIST_SOURCE_ID = "geosite.felixonmars.dnsmasq-china-list"
 CHINA_LIST_LABEL = "china-list"
@@ -476,7 +476,7 @@ def require_internal_record(
                     or record.get("country_code") is not None:
                 raise ValueError(
                     "service-prefix records must be ip-prefix with "
-                    "category in google/netflix/telegram/twitter "
+                    "category in cloudflare/cloudfront/facebook/fastly/google/netflix/private/telegram/tor/twitter "
                     "and no country_code")
         elif source_id == LOYAL_SOURCE_ID:
             raise ValueError(
@@ -794,7 +794,7 @@ def classify_ir(record: dict[str, Any]) -> tuple[str, str, str] | None:
             if category not in LOYAL_CATEGORIES:
                 raise ValueError(
                     "service-prefix record requires category in "
-                    "google/netflix/telegram/twitter")
+                    "cloudflare/cloudfront/facebook/fastly/google/netflix/private/telegram/tor/twitter")
             return f"geoip-service/{category}", f"ip_cidr{family}", prefix
         raise ValueError(f"unsupported IP prefix semantics: {semantics}")
     if kind == "asn-metadata":
