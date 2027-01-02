@@ -1,6 +1,6 @@
 # GeoSite-GeoIP-Rules
 
-> GeoSite / GeoIP 多客户端规则集订阅：把 v2fly、ipverse、felixonmars、DB-IP、Loyalsoldier/geoip 上游数据适配为 Mihomo、sing-box、Egern、Surge、Loon、Quantumult X、V2Ray、Xray 可直接订阅的规则文件，经 GitHub Raw（`dist` 分支）周更分发；发布前逐客户端逐条对账（rendered + unsupported = canonical），门禁失败保留上一版。
+> GeoSite / GeoIP 多客户端规则集订阅：把 v2fly、ipverse、felixonmars、DB-IP、Loyalsoldier/geoip 上游数据适配为 Mihomo、sing-box、Egern、Surge、Loon、Quantumult X、Shadowrocket、V2Ray、Xray 可直接订阅的规则文件，经 GitHub Raw（`dist` 分支）周更分发；发布前逐客户端逐条对账（rendered + unsupported = canonical），门禁失败保留上一版。
 
 [![最新分发 tag](https://img.shields.io/github/v/tag/cn-wanmei/GeoSite-GeoIP-Rules?label=dist%20tag)](https://github.com/cn-wanmei/GeoSite-GeoIP-Rules/releases/latest)
 [![许可证](https://img.shields.io/badge/license-MIT%20%2F%20CC0%20%2F%20WTFPL%20%2F%20CC%20BY%204.0%20%2F%20CC%20BY--SA%204.0%2BGPL-blue)](#许可证)
@@ -10,7 +10,7 @@
 
 **导航**：[三步快速开始](#三步快速开始) · [订阅表](#订阅表catalog-生成) · [一键配置示例](#一键配置示例复制即用) · [校验与回滚](#校验与回滚) · [许可证](#许可证) · [jsDelivr 镜像](#jsdelivr-镜像可选) · [FAQ](#faq) · [当前状态](#当前状态2027-01-02单一事实源) · [开发日志](DEVELOPMENT_LOG.md)
 
-当前分发版本 tag `rules-20270102-r7`（geosite.dat 1,575 类别；含 DB-IP `geoip-country` 1,318,583 条 CC BY 4.0（geoip.dat 正式版代码已合并、只含 DB-IP 国家类别，r7 不含，下次统一分发后与 geosite.dat 并列于 mihomo/v2ray/xray，见 [docs/GEOIP_DAT.md](docs/GEOIP_DAT.md)）、felixonmars `china-list` 107,645 / `google-cn` 112 / `apple-cn` 165 条 WTFPL、Loyalsoldier `geoip-service` google 6,733 / netflix 122 / telegram 12 / twitter 20 条 CC-BY-SA-4.0/GPL-3.0 + MaxMind 署名）；日常订阅用滚动分支 `dist`（周更），固定版本把链接中的 `dist` 换成 tag。Quantumult X 已分发（`quantumultx/`，自 tag `rules-20270102-r4` 起，真机未抽查不标 tested）；Shadowrocket 无官方语法文档，保持 research 不分发。
+当前分发版本 tag `rules-20270102-r7`（geosite.dat 1,575 类别；含 DB-IP `geoip-country` 1,318,583 条 CC BY 4.0（geoip.dat 正式版代码已合并、只含 DB-IP 国家类别，r7 不含，下次统一分发后与 geosite.dat 并列于 mihomo/v2ray/xray，见 [docs/GEOIP_DAT.md](docs/GEOIP_DAT.md)）、felixonmars `china-list` 107,645 / `google-cn` 112 / `apple-cn` 165 条 WTFPL、Loyalsoldier `geoip-service` google 6,733 / netflix 122 / telegram 12 / twitter 20 条 CC-BY-SA-4.0/GPL-3.0 + MaxMind 署名）；日常订阅用滚动分支 `dist`（周更），固定版本把链接中的 `dist` 换成 tag。Quantumult X 已分发（`quantumultx/`，自 tag `rules-20270102-r4` 起，用户真机验证已通过 2027-01-02，全量矩阵未做不标 tested）；Shadowrocket 已按用户真机格式样本（2027-01-02）代码层全量加入（`shadowrocket/` 同构 `loon/`），下次统一分发进 dist，当前 r7 dist 尚未包含（见下）。
 
 ## 三步快速开始
 
@@ -20,7 +20,7 @@
 
 ## 订阅表（catalog 生成）
 
-下表由 `tools/generate_readme_table.py` 从 dist `catalog/geosite.json` 生成（条数为该客户端实际渲染数；Surge/Loon/Quantumult X 无 domain-regex 形态，差额见各客户端 `meta/unsupported-report.json` 实际正则值清单）。全部类别见 dist 内各客户端 `RULESETS.md`；`catalog/*.json` 只是索引、不是订阅文件。
+下表由 `tools/generate_readme_table.py` 从 dist `catalog/geosite.json` 生成（条数为该客户端实际渲染数；Surge/Loon/Quantumult X/Shadowrocket 无 domain-regex 形态，差额见各客户端 `meta/unsupported-report.json` 实际正则值清单；Shadowrocket 行待下次统一分发后由生成器从新 catalog 生成，当前 r7 表未含）。全部类别见 dist 内各客户端 `RULESETS.md`；`catalog/*.json` 只是索引、不是订阅文件。
 
 <!-- BEGIN catalog-subscription-table -->
 | 客户端 | google | china-list | github | geolocation-cn |
@@ -70,7 +70,7 @@ Egern 为正式支持目标。其规则语法、字段、文件格式和版本�
 
 - 主通道 GitHub Raw：生成产物位于独立 `dist` 分支（orphan 单提交、每次发布 force-push，main 不承载海量生成文件）；固定版本用 tag `rules-YYYYMMDD` 替换 URL 中的 `dist`。
 - 大文件与校验锚点同步 GitHub Release（geosite.dat×3、manifest.json、sha256sums.txt），与 Raw 同源同哈希；不使用 GitHub Pages；jsDelivr 仅为可选镜像（见下「jsDelivr 镜像」），主通道不依赖第三方 CDN。
-- 分发范围 MIT/CC0/WTFPL/CC-BY-4.0/CC-BY-SA-4.0+GPL-3.0（v2fly + ipverse + felixonmars dnsmasq-china-list 独立 `china-list` 类别 107,645 条（domain_suffix）+ `google-cn` 112 条 / `apple-cn` 165 条（domain/full 精确匹配，与 MetaCubeX meta-rules-dat 等量；Egern 为 `domain-set/google-cn.yaml`、`domain-set/apple-cn.yaml`，其余客户端同 china-list 路径换名，V2Ray/Xray/Mihomo 以 `geosite:google-cn`/`geosite:apple-cn` 引用 geosite.dat） + DB-IP Country Lite 独立 `geoip-country` 类别 + Loyalsoldier/geoip 独立 `geoip-service/{google,netflix,telegram,twitter}` 类别（6,887 条），均用户 2027-01-02 批准）：sing review、pending 明细、network-registration-country、asn-origin 前缀集不进分发树；Quantumult X 官方样本证实（2027-01-02）已分发（`quantumultx/` 同构 `loon/`，自 tag `rules-20270102-r4` 起，真机未抽查不标 tested）；Shadowrocket 无官方公开规则语法文档，保持 research 不分发（证据见 docs/SHADOWROCKET_QUANTUMULTX_EVIDENCE_20270102.md）；Surge 本次无 DOMAIN-SET（见 dist 内 surge/README.md）。
+- 分发范围 MIT/CC0/WTFPL/CC-BY-4.0/CC-BY-SA-4.0+GPL-3.0（v2fly + ipverse + felixonmars dnsmasq-china-list 独立 `china-list` 类别 107,645 条（domain_suffix）+ `google-cn` 112 条 / `apple-cn` 165 条（domain/full 精确匹配，与 MetaCubeX meta-rules-dat 等量；Egern 为 `domain-set/google-cn.yaml`、`domain-set/apple-cn.yaml`，其余客户端同 china-list 路径换名，V2Ray/Xray/Mihomo 以 `geosite:google-cn`/`geosite:apple-cn` 引用 geosite.dat） + DB-IP Country Lite 独立 `geoip-country` 类别 + Loyalsoldier/geoip 独立 `geoip-service/{google,netflix,telegram,twitter}` 类别（6,887 条），均用户 2027-01-02 批准）：sing review、pending 明细、network-registration-country、asn-origin 前缀集不进分发树；Quantumult X 官方样本证实（2027-01-02）已分发（`quantumultx/` 同构 `loon/`，自 tag `rules-20270102-r4` 起，用户真机验证已通过，全量矩阵未做不标 tested）；Shadowrocket 无官方公开规则语法文档，行形态以用户真机格式样本为准（2027-01-02：DOMAIN/DOMAIN-SUFFIX/DOMAIN-KEYWORD、IP-CIDR/IP-ASN + no-resolve、无 policy 后缀；IP-CIDR6 + no-resolve 为公开社区惯例，证据等级见 docs/SHADOWROCKET_QUANTUMULTX_EVIDENCE_20270102.md §6），代码层已全量加入、下次统一分发进 dist（当前 r7 未包含）；Surge 本次无 DOMAIN-SET（见 dist 内 surge/README.md）。
 - `rir-country` 为 RIR 注册国家 CIDR 集，不是 IP 地理位置；`geoip-country` 为 DB-IP IP 地理位置国家 CIDR 集（2027-01 版 664,531 区间 → 1,318,583 条最小 CIDR，251 个国家/地区，CN 15,353 条），与 `rir-country` 严格分开命名/目录/catalog。DB-IP 数据为 CC BY 4.0：IP Geolocation by DB-IP — https://db-ip.com（署名见 dist 内文件头、`catalog/geoip-country.json`、`ATTRIBUTION.md`、`attribution.json`、各 README 与 `manifest.json`，许可证全文 `licenses/dbip-CC-BY-4.0-LICENSE`）。geoip.dat 正式版（只含 DB-IP 国家类别、无 private/lan/服务集）代码已合并，当前 tag r7 不含、下次统一分发后与 geosite.dat 并列于 `mihomo|v2ray|xray/geoip.dat`（约 21.7 MB，超 jsDelivr 20 MB 限额请用 Raw/Release）；V2Ray/Xray 同时保留显式 `geoip-country/<cc>.json` ip 路由片段。
 - `geoip-service` 为 Loyalsoldier/geoip GEOIP 服务前缀集（Release `202612310016`：google 6,733、netflix 122、telegram 12、twitter 20），与 `geoip-country`/`rir-country` 严格分开命名/目录/catalog。许可证 CC-BY-SA-4.0 AND GPL-3.0-only（双文本 `licenses/loyalsoldier-CC-BY-SA-4.0-LICENSE` + `licenses/loyalsoldier-GPL-3.0-LICENSE`），署名 GeoIP service prefix sets by Loyalsoldier/geoip (CC-BY-SA-4.0 / GPL-3.0); This product includes GeoLite2 data created by MaxMind, available from https://www.maxmind.com.（见 dist 内文件头、`catalog/geoip-service.json`、`ATTRIBUTION.md`、`attribution.json`、各客户端 README 与 `manifest.json`）。仅分发最新版；旧版停止分发并在 30 天内销毁（含旧 dist tag，下游同等义务）。geoip-service 永不写入 geoip.dat；V2Ray/Xray 以显式 `geoip-service/<svc>.json` ip 路由片段分发。
 - 构建与门禁（`tools/build_dist.py`）全部通过后才发布；任一门禁失败不发布，dist 保持上一版。周更（每周一 UTC 自动发布）+ 手动 dispatch，tag 已存在则失败、不覆盖。
@@ -88,6 +88,7 @@ Raw 基础地址：`https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Ru
 | Surge | `surge/geosite/rule-set/google.list`、`surge/rir-country/rule-set/cn.list`、`surge/geoip-country/rule-set/cn.list`、`surge/geoip-service/rule-set/google.list` | RULE-SET；本次无 DOMAIN-SET |
 | Loon | `loon/geosite/google.list`、`loon/rir-country/cn.list`、`loon/geoip-country/cn.list`、`loon/geoip-service/google.list` | 远程规则 .list |
 | Quantumult X | `quantumultx/geosite/google.list`、`quantumultx/rir-country/cn.list`、`quantumultx/geoip-country/cn.list`、`quantumultx/geoip-service/google.list` | filter_remote + force-policy（占位 policy 必须覆盖） |
+| Shadowrocket | `shadowrocket/geosite/google.list`、`shadowrocket/rir-country/cn.list`、`shadowrocket/geoip-country/cn.list`、`shadowrocket/geoip-service/google.list`、`shadowrocket/asn/asn-registration.list` | RULE-SET 引用（policy 在引用行）；下次统一分发后生效，当前 r7 dist 未包含 |
 | V2Ray / Xray | `v2ray/geosite.dat`、`xray/geosite.dat`、`v2ray/geoip.dat`、`xray/geoip.dat`（下次分发起）、`v2ray/geoip-country/cn.json`、`v2ray/geoip-service/google.json` | geosite.dat 以 `geosite:<label>` 引用；geoip.dat 以 `geoip:<cc>` 引用（DB-IP 国家类别）；geoip-country/geoip-service 另有显式 ip 片段 |
 
 - 每客户端快速使用与常用表：dist 内 `<client>/README.md`；全量清单 `<client>/RULESETS.md`。
@@ -244,7 +245,18 @@ https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/quantumultx
 https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/quantumultx/rir-country/cn.list, tag=rir-cn, force-policy=direct, enabled=true
 ```
 
-注：文件内 policy 为占位 `proxy`，必须用 `force-policy` 覆盖为你的策略；官方样本无 no-resolve 形态，IP 行不带 no-resolve。
+注：文件内 policy 为占位 `proxy`，必须用 `force-policy` 覆盖为你的策略；官方样本无 no-resolve 形态，IP 行不带 no-resolve。用户真机验证已通过（2027-01-02）。
+
+### Shadowrocket（下次统一分发后生效，当前 r7 dist 未包含）
+
+```ini
+[Rule]
+RULE-SET,https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/shadowrocket/geosite/google.list,PROXY
+RULE-SET,https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/shadowrocket/geosite/china-list.list,DIRECT
+RULE-SET,https://raw.githubusercontent.com/cn-wanmei/GeoSite-GeoIP-Rules/dist/shadowrocket/rir-country/cn.list,DIRECT
+```
+
+注：文件行内无 policy（`DOMAIN-SUFFIX,<域名>`、`IP-CIDR,<CIDR>,no-resolve`、`IP-CIDR6,<CIDR>,no-resolve`、`IP-ASN,<ASN>,no-resolve`），policy 由 RULE-SET 引用行指定；行形态以用户真机格式样本为准（2027-01-02），IP-CIDR6 为公开社区惯例、待真机抽查。无 domain-regex 形态，差额见 `shadowrocket/meta/unsupported-report.json`。
 
 ### V2Ray / Xray
 
@@ -319,8 +331,8 @@ A：`cn`（8,887 条）与 `geolocation-cn`（8,856 条）是 v2fly 策展类别
 **Q：`rir-country/cn` 是 GeoIP 中国 IP 段吗？**
 A：不是。它是 RIR 注册国家为 CN 的 CIDR 集（注册口径，不是 IP 地理位置），与地理定位口径的 geoip 段不完全一致，也不把注册国家冒充地理位置。需要 IP 地理位置国家段时用 `geoip-country/cn`（DB-IP Country Lite，CC BY 4.0，CN 15,353 条 CIDR；IP Geolocation by DB-IP — https://db-ip.com），或下次统一分发后的 `geoip.dat` 的 `GEOIP,CN` / `geoip:cn`（同一 DB-IP 数据，只含国家类别、无 private/lan）；两者口径不同、不要混用。
 
-**Q：为什么没有 Shadowrocket？Quantumult X 状态？Surge 为什么没有 DOMAIN-SET？**
-A：Shadowrocket 规则格式无官方公开文档，未证实格式不分发；Quantumult X 已按官方样本分发（`quantumultx/`，force-policy 覆盖占位 policy，真机未抽查）；Surge 本构建只分发 RULE-SET `.list`，DOMAIN-SET 派生文件未包含（同一文件不得兼作两者）。Egern/Surge/Loon 亦未完成真机系统矩阵，保持 research，不标 tested；真机报错请用 Issue 模板反馈（附客户端/版本/链接）。
+**Q：Shadowrocket / Quantumult X 状态？Surge 为什么没有 DOMAIN-SET？**
+A：Quantumult X 已按官方样本分发（`quantumultx/`，force-policy 覆盖占位 policy），用户真机验证已通过（2027-01-02）；Shadowrocket 无官方公开规则语法文档，行形态以用户真机格式样本为准（无 policy 后缀、IP 行 no-resolve，IP-CIDR6 为社区惯例待真机抽查），代码层已全量加入（`shadowrocket/`），下次统一分发进 dist、当前 r7 未包含；Surge 本构建只分发 RULE-SET `.list`，DOMAIN-SET 派生文件未包含（同一文件不得兼作两者）。Egern/Surge/Loon/Shadowrocket 亦未完成真机系统矩阵，保持 research，不标 tested；真机报错请用 Issue 模板反馈（附客户端/版本/链接）。
 
 **Q：文件名里的 `-at-`、`not-` 是什么？**
 A：属性变体转义：`@` → `-at-`、`!` → `not-`（如 `google@cn` → `google-at-cn.yaml`、`geolocation-!cn` → `geolocation-not-cn.yaml`）；canonical label 见 dist 内 `catalog/geosite.json`。V2Ray/Xray/Mihomo dat 内仍用原始 `geosite:google@cn` 形式。
@@ -383,9 +395,9 @@ A：规则数据遵循上游：v2fly MIT、ipverse CC0-1.0、felixonmars WTFPL�
 ## 当前状态（2027-01-02，单一事实源）
 
 - **上游实测**：Database mapping active **2,005**、pending **30**，内部合并 snapshot **185,655** 条（public_export=false、sing license_status=review）。本仓库客户端产物仍只消费 approved 基础 snapshot（v2fly+ipverse）；合并 snapshot 未获公开/客户端放行，门禁负例拒绝不变。
-- **适配进度**：阶段 3（Mihomo v1.19.36、sing-box v1.14.13、Egern）与阶段 4（Surge、Shadowrocket、Quantumult X、Loon、V2Ray、Xray）内部适配已完成，九客户端全量独立复算对账与确定性双跑通过；iOS 深化（Surge DOMAIN-SET 派生等）已落地。iOS 四客户端与 Egern 未真机抽查，保持 research，不标 tested/native。
+- **适配进度**：阶段 3（Mihomo v1.19.36、sing-box v1.14.13、Egern）与阶段 4（Surge、Shadowrocket、Quantumult X、Loon、V2Ray、Xray）内部适配已完成，九客户端全量独立复算对账与确定性双跑通过；iOS 深化（Surge DOMAIN-SET 派生等）已落地。Quantumult X 用户真机验证已通过（2027-01-02）、Shadowrocket 用户真机格式样本已记录；其余 iOS 客户端与 Egern 未真机抽查，保持 research，不标 tested/native。
 - **许可证**：根目录 `LICENSE` 为 MIT（Copyright cn-wanmei），仅覆盖本仓库自有代码与文档，不重新许可由上游数据生成的规则数据；review/restricted 数据不因该文件获得额外权利。
-- **分发**：用户已于 2027-01-02 批准 layout v2 + 5 修正并开启全量分发（MIT/CC0 首批；同日追加批准 WTFPL `china-list` 类别、DB-IP `geoip-country` 与 Loyalsoldier `geoip-service` 并已全量分发，当前 tag `rules-20270102-r7`，china-list 107,645 条/客户端、geoip-service 6,887 条/客户端，geosite.dat 1,575 类别）：`dist` 分支 Raw + tag `rules-YYYYMMDD` + Release 大文件，通道为 `.github/workflows/publish-dist.yml`（dispatch + 周更），门禁失败不发布。Quantumult X 已分发（`quantumultx/`，官方样本证实、真机待抽查）；Shadowrocket（无官方语法文档，research）、network-registration-country、asn-origin、Surge DOMAIN-SET 不分发；sing 许可证决策包见 docs/SING_LICENSE_DECISION_PACK_20270102.md（未放行，待用户决策）；sing review 与 pending 明细不进分发树。iOS 四客户端与 Egern 真机抽查仍未做，保持 research，不标 tested/native。一键配置示例/FAQ/jsDelivr 镜像已写入本 README；Claude 审查 B 线修复（canonical 逐条门禁等）已于 r7 分发全量生效（逐条对账/类别集合/dat 解码/上一版比较全过）。
+- **分发**：用户已于 2027-01-02 批准 layout v2 + 5 修正并开启全量分发（MIT/CC0 首批；同日追加批准 WTFPL `china-list` 类别、DB-IP `geoip-country` 与 Loyalsoldier `geoip-service` 并已全量分发，当前 tag `rules-20270102-r7`，china-list 107,645 条/客户端、geoip-service 6,887 条/客户端，geosite.dat 1,575 类别）：`dist` 分支 Raw + tag `rules-YYYYMMDD` + Release 大文件，通道为 `.github/workflows/publish-dist.yml`（dispatch + 周更），门禁失败不发布。Quantumult X 已分发（`quantumultx/`，官方样本证实、用户真机验证已通过）；Shadowrocket 代码层已全量加入（`shadowrocket/`，用户真机格式样本、IP-CIDR6 社区惯例），下次统一分发进 dist、当前 r7 未包含；network-registration-country、asn-origin、Surge DOMAIN-SET 不分发；sing 许可证决策包见 docs/SING_LICENSE_DECISION_PACK_20270102.md（未放行，待用户决策）；sing review 与 pending 明细不进分发树。除 QX 真机通过与 Shadowrocket 格式样本外，iOS 客户端与 Egern 真机系统矩阵仍未做，保持 research，不标 tested/native。一键配置示例/FAQ/jsDelivr 镜像已写入本 README；Claude 审查 B 线修复（canonical 逐条门禁等）已于 r7 分发全量生效（逐条对账/类别集合/dat 解码/上一版比较全过）。
 - **测试**：本地 69 tests OK（2027-01-02 PR #9 合并时，CI Run 53166409188 success）。
 
 ## 仓库结构与文档索引
